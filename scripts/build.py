@@ -34,6 +34,44 @@ SRC, OUT, DATA = ROOT / "src", ROOT / "site", ROOT / "data"
 
 facts = json.loads((DATA / "facts.json").read_text())
 sources = json.loads((DATA / "sources.json").read_text())
+updates = json.loads((DATA / "updates.json").read_text()) if (DATA / "updates.json").exists() else []
+
+
+def fmt_date(iso):
+    return dt.date.fromisoformat(iso).strftime("%-d %B %Y")
+
+
+def updates_html(limit=None):
+    out = []
+    for u in updates[:limit] if limit else updates:
+        tags = "".join(f'<span class="tag">{t}</span>' for t in u.get("tags", []))
+        pts = "".join(f"<li>{p}</li>" for p in u["points"])
+        out.append(f'''<article class="update" id="u-{u['id']}"><div class="when"><time datetime="{u['date']}">{fmt_date(u['date'])}</time></div>
+<div><h3>{u['title']}</h3><div class="pill-row" style="margin:-4px 0 14px">{tags}</div><p class="lede" style="font-size:1.08rem">{u['summary']}</p><ul>{pts}</ul>
+<a class="textlink" href="updates.html#u-{u['id']}">Permalink</a></div></article>''')
+    return "".join(out)
+
+
+def latest_update_html():
+    if not updates:
+        return ""
+    u = updates[0]
+    return (f'<a class="card link" href="updates.html#u-{u["id"]}"><span class="arrow">→</span><span class="k">Holder update · {fmt_date(u["date"])}</span>'
+            f'<h3>{u["title"]}</h3><p class="small muted">{u["summary"]}</p></a>')
+
+
+def write_rss():
+    import email.utils as eu
+    items = []
+    for u in updates:
+        d = dt.datetime.fromisoformat(u["date"]).replace(tzinfo=dt.timezone.utc)
+        body = re.sub(r"\{\{[^}]+\}\}", "", u["summary"] + "<ul>" + "".join(f"<li>{p}</li>" for p in u["points"]) + "</ul>")
+        items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://qwqiao.github.io/zec-ir/updates.html#u-{u['id']}</link>"
+                     f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(body)}</description></item>")
+    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates (unofficial)</title>'
+           '<link>https://qwqiao.github.io/zec-ir/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Unofficial.</description>'
+           + "".join(items) + "</channel></rss>")
+    (OUT / "updates.xml").write_text(rss)
 now = dt.datetime.now(dt.timezone.utc)
 errors = []
 
@@ -50,6 +88,10 @@ def render(text, ctx, cited):
     # includes first (allow nesting a few levels)
     for _ in range(4):
         text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: partial(m.group(1)), text)
+    if "{{updates}}" in text:
+        text = text.replace("{{updates}}", updates_html())
+    if "{{latest_update}}" in text:
+        text = text.replace("{{latest_update}}", latest_update_html())
 
     def srcmark(sid):
         if not sid:
@@ -151,6 +193,7 @@ def build():
         (OUT / page.name).write_text(doc)
         sitemap.append(page.name)
 
+    write_rss()
     stale = [k for k, f in facts.items() if f.get("as_of") and (now.date() - dt.date.fromisoformat(f["as_of"])).days > 120]
     print(f"built {len(sitemap)} pages -> {OUT}")
     if stale:

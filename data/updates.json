@@ -1,0 +1,53 @@
+[
+ {
+  "id": "2026-12-21",
+  "date": "2026-12-21",
+  "title": "NU8 is live: post-quantum addresses, Sapling closed, a new funding model",
+  "summary": "Zcash's eighth network upgrade activated on 17 December. Transparent ZEC can now move to post-quantum addresses, the Sapling pool no longer accepts deposits, and the 8% grants stream moved into a coinholder-governed lockbox. ZEC fell about 22% over the month along with the wider market.",
+  "points": [
+   "<b>NU8 activated</b> at block 3,685,000 on 17 Dec. It adds Bonsai hash-based signatures for transparent addresses (opt-in: holders must move coins), closes Sapling to new deposits (withdrawals still work), and brings v7 transactions with explicit fees. {{src:zip280,pqblock}}",
+   "<b>Funding change (ZIP 1018).</b> The 8% that went to Zcash Community Grants now goes to a Future Dev &amp; Legal Defense Fund lockbox with no spending mechanism yet. ZCG must send 50,000 ZEC to the NSM by about mid-January. {{src:zip1018}}",
+   "<b>Coinholders backed it</b>: \u22481.63M ZEC voted in the 5\u20138 Dec poll, with more than 99.8% in favour of every measure. ZODL publicly disputed the poll's authority over security decisions. {{src:pqpoll,zodlpos}}",
+   "<b>Next quantum step</b>: a post-quantum shielded pool, targeted for January to end of Q1 2027. A draft ZIP for emergency freezes of the shielded pools was merged. {{src:pqgrigg,freezezip}}",
+   "<b>Open now</b>: the Q4 coinholder grant vote (55 proposals) closes 29 Dec. {{src:ccfq4}}",
+   "<b>Action for node operators</b>: Zebra 8.0.x stops at \u224812 Jan 2027, so upgrade before then. {{src:zebra800}}"
+  ],
+  "tags": [
+   "Upgrade",
+   "Governance",
+   "Funding"
+  ]
+ },
+ {
+  "id": "2026-11-30",
+  "date": "2026-11-30",
+  "title": "November: 25-second blocks, a 2x ETF, and a fight over grants",
+  "summary": "NU7 tripled block speed without changing issuance and started removing 60% of fees from circulation. Grayscale launched a leveraged ZCSH fund and Bitwise filed for a spot ETF. Coinholders voted to wind down the grants committee's funding stream.",
+  "points": [
+   "<b>NU7 activated</b> on 6 Nov (block 3,543,405): 25-second blocks, the Network Sustainability Mechanism, and Sprout retired (\u224812,224 ZEC stranded). {{src:zip259,nu7block}}",
+   "<b>Products</b>: Grayscale's 2x ZCSH ETF (ZECX) began trading 23 Nov. Bitwise filed an S-1 for a spot Zcash ETF on 17 Nov. {{src:zecx,bitwises1}}",
+   "<b>NU7.1 polls</b>: coinholders (\u22482.3M ZEC) voted 92% to wind down ZCG funding and 99% for a new legal-defense lockbox. The ZCAP panel disagreed on ZCG. The five core teams declared rough consensus on 1 Dec. {{src:nu71}}",
+   "<b>Treasury buying</b>: Cypherpunk Technologies kept accumulating and mining ZEC through the dip. {{src:cyphdip}}"
+  ],
+  "tags": [
+   "Upgrade",
+   "Market",
+   "Governance"
+  ]
+ },
+ {
+  "id": "2026-10-31",
+  "date": "2026-10-31",
+  "title": "October: Zcon7, leadership change at the Zcash Foundation, Winklevoss files",
+  "summary": "Zcash turned ten at Zcon7 in Canc\u00fan. The Zcash Foundation named a new executive director, and the Winklevoss twins filed for a 0.25%-fee Zcash ETF that would undercut Grayscale's 2.5%.",
+  "points": [
+   "<b>Zcash Foundation</b>: Alex Bornstein is stepping down. David Campbell was named Executive Director, with the handover through January 2027. {{src:zfed}}",
+   "<b>Winklevoss Zcash ETF</b> (WINK, Nasdaq) S-1 filed 6 Oct, with a 0.25% fee proposed. {{src:winks1}}",
+   "<b>ZIP 1018</b> (the funding change that shipped in NU8) was drafted on 29 Oct by Sean Bowe, Zooko Wilcox and Jason McGee. {{src:zip1018}}"
+  ],
+  "tags": [
+   "Governance",
+   "Market"
+  ]
+ }
+]

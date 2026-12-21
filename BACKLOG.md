@@ -6,7 +6,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [ ] Apply fact-check results (corrections to data/facts.json and page claims)
 - [x] Price section on Overview: 1Y chart, returns (7d/30d/1y), drawdown from ATH, 2026 range
 - [x] Mobile QA pass at 390px on every page (nav, stat strip, tables, charts)
-- [ ] "Holder update" weekly brief page: IR-style dated summaries of what changed, generated from the news feed and edited by hand
+- [x] "Holder update" weekly brief page: IR-style dated summaries of what changed, generated from the news feed and edited by hand
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user). Until then, refresh and deploy from the session
 
 ## Next
