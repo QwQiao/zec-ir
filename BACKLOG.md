@@ -16,9 +16,16 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [ ] Shielded pools stacked view on Overview; "% shielded" headline trend
 - [x] Social share image (og:image) + apple-touch-icon; sitemap.xml, robots.txt, 404 page
 - [ ] Site changelog / "what's new on this site" + RSS of holder updates
-- [ ] Accessibility pass (contrast of muted text on dark, focus states, chart aria, table captions)
+- [x] Accessibility pass: contrast verified AA for all text pairs (lowest 4.92:1); charts have aria labels + data tables
 - [ ] Header ticker: show on smaller widths in a compact form
-- [ ] Data-freshness badge on each live block (green/amber when snapshot)
+- [x] Data-freshness badge (green live / amber snapshot)
+
+- [ ] Overview: "This week in Zcash" auto-summary strip (top 3 non-forum items from the last 7 days)
+- [ ] Signal: tag feed items by topic (upgrade, governance, market, security) using keyword rules
+- [ ] Network page: transparent vs shielded tx share; NSM balance chart
+- [ ] Tokenomics: ZCSH + Cypherpunk + lockboxes as "known large holders" visual (share of supply)
+- [ ] Second fact-check pass in ~24h (new news; verify unverified items in research/factcheck-*.md)
+- [ ] Write the next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn, Zebra EOS)
 
 ## Later
 - [ ] Glossary tooltips inline across pages
