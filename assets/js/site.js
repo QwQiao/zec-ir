@@ -1,0 +1,352 @@
+/* ZEC IR — site runtime: nav, live data, charts. No dependencies, no trackers. */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ZAT = 1e8;
+
+  /* ---------- formatting ---------- */
+  const fmt = {
+    usd(v, d) {
+      if (v == null || isNaN(v)) return "—";
+      if (d == null) d = v >= 100 ? 0 : v >= 1 ? 2 : 4;
+      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    },
+    compact(v, pre = "") {
+      if (v == null || isNaN(v)) return "—";
+      const a = Math.abs(v);
+      if (a >= 1e12) return pre + (v / 1e12).toFixed(2) + "T";
+      if (a >= 1e9) return pre + (v / 1e9).toFixed(2) + "B";
+      if (a >= 1e6) return pre + (v / 1e6).toFixed(2) + "M";
+      if (a >= 1e4) return pre + (v / 1e3).toFixed(1) + "K";
+      return pre + Math.round(v).toLocaleString("en-US");
+    },
+    int(v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString("en-US"); },
+    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : v.toFixed(d) + "%"; },
+    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%"; },
+    zec(v, d = 0) { return v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) + " ZEC"; },
+    date(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); },
+    month(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short" }); },
+  };
+  window.ZFMT = fmt;
+
+  /* ---------- nav ---------- */
+  const head = $(".site-head");
+  if (head) {
+    const onScroll = () => head.classList.toggle("scrolled", scrollY > 8);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    const btn = $(".menu-btn"), nav = $("#nav");
+    btn && btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+  }
+
+  /* ---------- decorative burst (echoes z.cash hero line art) ---------- */
+  $$(".burst").forEach((el) => {
+    const n = +el.dataset.lines || 120, ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "-100 -100 200 200"); svg.setAttribute("aria-hidden", "true");
+    let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, r0 = 30 + rnd() * 14, r1 = 70 + rnd() * 30;
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", (Math.cos(a) * r0).toFixed(2)); l.setAttribute("y1", (Math.sin(a) * r0).toFixed(2));
+      l.setAttribute("x2", (Math.cos(a) * r1).toFixed(2)); l.setAttribute("y2", (Math.sin(a) * r1).toFixed(2));
+      l.setAttribute("stroke", i % 17 === 0 ? "#F3B724" : "#271219"); l.setAttribute("stroke-width", i % 17 === 0 ? ".9" : ".32");
+      svg.appendChild(l);
+    }
+    el.appendChild(svg);
+  });
+
+  /* ---------- code texture for dark bands ---------- */
+  $$(".codebg").forEach((el) => {
+    const src = `// Orchard action circuit — value commitment
+let v_net = self.v_old - self.v_new;
+let magnitude_sign = v_net.magnitude_sign();
+let cv_net = ValueCommitment::derive(v_net, rcv);
+assert_eq!(anchor, merkle_path.root(cm_old));
+let nf_old = note.nullifier(&fvk);
+let rk = ak.randomize(&alpha);
+// spend authority — redpallas
+let sig = sk.randomize(&alpha).sign(rng, &sighash);
+let note_commitment = NoteCommitment::derive(g_d, pk_d, v, rho, psi, rcm);
+pub fn verify_proof(&self, vk: &VerifyingKey, instances: &[Instance]) -> Result<(), Error>
+// Halo 2: no trusted setup. recursive proof composition.
+let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
+`;
+    el.textContent = Array(14).fill(src).join("\n");
+  });
+
+  /* ---------- live data ---------- */
+  const EXPLORER = "https://mainnet.zcashexplorer.app/api/v1";
+  const CG = "https://api.coingecko.com/api/v3";
+  async function getJSON(url, ms = 9000) {
+    const key = "zir:" + url, hit = sessionStorage.getItem(key);
+    if (hit) { const { t, d } = JSON.parse(hit); if (Date.now() - t < 90_000) return d; }
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { signal: ctl.signal, referrerPolicy: "no-referrer", credentials: "omit" });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (_) {}
+      return d;
+    } finally { clearTimeout(tm); }
+  }
+  window.ZGET = getJSON;
+
+  let livePromise;
+  function loadLive() {
+    if (livePromise) return livePromise;
+    livePromise = (async () => {
+      const [snap, cg, pools, bc, info] = await Promise.allSettled([
+        getJSON("data/live.json"),
+        getJSON(`${CG}/coins/zcash?localization=false&tickers=false&community_data=false&developer_data=false&sparkline=false`),
+        getJSON(`${EXPLORER}/pools`),
+        getJSON("https://api.blockchair.com/zcash/stats"),
+        getJSON(`${EXPLORER}/blockchain-info`),
+      ]);
+      const L = snap.status === "fulfilled" ? { ...snap.value } : {};
+      L.sources = { market: "snapshot", chain: "snapshot" };
+      if (cg.status === "fulfilled") {
+        const m = cg.value.market_data;
+        Object.assign(L, {
+          price: m.current_price.usd, chg24: m.price_change_percentage_24h, chg7: m.price_change_percentage_7d,
+          chg30: m.price_change_percentage_30d, chg1y: m.price_change_percentage_1y, mcap: m.market_cap.usd,
+          rank: cg.value.market_cap_rank, vol24: m.total_volume.usd, ath: m.ath.usd, ath_date: m.ath_date.usd,
+          ath_chg: m.ath_change_percentage.usd, high52: null, price_btc: m.current_price.btc, market_time: m.last_updated || new Date().toISOString(),
+        });
+        L.sources.market = "live";
+      }
+      if (pools.status === "fulfilled") {
+        const p = pools.value, by = {};
+        p.pools.forEach((x) => (by[x.id] = x.value_zat / ZAT));
+        Object.assign(L, {
+          height: p.height, supply: p.supply_zat / ZAT, shielded: p.shielded_zat / ZAT, removed: p.removed_zat / ZAT,
+          pools: by, pool_notes: Object.fromEntries(p.pools.map((x) => [x.id, x.note])), chain_time: new Date().toISOString(),
+        });
+        L.sources.chain = "live";
+      }
+      if (bc.status === "fulfilled") {
+        const d = bc.value.data;
+        Object.assign(L, { blocks24: d.blocks_24h, tx24: d.transactions_24h, hashrate: +d.hashrate_24h, nodes: d.nodes,
+          fee_med_usd: d.median_transaction_fee_usd_24h, fee_avg_usd: d.average_transaction_fee_usd_24h, chain_size: d.blockchain_size,
+          addresses: d.hodling_addresses });
+      }
+      if (info.status === "fulfilled") { L.difficulty = info.value.difficulty; L.build = info.value.build; }
+      // derived
+      if (L.supply) {
+        const circ = L.supply - (L.pools?.lockbox || 0) - (L.pools?.fdldf || 0);
+        L.circ = circ; L.pct_mined = (L.supply / 21e6) * 100;
+        if (L.shielded) L.pct_shielded = (L.shielded / L.supply) * 100;
+        if (L.price) L.fdv = L.price * 21e6;
+      }
+      return L;
+    })();
+    return livePromise;
+  }
+  window.ZLIVE = loadLive;
+
+  const RENDER = {
+    price: (L) => fmt.usd(L.price, 2),
+    price0: (L) => fmt.usd(L.price),
+    chg24: (L) => fmt.signed(L.chg24), chg7: (L) => fmt.signed(L.chg7), chg30: (L) => fmt.signed(L.chg30), chg1y: (L) => fmt.signed(L.chg1y),
+    mcap: (L) => fmt.compact(L.mcap, "$"), fdv: (L) => fmt.compact(L.fdv, "$"), vol24: (L) => fmt.compact(L.vol24, "$"),
+    rank: (L) => (L.rank ? "#" + L.rank : "—"),
+    ath: (L) => fmt.usd(L.ath), ath_chg: (L) => fmt.signed(L.ath_chg, 0),
+    supply: (L) => fmt.compact(L.supply), supply_full: (L) => fmt.zec(L.supply), circ: (L) => fmt.compact(L.circ),
+    pct_mined: (L) => fmt.pct(L.pct_mined), remaining: (L) => fmt.compact(21e6 - L.supply),
+    shielded: (L) => fmt.compact(L.shielded), shielded_full: (L) => fmt.zec(L.shielded), pct_shielded: (L) => fmt.pct(L.pct_shielded),
+    transparent: (L) => fmt.compact(L.pools?.transparent),
+    ironwood: (L) => fmt.compact(L.pools?.ironwood), orchard: (L) => fmt.compact(L.pools?.orchard), sapling: (L) => fmt.compact(L.pools?.sapling),
+    sprout: (L) => fmt.compact(L.pools?.sprout), lockbox: (L) => fmt.zec(L.pools?.lockbox), lockbox_c: (L) => fmt.compact(L.pools?.lockbox),
+    lockbox_usd: (L) => fmt.compact((L.pools?.lockbox || 0) * L.price, "$"),
+    fdldf: (L) => fmt.zec(L.pools?.fdldf), removed: (L) => fmt.zec(L.removed, 2),
+    height: (L) => fmt.int(L.height), blocks24: (L) => fmt.int(L.blocks24), tx24: (L) => fmt.int(L.tx24),
+    hashrate: (L) => (L.hashrate ? (L.hashrate / 1e9).toFixed(1) + " GSol/s" : "—"),
+    nodes: (L) => fmt.int(L.nodes), fee_med_usd: (L) => (L.fee_med_usd != null ? "$" + L.fee_med_usd.toFixed(4) : "—"),
+    chain_size: (L) => (L.chain_size ? (L.chain_size / 1e9).toFixed(0) + " GB" : "—"),
+    blocktime: (L) => (L.blocks24 ? (86400 / L.blocks24).toFixed(1) + " s" : "—"),
+    market_time: (L) => (L.market_time ? new Date(L.market_time).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "—"),
+    sources: (L) => (L.sources.market === "live" && L.sources.chain === "live" ? "live" : "snapshot" + (L.snapshot_time ? " of " + fmt.date(L.snapshot_time) : "")),
+  };
+  window.ZRENDER = RENDER;
+
+  if ($("[data-live]")) {
+    $$("[data-live]").forEach((e) => { if (e.textContent.trim() === "—" || e.textContent.trim() === "") e.classList.add("skeleton"); });
+    loadLive().then((L) => {
+      $$("[data-live]").forEach((el) => {
+        const f = RENDER[el.dataset.live]; if (!f) return;
+        el.textContent = f(L); el.classList.remove("skeleton");
+        if (/^chg|ath_chg/.test(el.dataset.live)) {
+          const v = L[el.dataset.live]; el.classList.toggle("up", v >= 0); el.classList.toggle("down", v < 0);
+        }
+      });
+      document.dispatchEvent(new CustomEvent("zlive", { detail: L }));
+    });
+  }
+
+  /* ---------- tiny chart kit (SVG) ---------- */
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent && parent.appendChild(n); return n;
+  };
+  function niceTicks(min, max, count = 5) {
+    const span = max - min || 1, step0 = span / count, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => span / s <= count) || mag * 10;
+    const out = []; for (let v = Math.floor(min / step) * step; v <= max + step * 0.001; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function tipFor(box) {
+    let t = box.querySelector(".tip"); if (!t) { t = document.createElement("div"); t.className = "tip"; box.appendChild(t); }
+    return t;
+  }
+  function addTable(card, headers, rows) {
+    const foot = card.querySelector(".chart-foot"); if (!foot) return;
+    let btn = foot.querySelector("button.tt");
+    const wrap = document.createElement("div"); wrap.className = "chart-table tbl-wrap";
+    wrap.innerHTML = `<table class="data"><thead><tr>${headers.map((h, i) => `<th class="${i ? "n" : ""}">${h}</th>`).join("")}</tr></thead><tbody>${rows
+      .map((r) => `<tr>${r.map((c, i) => `<td class="${i ? "n" : ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    card.appendChild(wrap);
+    if (!btn) { btn = document.createElement("button"); btn.className = "tt"; btn.type = "button"; btn.textContent = "Show data table"; foot.appendChild(btn); }
+    btn.onclick = () => { const on = wrap.classList.toggle("on"); btn.textContent = on ? "Hide data table" : "Show data table"; };
+  }
+
+  /* Line/area chart. series: [{name,color,points:[[x(ms),y]]}]; opts: {yFmt, xFmt, area, height, refs:[{y,label}], logY, yMin} */
+  function lineChart(box, series, opts = {}) {
+    box.innerHTML = "";
+    const W = box.clientWidth || 640, H = opts.height || 300, m = { t: 14, r: opts.right ?? 64, b: 28, l: opts.left ?? 54 };
+    const all = series.flatMap((s) => s.points);
+    if (!all.length) { box.textContent = "No data."; return; }
+    const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs);
+    let y0 = opts.yMin ?? Math.min(0, ...ys), y1 = Math.max(...ys) * 1.06;
+    const log = !!opts.logY; if (log) { y0 = Math.max(opts.yMin || 1, Math.min(...ys) * 0.8); }
+    const ty = log ? (v) => Math.log10(v) : (v) => v;
+    const X = (v) => m.l + ((v - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
+    const Y = (v) => H - m.b - ((ty(v) - ty(y0)) / (ty(y1) - ty(y0) || 1)) * (H - m.t - m.b);
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "chart" }, box);
+    const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
+    let ticks = log ? [1, 10, 100, 1000, 10000].filter((v) => v >= y0 && v <= y1) : niceTicks(y0, y1, 4);
+    ticks.forEach((v) => {
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
+      const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.yFmt || fmt.compact)(v);
+    });
+    const xt = opts.xTicks ? opts.xTicks(x0, x1) : (() => {
+      const out = [], d0 = new Date(x0), span = (x1 - x0) / 864e5;
+      const stepM = span > 3000 ? 24 : span > 1400 ? 12 : span > 500 ? 3 : span > 120 ? 1 : 0;
+      if (!stepM) { for (let i = 0; i <= 4; i++) out.push(x0 + ((x1 - x0) * i) / 4); return out; }
+      const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1));
+      while (d.getUTCMonth() % stepM) d.setUTCMonth(d.getUTCMonth() + 1);
+      for (; d.getTime() <= x1; d.setUTCMonth(d.getUTCMonth() + stepM)) out.push(d.getTime());
+      return out;
+    })();
+    const xf = opts.xFmt || ((v) => ((x1 - x0) / 864e5 > 400 ? new Date(v).getUTCFullYear() + (new Date(v).getUTCMonth() ? " " + new Date(v).toLocaleString("en-US", { month: "short", timeZone: "UTC" }) : "") : new Date(v).toLocaleString("en-US", { month: "short", day: (x1 - x0) / 864e5 < 120 ? "numeric" : undefined, timeZone: "UTC" })));
+    xt.forEach((v) => { const t = el("text", { x: X(v), y: H - 8, "text-anchor": "middle" }, ax); t.textContent = xf(v); });
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(y0), y2: Y(y0), stroke: "#cfc8c2" }, svg);
+    (opts.refs || []).forEach((r) => {
+      if (r.y < y0 || r.y > y1) return;
+      el("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: "#6b6667", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg);
+      const t = el("text", { x: W - m.r + 6, y: Y(r.y) + 4, class: "lbl-m" }, svg); t.textContent = r.label;
+    });
+    (opts.marks || []).forEach((mk) => {
+      if (mk.x < x0 || mk.x > x1) return;
+      el("line", { x1: X(mk.x), x2: X(mk.x), y1: m.t, y2: H - m.b, stroke: "#d9d2cb", "stroke-width": 1 }, svg);
+      const t = el("text", { x: X(mk.x) + 4, y: m.t + 10, class: "lbl-m" }, svg); t.textContent = mk.label;
+    });
+    series.forEach((s) => {
+      const d = s.points.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
+      if (opts.area) el("path", { d: d + `L${X(s.points.at(-1)[0])},${Y(y0)}L${X(s.points[0][0])},${Y(y0)}Z`, fill: s.color, "fill-opacity": 0.1 }, svg);
+      el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      const last = s.points.at(-1);
+      el("circle", { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: s.color, stroke: "#fff", "stroke-width": 2 }, svg);
+      if (opts.endLabels !== false) { const t = el("text", { x: X(last[0]) + 9, y: Y(last[1]) + 4, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(last[1]); }
+    });
+    // hover crosshair
+    const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "#271219", "stroke-width": 1, opacity: 0 }, svg);
+    const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg));
+    const hit = el("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" }, svg);
+    const tip = tipFor(box);
+    const move = (ev) => {
+      const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      const xv = x0 + ((px - m.l) / (W - m.l - m.r)) * (x1 - x0);
+      let html = "", cx = null, cyMin = H;
+      series.forEach((s, i) => {
+        let best = s.points[0]; for (const p of s.points) if (Math.abs(p[0] - xv) < Math.abs(best[0] - xv)) best = p;
+        cx = X(best[0]); const cy = Y(best[1]); cyMin = Math.min(cyMin, cy);
+        dots[i].setAttribute("cx", cx); dots[i].setAttribute("cy", cy); dots[i].setAttribute("opacity", 1);
+        if (!i) html += `<b>${(opts.tipX || fmt.date)(best[0])}</b><br>`;
+        html += `${series.length > 1 ? `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:6px"></span>${s.name}: ` : ""}${(opts.tipY || opts.yFmt || fmt.compact)(best[1])}<br>`;
+      });
+      cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("opacity", 0.35);
+      tip.innerHTML = html.replace(/<br>$/, ""); tip.style.left = Math.min(Math.max(cx, 80), W - 80) + "px"; tip.style.top = cyMin + "px"; tip.classList.add("on");
+    };
+    const leave = () => { tip.classList.remove("on"); cross.setAttribute("opacity", 0); dots.forEach((d) => d.setAttribute("opacity", 0)); };
+    hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, { passive: true });
+    hit.addEventListener("mouseleave", leave); hit.addEventListener("touchend", leave);
+  }
+
+  /* Vertical bars. data: [{label, value, color?, note?}] */
+  function barChart(box, data, opts = {}) {
+    box.innerHTML = "";
+    const W = box.clientWidth || 640, H = opts.height || 260, m = { t: 22, r: 10, b: 30, l: opts.left ?? 50 };
+    const max = Math.max(...data.map((d) => d.value)) * 1.08;
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "bar chart" }, box);
+    const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
+    const Y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
+    niceTicks(0, max, 4).forEach((v) => { if (v > max) return; el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g); const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.yFmt || fmt.compact)(v); });
+    const band = (W - m.l - m.r) / data.length, bw = Math.min(24, band * 0.6), tip = tipFor(box);
+    data.forEach((d, i) => {
+      const cx = m.l + band * i + band / 2, y = Y(d.value), h = H - m.b - y, r = Math.min(4, h);
+      const p = `M${cx - bw / 2},${H - m.b}V${y + r}Q${cx - bw / 2},${y} ${cx - bw / 2 + r},${y}H${cx + bw / 2 - r}Q${cx + bw / 2},${y} ${cx + bw / 2},${y + r}V${H - m.b}Z`;
+      el("path", { d: p, fill: d.color || "var(--s1)" }, svg);
+      if (opts.labelEvery == null || i % opts.labelEvery === 0 || i === data.length - 1) { const t = el("text", { x: cx, y: H - 10, "text-anchor": "middle" }, ax); t.textContent = d.label; }
+      if (d.showValue) { const t = el("text", { x: cx, y: y - 7, "text-anchor": "middle", class: "lbl" }, svg); t.textContent = (opts.valFmt || opts.yFmt || fmt.compact)(d.value); }
+      const hitr = el("rect", { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
+      hitr.addEventListener("mouseenter", () => { tip.innerHTML = `<b>${d.label}</b><br>${(opts.tipFmt || opts.valFmt || opts.yFmt || fmt.compact)(d.value)}${d.note ? "<br>" + d.note : ""}`; tip.style.left = cx + "px"; tip.style.top = y + "px"; tip.classList.add("on"); });
+      hitr.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    });
+    el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "#cfc8c2" }, svg);
+  }
+
+  /* Tall segmented bar (one whole split into parts). parts: [{name,value,color,dark?}] */
+  function segBar(box, parts, opts = {}) {
+    const total = parts.reduce((a, p) => a + p.value, 0);
+    box.innerHTML = "";
+    const leg = document.createElement("div"); leg.className = "legend";
+    leg.innerHTML = parts.map((p) => `<span><i style="background:${p.color}"></i>${p.name}</span>`).join("");
+    const bar = document.createElement("div"); bar.className = "segbar"; bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", parts.map((p) => `${p.name} ${((p.value / total) * 100).toFixed(1)}%`).join(", "));
+    const tip = tipFor(box);
+    parts.forEach((p) => {
+      if (!p.value) return;
+      const s = document.createElement("div"), share = (p.value / total) * 100;
+      s.style.flex = `${p.value} 1 0`; s.style.background = p.color; if (p.dark) s.classList.add("dk");
+      s.tabIndex = 0; s.textContent = share >= 7 ? share.toFixed(share >= 10 ? 0 : 1) + "%" : "";
+      const show = () => { tip.innerHTML = `<b>${p.name}</b><br>${(opts.fmt || fmt.zec)(p.value)} · ${share.toFixed(2)}%`; tip.style.left = s.offsetLeft + s.offsetWidth / 2 + "px"; tip.style.top = s.offsetTop + "px"; tip.classList.add("on"); };
+      s.addEventListener("mouseenter", show); s.addEventListener("focus", show);
+      s.addEventListener("mouseleave", () => tip.classList.remove("on")); s.addEventListener("blur", () => tip.classList.remove("on"));
+      bar.appendChild(s);
+    });
+    box.appendChild(leg); box.appendChild(bar);
+  }
+
+  window.ZCHART = { lineChart, barChart, segBar, addTable, niceTicks };
+
+  /* ---------- in-page subnav highlight ---------- */
+  const sub = $(".subnav");
+  if (sub && "IntersectionObserver" in window) {
+    const links = $$("a", sub), map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { links.forEach((l) => l.classList.remove("on")); map.get(e.target.id)?.classList.add("on"); } }), { rootMargin: "-40% 0px -55% 0px" });
+    map.forEach((_, id) => { const t = document.getElementById(id); t && io.observe(t); });
+  }
+
+  /* ---------- relative "updated" stamps ---------- */
+  $$("time[data-rel]").forEach((t) => {
+    const d = new Date(t.getAttribute("datetime")), days = Math.round((Date.now() - d) / 864e5);
+    t.title = d.toISOString().slice(0, 10);
+    t.textContent = days <= 0 ? "today" : days === 1 ? "yesterday" : days < 60 ? days + " days ago" : fmt.date(d);
+  });
+})();

@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Refresh live data for the ZEC IR site. Stdlib only. Safe to run on a schedule.
+
+Writes into site/data/ (and keeps a growing archive in data/archive/):
+  live.json      snapshot of market + chain metrics (fallback when browser APIs fail)
+  history.json   weekly series: pools, supply, hashrate, lockbox/CCF, shielded tx
+  price.json     daily USD price (archive grows past CoinGecko's 365-day free window)
+  news.json      merged feed items from data/feeds.json
+  status.json    what succeeded, for the About page
+"""
+import datetime as dt
+import email.utils
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from html import unescape
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "site" / "data"
+ARCH = ROOT / "data" / "archive"
+OUT.mkdir(parents=True, exist_ok=True)
+ARCH.mkdir(parents=True, exist_ok=True)
+UA = "Mozilla/5.0 (compatible; zec-ir-site/1.0; +static site updater)"
+NOW = dt.datetime.now(dt.timezone.utc)
+status = {"run": NOW.isoformat(timespec="seconds"), "ok": [], "fail": []}
+
+
+def get(url, timeout=25, raw=False, ua=UA):
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        b = r.read()
+    return b if raw else json.loads(b)
+
+
+def step(name, fn):
+    try:
+        out = fn()
+        status["ok"].append(name)
+        return out
+    except Exception as e:  # keep going; a failed source just keeps its last file
+        status["fail"].append(f"{name}: {type(e).__name__}: {e}"[:300])
+        return None
+
+
+def write(name, obj):
+    (OUT / name).write_text(json.dumps(obj, separators=(",", ":")))
+
+
+# ---------- live snapshot ----------
+def live():
+    L = {"snapshot_time": NOW.isoformat(timespec="seconds")}
+    cg = step("coingecko", lambda: get("https://api.coingecko.com/api/v3/coins/zcash?localization=false&tickers=false&community_data=false&developer_data=false"))
+    if cg:
+        m = cg["market_data"]
+        L.update(price=m["current_price"]["usd"], chg24=m.get("price_change_percentage_24h"), chg7=m.get("price_change_percentage_7d"),
+                 chg30=m.get("price_change_percentage_30d"), chg1y=m.get("price_change_percentage_1y"), mcap=m["market_cap"]["usd"],
+                 rank=cg.get("market_cap_rank"), vol24=m["total_volume"]["usd"], ath=m["ath"]["usd"], ath_date=m["ath_date"]["usd"],
+                 ath_chg=m["ath_change_percentage"]["usd"], market_time=m.get("last_updated"))
+    p = step("explorer-pools", lambda: get("https://mainnet.zcashexplorer.app/api/v1/pools"))
+    if p:
+        L.update(height=p["height"], supply=p["supply_zat"] / 1e8, shielded=p["shielded_zat"] / 1e8, removed=p["removed_zat"] / 1e8,
+                 pools={x["id"]: x["value_zat"] / 1e8 for x in p["pools"]}, pool_notes={x["id"]: x["note"] for x in p["pools"]})
+    u = step("explorer-upgrades", lambda: get("https://mainnet.zcashexplorer.app/api/v1/upgrades"))
+    if u:
+        L["upgrades"] = u["upgrades"]
+    bc = step("blockchair", lambda: get("https://api.blockchair.com/zcash/stats"))
+    if bc:
+        d = bc["data"]
+        L.update(blocks24=d.get("blocks_24h"), tx24=d.get("transactions_24h"), hashrate=float(d.get("hashrate_24h") or 0), nodes=d.get("nodes"),
+                 fee_med_usd=d.get("median_transaction_fee_usd_24h"), fee_avg_usd=d.get("average_transaction_fee_usd_24h"),
+                 chain_size=d.get("blockchain_size"), addresses=d.get("hodling_addresses"))
+    prev = OUT / "live.json"
+    if prev.exists():  # never regress to emptier data
+        old = json.loads(prev.read_text())
+        for k, v in old.items():
+            L.setdefault(k, v)
+    write("live.json", L)
+    return L
+
+
+# ---------- history (ZecHub public dataset) ----------
+ZH = "https://raw.githubusercontent.com/ZecHub/zechub-wiki/main/public/data/zcash/"
+
+
+def parse_date(s):
+    s = s.strip()
+    for f in ("%m/%d/%Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S.%fZ", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(s, f).replace(tzinfo=dt.timezone.utc)
+        except ValueError:
+            pass
+    return None
+
+
+def weekly(points):
+    """points: [(datetime, value)] -> one point per ISO week (last value), plus the final point."""
+    points = sorted(p for p in points if p[0] and p[1] is not None)
+    out, seen = [], {}
+    for d, v in points:
+        seen[d.isocalendar()[:2]] = (d, v)
+    out = sorted(seen.values())
+    if points and out[-1] != points[-1]:
+        out.append(points[-1])
+    return [[int(d.timestamp() * 1000), round(v, 2)] for d, v in out]
+
+
+def history():
+    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash)", "updated": NOW.isoformat(timespec="seconds")}
+    def series(name, key_date="close", key_val="supply"):
+        d = get(ZH + name + ".json")
+        return weekly([(parse_date(str(x[key_date])), float(x[key_val])) for x in d if x.get(key_val) not in (None, "")])
+    with ThreadPoolExecutor(6) as ex:
+        jobs = {
+            "shielded": ex.submit(series, "shielded_supply"),
+            "sapling": ex.submit(series, "sapling_supply"),
+            "orchard": ex.submit(series, "orchard_supply"),
+            "ironwood": ex.submit(series, "ironwood_supply"),
+            "sprout": ex.submit(series, "sprout_supply"),
+            "transparent": ex.submit(series, "transparent_supply"),
+            "total": ex.submit(series, "total_supply"),
+            "hashrate": ex.submit(series, "networksolps", "Date", "Networksolps"),
+        }
+        for k, j in jobs.items():
+            try:
+                H[k] = j.result()
+                status["ok"].append("hist-" + k)
+            except Exception as e:
+                status["fail"].append(f"hist-{k}: {e}"[:200])
+    lb = step("hist-lockbox", lambda: get(ZH + "lockbox.json"))
+    if lb:
+        H["lockbox"] = [[int(parse_date(x["Date"]).timestamp() * 1000), round(x.get("lockbox", 0), 2), round(x.get("coinholders_fund", 0), 2), round(x.get("fdldf", 0), 2)] for x in lb if parse_date(x["Date"])]
+    nsm = step("hist-nsm", lambda: get(ZH + "nsm.json"))
+    if nsm:
+        H["nsm"] = [[int(parse_date(x["Date"]).timestamp() * 1000), round(x["nsm"], 4)] for x in nsm if parse_date(x["Date"])]
+    stx = step("hist-shieldedtx", lambda: get(ZH + "shieldedtxcount.json"))
+    if stx:
+        pts = []
+        for x in stx:
+            d = parse_date(str(x.get("timestamp", "")))
+            if d:
+                pts.append((d, float(sum(x.get(k, 0) or 0 for k in ("sprout", "sapling", "orchard", "ironwood")))))
+        H["shielded_tx"] = weekly(pts)
+    prev = OUT / "history.json"
+    if prev.exists():
+        old = json.loads(prev.read_text())
+        for k, v in old.items():
+            H.setdefault(k, v)
+    write("history.json", H)
+
+
+# ---------- price archive ----------
+def price():
+    arch = ARCH / "price_usd.json"
+    hist = json.loads(arch.read_text()) if arch.exists() else {}
+    d = get("https://api.coingecko.com/api/v3/coins/zcash/market_chart?vs_currency=usd&days=365&interval=daily")
+    for ts, v in d["prices"]:
+        day = dt.datetime.fromtimestamp(ts / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+        hist[day] = round(v, 2)
+    arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
+    write("price.json", [[int(dt.datetime.strptime(k, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp() * 1000), v] for k, v in sorted(hist.items())])
+
+
+# ---------- feeds ----------
+def strip(s, n=260):
+    s = re.sub(r"<[^>]+>", " ", unescape(s or ""))
+    s = re.sub(r"\s+", " ", s).strip()
+    return (s[: n - 1] + "…") if len(s) > n else s
+
+
+def parse_feed(xml):
+    root = ET.fromstring(xml)
+    items = []
+    atom = "{http://www.w3.org/2005/Atom}"
+    if root.tag == atom + "feed":
+        for e in root.findall(atom + "entry"):
+            link = e.find(atom + "link[@rel='alternate']") or e.find(atom + "link")
+            date = (e.findtext(atom + "published") or e.findtext(atom + "updated") or "")
+            summ = e.findtext(atom + "summary") or e.findtext(atom + "content") or e.findtext("{http://search.yahoo.com/mrss/}group/{http://search.yahoo.com/mrss/}description") or ""
+            items.append({"title": (e.findtext(atom + "title") or "").strip(), "url": link.get("href") if link is not None else "", "date": date, "summary": summ})
+    else:
+        for e in root.iter("item"):
+            items.append({"title": (e.findtext("title") or "").strip(), "url": (e.findtext("link") or "").strip(),
+                          "date": e.findtext("pubDate") or e.findtext("{http://purl.org/dc/elements/1.1/}date") or "",
+                          "summary": e.findtext("description") or ""})
+    for it in items:
+        d = it["date"].strip()
+        try:
+            t = email.utils.parsedate_to_datetime(d)
+        except Exception:
+            try:
+                t = dt.datetime.fromisoformat(d.replace("Z", "+00:00"))
+            except Exception:
+                t = None
+        if t and t.tzinfo is None:
+            t = t.replace(tzinfo=dt.timezone.utc)
+        it["ts"] = int(t.timestamp() * 1000) if t else 0
+    return items
+
+
+def news():
+    feeds = json.loads((ROOT / "data" / "feeds.json").read_text())
+    def one(f):
+        try:
+            xml = get(f["url"], raw=True, timeout=20)
+            items = parse_feed(xml)
+            items = sorted(items, key=lambda x: -x["ts"])[: f["max"]]
+            out = []
+            for it in items:
+                title = it["title"]
+                if f["id"] in ("zooko-bsky", "zf-bsky") and (not title or title.startswith("Post by")):
+                    title = strip(it["summary"], 180)
+                if f["cat"] == "release" and f["id"] != "zips":
+                    title = f"{f['name'].replace(' releases', '')}: {title}"
+                out.append({"t": strip(title, 200), "u": it["url"], "ts": it["ts"], "s": strip(it["summary"]) if f["cat"] not in ("release",) else "",
+                            "src": f["name"], "id": f["id"], "cat": f["cat"]})
+            status["ok"].append("feed-" + f["id"])
+            return out
+        except Exception as e:
+            status["fail"].append(f"feed-{f['id']}: {type(e).__name__}: {e}"[:200])
+            return None
+    prev = {}
+    pf = OUT / "news.json"
+    if pf.exists():
+        for it in json.loads(pf.read_text()).get("items", []):
+            prev.setdefault(it["id"], []).append(it)
+    allitems = []
+    with ThreadPoolExecutor(8) as ex:
+        for f, res in zip(feeds, ex.map(one, feeds)):
+            allitems += res if res is not None else prev.get(f["id"], [])
+    seen, merged = set(), []
+    for it in sorted(allitems, key=lambda x: -x["ts"]):
+        if it["u"] in seen or not it["t"]:
+            continue
+        seen.add(it["u"])
+        merged.append(it)
+    write("news.json", {"updated": NOW.isoformat(timespec="seconds"), "items": merged[:400]})
+
+
+if __name__ == "__main__":
+    only = set(sys.argv[1:])
+    t0 = time.time()
+    if not only or "live" in only:
+        live()
+    if not only or "history" in only:
+        step("history", history)
+    if not only or "price" in only:
+        step("price", price)
+    if not only or "news" in only:
+        step("news", news)
+    status["seconds"] = round(time.time() - t0, 1)
+    write("status.json", status)
+    print(f"ok={len(status['ok'])} fail={len(status['fail'])} in {status['seconds']}s")
+    for f in status["fail"]:
+        print("  FAIL", f)

@@ -1,0 +1,207 @@
+{
+ "max_supply": {
+  "v": "21,000,000 ZEC",
+  "src": "zip218",
+  "as_of": "2026-12-21"
+ },
+ "block_time": {
+  "v": "25 seconds (since NU7, Nov 2026)",
+  "src": "zip218",
+  "as_of": "2026-12-21"
+ },
+ "block_subsidy": {
+  "v": "0.5208 ZEC per block",
+  "src": "node",
+  "as_of": "2026-12-21"
+ },
+ "daily_issuance": {
+  "v": "\u22481,800 ZEC per day",
+  "src": "zip237",
+  "as_of": "2026-12-21"
+ },
+ "inflation_now": {
+  "v": "\u22483.8% a year",
+  "src": "zip237",
+  "as_of": "2026-12-21"
+ },
+ "inflation_2028": {
+  "v": "\u22481.9% a year",
+  "src": "zip237",
+  "as_of": "2026-12-21"
+ },
+ "next_halving": {
+  "v": "block 6,132,390 \u2014 about late November 2028",
+  "src": "zip237",
+  "as_of": "2026-12-21"
+ },
+ "halving_interval": {
+  "v": "5,040,000 blocks (\u22484 years)",
+  "src": "zip237",
+  "as_of": "2026-12-21"
+ },
+ "halvings_past": {
+  "v": "Nov 2020 (block 1,046,400) and Nov 2024 (block 2,726,400)",
+  "src": "zip214",
+  "as_of": "2026-12-21"
+ },
+ "split_now": {
+  "v": "80% miners \u00b7 12% Deferred Dev Fund lockbox \u00b7 8% Future Dev & Legal Defense Fund lockbox",
+  "src": "zip1018",
+  "as_of": "2026-12-21"
+ },
+ "nsm_fee": {
+  "v": "60% of every transaction fee is removed from circulation (the Network Sustainability Mechanism)",
+  "src": "zip235",
+  "as_of": "2026-12-21"
+ },
+ "nsm_reissue": {
+  "v": "Removed ZEC is re-issued to miners slowly from about February 2031 (block 8,939,664)",
+  "src": "zip237",
+  "as_of": "2026-12-21"
+ },
+ "fee_min": {
+  "v": "10,000 zatoshi (0.0001 ZEC) minimum; ~$0.005 median in practice",
+  "src": "zip317",
+  "as_of": "2026-12-21"
+ },
+ "ccf_quorum": {
+  "v": "420,000 ZEC must vote; simple majority",
+  "src": "zip1016",
+  "as_of": "2026-12-21"
+ },
+ "ccf_q3": {
+  "v": "17 of 37 proposals approved, \u2248$8.39M (Q3 2026 round)",
+  "src": "ccfq3",
+  "as_of": "2026-12-21"
+ },
+ "zcg_burn": {
+  "v": "ZCG must send 50,000 ZEC to the NSM within 30 days of NU8 (\u2248 mid-Jan 2027)",
+  "src": "zip1018",
+  "as_of": "2026-12-21"
+ },
+ "nu7": {
+  "v": "NU7 \u2014 6 Nov 2026, block 3,543,405: 25-second blocks, NSM fee removal, Sprout retired",
+  "src": "zip259",
+  "as_of": "2026-12-21"
+ },
+ "nu8": {
+  "v": "NU8 \u2014 17 Dec 2026, block 3,685,000: post-quantum (Bonsai) transparent addresses; Sapling closed to new deposits",
+  "src": "zip280",
+  "as_of": "2026-12-21"
+ },
+ "nu63": {
+  "v": "NU6.3 \u201cIronwood\u201d \u2014 28 Jul 2026, block 3,428,143: new shielded pool, quantum-recoverable",
+  "src": "zip258",
+  "as_of": "2026-12-21"
+ },
+ "nu62": {
+  "v": "NU6.2 \u2014 3 Jun 2026, block 3,364,600: fixed an Orchard circuit soundness bug",
+  "src": "zip257",
+  "as_of": "2026-12-21"
+ },
+ "pq_shielded": {
+  "v": "Post-quantum shielded pool: January 2027 earliest, end of Q1 2027 latest (ZODL estimate)",
+  "src": "pqgrigg",
+  "as_of": "2026-12-21"
+ },
+ "pq_poll": {
+  "v": "Dec 2026 coinholder poll: \u22481.63M ZEC voted, >99.8% in favour of all three PQ measures",
+  "src": "pqpoll",
+  "as_of": "2026-12-21"
+ },
+ "nu7_vote": {
+  "v": "Sep 2026 coinholder vote: \u22482.4M ZEC voted; 25-second blocks 99.9% in favour",
+  "src": "nu7vote",
+  "as_of": "2026-12-21"
+ },
+ "ath": {
+  "v": "$3,191.93 on 28\u201329 Oct 2016 (launch-week scarcity)",
+  "src": "cg",
+  "as_of": "2026-12-21"
+ },
+ "high_2026": {
+  "v": "\u2248$1,650\u20131,700 in late September 2026 (sources differ)",
+  "src": "cyphdip",
+  "as_of": "2026-12-21"
+ },
+ "zcsh": {
+  "v": "The Zcash ETF (ZCSH), NYSE Arca \u2014 trading since 25 Aug 2026; 2.5% fee",
+  "src": "zcsh424",
+  "as_of": "2026-12-21"
+ },
+ "zcsh_holdings": {
+  "v": "617,643 ZEC at 30 Sep 2026 (\u22483.6% of supply)",
+  "src": "zcsh10q",
+  "as_of": "2026-12-21"
+ },
+ "zecx": {
+  "v": "Grayscale 2x ZCSH ETF (ZECX), since 23 Nov 2026 \u2014 leveraged, holds no ZEC",
+  "src": "zecx",
+  "as_of": "2026-12-21"
+ },
+ "zcash_etp_eu": {
+  "v": "21Shares Zcash ETP (ZCASH), Euronext Paris & Amsterdam \u2014 since 22 Sep 2026; 2.5% fee",
+  "src": "21shares",
+  "as_of": "2026-12-21"
+ },
+ "wink": {
+  "v": "Winklevoss Zcash ETF (WINK), Nasdaq \u2014 S-1 filed 6 Oct 2026; 0.25% fee proposed; not yet effective",
+  "src": "winks1",
+  "as_of": "2026-12-21"
+ },
+ "bitwise": {
+  "v": "Bitwise Zcash ETF \u2014 S-1 filed 17 Nov 2026; not yet launched",
+  "src": "bitwises1",
+  "as_of": "2026-12-21"
+ },
+ "cyph": {
+  "v": "Cypherpunk Technologies (Nasdaq: CYPH) \u2014 341,859 ZEC at end Q3 2026; targets \u22655% of supply",
+  "src": "cyphq3",
+  "as_of": "2026-12-21"
+ },
+ "amlr": {
+  "v": "EU AMLR bars CASPs from handling anonymity-enhancing coins from 10 Jul 2027 (self-custody out of scope)",
+  "src": "amlr",
+  "as_of": "2026-12-21"
+ },
+ "sec_closed": {
+  "v": "SEC closed its investigation of the Zcash Foundation with no action (Jan 2026)",
+  "src": "secclosed",
+  "as_of": "2026-12-21"
+ },
+ "zodl": {
+  "v": "ZODL (Zcash Open Development Lab) \u2014 the former ECC team; raised $25M+ in March 2026",
+  "src": "zodlraise",
+  "as_of": "2026-12-21"
+ },
+ "ecc_exit": {
+  "v": "The full ECC team resigned on 7 Jan 2026 after a dispute with the Bootstrap board",
+  "src": "eccquit",
+  "as_of": "2026-12-21"
+ },
+ "zf_ed": {
+  "v": "David Campbell named Executive Director (Oct 2026); Alex Bornstein stays through Jan 2027",
+  "src": "zfed",
+  "as_of": "2026-12-21"
+ },
+ "orchard_bug": {
+  "v": "Orchard soundness bug found 29 May 2026; Orchard paused 2 Jun, fixed 3 Jun; no exploitation found",
+  "src": "orchardzf",
+  "as_of": "2026-12-21"
+ },
+ "zcashd_eol": {
+  "v": "zcashd halted at block 3,417,100 on 18 Jul 2026; Zebra (and Zakura) now run the network",
+  "src": "zcashdeol",
+  "as_of": "2026-12-21"
+ },
+ "hashrate_trend": {
+  "v": "\u22487 GSol/s mid-2025 \u2192 \u224840 GSol/s Dec 2026 (all-time high)",
+  "src": "blockchair",
+  "as_of": "2026-12-21"
+ },
+ "foundry": {
+  "v": "Foundry reached \u224830% of hashrate within a month of launching its pool (Apr 2026)",
+  "src": "foundry",
+  "as_of": "2026-12-21"
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "people": [
+  {
+   "name": "Zooko Wilcox",
+   "role": "Zcash founder; Chief Product Officer, Shielded Labs",
+   "org": "Shielded Labs",
+   "x": "zooko",
+   "x_verified": true,
+   "links": {
+    "Bluesky": "https://bsky.app/profile/zooko2.bsky.social"
+   }
+  },
+  {
+   "name": "Josh Swihart",
+   "role": "Founder & CEO, ZODL (ex-CEO, Electric Coin Co.)",
+   "org": "ZODL",
+   "x": "jswihart",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Sean Bowe",
+   "role": "Leads Project Tachyon (scaling); co-maintains the Zakura node",
+   "org": "Project Tachyon",
+   "x": "ebfull",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Dev Ojha",
+   "role": "Founder, Valar Group: Zakura node, coinholder voting chain, Bonsai PQ signatures",
+   "org": "Valar Group",
+   "x": "DevOjha",
+   "x_verified": false,
+   "links": {}
+  },
+  {
+   "name": "Daira-Emma Hopwood",
+   "role": "Head of Research & Assurance, ZODL; ZIP editor",
+   "org": "ZODL",
+   "x": "feministPLT",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Jack Grigg (str4d)",
+   "role": "Core Rust engineer (librustzcash, Zallet); ZIP editor",
+   "org": "ZODL",
+   "x": "str4d",
+   "x_verified": true,
+   "links": {
+    "Blog": "https://str4d.xyz/"
+   }
+  },
+  {
+   "name": "Kris Nuttycombe",
+   "role": "Core wallet engineer; ZIP editor",
+   "org": "ZODL",
+   "x": "nuttycom",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Francisco \u201cPacu\u201d Gindre",
+   "role": "DevRel & integrations",
+   "org": "ZODL",
+   "x": "thecodebuffet",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Tal Derei",
+   "role": "Ironwood formal-verification lead; ZIP editor",
+   "org": "Project Tachyon",
+   "x": "TalDerei",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "David Campbell",
+   "role": "Executive Director (named Oct 2026)",
+   "org": "Zcash Foundation",
+   "x": null,
+   "x_verified": false,
+   "links": {
+    "Forum": "https://forum.zcashcommunity.com/u/alchemydc"
+   }
+  },
+  {
+   "name": "Pili Guerra",
+   "role": "Head of Engineering",
+   "org": "Zcash Foundation",
+   "x": "PiliGuerra",
+   "x_verified": false,
+   "links": {}
+  },
+  {
+   "name": "Conrado Gouvea",
+   "role": "Engineer (FROST threshold signatures)",
+   "org": "Zcash Foundation",
+   "x": "conradoplg",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Jason McGee",
+   "role": "Leads Shielded Labs; co-author of ZIP 1018",
+   "org": "Shielded Labs",
+   "x": null,
+   "x_verified": false,
+   "links": {
+    "Forum": "https://forum.zcashcommunity.com/u/aquietinvestor"
+   }
+  },
+  {
+   "name": "Nate Wilcox",
+   "role": "Crosslink (hybrid PoS finality) lead",
+   "org": "Shielded Labs",
+   "x": "nathanwilcox",
+   "x_verified": false,
+   "links": {}
+  },
+  {
+   "name": "Hanh Huynh Huu",
+   "role": "Wallet developer (YWallet/Zkool); ZCG committee",
+   "org": "Independent / ZCG",
+   "x": "hhanh00",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Zerodartz",
+   "role": "ZCG committee member",
+   "org": "ZCG",
+   "x": "zerodartz",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Za Wilcox (zancas)",
+   "role": "Leads Zingo Labs (Zaino indexer, zingolib)",
+   "org": "Zingo Labs",
+   "x": "zancas",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "dismad",
+   "role": "ZecHub lead and educator",
+   "org": "ZecHub",
+   "x": "dismad8",
+   "x_verified": true,
+   "links": {
+    "Mastodon": "https://zechub.social/@dismad"
+   }
+  },
+  {
+   "name": "Ian Miers",
+   "role": "Zerocash co-inventor; professor, University of Maryland",
+   "org": "Academia",
+   "x": "secparam",
+   "x_verified": true,
+   "links": {}
+  },
+  {
+   "name": "Taylor Hornby",
+   "role": "Security researcher; found the 2026 Orchard bug; ZF board",
+   "org": "Independent",
+   "x": null,
+   "x_verified": false,
+   "links": {}
+  }
+ ],
+ "orgs": [
+  {
+   "name": "Zcash (official)",
+   "role": "Run by the Zcash Foundation since 2026; day-to-day by ZecHub",
+   "x": "zcash",
+   "site": "https://z.cash"
+  },
+  {
+   "name": "Zcash Foundation",
+   "role": "Nonprofit: Zebra node, ZCAP, Arborist calls, Zcon",
+   "x": "ZcashFoundation",
+   "site": "https://zfnd.org"
+  },
+  {
+   "name": "ZODL",
+   "role": "Ex-ECC team: Zodl wallet, core libraries, protocol R&D",
+   "x": "zodl_app",
+   "site": "https://zodl.com"
+  },
+  {
+   "name": "Shielded Labs",
+   "role": "Swiss nonprofit: Crosslink, audits, PQ research",
+   "x": "ShieldedLabs",
+   "site": "https://shieldedlabs.net"
+  },
+  {
+   "name": "Project Tachyon",
+   "role": "Sean Bowe's scaling project",
+   "x": "tachyonzcash",
+   "site": "https://tachyon.z.cash"
+  },
+  {
+   "name": "Zcash Community Grants",
+   "role": "Grants committee (funding stream ended at NU8)",
+   "x": "ZcashCommGrants",
+   "site": "https://zcashcommunitygrants.org"
+  },
+  {
+   "name": "ZecHub",
+   "role": "Community education hub; weekly digest",
+   "x": "zechub",
+   "site": "https://zechub.wiki"
+  },
+  {
+   "name": "Zingo Labs",
+   "role": "Zingo wallet, Zaino indexer",
+   "x": "ZingoLabs",
+   "site": "https://zingolabs.org"
+  }
+ ]
+}

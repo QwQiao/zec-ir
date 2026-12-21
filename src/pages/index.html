@@ -1,0 +1,149 @@
+<!--meta
+title: Overview
+description: Everything an investor should know about Zcash (ZEC): supply, privacy, upgrades, governance, access and risk, sourced and kept current. Unofficial, holder-run.
+nav: overview
+-->
+<section class="hero">
+  <div class="burst" data-lines="150" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Zcash · ZEC · Investor relations</p>
+    <h1>Encrypted money, explained for investors.</h1>
+    <p class="lede">Zcash is a 21-million-supply cryptocurrency that can hide sender, receiver and amount with zero-knowledge proofs. This site puts what holders and prospective investors need in one place: the numbers, the roadmap, who builds it, how to get exposure and what could go wrong. Every claim has a source.</p>
+    <div class="btns">
+      <a class="btn" href="#thesis">ZEC in 60 seconds</a>
+      <a class="btn ghost" href="factsheet.html">Fact sheet</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="statstrip">
+    <div class="stat"><div class="v" data-live="price0">—</div><div class="l">Price (USD)</div><div class="d"><span data-live="chg24"></span> 24h</div></div>
+    <div class="stat"><div class="v" data-live="mcap">—</div><div class="l">Market cap</div><div class="d">Rank <span data-live="rank">—</span></div></div>
+    <div class="stat"><div class="v" data-live="supply">—</div><div class="l">Supply of 21M</div><div class="d"><span data-live="pct_mined">—</span> issued</div></div>
+    <div class="stat"><div class="v" data-live="shielded">—</div><div class="l">Shielded ZEC</div><div class="d"><span data-live="pct_shielded">—</span> of supply</div></div>
+  </div>
+  <p class="asof">Data: <b data-live="sources">loading</b> · market data from CoinGecko, chain data from a public Zebra node. <a href="network.html">All network data →</a></p>
+</div>
+
+<section id="thesis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">The investment case</p><h2>ZEC in 60 seconds</h2></div>
+      <p>The short version of why people own ZEC, kept factual. The risks are on their own page, and you should read them too.</p>
+    </div>
+    <div class="thesis">
+      <div><span class="index-n">01</span><h3>Bitcoin's monetary policy</h3><p>Hard cap of {{f:max_supply}}, halvings about every four years, and no premine left in circulation. About {{fv:daily_issuance}} is issued today; the next halving is at {{f:next_halving}}.</p></div>
+      <div><span class="index-n">02</span><h3>Privacy that is actually used</h3><p>Shielded transactions hide sender, receiver and amount with zero-knowledge proofs, a technique Zcash brought to production in 2016. Roughly <b data-live="pct_shielded">—</b> of all ZEC now sits in shielded pools, up from about 11% in early 2025.{{src:zeczpools}}</p></div>
+      <div><span class="index-n">03</span><h3>Regulated wrappers exist</h3><p>US and EU investors can hold ZEC through exchange-traded products: {{f:zcsh}}, and the {{f:zcash_etp_eu}}. More are filed.</p></div>
+      <div><span class="index-n">04</span><h3>A network that ships</h3><p>Five network upgrades activated in 2026, including 3× faster blocks and post-quantum transparent addresses. {{f:nu8}}</p></div>
+      <div><span class="index-n">05</span><h3>Quantum readiness, ahead of peers</h3><p>The newest shielded pool (Ironwood) is quantum-recoverable by design, and transparent ZEC can already move to hash-based signatures. A post-quantum shielded pool is targeted for early 2027.{{fs:pq_shielded}}</p></div>
+      <div><span class="index-n">06</span><h3>No company takes a cut</h3><p>Since NU8, no organization receives new issuance directly. {{f:split_now}}. Lockbox funds can only be spent through coinholder votes or future consensus changes.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">This is a summary of facts, not a recommendation. Read the <a href="risks.html">risk factors</a>.</p>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="codebg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">What changed in 2026</p>
+    <p class="big-statement">The year Zcash rebuilt itself.</p>
+    <p class="lede" style="margin-top:28px;color:#d9d0c8">Its original company dissolved, a critical bug was found and fixed, and the network then shipped faster blocks, a new shielded pool and post-quantum addresses. Meanwhile the first ETFs launched. If you last looked at Zcash in 2024, most of what you knew is out of date.</p>
+    <div class="grid g4" style="margin-top:48px">
+      <div class="card line"><span class="k">Jan</span><h4>ECC team departs</h4><p class="small muted">The full team resigned after a board dispute and re-formed as ZODL, which raised $25M+ from Paradigm, a16z and others.{{fs:zodlraise}}</p></div>
+      <div class="card line"><span class="k">Jun–Jul</span><h4>Orchard bug → Ironwood</h4><p class="small muted">A soundness bug was found by an auditor and fixed within days. A new, formally verified shielded pool followed in July.{{fs:orchardzf}}</p></div>
+      <div class="card line"><span class="k">Aug–Nov</span><h4>ETFs go live</h4><p class="small muted">Grayscale's ZCSH listed on NYSE Arca, 21Shares launched in Europe, and Winklevoss and Bitwise filed.{{fs:zcsh8k}}</p></div>
+      <div class="card line"><span class="k">Nov–Dec</span><h4>NU7 and NU8</h4><p class="small muted">25-second blocks, fee removal, Sprout retired; then post-quantum transparent addresses and Sapling closed to deposits.{{fs:zip259}}</p></div>
+    </div>
+    <div class="btns" style="margin-top:40px"><a class="btn ghost" href="roadmap.html">Full timeline &amp; roadmap</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Adoption</p><h2>Shielded supply</h2></div>
+      <p>ZEC held in shielded pools, where amounts and owners are encrypted. This is the clearest on-chain signal that people use Zcash for what it is for.</p>
+    </div>
+    <div class="chart-card" id="shieldCard">
+      <h3>Shielded ZEC, all pools</h3>
+      <p class="sub">Weekly, 2017 to today. Source: ZecHub public dataset, from chain data.</p>
+      <div class="chart" id="shieldChart" style="height:320px"></div>
+      <div class="chart-foot"><span>Shielded = Sprout + Sapling + Orchard + Ironwood. The lockbox is excluded.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Key facts</p>
+      <h2>At a glance</h2>
+      <p class="muted">Each line links to its source. Dates are when we last checked. <a href="factsheet.html">Printable version →</a></p>
+    </div>
+    <table class="facts">
+      <tr><th>Ticker</th><td>ZEC · launched 28 Oct 2016</td></tr>
+      <tr><th>Max supply</th><td>{{f:max_supply}}</td></tr>
+      <tr><th>Issued so far</th><td><span data-live="supply_full">—</span>{{fs:max_supply}}</td></tr>
+      <tr><th>Block time</th><td>{{f:block_time}}</td></tr>
+      <tr><th>Issuance today</th><td>{{f:daily_issuance}}, {{fv:inflation_now}}</td></tr>
+      <tr><th>Next halving</th><td>{{f:next_halving}}</td></tr>
+      <tr><th>Who gets new ZEC</th><td>{{f:split_now}}</td></tr>
+      <tr><th>Consensus</th><td>Proof of work (Equihash). Proof-of-stake finality (Crosslink) is in testing.{{src:crosslinkforum}}</td></tr>
+      <tr><th>Privacy tech</th><td>zk-SNARKs (Halo 2, no trusted setup) · optional, with viewing keys for selective disclosure</td></tr>
+      <tr><th>Exchange-traded products</th><td>ZCSH (US) · ZECX 2x (US) · ZCASH (EU){{fs:zcsh}}{{fs:21shares}}</td></tr>
+      <tr><th>Latest upgrade</th><td>{{f:nu8}}</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Signal</p><h2>Latest from the ecosystem</h2></div>
+      <p>Zcash has no single press office. Much of the real news comes from developers, forum posts and calls. We collect it in one feed, refreshed automatically.</p>
+    </div>
+    <ul class="feed" id="homeFeed"><li><span class="d">…</span><span class="muted">Loading…</span></li></ul>
+    <div class="btns" style="margin-top:28px"><a class="btn" href="signal.html">All news &amp; voices</a><a class="btn ghost" href="calendar.html">Upcoming dates</a></div>
+  </div>
+</section>
+
+<section class="white tight">
+  <div class="wrap">
+    <div class="grid g4">
+      <a class="card line link" href="tokenomics.html"><span class="arrow">→</span><span class="k">Supply</span><h3>Tokenomics</h3><p class="small muted">Issuance, halvings, fee removal, dev funding.</p></a>
+      <a class="card line link" href="governance.html"><span class="arrow">→</span><span class="k">People</span><h3>Governance</h3><p class="small muted">Who builds Zcash and how decisions are made.</p></a>
+      <a class="card line link" href="invest.html"><span class="arrow">→</span><span class="k">Access</span><h3>How to get exposure</h3><p class="small muted">ETFs, exchanges, self-custody wallets.</p></a>
+      <a class="card line link" href="risks.html"><span class="arrow">→</span><span class="k">Read this</span><h3>Risk factors</h3><p class="small muted">Regulatory, technical, governance, market.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <h4 class="eyebrow">Sources</h4>
+    {{sources}}
+  </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const H = await ZGET("data/history.json").catch(() => null);
+  if (H && H.shielded) {
+    const pts = H.shielded.filter(p => p[0] >= Date.UTC(2017,0,1));
+    ZCHART.lineChart(document.getElementById("shieldChart"), [{ name: "Shielded ZEC", color: "#d39500", points: pts }], {
+      area: true, height: 320, label: "Shielded ZEC over time", tipY: v => ZFMT.zec(v),
+      marks: [{ x: Date.UTC(2022,4,31), label: "Orchard" }, { x: Date.UTC(2026,6,28), label: "Ironwood" }],
+    });
+    const yearly = {}; pts.forEach(p => yearly[new Date(p[0]).getUTCFullYear()] = p);
+    ZCHART.addTable(document.getElementById("shieldCard"), ["Year end", "Shielded ZEC"], Object.entries(yearly).map(([y, p]) => [y, ZFMT.int(p[1])]));
+  }
+  const N = await ZGET("data/news.json").catch(() => null);
+  const ul = document.getElementById("homeFeed");
+  if (N) {
+    const pick = N.items.filter(i => i.cat !== "release" && i.id !== "forum-grants").slice(0, 7);
+    ul.innerHTML = pick.map(i => `<li><span class="d">${ZFMT.date(i.ts)}</span><div><a href="${i.u}" rel="noopener" target="_blank">${i.t.replace(/</g,"&lt;")}</a><div class="meta">${i.src}</div></div></li>`).join("");
+  } else ul.innerHTML = "<li>Feed unavailable.</li>";
+});
+</script>

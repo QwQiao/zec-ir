@@ -1,0 +1,408 @@
+{
+ "node": {
+  "t": "Zcash Explorer \u2014 public Zebra node API (pools, upgrades, blockchain-info)",
+  "u": "https://mainnet.zcashexplorer.app/api",
+  "d": "Primary chain data, read live"
+ },
+ "cg": {
+  "t": "CoinGecko \u2014 Zcash market data",
+  "u": "https://www.coingecko.com/en/coins/zcash",
+  "d": "Live"
+ },
+ "blockchair": {
+  "t": "Blockchair \u2014 Zcash network stats",
+  "u": "https://blockchair.com/zcash",
+  "d": "Live"
+ },
+ "zip218": {
+  "t": "ZIP 218: Block time reduction to 25 seconds",
+  "u": "https://zips.z.cash/zip-0218"
+ },
+ "zip237": {
+  "t": "ZIP 237: Halving-preserving issuance",
+  "u": "https://zips.z.cash/zip-0237"
+ },
+ "zip235": {
+  "t": "ZIP 235: Remove 60% of transaction fees from circulation",
+  "u": "https://zips.z.cash/zip-0235"
+ },
+ "zip259": {
+  "t": "ZIP 259: NU7 deployment",
+  "u": "https://zips.z.cash/zip-0259"
+ },
+ "zip280": {
+  "t": "ZIP 280: NU8 deployment",
+  "u": "https://zips.z.cash/zip-0280"
+ },
+ "zip258": {
+  "t": "ZIP 258: NU6.3 (Ironwood) deployment",
+  "u": "https://zips.z.cash/zip-0258"
+ },
+ "zip257": {
+  "t": "ZIP 257: NU6.2 deployment (Orchard fix)",
+  "u": "https://zips.z.cash/zip-0257"
+ },
+ "zip255": {
+  "t": "ZIP 255: NU6.1 deployment",
+  "u": "https://zips.z.cash/zip-0255"
+ },
+ "zip214": {
+  "t": "ZIP 214: Consensus rules for development funding",
+  "u": "https://zips.z.cash/zip-0214"
+ },
+ "zip1014": {
+  "t": "ZIP 1014: Establishing a Dev Fund for ECC, ZF and Major Grants (2020\u20132024)",
+  "u": "https://zips.z.cash/zip-1014"
+ },
+ "zip1015": {
+  "t": "ZIP 1015: Block subsidy allocation for non-direct development funding (NU6)",
+  "u": "https://zips.z.cash/zip-1015"
+ },
+ "zip1016": {
+  "t": "ZIP 1016: Community and Coinholder Funding Model",
+  "u": "https://zips.z.cash/zip-1016"
+ },
+ "zip271": {
+  "t": "ZIP 271: Deferred dev fund lockbox disbursement",
+  "u": "https://zips.z.cash/zip-0271"
+ },
+ "zip1018": {
+  "t": "ZIP 1018: Future Dev and Legal Defense Fund",
+  "u": "https://zips.z.cash/zip-1018"
+ },
+ "zip317": {
+  "t": "ZIP 317: Proportional transfer fee mechanism",
+  "u": "https://zips.z.cash/zip-0317"
+ },
+ "zip2005": {
+  "t": "ZIP 2005: Quantum recoverability",
+  "u": "https://zips.z.cash/zip-2005"
+ },
+ "zips": {
+  "t": "ZIP index (Zcash Improvement Proposals)",
+  "u": "https://zips.z.cash/"
+ },
+ "zecdigest": {
+  "t": "ZecHub \u2014 Zcash Ecosystem Digest, 20 Dec 2026",
+  "u": "https://zechub.substack.com/p/zcash-ecosystem-digest-december-20th"
+ },
+ "zeczpools": {
+  "t": "zeczcash \u2014 Zcash shielded pools, November 2026",
+  "u": "https://zeczcash.com/blog/zcash-shielded-pools-november-2026"
+ },
+ "nu8wiki": {
+  "t": "ZecHub wiki \u2014 NU8",
+  "u": "https://zechub.wiki/zcash-tech/nu8"
+ },
+ "nu8ci": {
+  "t": "Coin Insider \u2014 Zcash NU8 brings post-quantum payments to mainnet",
+  "u": "https://www.coininsider.org/news/zcash-nu8-mainnet-post-quantum-payments/"
+ },
+ "nu7block": {
+  "t": "The Block \u2014 Zcash's NU7 goes live",
+  "u": "https://www.theblock.co/news/defi/2026-11-06-zcashs-nu7-goes-live-435807"
+ },
+ "cdresnov": {
+  "t": "CoinDesk Research \u2014 Zcash monthly, November 2026",
+  "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-november-2026-edition"
+ },
+ "cdtachyon": {
+  "t": "CoinDesk Research \u2014 Building the Zcash machine: Tachyon and quantum readiness",
+  "u": "https://www.coindesk.com/research/building-the-zcash-machine-tachyon-and-quantum-readiness"
+ },
+ "cdudon": {
+  "t": "CoinDesk \u2014 Zcash's faster private payment code is being rebuilt for its bigger scaling plan",
+  "u": "https://www.coindesk.com/tech/2026/09/29/zcash-s-faster-private-payment-code-is-being-rebuilt-for-its-bigger-scaling-plan"
+ },
+ "nu63": {
+  "t": "z.cash \u2014 Network Upgrade 6.3 (Ironwood)",
+  "u": "https://z.cash/upgrade/nu6-3/"
+ },
+ "ironwoodblock": {
+  "t": "The Block \u2014 Zcash Ironwood upgrade launching new shielded pool",
+  "u": "https://www.theblock.co/news/ecosystems/2026-07-28-zcash-ironwood-upgrade-launching-new-shielded-pool-after-orchard-vulnerability-409934"
+ },
+ "orchardzf": {
+  "t": "Zcash Foundation \u2014 Zebra 4.5.3 and 5.0.0: emergency soft fork and NU6.2",
+  "u": "https://zfnd.org/zebra-4-5-3-and-5-0-0-emergency-soft-fork-and-nu6-2-activation/"
+ },
+ "orchardblockhead": {
+  "t": "Blockhead \u2014 Critical Orchard flaw fixed by emergency hard fork",
+  "u": "https://www.blockhead.co/2026/06/05/zcash-founder-discloses-critical-orchard-forgery-flaw-fixed-by-emergency-hard-fork/"
+ },
+ "pqgrigg": {
+  "t": "TokenPost \u2014 post-quantum shielded timeline (Jack Grigg)",
+  "u": "https://www.tokenpost.com/news/insights/77673"
+ },
+ "freezezip": {
+  "t": "zcash/zips #1539 \u2014 draft emergency shielded-pool freeze",
+  "u": "https://github.com/zcash/zips/issues/1539"
+ },
+ "crosslinkforum": {
+  "t": "Shielded Labs \u2014 Crosslink deployment updates (forum)",
+  "u": "https://forum.zcashcommunity.com/t/shielded-labs-crosslink-deployment-updates/49706"
+ },
+ "crosslinkfaq": {
+  "t": "Shielded Labs \u2014 Crosslink FAQ",
+  "u": "https://shieldedlabs.net/crosslink-faq/"
+ },
+ "zsahub": {
+  "t": "QEDIT \u2014 Zcash Shielded Assets hub",
+  "u": "https://qed-it.com/zsa-hub/"
+ },
+ "zcashdeol": {
+  "t": "zcashd end-of-life notice",
+  "u": "https://zcash.github.io/zcash/user/end-of-life.html"
+ },
+ "zebra800": {
+  "t": "Zebra v8.0.0 release notes",
+  "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0"
+ },
+ "zodlrename": {
+  "t": "ZODL \u2014 Zashi is becoming Zodl",
+  "u": "https://zodl.com/zashi-is-becoming-zodl/"
+ },
+ "zodlraise": {
+  "t": "The Block \u2014 Zcash Open Development Lab raises $25 million",
+  "u": "https://www.theblock.co/post/392878/zcash-open-development-lab-raises-25-million-crypto-investors-paradigm-a16z-others"
+ },
+ "eccquit": {
+  "t": "CoinDesk \u2014 Zcash developer team behind ECC quits after governance clash",
+  "u": "https://www.coindesk.com/tech/2026/01/08/zcash-developer-team-behind-ecc-quits-after-governance-clash-with-bootstrap-board"
+ },
+ "ledger": {
+  "t": "Ledger \u2014 Native shielded Zcash support",
+  "u": "https://www.ledger.com/blog-native-shielded-zcash-support"
+ },
+ "zcsh8k": {
+  "t": "Grayscale Zcash Trust 8-K (NYSE Arca listing), 21 Aug 2026",
+  "u": "https://www.sec.gov/Archives/edgar/data/0001720265/000119312526361075/zcsh-20260821.htm",
+  "d": "SEC EDGAR"
+ },
+ "zcsh424": {
+  "t": "The Zcash ETF \u2014 prospectus 424B3, 25 Aug 2026",
+  "u": "https://www.sec.gov/Archives/edgar/data/0001720265/000119312526364568/zcsh__424b3_08.25.2026.htm",
+  "d": "SEC EDGAR"
+ },
+ "zcsh10q": {
+  "t": "The Zcash ETF \u2014 Form 10-Q, quarter ended 30 Sep 2026",
+  "u": "https://www.sec.gov/Archives/edgar/data/0001720265/000172026526000013/zcsh-20260930.htm",
+  "d": "SEC EDGAR"
+ },
+ "zcshdcg": {
+  "t": "The Zcash ETF \u2014 8-K exhibit 99.1 (DCG in-kind purchase)",
+  "u": "https://www.sec.gov/Archives/edgar/data/0001720265/000119312526385317/zcsh-ex99_1.htm",
+  "d": "SEC EDGAR"
+ },
+ "zcshlaunch": {
+  "t": "The Block \u2014 Grayscale debuts Zcash ETF",
+  "u": "https://theblock.co/news/regulation/2026-08-25-grayscale-debuts-zcash-etf-412654"
+ },
+ "zecx": {
+  "t": "The Defiant \u2014 Grayscale launches ZECX, a leveraged Zcash-focused ETF",
+  "u": "https://thedefiant.io/news/tradfi-and-fintech/grayscale-launches-zecx-a-leveraged-zcash-focused-etf"
+ },
+ "21shares": {
+  "t": "FinanceFeeds \u2014 21Shares launches Europe's first Zcash ETP",
+  "u": "https://financefeeds.com/21shares-launches-europes-first-zcash-etp-on-euronext-paris-and-amsterdam/"
+ },
+ "winks1": {
+  "t": "Winklevoss Zcash ETF \u2014 Form S-1, 6 Oct 2026",
+  "u": "https://www.sec.gov/Archives/edgar/data/0002158471/000110465926113940/tm2626975-1_s1.htm",
+  "d": "SEC EDGAR"
+ },
+ "bitwises1": {
+  "t": "Bitwise Zcash ETF \u2014 Form S-1, 17 Nov 2026",
+  "u": "https://www.sec.gov/Archives/edgar/data/2152975/000119312526465692/ck0002152975-20261117.htm",
+  "d": "SEC EDGAR"
+ },
+ "cyphq3": {
+  "t": "Cypherpunk Technologies \u2014 Q3 2026 results",
+  "u": "https://chainwire.org/2026/11/16/cypherpunk-technologies-reports-third-quarter-2026-financial-results/"
+ },
+ "cyph1225": {
+  "t": "Cypherpunk \u2014 treasury increases to 290,062.67 ZEC (Dec 2025)",
+  "u": "https://www.prnewswire.com/news-releases/cypherpunk-accelerates-zcash-accumulation-increases-treasury-holdings-to-290-062-67-zec-302650408.html"
+ },
+ "cgtreas": {
+  "t": "CoinGecko \u2014 public companies holding ZEC",
+  "u": "https://www.coingecko.com/en/treasuries/zcash/companies"
+ },
+ "cbzec": {
+  "t": "Coinbase \u2014 Zcash",
+  "u": "https://www.coinbase.com/price/zcash"
+ },
+ "binancetag": {
+  "t": "U.Today \u2014 Binance removes ZEC monitoring tag (Jul 2025)",
+  "u": "https://u.today/binance-u-turn-popular-crypto-asset-saved-from-delisting-risk"
+ },
+ "india": {
+  "t": "Mudrex \u2014 Delisting of privacy tokens (India, Jan 2026)",
+  "u": "https://mudrex.com/blog/delisting-of-privacy-tokens-on-mudrex/"
+ },
+ "dubai": {
+  "t": "CoinCentral \u2014 Privacy tokens barred as Dubai (DFSA) updates code",
+  "u": "https://coincentral.com/privacy-tokens-barred-as-dubai-updates-crypto-regulatory-code/"
+ },
+ "amlr": {
+  "t": "Regulation (EU) 2024/1624 (AMLR), Art. 79",
+  "u": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng",
+  "d": "EUR-Lex"
+ },
+ "amlrct": {
+  "t": "Cointelegraph \u2014 EU to bar anonymous accounts and privacy tokens from 2027",
+  "u": "https://cointelegraph.com/news/eu-crypto-ban-anonymous-privacy-tokens-2027"
+ },
+ "secclosed": {
+  "t": "The Block \u2014 Zcash Foundation says SEC has closed years-long probe",
+  "u": "https://www.theblock.co/news/regulation/2026-01-14-zcash-foundation-says-sec-has-closed-book-on-years-long-probe-385629"
+ },
+ "foundry": {
+  "t": "CoinDesk \u2014 Foundry Zcash pool reaches 30% of hashrate",
+  "u": "https://www.coindesk.com/business/2026/04/13/foundry-unveils-zcash-block-explorer-as-mining-pool-reaches-30-of-hashrate"
+ },
+ "foundry2": {
+  "t": "Cryptonews \u2014 Foundry Zcash pool launch",
+  "u": "https://cryptonews.com/news/foundry-zcash-hashrate-pool-launch/"
+ },
+ "rally2025": {
+  "t": "CryptoSlate \u2014 Zcash soars 1,486% in 3 months (Nov 2025)",
+  "u": "https://cryptoslate.com/zcash-soars-1486-in-3-months-and-reaches-highest-price-since-2018/"
+ },
+ "high850": {
+  "t": "The Block \u2014 Zcash hits eight-year high near $850 (Aug 2026)",
+  "u": "https://theblock.co/news/ecosystems/2026-08-22-zcash-hits-eight-year-high-near-850-with-futures-volume-near-10-billion-amid-grayscale-etf-push-412528"
+ },
+ "high1249": {
+  "t": "Cointelegraph \u2014 Zcash price and market cap pass $20B (Sep 2026)",
+  "u": "https://cointelegraph.com/news/zcash-highest-price-market-cap-20-billion"
+ },
+ "cyphdip": {
+  "t": "The Block \u2014 Winklevoss-backed Cypherpunk buys Zcash dip (Nov 2026)",
+  "u": "https://www.theblock.co/news/business/2026-11-16-winklevoss-cypherpunk-buys-zcash-dip-mining-debut-delivers-2-6-million-operating-profit-441392"
+ },
+ "ccfq3": {
+  "t": "crypto.news \u2014 Holders approve $8.4M in grants (Q3 2026)",
+  "u": "https://crypto.news/zcash-price-holds-1400-as-holders-approve-8-4m-grants/"
+ },
+ "zakura": {
+  "t": "KuCoin News \u2014 Zakura full node launched",
+  "u": "https://www.kucoin.com/news/flash/zcash-new-full-node-client-zakura-launched-supports-ironwood-network-upgrade"
+ },
+ "thorchain": {
+  "t": "THORChain blog \u2014 Zodl and THORChain",
+  "u": "https://blog.thorchain.org/zodl-and-thorchain-shielded-zcash-zodl-vault-and-the-case-for-redundant-swap-routes"
+ },
+ "zecnu7": {
+  "t": "z.cash \u2014 Network Upgrade 7",
+  "u": "https://z.cash/upgrade/nu7/"
+ },
+ "zcash": {
+  "t": "z.cash \u2014 official Zcash site",
+  "u": "https://z.cash/"
+ },
+ "arborist1112": {
+  "t": "ZecHub \u2014 Arborist call, 12 Nov 2026",
+  "u": "https://zechub.substack.com/p/zcash-arborist-call-november-12-2026"
+ },
+ "sapling41": {
+  "t": "The Defiant \u2014 Zcash's Sapling pool shrinks 41%, mostly before NU8",
+  "u": "https://thedefiant.io/news/blockchains/zcash-s-sapling-pool-shrinks-41-mostly-before-nu8"
+ },
+ "pqblock": {
+  "t": "The Block \u2014 Zcash launches quantum-resistant transparent addresses",
+  "u": "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903"
+ },
+ "etfvol": {
+  "t": "The Block \u2014 Grayscale's Zcash Trust volume doubles as shielded supply hits records (Apr 2026)",
+  "u": "https://www.theblock.co/news/markets/2026-04-29-zcash-etf-volume-doubles-zec-shielded-supply-record-highs-399264"
+ },
+ "eccform": {
+  "t": "The Block \u2014 Zcash developers form new company after ECC exit",
+  "u": "https://www.theblock.co/post/384737/zcash-developers-form-new-company"
+ },
+ "bootstrapstmt": {
+  "t": "Forum \u2014 A message from the Bootstrap board (16 Jan 2026)",
+  "u": "https://forum.zcashcommunity.com/t/a-message-from-the-bootstrap-board/54329"
+ },
+ "sovright": {
+  "t": "The Block \u2014 New Zcash nonprofit Sovright unveils wallet recovery tool",
+  "u": "https://www.theblock.co/post/406731/new-zcash-nonprofit-sovright-unveils-zec-wallet-recovery-tool"
+ },
+ "zodlabout": {
+  "t": "ZODL \u2014 About",
+  "u": "https://zodl.com/about/"
+ },
+ "zodlpos": {
+  "t": "Forum \u2014 ZODL's position on the independent coinholder poll (6 Dec 2026)",
+  "u": "https://forum.zcashcommunity.com/t/zodls-position-on-the-independent-coinholder-poll/59952"
+ },
+ "zfq2": {
+  "t": "Zcash Foundation \u2014 Q2 2026 report (PDF)",
+  "u": "https://zfnd.org/wp-content/uploads/2026/08/Zcash-Foundation-Q2-2026-Report.pdf"
+ },
+ "zfed": {
+  "t": "Forum \u2014 Alex Bornstein: stepping down from the Zcash Foundation",
+  "u": "https://forum.zcashcommunity.com/t/stepping-down-from-the-zcash-foundation/58381"
+ },
+ "zfcampbell": {
+  "t": "Zcash Foundation names David Campbell Executive Director",
+  "u": "https://zfnd.org/zcash-foundation-names-david-campbell-executive-director/"
+ },
+ "zcgelect": {
+  "t": "Forum \u2014 ZCAP poll: ZCG election, December 2026",
+  "u": "https://forum.zcashcommunity.com/t/zcap-poll-now-open-zcg-election-december-2026/59894"
+ },
+ "zcg50k": {
+  "t": "CoinDesk \u2014 Zcash holders to vote on pulling 50,000 ZEC from grants treasury",
+  "u": "https://www.coindesk.com/tech/2026/11/12/zcash-holders-to-vote-on-pulling-50-000-zec-from-grants-treasury"
+ },
+ "bankless": {
+  "t": "Bankless \u2014 Zcash coinholders vote to cut off ZCG: now what?",
+  "u": "https://www.bankless.com/read/zcash-coinholders-vote-to-cut-off-zcg-now-what"
+ },
+ "ccfq4": {
+  "t": "Forum \u2014 Coinholder-Controlled Fund Q4 2026 vote",
+  "u": "https://forum.zcashcommunity.com/t/60272"
+ },
+ "cddec": {
+  "t": "CoinDesk Research \u2014 Zcash monthly, December 2026",
+  "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-december-2026-edition"
+ },
+ "crosslinksplit": {
+  "t": "Forum \u2014 No take-backs Crosslink (reward split proposal)",
+  "u": "https://forum.zcashcommunity.com/t/no-take-backs-crosslink/60102"
+ },
+ "zcashlabs": {
+  "t": "Forum \u2014 Announcing Zcash Labs, a go-to-market company",
+  "u": "https://forum.zcashcommunity.com/t/announcing-zcash-labs-a-zcash-go-to-market-company/56975"
+ },
+ "zsapoll": {
+  "t": "Forum \u2014 NU7 sentiment poll results incl. ZSA (Feb 2026)",
+  "u": "https://forum.zcashcommunity.com/t/54775"
+ },
+ "nu71": {
+  "t": "Forum \u2014 NU7.1 polling results",
+  "u": "https://forum.zcashcommunity.com/t/nu7-1-polling-results/59819"
+ },
+ "nu7vote": {
+  "t": "Forum \u2014 NU7 coinholder vote",
+  "u": "https://forum.zcashcommunity.com/t/nu7-coinholder-vote/56912"
+ },
+ "tm2019": {
+  "t": "ECC \u2014 Electric Coin Co. donates Zcash trademark to Zcash Foundation (2019)",
+  "u": "https://electriccoin.co/blog/electric-coin-co-donates-zcash-trademark-to-zcash-foundation"
+ },
+ "pqpoll": {
+  "t": "CoinDesk \u2014 Quantum-safe signatures go live on testnet after 99.95% vote",
+  "u": "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor"
+ },
+ "nu8forum": {
+  "t": "Forum \u2014 NU8 updates",
+  "u": "https://forum.zcashcommunity.com/t/nu8-updates/60063"
+ },
+ "zip0": {
+  "t": "ZIP 0: ZIP process and editors",
+  "u": "https://zips.z.cash/zip-0000"
+ }
+}
