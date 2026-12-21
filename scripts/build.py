@@ -190,10 +190,16 @@ def build():
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
+        if page.name == "404.html":
+            doc = doc.replace("<head>", '<head>\n<base href="/zec-ir/">', 1)
         (OUT / page.name).write_text(doc)
         sitemap.append(page.name)
 
     write_rss()
+    base = "https://qwqiao.github.io/zec-ir/"
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{base}{'' if p == 'index.html' else p}</loc><lastmod>{now.date()}</lastmod></url>" for p in sitemap if p != "404.html") + "</urlset>")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
     stale = [k for k, f in facts.items() if f.get("as_of") and (now.date() - dt.date.fromisoformat(f["as_of"])).days > 120]
     print(f"built {len(sitemap)} pages -> {OUT}")
     if stale:
