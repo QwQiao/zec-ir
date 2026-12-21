@@ -31,6 +31,10 @@ nav: signal
       </div>
       <label style="flex:0 1 280px"><span class="hidden">Search the feed</span><input id="q" type="search" placeholder="Search the feed…" style="width:100%;padding:11px 14px;border:1px solid var(--line);background:var(--card);font:400 .9rem var(--sans);color:var(--ink)"></label>
     </div>
+    <div class="filters" id="topics" role="group" aria-label="Filter by topic" style="margin-top:-8px">
+      <span class="small muted" style="align-self:center;margin-right:4px">Topic</span>
+      <button aria-pressed="true" data-t="all">Any</button><button aria-pressed="false" data-t="upgrade">Upgrades</button><button aria-pressed="false" data-t="quantum">Quantum</button><button aria-pressed="false" data-t="security">Security</button><button aria-pressed="false" data-t="governance">Governance</button><button aria-pressed="false" data-t="market">Market</button><button aria-pressed="false" data-t="ecosystem">Ecosystem</button><button aria-pressed="false" data-t="grants">Grants</button>
+    </div>
     <ul class="feed" id="feedList"><li><span class="d">…</span><span class="muted">Loading…</span></li></ul>
     <div style="margin-top:24px"><button class="btn ghost" id="more" type="button">Show more</button></div>
     <p class="note" style="margin-top:20px">Items link to their original source. Inclusion is not endorsement. X/Twitter has no open feed, so for developer threads use the <a href="#voices">voices directory</a> below.</p>
@@ -71,17 +75,18 @@ nav: signal
 document.addEventListener("DOMContentLoaded", async () => {
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const [N, V] = await Promise.all([ZGET("data/news.json").catch(() => null), ZGET("data/voices.json").catch(() => null)]);
-  const list = document.getElementById("feedList"); let cat = "all", q = "", shown = 40;
+  const list = document.getElementById("feedList"); let cat = "all", topic = "all", q = "", shown = 40;
   if (N) document.getElementById("feedUpdated").textContent = new Date(N.updated).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
   const label = { official: "Organization", forum: "Forum", community: "Community", voices: "Voice", video: "Video", release: "Release" };
   const render = () => {
     if (!N) { list.innerHTML = "<li>Feed unavailable.</li>"; return; }
-    const items = N.items.filter(i => (cat === "all" || i.cat === cat) && (!q || (i.t + " " + i.s + " " + i.src).toLowerCase().includes(q)));
-    list.innerHTML = items.slice(0, shown).map(i => `<li><span class="d">${i.ts ? ZFMT.date(i.ts) : ""}</span><div><a href="${esc(i.u)}" rel="noopener" target="_blank">${esc(i.t)}</a>${i.s && i.cat !== "voices" ? `<div class="small muted" style="margin-top:4px">${esc(i.s.slice(0, 200))}</div>` : ""}<div class="meta">${esc(i.src)}</div></div></li>`).join("") || "<li class='muted'>Nothing matches.</li>";
+    const items = N.items.filter(i => (cat === "all" || i.cat === cat) && (topic === "all" || (i.tp || []).includes(topic)) && (!q || (i.t + " " + i.s + " " + i.src).toLowerCase().includes(q)));
+    list.innerHTML = items.slice(0, shown).map(i => `<li><span class="d">${i.ts ? ZFMT.date(i.ts) : ""}</span><div><a href="${esc(i.u)}" rel="noopener" target="_blank">${esc(i.t)}</a>${i.s && i.cat !== "voices" ? `<div class="small muted" style="margin-top:4px">${esc(i.s.slice(0, 200))}</div>` : ""}<div class="meta">${esc(i.src)}${(i.tp || []).map(t => ` <span class="tag" style="padding:3px 6px;font-size:.6rem;margin-left:4px">${t}</span>`).join("")}</div></div></li>`).join("") || "<li class='muted'>Nothing matches.</li>";
     document.getElementById("more").classList.toggle("hidden", items.length <= shown);
   };
   render();
   document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); cat = b.dataset.c; shown = 40; render(); });
+  document.querySelectorAll("#topics button").forEach(b => b.onclick = () => { document.querySelectorAll("#topics button").forEach(x => x.setAttribute("aria-pressed", x === b)); topic = b.dataset.t; shown = 40; render(); });
   document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
   document.getElementById("more").onclick = () => { shown += 40; render(); };
   if (V) {

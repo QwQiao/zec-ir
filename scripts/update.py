@@ -206,6 +206,22 @@ def parse_feed(xml):
     return items
 
 
+TOPICS = [
+    ("security", r"\b(security|vulnerab|bug|exploit|audit|cve|soundness|patch|incident|freeze)"),
+    ("quantum", r"(quantum|\bpq\b|post-quantum|bonsai|sphincs|ml-kem)"),
+    ("upgrade", r"\b(nu\d|network upgrade|activation|hard fork|soft fork|zebra \d|zakura \d|release|v\d+\.\d+|testnet|mainnet|ironwood|crosslink|tachyon)"),
+    ("governance", r"(governance|vote|poll|zip[ -]?\d|zcap|coinholder|lockbox|dev fund|election|consensus|board|executive director|minutes)"),
+    ("grants", r"(grant|proposal|application|zcg|retroactive|funding request|milestone)"),
+    ("market", r"(etf|etp|grayscale|price|market|exchange|listing|delist|treasury|cypherpunk|institution|coinbase|binance|kraken|gemini|regulat|sec\b|amlr)"),
+    ("ecosystem", r"(wallet|zodl|zashi|zingo|ywallet|ledger|keystone|near intents|thorchain|maya|swap|integration|merchant|payments?)"),
+]
+
+
+def topics_for(text):
+    t = text.lower()
+    return [name for name, rx in TOPICS if re.search(rx, t)][:3]
+
+
 def news():
     feeds = json.loads((ROOT / "data" / "feeds.json").read_text())
     def one(f):
@@ -220,8 +236,12 @@ def news():
                     title = strip(it["summary"], 180)
                 if f["cat"] == "release" and f["id"] != "zips":
                     title = f"{f['name'].replace(' releases', '')}: {title}"
-                out.append({"t": strip(title, 200), "u": it["url"], "ts": it["ts"], "s": strip(it["summary"]) if f["cat"] not in ("release",) else "",
-                            "src": f["name"], "id": f["id"], "cat": f["cat"]})
+                summ = strip(it["summary"]) if f["cat"] not in ("release",) else ""
+                tp = topics_for(title + " " + (summ[:160] if f["cat"] != "forum" else "") + " " + (f["name"] if f["id"] == "forum-grants" else ""))
+                if f["cat"] == "release" and "upgrade" not in tp and f["id"] != "zips":
+                    tp = ["upgrade"] + tp[:2]
+                out.append({"t": strip(title, 200), "u": it["url"], "ts": it["ts"], "s": summ,
+                            "src": f["name"], "id": f["id"], "cat": f["cat"], "tp": tp})
             status["ok"].append("feed-" + f["id"])
             return out
         except Exception as e:
