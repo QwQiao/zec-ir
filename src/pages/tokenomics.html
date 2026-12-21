@@ -14,7 +14,7 @@ nav: tokenomics
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#pools">Pools</a>
+  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#compare">Comparables</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#pools">Pools</a>
 </div></nav>
 
 <section id="supply">
@@ -68,6 +68,25 @@ nav: tokenomics
       </table>
     </div>
     <p class="note" style="margin-top:12px">Sources: ZIP 208, ZIP 218, ZIP 237.{{src:zip218,zip237}} End-of-era supply is calculated from the schedule and rounded.</p>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Comparables</p><h2>How ZEC compares</h2></div>
+      <p>ZEC shares Bitcoin's supply design and competes with Monero on privacy. Market figures are live from CoinGecko; protocol parameters come from each project's own rules.</p>
+    </div>
+    <div class="tbl-wrap"><table class="data" id="compTable">
+      <thead><tr><th></th><th class="n">Price</th><th class="n">Market cap</th><th class="n">Max supply</th><th class="n">Issued</th><th>Block time</th><th>Privacy</th><th>Consensus</th></tr></thead>
+      <tbody>
+        <tr data-id="zcash"><td><b>Zcash (ZEC)</b></td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>25 s</td><td>Optional; zk-SNARKs; whole-pool anonymity set</td><td>PoW (Equihash); PoS finality proposed</td></tr>
+        <tr data-id="bitcoin"><td>Bitcoin (BTC)</td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>10 min</td><td>None (transparent)</td><td>PoW (SHA-256)</td></tr>
+        <tr data-id="monero"><td>Monero (XMR)</td><td class="n">—</td><td class="n">—</td><td class="n">No cap (tail emission)</td><td class="n">—</td><td>2 min</td><td>Mandatory; ring signatures (small decoy sets)</td><td>PoW (RandomX)</td></tr>
+        <tr data-id="litecoin"><td>Litecoin (LTC)</td><td class="n">—</td><td class="n">—</td><td class="n">84M</td><td class="n">—</td><td>2.5 min</td><td>Optional (MWEB extension blocks)</td><td>PoW (Scrypt)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">“Issued” is circulating supply as a share of max supply, where a cap exists. This comparison describes designs and is not a ranking.</p>
   </div>
 </section>
 
@@ -163,6 +182,14 @@ nav: tokenomics
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
+  ZGET("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=zcash,bitcoin,monero,litecoin").then(rows => {
+    rows.forEach(c => {
+      const tr = document.querySelector(`#compTable tr[data-id="${c.id}"]`); if (!tr) return;
+      const td = tr.querySelectorAll("td");
+      td[1].textContent = ZFMT.usd(c.current_price); td[2].textContent = ZFMT.compact(c.market_cap, "$") + (c.market_cap_rank ? ` (#${c.market_cap_rank})` : "");
+      td[4].textContent = c.max_supply ? (c.circulating_supply / c.max_supply * 100).toFixed(1) + "%" : ZFMT.compact(c.circulating_supply);
+    });
+  }).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
   // supply: actual + projection
   if (H && H.total) {
