@@ -72,7 +72,25 @@ nav: network
   </div>
 </section>
 
-<section class="white" id="upgrades">
+<section class="white" id="dev">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Development activity</p><h2>Who is shipping code</h2></div>
+      <p>Commits to the main branch of key open-source repositories over the last 52 weeks. Commit counts are a rough proxy for activity, not quality, but a sustained drop would be a warning sign.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px" id="devGrid">
+      <div class="chart-card" id="devCard" style="padding-left:0;padding-right:0;padding-top:0">
+        <h3>Weekly commits, all tracked repos</h3>
+        <p class="sub"><span id="dev90">—</span> commits in the last 90 days across <span id="devN">—</span> repositories.</p>
+        <div class="chart" id="devChart"></div>
+        <div class="chart-foot"><span>Source: GitHub API, default branches only (feature-branch work such as Crosslink's is undercounted).</span></div>
+      </div>
+      <div class="tbl-wrap" style="align-self:start"><table class="data" id="devTable"><thead><tr><th>Repository</th><th>Team</th><th class="n">90 days</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="upgrades">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Network upgrades</p><h2>Twelve upgrades, zero chain splits</h2></div>
@@ -101,6 +119,13 @@ const UPG = {
   NU8: "Post-quantum transparent addresses; Sapling closed to deposits; v7 transactions",
 };
 document.addEventListener("DOMContentLoaded", async () => {
+  ZGET("data/dev.json").then(D => {
+    const wk = D.weeks.slice(-52);
+    ZCHART.barChart(document.getElementById("devChart"), wk.map((w, i) => ({ label: new Date(w[0]).toLocaleDateString("en-GB", { month: "short", year: "2-digit" }), value: w[1], color: "#257de0" })), { height: 260, labelEvery: 8, valFmt: v => ZFMT.int(v) + " commits", label: "Weekly commits" });
+    document.getElementById("dev90").textContent = ZFMT.int(wk.slice(-13).reduce((a, w) => a + w[1], 0));
+    document.getElementById("devN").textContent = D.repos.length;
+    document.querySelector("#devTable tbody").innerHTML = D.repos.map(r => `<tr><td><a href="https://github.com/${r.repo}" rel="noopener" target="_blank">${r.name}</a></td><td class="small">${r.org}</td><td class="n">${ZFMT.int(r.c90)}</td></tr>`).join("");
+  }).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
   if (!H) return;
   const hashBox = document.getElementById("hashChart");

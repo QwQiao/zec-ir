@@ -334,3 +334,4 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .updates .update ul { padding-left: 1.1em; max-width: 48em; }
 .updates .update li { margin-bottom: .7em; }
 @media (max-width: 760px) { .updates .update { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 860px) { #devGrid { grid-template-columns: 1fr !important; } }

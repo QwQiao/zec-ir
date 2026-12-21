@@ -313,7 +313,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       const cx = m.l + band * i + band / 2, y = Y(d.value), h = H - m.b - y, r = Math.min(4, h);
       const p = `M${cx - bw / 2},${H - m.b}V${y + r}Q${cx - bw / 2},${y} ${cx - bw / 2 + r},${y}H${cx + bw / 2 - r}Q${cx + bw / 2},${y} ${cx + bw / 2},${y + r}V${H - m.b}Z`;
       el("path", { d: p, fill: d.color || "var(--s1)" }, svg);
-      if (opts.labelEvery == null || i % opts.labelEvery === 0 || i === data.length - 1) { const t = el("text", { x: cx, y: H - 10, "text-anchor": "middle" }, ax); t.textContent = d.label; }
+      if (opts.labelEvery == null || i % opts.labelEvery === 0 || (i === data.length - 1 && i % opts.labelEvery > opts.labelEvery / 2)) { const t = el("text", { x: cx, y: H - 10, "text-anchor": "middle" }, ax); t.textContent = d.label; }
       if (d.showValue) { const t = el("text", { x: cx, y: y - 7, "text-anchor": "middle", class: "lbl" }, svg); t.textContent = (opts.valFmt || opts.yFmt || fmt.compact)(d.value); }
       const hitr = el("rect", { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
       hitr.addEventListener("mouseenter", () => { tip.innerHTML = `<b>${d.label}</b><br>${(opts.tipFmt || opts.valFmt || opts.yFmt || fmt.compact)(d.value)}${d.note ? "<br>" + d.note : ""}`; tip.style.left = cx + "px"; tip.style.top = y + "px"; tip.classList.add("on"); });

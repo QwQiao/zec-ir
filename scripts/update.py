@@ -11,6 +11,8 @@ Writes into site/data/ (and keeps a growing archive in data/archive/):
 import datetime as dt
 import email.utils
 import json
+import os
+import subprocess
 import pathlib
 import re
 import sys
@@ -243,6 +245,60 @@ def news():
     write("news.json", {"updated": NOW.isoformat(timespec="seconds"), "items": merged[:400]})
 
 
+# ---------- developer activity (GitHub) ----------
+REPOS = [
+    ("ZcashFoundation/zebra", "Zebra node", "Zcash Foundation"), ("zcash/librustzcash", "Core Rust libraries", "ZODL / core"),
+    ("zcash/zips", "ZIPs (specs)", "ZIP editors"), ("zodl-inc/zodl-android", "Zodl wallet (Android)", "ZODL"),
+    ("zodl-inc/zashi-ios", "Zodl wallet (iOS)", "ZODL"), ("zcash/wallet", "Zallet", "ZODL / core"),
+    ("ShieldedLabs/zebra-crosslink", "Crosslink", "Shielded Labs"), ("zingolabs/zingolib", "Zingo", "Zingo Labs"),
+    ("zingolabs/zaino", "Zaino indexer", "Zingo Labs"), ("zcash/orchard", "Orchard", "core"),
+    ("tachyon-zcash/tachyon", "Tachyon", "Project Tachyon"), ("zakura-core/zakura", "Zakura node", "Valar / Tachyon"), ("zakura-core/common", "Zakura common libs", "Valar / Tachyon"),
+]
+
+
+def gh_token():
+    t = os.environ.get("GITHUB_TOKEN")
+    if t:
+        return t
+    try:
+        return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, timeout=10).stdout.strip() or None
+    except Exception:
+        return None
+
+
+def dev():
+    tok = gh_token()
+    hdr = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+    if tok:
+        hdr["Authorization"] = "Bearer " + tok
+    def api(path):
+        for attempt in range(5):
+            req = urllib.request.Request("https://api.github.com/" + path, headers=hdr)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                if r.status == 202:
+                    time.sleep(3 + attempt * 2)
+                    continue
+                return json.loads(r.read() or b"null")
+        return None
+    weeks, repos = {}, []
+    for full, name, org in REPOS:
+        try:
+            d = api(f"repos/{full}/stats/commit_activity")
+            if not isinstance(d, list):
+                raise ValueError("no stats yet")
+            for w in d:
+                weeks[w["week"]] = weeks.get(w["week"], 0) + w["total"]
+            repos.append({"repo": full, "name": name, "org": org, "c90": sum(w["total"] for w in d[-13:]), "c365": sum(w["total"] for w in d)})
+            status["ok"].append("gh-" + full)
+        except Exception as e:
+            status["fail"].append(f"gh-{full}: {e}"[:160])
+    prev = OUT / "dev.json"
+    if prev.exists() and len(repos) < len(REPOS) // 2:
+        return  # keep the older, more complete file
+    write("dev.json", {"updated": NOW.isoformat(timespec="seconds"), "weeks": [[k * 1000, v] for k, v in sorted(weeks.items())],
+                       "repos": sorted(repos, key=lambda r: -r["c90"])})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -254,6 +310,8 @@ if __name__ == "__main__":
         step("price", price)
     if not only or "news" in only:
         step("news", news)
+    if not only or "dev" in only:
+        step("dev", dev)
     status["seconds"] = round(time.time() - t0, 1)
     write("status.json", status)
     print(f"ok={len(status['ok'])} fail={len(status['fail'])} in {status['seconds']}s")

@@ -10,6 +10,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user). Until then, refresh and deploy from the session
 
 ## Next
+- [x] Developer activity (GitHub commits across 13 core repos) on Network page
 - [x] Comparables table: ZEC vs BTC, XMR, LTC, DASH (supply cap, inflation, block time, privacy model, market cap from CoinGecko markets)
 - [ ] ETP tracker: ZCSH ZEC holdings over time from SEC filings; AUM; premium/discount note
 - [ ] Shielded pools stacked view on Overview; "% shielded" headline trend
