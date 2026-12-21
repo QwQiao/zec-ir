@@ -24,6 +24,7 @@ A page can print its own source list with {{sources}} (only the sources it cited
 import datetime as dt
 import html
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -187,6 +188,15 @@ def build():
             r'\1 aria-current="page"',
             doc,
         )
+        for i, js in enumerate(re.findall(r"<script>(.*?)</script>", doc, re.S)):
+            if shutil.which("node"):
+                import subprocess, tempfile
+                with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tf:
+                    tf.write(js)
+                r = subprocess.run(["node", "--check", tf.name], capture_output=True, text=True)
+                os.unlink(tf.name)
+                if r.returncode:
+                    errors.append(f"{page.name}: inline script {i} syntax error: " + (r.stderr.strip().splitlines() or [""])[-1][:200])
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")

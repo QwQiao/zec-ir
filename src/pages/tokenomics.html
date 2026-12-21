@@ -14,7 +14,7 @@ nav: tokenomics
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#compare">Comparables</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#pools">Pools</a>
+  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#compare">Comparables</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#pools">Pools</a><a href="#holders">Large holders</a>
 </div></nav>
 
 <section id="supply">
@@ -178,6 +178,16 @@ nav: tokenomics
   </div>
 </section>
 
+<section id="holders">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Concentration</p><h2>Known large holders</h2></div><p>Holdings disclosed in filings or visible on-chain. Most ZEC is held anonymously, by design, so this list covers only what is public.{{src:zcsh10q,cyphq3,zcg50k,zechubdata}}</p></div>
+    <div class="chart-card" id="holdCard">
+      <div id="holdBars"></div>
+      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest filings; fund balances are live from the chain.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
 
 <script>
@@ -223,6 +233,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 document.addEventListener("zlive", (e) => {
   const L = e.detail; if (!L.pools) return;
+  const sup = L.supply, holders = [
+    ["The Zcash ETF (ZCSH)", 617643, "10-Q, 30 Sep 2026", "#d39500"],
+    ["Cypherpunk Technologies (CYPH)", 341859, "Q3 results, mid-Nov 2026", "#d39500"],
+    ["Zcash Community Grants treasury", 91453, "Oct 2026; 50,000 ZEC due to the NSM", "#257de0"],
+    ["Deferred Dev Fund lockbox", L.pools.lockbox || 0, "live, on-chain", "#257de0"],
+    ["Coinholder-Controlled Fund (multisig)", 70863, "ZecHub dataset, 17 Dec 2026", "#257de0"],
+    ["Future Dev & Legal Defense Fund", L.pools.fdldf || 0, "live, on-chain", "#257de0"],
+  ];
+  const max = Math.max(...holders.map(r => r[1]));
+  document.getElementById("holdBars").innerHTML = `<div class="legend"><span><i style="background:#d39500"></i>Investment vehicles</span><span><i style="background:#257de0"></i>Development funds</span></div>` + holders.map(r => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b><span class="small muted">${r[2]}</span></div><div class="hb-t"><div style="width:${Math.max(.4, r[1] / max * 100)}%;background:${r[3]}"></div></div><div class="hb-v num">${ZFMT.int(r[1])} ZEC<span class="small muted"> · ${(r[1] / sup * 100).toFixed(2)}%</span></div></div>`).join("");
+
   const P = L.pools, N = L.pool_notes || {}, tot = L.supply;
   const rows = [
     ["Transparent", "transparent", "#c9c1bb", "Public, like Bitcoin"],
