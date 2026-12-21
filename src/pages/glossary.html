@@ -1,0 +1,44 @@
+<!--meta
+title: Glossary
+description: Plain-English definitions of Zcash terms: shielded, transparent, Sapling, Orchard, Ironwood, ZIP, NSM, lockbox, viewing key, Crosslink, Bonsai and more.
+nav: glossary
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Glossary</p>
+    <h1>Zcash, in plain English.</h1>
+    <p class="lede">The terms you'll meet in Zcash news, defined briefly.</p>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <table class="facts">
+      <tr id="shielded"><th>Shielded</th><td>ZEC held or sent with sender, receiver and amount encrypted. Proven valid with zero-knowledge proofs.</td></tr>
+      <tr id="transparent"><th>Transparent</th><td>ZEC in public, Bitcoin-style addresses (starting with “t”). Balances and transfers are visible on-chain.</td></tr>
+      <tr><th>Value pool</th><td>A bucket of ZEC under one set of rules: Transparent, Sprout, Sapling, Orchard, Ironwood, plus non-circulating lockboxes. Pool totals are always public.</td></tr>
+      <tr><th>Sprout · Sapling · Orchard</th><td>The shielded pools of 2016, 2018 and 2022. Sprout became unspendable at NU7, Orchard is spend-only since NU6.3, and Sapling is closed to deposits since NU8.</td></tr>
+      <tr><th>Ironwood</th><td>The current shielded pool, live since NU6.3 (July 2026). Formally verified, quantum-recoverable, and the only pool whose ZEC can vote.</td></tr>
+      <tr><th>Turnstile</th><td>Accounting that tracks how much value enters and leaves each shielded pool. A bug inside one pool cannot create ZEC beyond what went in.</td></tr>
+      <tr><th>zk-SNARK · Halo 2</th><td>The zero-knowledge proof systems behind shielding. Halo 2 (2022 onward) needs no “trusted setup” ceremony.</td></tr>
+      <tr><th>Viewing key</th><td>A key that lets a chosen party (an auditor, an exchange) see a shielded wallet's transactions without being able to spend.</td></tr>
+      <tr><th>Unified address</th><td>A single address that bundles receivers for several pools, so wallets pick the most private one automatically.</td></tr>
+      <tr><th>ZIP</th><td>Zcash Improvement Proposal: the written spec for any protocol or process change.</td></tr>
+      <tr><th>Network upgrade (NU)</th><td>A coordinated hard fork that activates at a set block height, for example NU7 or NU8.</td></tr>
+      <tr><th>NSM</th><td>Network Sustainability Mechanism: removes 60% of fees (and any voluntary burns) from circulation and re-issues them slowly from about 2031.</td></tr>
+      <tr><th>Lockbox</th><td>An on-chain pool that accumulates part of the block reward and can be spent only as a network upgrade or coinholder vote allows.</td></tr>
+      <tr><th>Coinholder-Controlled Fund</th><td>Lockbox-funded grants that shielded ZEC holders approve by vote each quarter (ZIP 1016).</td></tr>
+      <tr><th>FDLDF</th><td>Future Dev &amp; Legal Defense Fund: the 8% lockbox created at NU8. It has no spending mechanism yet.</td></tr>
+      <tr><th>ZCG</th><td>Zcash Community Grants: the committee that funded ecosystem projects from 8% of issuance until NU8.</td></tr>
+      <tr><th>ZCAP</th><td>Zcash Community Advisory Panel: about 200 community members polled by the Zcash Foundation on elections and upgrades.</td></tr>
+      <tr><th>Bonsai</th><td>The hash-based (SPHINCS-family) post-quantum signature scheme for transparent addresses, live since NU8.</td></tr>
+      <tr><th>Quantum-recoverable</th><td>Notes that could still be claimed by their rightful owner even if elliptic-curve cryptography were broken.</td></tr>
+      <tr><th>Crosslink</th><td>Shielded Labs' proposed hybrid of proof of work and proof of stake: stakers finalize blocks that miners produce.</td></tr>
+      <tr><th>Tachyon</th><td>Sean Bowe's scaling project: recursive proofs and oblivious sync for very high private throughput.</td></tr>
+      <tr><th>ZSA</th><td>Zcash Shielded Assets: QEDIT's proposal for private custom tokens. Not scheduled.</td></tr>
+      <tr><th>Zebra · Zakura · zcashd</th><td>Full-node software. Zebra (Zcash Foundation) and Zakura (Valar and Tachyon) run the network today; zcashd retired in July 2026.</td></tr>
+      <tr><th>Zatoshi</th><td>The smallest unit: 1 ZEC = 100,000,000 zatoshi.</td></tr>
+      <tr><th>Equihash · Sol/s</th><td>Zcash's proof-of-work algorithm, and its hashrate unit (solutions per second).</td></tr>
+    </table>
+  </div>
+</section>

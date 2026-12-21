@@ -1,0 +1,105 @@
+<!--meta
+title: How to get exposure
+description: Ways to own ZEC: exchange-traded products (ZCSH, ZECX, 21Shares ZCASH), pending ETF filings, public treasury companies, exchanges and self-custody wallets, with jurisdiction notes.
+nav: invest
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Access</p>
+    <h1>How to get exposure to ZEC.</h1>
+    <p class="lede">From a brokerage account to a self-custody wallet, these are the main routes as of today, with their trade-offs. This is information, not a recommendation. Fees and availability change, so check with the provider.</p>
+    <p class="asof">Last reviewed <b>{{asof:zcsh}}</b></p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#etp">Exchange-traded products</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
+</div></nav>
+
+<section id="etp">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">In a brokerage account</p><h2>Exchange-traded products</h2></div><p>These products hold ZEC (or, for ZECX, swaps on ZCSH), so you get price exposure without handling keys. You give up privacy and pay a management fee.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Product</th><th>Ticker · venue</th><th>Since</th><th class="n">Fee</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>The Zcash ETF</b> (Grayscale)</td><td>ZCSH · NYSE Arca</td><td>25 Aug 2026</td><td class="n">2.5%</td><td>Spot ZEC, held by Coinbase Custody. Converted from the 2017 Grayscale Zcash Trust. Held {{fv:zcsh_holdings}}. Grayscale pledged its first 12 months of fees to Zcash marketing and development.{{src:zcsh424,zcsh10q,zcsh8k}}</td></tr>
+        <tr><td><b>Grayscale 2x ZCSH ETF</b></td><td>ZECX · NYSE Arca</td><td>23 Nov 2026</td><td class="n">0.95% + swap costs</td><td>2× daily leverage through swaps. Holds no ZEC, so long holds decay. For traders.{{src:zecx}}</td></tr>
+        <tr><td><b>21Shares Zcash ETP</b></td><td>ZCASH · Euronext Paris &amp; Amsterdam</td><td>22 Sep 2026</td><td class="n">2.5%</td><td>Physically backed. Europe's first ZEC product.{{src:21shares}}</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><p><b>Fees compound.</b> A 2.5% annual fee costs about 12% over five years compared with holding ZEC directly. ZCSH also traded at large premiums and discounts in its trust years. Check the price against net asset value before buying.</p></div>
+  </div>
+</section>
+
+<section id="pending" class="white">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Coming</p><h2>Pending filings</h2></div><p>Filed with the SEC but not yet trading. A lower-fee competitor could pull assets from ZCSH, as happened with Bitcoin trusts in 2024.</p></div>
+    <div class="grid g2">
+      <div class="card"><span class="k">S-1 filed 6 Oct 2026</span><h3>Winklevoss Zcash ETF</h3><p class="small">Ticker WINK, Nasdaq. 0.25% fee proposed, Gemini as custodian. Not yet effective.{{src:winks1}}</p></div>
+      <div class="card"><span class="k">S-1 filed 17 Nov 2026</span><h3>Bitwise Zcash ETF</h3><p class="small">NYSE Arca. First named in a January 2026 batch of altcoin filings. Not yet launched.{{src:bitwises1}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="treasury">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Listed equities</p><h2>Public companies holding ZEC</h2></div><p>A treasury company's stock can trade far above or below the value of its ZEC. You are also exposed to its operations, debt and management.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Company</th><th>Ticker</th><th class="n">ZEC held</th><th>As of</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cypherpunk Technologies</b></td><td>CYPH · Nasdaq</td><td class="n">341,859</td><td>30 Sep 2026</td><td>Formerly Leap Therapeutics. Backed by Winklevoss Capital. Targets ≥5% of supply. Has mined ZEC since Aug 2026. Secondary reports put holdings at ≈349K by 30 Nov.{{src:cyphq3,cyph1225}}</td></tr>
+        <tr><td colspan="5" class="muted small">Other companies have announced ZEC treasuries, but none hold a material amount as far as we can verify. See CoinGecko's tracker.{{src:cgtreas}}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:12px">Concentration check: ZCSH and Cypherpunk together hold roughly 5–6% of all ZEC issued.</p>
+  </div>
+</section>
+
+<section id="exchanges" class="white">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Buy directly</p><h2>Major exchanges</h2></div><p>ZEC trades on most large international exchanges. On some, shielded deposits or withdrawals are limited. Withdraw to your own wallet if you want privacy.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Exchange</th><th>Status</th><th>Shielded support</th></tr></thead>
+      <tbody>
+        <tr><td>Coinbase</td><td>Listed (US)</td><td>Receives from shielded addresses; sends to transparent only{{src:cbzec}}</td></tr>
+        <tr><td>Kraken</td><td>Listed</td><td>Check current policy; delisted in some regions</td></tr>
+        <tr><td>Gemini</td><td>Listed (US)</td><td>Shielded withdrawals; supports post-quantum Bonsai addresses since NU8</td></tr>
+        <tr><td>Binance</td><td>Listed. Monitoring tag removed Jul 2025</td><td>Varies by region{{src:binancetag}}</td></tr>
+        <tr><td>OKX</td><td>Re-listed Nov 2025 after a 2024 delisting</td><td>Varies</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:12px">Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>
+  </div>
+</section>
+
+<section id="self">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Hold it yourself</p><h2>Self-custody wallets</h2></div><p>Self-custody is the only way to use Zcash's privacy, and the only way to vote in coinholder polls (shielded Ironwood ZEC). You are responsible for your seed phrase.</p></div>
+    <div class="grid g3">
+      <div class="card"><span class="k">Mobile · shielded by default</span><h3>Zodl</h3><p class="small">By ZODL (formerly Zashi). Built-in swaps and cross-chain payments via NEAR Intents and Maya.{{src:zodlrename}}</p></div>
+      <div class="card"><span class="k">Hardware</span><h3>Ledger · Keystone</h3><p class="small">Ledger supports shielded Ironwood on desktop (since Sep 2026). Keystone supported Ironwood from day one. Trezor is transparent-only.{{src:ledger}}</p></div>
+      <div class="card"><span class="k">Desktop &amp; mobile</span><h3>Zingo · Edge · Unstoppable · Vizor</h3><p class="small">Independent shielded wallets. Vizor also serves as the coinholder-voting client. See ZecHub for a current list.</p></div>
+    </div>
+    <div class="callout"><p><b>For voting:</b> only ZEC held in the shielded <b>Ironwood</b> pool at a vote's snapshot height can vote. Older wallets that still use Sapling or Orchard addresses need to migrate. Most current wallets do this automatically.</p></div>
+  </div>
+</section>
+
+<section id="where" class="white">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Jurisdictions</p><h2>Where access is restricted</h2></div><p>Some regulators treat privacy-capable coins as high-risk. Self-custody is generally unaffected; exchange access is what gets cut off.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Region</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>European Union</td><td>{{f:amlr}}. Expect EU exchanges to review ZEC before mid-2027. Exchange-traded products and self-custody are a separate question.{{src:amlrct}}</td></tr>
+        <tr><td>Japan</td><td>Not on any FSA-registered exchange since 2018</td></tr>
+        <tr><td>South Korea</td><td>Delisted from major exchanges after 2021 FSC guidance</td></tr>
+        <tr><td>India</td><td>Exchanges told to suspend ZEC in January 2026{{src:india}}</td></tr>
+        <tr><td>Dubai (VARA, DIFC)</td><td>Privacy tokens barred (VARA 2023, DFSA Jan 2026){{src:dubai}}</td></tr>
+        <tr><td>United States</td><td>No restriction. Three US exchange-traded products are live or filed. {{f:sec_closed}}</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>

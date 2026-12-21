@@ -133,6 +133,7 @@ def build():
             "path": page.name,
             "build_date": now.strftime("%-d %B %Y"),
             "build_iso": now.isoformat(timespec="minutes"),
+            "feedcount": str(len(json.loads((DATA / "feeds.json").read_text()))),
         }
         cited = []
         body = render(raw, ctx, cited)

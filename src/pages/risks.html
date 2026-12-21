@@ -1,0 +1,84 @@
+<!--meta
+title: Risk factors
+description: Key risks of owning ZEC: regulation and delisting, protocol bugs, quantum computing, governance, mining concentration, holder concentration and price volatility, each with context and sources.
+nav: risks
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Risk factors</p>
+    <h1>What could go wrong.</h1>
+    <p class="lede">A good investor-relations page tells you the risks plainly. These are the main ones for ZEC, ordered roughly by how much they have mattered in practice. Each has context and, where one exists, the mitigation. Our severity labels are judgement calls, not ratings.</p>
+    <p class="asof">Last reviewed <b>{{asof:amlr}}</b></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g2">
+      <div class="risk" id="regulatory">
+        <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Regulatory</span></div>
+        <h3>Delistings and privacy-coin rules</h3>
+        <p class="small">From 10 July 2027, the EU's AMLR bars exchanges and other crypto service providers from handling “anonymity-enhancing coins”.{{src:amlr}} Japan, South Korea, India and Dubai already restrict ZEC on regulated exchanges.{{src:india,dubai}} Exchanges have delisted privacy coins before to lower their own compliance risk.</p>
+        <div class="mit"><b>Mitigation</b>Privacy is optional on Zcash, and viewing keys allow selective disclosure to auditors. Self-custody and peer-to-peer use are outside AMLR's scope. US access widened in 2026 with three exchange-traded products, and the SEC closed its Zcash Foundation probe with no action.{{src:secclosed}}</div>
+      </div>
+      <div class="risk" id="technical">
+        <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Technical</span></div>
+        <h3>Protocol bugs</h3>
+        <p class="small">Zcash is complex cryptography. In May 2026 an auditor found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardzf}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
+        <div class="mit"><b>Mitigation</b>Turnstile accounting caps how much can leave any shielded pool, so a bug cannot inflate total supply. The Orchard fix shipped within five days. Ironwood, the replacement pool, is formally verified. Funded audits are ongoing.{{src:nu63}}</div>
+      </div>
+      <div class="risk" id="quantum">
+        <div class="row"><span class="tag dot">Medium</span><span class="tag">Technology</span></div>
+        <h3>Quantum computing</h3>
+        <p class="small">A large quantum computer could break the elliptic-curve cryptography Zcash uses, like most blockchains. Roughly 7M transparent ZEC sits behind exposed public keys. Shielded ZEC is not yet post-quantum secure.{{src:nu8ci}}</p>
+        <div class="mit"><b>Mitigation</b>Further along than most chains. Since NU8, transparent ZEC can move to hash-based post-quantum addresses. Ironwood notes are quantum-recoverable. A post-quantum shielded pool is targeted for Q1 2027, and a draft ZIP would allow an emergency freeze.{{src:pqgrigg,freezezip}} The new Bonsai code has not been audited yet.</div>
+      </div>
+      <div class="risk" id="governance">
+        <div class="row"><span class="tag dot">Medium</span><span class="tag">Governance</span></div>
+        <h3>Coordination and funding disputes</h3>
+        <p class="small">2026 saw the ECC team quit over a board dispute, a fight over ending Zcash Community Grants' funding, and open disagreement about how far coinholder votes reach.{{src:eccquit,zodlpos}} Development funding after the 2028 halving is undecided. An 8% lockbox has no spending mechanism yet.</p>
+        <div class="mit"><b>Mitigation</b>Development is spread across several funded teams and two node implementations, so no single team can stall the protocol. On-chain lockboxes and coinholder votes make funding transparent.</div>
+      </div>
+      <div class="risk" id="mining">
+        <div class="row"><span class="tag dot">Medium</span><span class="tag">Security</span></div>
+        <h3>Mining concentration</h3>
+        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry reached about 30% of hashrate within a month of launching, and ViaBTC has at times exceeded 45%.{{src:foundry,foundry2}} Large public-company miners (Cypherpunk, a DCG affiliate) add concentration.</p>
+        <div class="mit"><b>Mitigation</b>Hashrate is at an all-time high, which raises the cost of attack. Crosslink would add proof-of-stake finality to prevent deep reorganizations, but it is not scheduled.{{src:crosslinkforum}}</div>
+      </div>
+      <div class="risk" id="concentration">
+        <div class="row"><span class="tag dot">Medium</span><span class="tag">Market structure</span></div>
+        <h3>Holder concentration and wrapper risk</h3>
+        <p class="small">The Grayscale ETF and Cypherpunk together hold roughly 5–6% of supply, and DCG has a large ZCSH position.{{src:zcsh10q,cyphq3,zcshdcg}} Lower-fee ETFs now filed (0.25% vs 2.5%) could pull assets from ZCSH. Several large players are linked to the Winklevoss family.</p>
+        <div class="mit"><b>Mitigation</b>Holdings are disclosed in SEC filings, so they can be tracked. More products mean more ways to buy and sell.</div>
+      </div>
+      <div class="risk" id="volatility">
+        <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Market</span></div>
+        <h3>Extreme volatility</h3>
+        <p class="small">ZEC rose about tenfold in late 2025, fell 31% in a day on the Orchard news, peaked around $1,650–1,700 in September 2026, and now trades roughly 60% below that. It is still about 80% below its 2016 high.{{src:rally2025,cyphdip}} Derivatives volume often exceeds spot.</p>
+        <div class="mit"><b>Mitigation</b>None at the protocol level. Size positions accordingly.</div>
+      </div>
+      <div class="risk" id="adoption">
+        <div class="row"><span class="tag dot">Medium</span><span class="tag">Adoption</span></div>
+        <h3>Usage and competition</h3>
+        <p class="small">About 71% of ZEC is still transparent, and fee revenue is tiny. Privacy competitors (Monero, privacy layers on Ethereum and other chains) and stablecoins compete for the same users.</p>
+        <div class="mit"><b>Mitigation</b>Shielded supply roughly tripled in share between 2024 and 2026, and wallets are now shielded by default. Cross-chain swaps (NEAR Intents, THORChain, Maya) make ZEC easy to get.</div>
+      </div>
+      <div class="risk" id="ops">
+        <div class="row"><span class="tag dot">Low</span><span class="tag">Operational</span></div>
+        <h3>Upgrade cadence</h3>
+        <p class="small">Five upgrades in a year means frequent node releases with built-in end-of-support heights. Exchanges have paused deposits and withdrawals around upgrades. The next deadline is ≈12 Jan 2027 for Zebra 8.0.x.{{src:zebra800}}</p>
+        <div class="mit"><b>Mitigation</b>No chain splits so far. Upgrade timelines are announced weeks ahead.</div>
+      </div>
+      <div class="risk" id="sprout">
+        <div class="row"><span class="tag dot">Low</span><span class="tag">Precedent</span></div>
+        <h3>Funds can be frozen by upgrade</h3>
+        <p class="small">NU7 made the old Sprout pool unspendable, stranding about 12,224 ZEC. NU8 closed Sapling to deposits, and a draft ZIP would allow emergency freezes. Coinholders backed these steps, but they set a precedent.{{src:cdresnov,freezezip}}</p>
+        <div class="mit"><b>Mitigation</b>Each change was announced months ahead and approved by coinholder vote. Keep funds in current wallets and pools.</div>
+      </div>
+    </div>
+    <div class="callout warn" style="margin-top:40px"><p><b>Not advice.</b> This list is not exhaustive. You can lose all the money you put into any crypto-asset. Do your own research and consider professional advice.</p></div>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>

@@ -1,0 +1,46 @@
+<!--meta
+title: Calendar
+description: Upcoming Zcash dates that matter to investors: votes, software deadlines, upgrades, halvings and regulatory milestones.
+nav: calendar
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Calendar</p>
+    <h1>Dates that matter.</h1>
+    <p class="lede">Known and expected events, nearest first. Block-height dates are estimates at 25 seconds per block. “Target” dates are what builders have said publicly, and they can slip.</p>
+    <p class="asof">Countdowns update live from the current block height <b data-live="height">—</b></p>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <ol class="timeline" id="cal">
+      <li class="next" data-date="2026-12-29"><span class="when">29 Dec 2026</span><div><h4>Coinholder fund Q4 vote closes</h4><p>55 retroactive grant proposals; 20:00 UTC.{{src:ccfq4}}</p></div></li>
+      <li class="next" data-height="3752931"><span class="when">≈5 Jan 2027</span><div><h4>Zebra 8.0.x end-of-support warning</h4><p>Block 3,752,931. Node operators should be on a newer release.{{src:zebra800}}</p></div></li>
+      <li class="next" data-height="3777123"><span class="when">≈12 Jan 2027</span><div><h4>Zebra 8.0.x stops</h4><p>Block 3,777,123. Watch for exchange deposit pauses.{{src:zebra800}}</p></div></li>
+      <li class="next" data-date="2027-01-16"><span class="when">≈16 Jan 2027</span><div><h4>ZCG's 50,000 ZEC transfer to the NSM due</h4><p>Within 30 days of NU8, under ZIP 1018.{{src:zip1018}}</p></div></li>
+      <li class="next" data-date="2027-01-31"><span class="when">Jan 2027</span><div><h4>Zcash Foundation leadership handover</h4><p>Alex Bornstein stays through January. David Campbell takes over as Executive Director.{{src:zfed}}</p></div></li>
+      <li class="next" data-date="2027-01-31"><span class="when">Jan 2027</span><div><h4>Shielded Labs “Epoch” proof-system decision</h4><p>Choice of proof system for a post-quantum private pool.{{src:cddec}}</p></div></li>
+      <li class="next" data-date="2027-03-31"><span class="when">Target: Q1 2027</span><div><h4>Post-quantum shielded upgrade</h4><p>Earliest January, latest end of Q1, per ZODL. No activation height yet.{{src:pqgrigg}}</p></div></li>
+      <li class="next" data-date="2027-03-31"><span class="when">Q1 2027</span><div><h4>Next coinholder fund round</h4><p>Quarterly. Proposals posted at least 30 days before the vote.{{src:zip1016}}</p></div></li>
+      <li class="next" data-date="2027-07-10"><span class="when">10 Jul 2027</span><div><h4>EU AMLR takes effect</h4><p>EU service providers barred from handling anonymity-enhancing coins.{{src:amlr}}</p></div></li>
+      <li class="next" data-height="6132390"><span class="when">≈Nov 2028</span><div><h4>Third halving · lockbox streams end</h4><p>Block 6,132,390: reward to 0.2604 ZEC. Both dev-fund lockbox streams expire unless renewed.{{src:zip237,zip214}}</p></div></li>
+      <li class="next" data-height="8939664"><span class="when">≈Feb 2031</span><div><h4>NSM re-issuance begins</h4><p>Block 8,939,664. Removed fees start flowing back to miners slowly.{{src:zip237}}</p></div></li>
+    </ol>
+    <p class="note">Recurring: Arborist calls (fortnightly), ZecHub digest (weekly), ZCG minutes (fortnightly). See <a href="signal.html#rhythm">Signal</a>.</p>
+  </div>
+</section>
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+<script>
+document.addEventListener("zlive", (e) => {
+  const h = e.detail.height; if (!h) return;
+  const now = Date.now();
+  document.querySelectorAll("#cal li").forEach(li => {
+    let t = null;
+    if (li.dataset.height) { const left = +li.dataset.height - h; t = now + left * 25e3;
+      li.querySelector(".when").innerHTML = `≈${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}<br><span style="text-transform:none;letter-spacing:0">${left > 0 ? left.toLocaleString("en-US") + " blocks" : "passed"}</span>`; }
+    else t = Date.parse(li.dataset.date);
+    if (t && t < now) { li.classList.remove("next"); li.classList.add("done"); li.style.opacity = .55; }
+  });
+});
+</script>

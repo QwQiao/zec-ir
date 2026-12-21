@@ -1,0 +1,46 @@
+<!--meta
+title: About & methodology
+description: Who runs this unofficial Zcash investor-relations site, how facts are sourced and kept current, where live data comes from, and the disclaimers.
+nav: about
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>Why this site exists.</h1>
+    <p class="lede">Zcash has world-class cryptography and a scattered story. Important news turns up in forum threads, developer posts and call recordings. A prospective investor has no single place to answer “what is the state of Zcash today?”. This site is a holder's attempt to be that place.</p>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap split">
+    <div class="prose">
+      <h3>Principles</h3>
+      <ul>
+        <li><b>Sourced.</b> Every material claim links to its source: on-chain data, a ZIP, an SEC filing, or the reporting outlet. Where sources conflict, we say so or give a range.</li>
+        <li><b>Dated.</b> Each fact carries the date it was last checked. The build flags facts older than 120 days for review.</li>
+        <li><b>Balanced.</b> The risks page gets the same care as the thesis. This is not a promotion.</li>
+        <li><b>Private.</b> No cookies, analytics or third-party fonts. Your browser fetches live prices directly from public APIs, with no referrer sent.</li>
+      </ul>
+      <h3>Data</h3>
+      <ul>
+        <li><b>Market:</b> CoinGecko public API (price, market cap, volume, all-time high).</li>
+        <li><b>Chain:</b> a public Zebra node via the Zcash Explorer API (pool balances, height, upgrades).</li>
+        <li><b>Activity:</b> Blockchair (24h transactions, hashrate, fees, nodes).</li>
+        <li><b>History:</b> ZecHub's open dataset (pool sizes, hashrate, lockbox, NSM, since 2016).</li>
+        <li><b>News:</b> {{feedcount}} public RSS/Atom feeds: Zcash Foundation, Shielded Labs, ZecHub, forum categories, YouTube, GitHub releases and Bluesky.</li>
+      </ul>
+      <p>If a live source is unreachable, pages fall back to the last snapshot and say so.</p>
+      <h3>Last data refresh</h3>
+      <p id="status" class="small muted">Loading…</p>
+    </div>
+    <div>
+      <div class="callout warn" style="margin-top:0"><p><b>Unofficial.</b> This site is run by a ZEC holder. It is not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap/Sovright, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation and is used here only to name the network. The design follows the public z.cash visual style so it feels familiar. It is not an official property.</p></div>
+      <div class="callout warn"><p><b>Not advice.</b> Nothing here is investment, legal or tax advice, or an offer to buy or sell anything. Crypto-assets are volatile and you can lose everything you invest.</p></div>
+      <div class="callout"><p><b>Corrections.</b> Found something wrong or out of date? Open an issue or pull request on the site's <a href="https://github.com/QwQiao/zec-ir" rel="noopener">GitHub repository</a>. All facts live in one file (<span class="mono">data/facts.json</span>).</p></div>
+    </div>
+  </div>
+</section>
+<script>
+fetch("data/status.json").then(r => r.json()).then(s => {
+  document.getElementById("status").textContent = `Last refresh ${new Date(s.run).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}: ${s.ok.length} sources OK, ${s.fail.length} failed.`;
+}).catch(() => document.getElementById("status").textContent = "Status unavailable.");
+</script>

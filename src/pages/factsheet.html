@@ -1,0 +1,53 @@
+<!--meta
+title: Fact sheet
+description: One-page printable Zcash (ZEC) fact sheet: supply, issuance, technology, governance, access and key risks, with live figures.
+nav: factsheet
+-->
+<section class="page-hero" style="padding-bottom:24px">
+  <div class="wrap">
+    <p class="eyebrow">Fact sheet · <span data-live="market_time">—</span></p>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.4rem)">Zcash (ZEC) fact sheet</h1>
+    <p class="lede">Encrypted electronic cash with a fixed 21M supply. One page, for printing or sharing.</p>
+    <div class="btns" style="margin-top:20px"><button class="btn" onclick="print()">Print / save as PDF</button></div>
+  </div>
+</section>
+
+<section style="padding-top:12px">
+  <div class="wrap">
+    <div class="statstrip" style="margin-top:0">
+      <div class="stat"><div class="v" data-live="price">—</div><div class="l">Price (USD)</div></div>
+      <div class="stat"><div class="v" data-live="mcap">—</div><div class="l">Market cap · <span data-live="rank">—</span></div></div>
+      <div class="stat"><div class="v" data-live="supply">—</div><div class="l">Issued of 21M</div></div>
+      <div class="stat"><div class="v" data-live="pct_shielded">—</div><div class="l">Shielded share</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:40px;gap:40px">
+      <div>
+        <h3>Profile</h3>
+        <table class="facts">
+          <tr><th>Launched</th><td>28 Oct 2016 · proof of work (Equihash)</td></tr>
+          <tr><th>Supply</th><td>{{f:max_supply}} cap · {{fv:daily_issuance}} · {{fv:inflation_now}}</td></tr>
+          <tr><th>Next halving</th><td>{{f:next_halving}}</td></tr>
+          <tr><th>Block time</th><td>25 s · reward 0.5208 ZEC</td></tr>
+          <tr><th>New-issuance split</th><td>80% miners · 20% to two on-chain lockboxes{{fs:split_now}}</td></tr>
+          <tr><th>Fees</th><td>≈$0.005 median · 60% removed from circulation{{fs:nsm_fee}}</td></tr>
+          <tr><th>Privacy</th><td>Optional zk-SNARK shielding (Halo 2, no trusted setup); viewing keys</td></tr>
+          <tr><th>Post-quantum</th><td>PQ transparent addresses live (NU8); PQ shielded targeted Q1 2027{{fs:pq_shielded}}</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Ecosystem</h3>
+        <table class="facts">
+          <tr><th>Core teams</th><td>Zcash Foundation · ZODL · Shielded Labs · Project Tachyon · Valar Group</td></tr>
+          <tr><th>Node software</th><td>Zebra, Zakura (Rust); zcashd retired Jul 2026</td></tr>
+          <tr><th>Governance</th><td>ZIPs; coin-weighted shielded coinholder voting; quarterly grant votes</td></tr>
+          <tr><th>ETPs</th><td>ZCSH (NYSE Arca, 2.5%) · ZECX 2x · 21Shares ZCASH (Euronext, 2.5%); WINK and Bitwise filed{{fs:zcsh}}</td></tr>
+          <tr><th>Large holders</th><td>ZCSH ≈618K ZEC · Cypherpunk (CYPH) ≈342K ZEC{{fs:zcsh_holdings}}{{fs:cyph}}</td></tr>
+          <tr><th>Latest upgrade</th><td>NU8, 17 Dec 2026, block 3,685,000</td></tr>
+          <tr><th>Key risks</th><td>EU AMLR (Jul 2027) · protocol bugs · mining concentration · governance coordination · volatility</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="margin-top:32px">Unofficial, holder-run summary; not affiliated with any Zcash organization; not investment advice. Live figures from CoinGecko and a public Zebra node, printed <span class="num">{{build_date}}</span>. Full sources: see each page of this site.</p>
+  </div>
+</section>
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>

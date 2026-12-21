@@ -1,0 +1,98 @@
+<!--meta
+title: Governance
+description: Who builds Zcash and how decisions are made: ZODL, the Zcash Foundation, Shielded Labs, Project Tachyon, Valar Group, coinholder voting and the ZIP process.
+nav: governance
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Governance</p>
+    <h1>No CEO. Five core teams. Coinholders vote.</h1>
+    <p class="lede">Zcash is not a company. It has no issuer, no board that can change the rules, and no single team in charge. Several independent organizations write the software, and coinholders vote on funding and, more and more, on direction. Node operators decide what actually runs.</p>
+    <p class="asof">Last reviewed <b>{{asof:zodl}}</b></p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#orgs">Organizations</a><a href="#process">How decisions are made</a><a href="#votes">Recent votes</a><a href="#2026">2026 shake-up</a><a href="#open">Open questions</a>
+</div></nav>
+
+<section id="orgs">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Who builds Zcash</p><h2>The core organizations</h2></div><p>In 2026 the leaders of five teams (ZF, ZODL, Shielded Labs, Valar Group and Project Tachyon) became the group that declares “rough consensus” after polls. Others fund, educate or build products.{{src:nu71}}</p></div>
+    <div class="grid g3">
+      <div class="card"><span class="k">Nonprofit · US</span><h3>Zcash Foundation</h3><p class="small">Maintains Zebra, the main full node. Also runs the Zcash Community Advisory Panel (ZCAP), Arborist calls and Zcon. Holds the Zcash trademark, and since 2026 the z.cash domain and @Zcash account.{{src:zfq2,tm2019}}</p><p class="small muted">{{f:zf_ed}}</p></div>
+      <div class="card"><span class="k">For-profit · VC-backed</span><h3>ZODL</h3><p class="small">Zcash Open Development Lab, the former Electric Coin Company engineering team. Builds the Zodl wallet (formerly Zashi), the core Rust libraries and the Zallet wallet, and does protocol research. Raised $25M+ in March 2026 from Paradigm, a16z crypto, Winklevoss Capital, Coinbase Ventures and others.{{src:zodlraise,zodlabout}}</p><p class="small muted">Founder &amp; CEO: Josh Swihart</p></div>
+      <div class="card"><span class="k">Nonprofit · Switzerland</span><h3>Shielded Labs</h3><p class="small">Builds Crosslink (proof-of-stake finality), funds security audits (including the one that found the Orchard bug) and researches post-quantum privacy. Co-authored the NU8 funding change.{{src:crosslinkfaq,zip1018}}</p><p class="small muted">Led by Jason McGee; Zooko Wilcox (Zcash founder) is Chief Product Officer</p></div>
+      <div class="card"><span class="k">Independent</span><h3>Project Tachyon</h3><p class="small">Sean Bowe's scaling effort: recursive proofs and oblivious sync, aiming for very high private throughput. Co-maintains the Zakura node and co-led Ironwood's formal verification.{{src:cdtachyon}}</p><p class="small muted">Funded by coinholder grants ($1M, Q3 2026){{src:ccfq3}}</p></div>
+      <div class="card"><span class="k">Independent</span><h3>Valar Group</h3><p class="small">Dev Ojha's team (Ojha co-founded Osmosis). Built the private coinholder-voting chain, the Bonsai post-quantum signatures shipped in NU8, and the Zakura node with Tachyon.</p><p class="small muted">Funded by coinholder grants ($1.8M, Q3 2026){{src:ccfq3}}</p></div>
+      <div class="card"><span class="k">Grants · funding ended</span><h3>Zcash Community Grants</h3><p class="small">A five-member committee elected by ZCAP and administered by the Financial Privacy Foundation. Funded ecosystem projects from 8% of issuance until NU8, when that stream moved to a lockbox. Must send 50,000 ZEC to the NSM, and keeps granting from its remaining treasury.{{src:zip1018,zcg50k}}</p></div>
+    </div>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card line"><h4>Sovright</h4><p class="small muted">Nonprofit tied to the former Bootstrap board (ECC's parent). Builds a mining pool, a block-relay network and a wallet-recovery tool.{{src:sovright}}</p></div>
+      <div class="card line"><h4>Zcash Labs</h4><p class="small muted">Go-to-market company announced Aug 2026: institutional integrations and infrastructure. Not the same as ZODL.{{src:zcashlabs}}</p></div>
+      <div class="card line"><h4>QEDIT</h4><p class="small muted">Builds Zcash Shielded Assets (private tokens). Not scheduled for mainnet.{{src:zsahub}}</p></div>
+      <div class="card line"><h4>ZecHub · Zingo Labs</h4><p class="small muted">ZecHub: community education, and runs @Zcash day-to-day. Zingo: wallet and the Zaino indexer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="white">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">How decisions are made</p><h2>From idea to activation</h2></div><p>Formally, nobody “approves” an upgrade: node operators choose what software to run. In practice, Zcash follows a well-worn path.</p></div>
+    <div class="grid g4">
+      <div class="card line"><span class="index-n">1</span><h4>ZIP</h4><p class="small">A Zcash Improvement Proposal is written and reviewed by the ZIP editors, who come from ZF, ZODL, Shielded Labs, Tachyon and Valar.{{src:zip0}}</p></div>
+      <div class="card line"><span class="index-n">2</span><h4>Polls</h4><p class="small">Advisory polls: coin-weighted coinholder votes, the ZCAP panel (about 200 members), community panels and, from 2026, miner signalling.</p></div>
+      <div class="card line"><span class="index-n">3</span><h4>Rough consensus</h4><p class="small">The leaders of the five core orgs say whether there is rough consensus and which ZIPs go into the next upgrade.{{src:nu71}}</p></div>
+      <div class="card line"><span class="index-n">4</span><h4>Activation</h4><p class="small">Node teams ship releases with an activation height. Exchanges, miners and wallets upgrade, and the upgrade activates at that block.</p></div>
+    </div>
+    <div class="split" style="margin-top:56px">
+      <div><h3>Coinholder voting</h3><p>Since 2026, coinholder votes run on a dedicated voting chain built by Valar Group. Only ZEC held in the Ironwood shielded pool at a snapshot can vote. Ballots are encrypted, and a threshold of validators decrypts only the totals, so votes stay private.{{src:nu7vote}}</p><p>Votes are binding for the Coinholder-Controlled Fund grants (ZIP 1016). For protocol changes they are advisory in principle, but in 2026 they have decided nearly everything.</p></div>
+      <div class="callout" style="margin:0"><p><b>Not everyone agrees on the vote's reach.</b> ZODL said publicly in December 2026 that coinholder polls have “no decision-making authority” over security or incident response, and that ZIP 1016 limits coinholder authority to funding.{{src:zodlpos}} Expect this debate to continue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="votes">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Recent votes</p><h2>What coinholders decided in 2026</h2></div><p>Turnout is measured in ZEC. About 17.1M ZEC is issued, and only shielded Ironwood ZEC can vote.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>When</th><th>Vote</th><th class="n">ZEC voting</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>Feb 2026</td><td>NU7 sentiment poll</td><td class="n">≈7% of supply</td><td>Backed: Tachyon, quantum recoverability, explicit fees, NSM fee removal. Rejected: ZSAs (98.6% against), issuance smoothing.{{src:zsapoll}}</td></tr>
+        <tr><td>Aug–Sep 2026</td><td>NU7 scope</td><td class="n">≈2.4M</td><td>25-second blocks 99.9% · keep halvings 98.9% · defer NSM re-issuance to 2031 96.6% · retire Sprout: approved{{src:nu7vote}}</td></tr>
+        <tr><td>Sep 2026</td><td>Coinholder fund, Q3 round</td><td class="n">≥420K quorum</td><td>17 of 37 grants approved, ≈$8.39M{{src:ccfq3}}</td></tr>
+        <tr><td>Nov–Dec 2026</td><td>NU7.1 polls</td><td class="n">≈2.3M</td><td>Future Dev &amp; Legal Defense lockbox 99.2% · wind down ZCG 92.3% · 20-second blocks 98.5%. The ZCAP panel disagreed on ZCG (73.8% against winding it down).{{src:nu71}}</td></tr>
+        <tr><td>Dec 2026</td><td>Post-quantum poll</td><td class="n">≈1.63M</td><td>Bonsai PQ signatures 99.95% · pause Ironwood on credible exploit evidence 99.86% · close Sapling 99.99%{{src:pqpoll}}</td></tr>
+        <tr><td>Dec 2026</td><td>Coinholder fund, Q4 round</td><td class="n">open</td><td>55 retroactive proposals; closes 29 Dec 2026{{src:ccfq4}}</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="2026" class="dark">
+  <div class="codebg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">The 2026 shake-up</p><h2>What happened to Electric Coin Company</h2></div><p>The biggest governance event in Zcash's history, explained briefly.</p></div>
+    <div class="grid g3">
+      <div class="card"><span class="k">7 Jan 2026</span><h4>The team walks out</h4><p class="small">ECC's entire staff, including CEO Josh Swihart, resigned after a dispute with a majority of the board of Bootstrap, ECC's nonprofit parent. The dispute was over moving the Zashi wallet into a for-profit company. ZEC fell about 14% on the news.{{src:eccquit,eccform}}</p></div>
+      <div class="card"><span class="k">Feb – Mar 2026</span><h4>ZODL forms</h4><p class="small">The team re-formed as ZODL, renamed the wallet Zodl and raised $25M+ from major crypto investors. Development carried on with little interruption.{{src:zodlrename,zodlraise}}</p></div>
+      <div class="card"><span class="k">Since</span><h4>A more distributed ecosystem</h4><p class="small">The Zcash Foundation took over the z.cash domain and social accounts. Two new node implementations and several funded teams now share the work. The old ECC/Bootstrap entity has stepped back, and Sovright carries on some of its work.{{src:zfq2,sovright}}</p></div>
+    </div>
+    <p class="small muted" style="margin-top:28px">The investor takeaway: key-person and single-company risk is lower than in 2024, because no one team can stall the protocol. Coordination risk is higher, because more teams have to agree.</p>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Open questions</p><h2>What to watch</h2></div><p>Unresolved governance issues that could matter for holders.</p></div>
+    <div class="grid g2">
+      <div class="card line"><h4>How will the 8% lockbox be spent?</h4><p class="small">The Future Dev &amp; Legal Defense Fund has no spending mechanism yet. A future ZIP has to create one.{{src:zip1018}}</p></div>
+      <div class="card line"><h4>What happens at the 2028 halving?</h4><p class="small">Both lockbox streams end at block 6,132,390 unless renewed, which reopens the funding debate.{{src:zip214}}</p></div>
+      <div class="card line"><h4>How far does the coinholder vote reach?</h4><p class="small">Is it binding on protocol and security decisions, or only on funding? ZODL and others disagree.{{src:zodlpos}}</p></div>
+      <div class="card line"><h4>Stranded Sprout funds</h4><p class="small">About 12,224 ZEC became unspendable at NU7. No recovery path has been agreed.{{src:cdresnov}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
