@@ -22,7 +22,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 
 - [x] Overview: "This week in Zcash" auto-summary strip (top 3 non-forum items from the last 7 days)
 - [x] Signal: tag feed items by topic (upgrade, governance, market, security) using keyword rules
-- [ ] Network page: transparent vs shielded tx share; NSM balance chart
+- [x] NSM balance chart (Tokenomics). [ ] transparent vs shielded tx share still open
 - [x] Tokenomics: ZCSH + Cypherpunk + lockboxes as "known large holders" visual (share of supply)
 - [ ] Second fact-check pass in ~24h (new news; verify unverified items in research/factcheck-*.md)
 - [ ] Write the next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn, Zebra EOS)

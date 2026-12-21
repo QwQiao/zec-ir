@@ -122,6 +122,12 @@ nav: tokenomics
       <div class="card"><span class="k">How it works</span><p class="small">{{f:nsm_fee}}. Removed ZEC is not destroyed. {{fv:nsm_reissue}}, which spreads it over future block rewards and keeps the 21M cap intact.{{src:zip237}}</p></div>
       <div class="card"><span class="k">Pending</span><p class="small">{{f:zcg_burn}}. Once that happens, the NSM balance will grow about 100×.</p></div>
     </div>
+    <div class="chart-card" id="nsmCard" style="margin-top:24px">
+      <h3>NSM balance since NU7</h3>
+      <p class="sub">ZEC held by the Network Sustainability Mechanism, daily. It starts from the 368.58 ZEC seeded at activation; everything above that is fees removed since. <span id="nsmGain"></span></p>
+      <div id="nsmChart" class="chart"></div>
+      <div class="chart-foot"><span>Source: ZecHub dataset, from chain data.{{src:zechubdata}}</span></div>
+    </div>
     <p class="small muted" style="margin-top:24px">Context: fees are tiny (a median of about half a cent), so fee removal is not yet a big supply factor. It matters more as usage grows. Issuance smoothing (ZIP 234) was proposed and rejected by coinholders.</p>
   </div>
 </section>
@@ -216,6 +222,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const yr = {}; actual.forEach(p => yr[new Date(p[0]).getUTCFullYear()] = p[1]);
     ZCHART.addTable(document.getElementById("supplyCard"), ["Year", "Issued supply (ZEC)"], Object.entries(yr).map(([y, v]) => [y, ZFMT.int(v)]));
   }
+  if (H && H.nsm && H.nsm.length > 2) {
+    const N = H.nsm, box = document.getElementById("nsmChart");
+    ZCHART.lineChart(box, [{ name: "NSM", color: "#d39500", points: N }], { area: true, height: 220, yMin: 0, yFmt: v => ZFMT.int(v) + " ZEC", axisFmt: v => ZFMT.int(v), label: "NSM balance in ZEC" });
+    document.getElementById("nsmGain").textContent = `So far that is ≈${(N.at(-1)[1] - 368.58).toFixed(0)} ZEC from fees.`;
+    ZCHART.addTable(document.getElementById("nsmCard"), ["Date", "NSM balance (ZEC)"], N.filter((_, i) => i % 7 === 0 || i === N.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(2)]));
+  } else document.getElementById("nsmCard").remove();
   if (H && H.lockbox) {
     const L = H.lockbox;
     ZCHART.lineChart(document.getElementById("lockChart"), [
