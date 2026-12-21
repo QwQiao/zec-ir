@@ -178,7 +178,9 @@ def parse_feed(xml):
     atom = "{http://www.w3.org/2005/Atom}"
     if root.tag == atom + "feed":
         for e in root.findall(atom + "entry"):
-            link = e.find(atom + "link[@rel='alternate']") or e.find(atom + "link")
+            link = e.find(atom + "link[@rel='alternate']")
+            if link is None:
+                link = e.find(atom + "link")
             date = (e.findtext(atom + "published") or e.findtext(atom + "updated") or "")
             summ = e.findtext(atom + "summary") or e.findtext(atom + "content") or e.findtext("{http://search.yahoo.com/mrss/}group/{http://search.yahoo.com/mrss/}description") or ""
             items.append({"title": (e.findtext(atom + "title") or "").strip(), "url": link.get("href") if link is not None else "", "date": date, "summary": summ})

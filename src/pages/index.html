@@ -44,6 +44,34 @@ nav: overview
   </div>
 </section>
 
+<section class="white" id="market">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Market</p><h2>Price and performance</h2></div>
+      <p>ZEC is volatile: up about tenfold in late 2025, then a 2026 peak near $1,700 followed by a deep pullback. Here are the numbers without spin.{{src:rally2025,cyphdip}}</p>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px" id="mktGrid">
+      <div class="chart-card" id="priceCard" style="padding-left:0;padding-right:0;padding-top:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+          <h3 style="margin:0">ZEC / USD, daily</h3>
+          <div class="range" role="group" aria-label="Time range" id="pxRange"><button aria-pressed="false" data-d="30">30D</button><button aria-pressed="false" data-d="90">90D</button><button aria-pressed="true" data-d="365">1Y</button><button aria-pressed="false" data-d="9999">All</button></div>
+        </div>
+        <div class="chart" id="priceChart"></div>
+        <div class="chart-foot"><span>Daily close, CoinGecko. “All” grows as this site archives history.</span></div>
+      </div>
+      <table class="facts" style="align-self:start">
+        <tr><th>7 days</th><td data-live="chg7">—</td></tr>
+        <tr><th>30 days</th><td data-live="chg30">—</td></tr>
+        <tr><th>1 year</th><td data-live="chg1y">—</td></tr>
+        <tr><th>52-week range</th><td id="range52">—</td></tr>
+        <tr><th>24h volume</th><td data-live="vol24">—</td></tr>
+        <tr><th>All-time high</th><td><span data-live="ath">—</span> · 2016{{fs:ath}}</td></tr>
+        <tr><th>From ATH</th><td data-live="ath_chg">—</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section class="dark">
   <div class="codebg" aria-hidden="true"></div>
   <div class="wrap">
@@ -138,6 +166,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
     const yearly = {}; pts.forEach(p => yearly[new Date(p[0]).getUTCFullYear()] = p);
     ZCHART.addTable(document.getElementById("shieldCard"), ["Year end", "Shielded ZEC"], Object.entries(yearly).map(([y, p]) => [y, ZFMT.int(p[1])]));
+  }
+  const PX = await ZGET("data/price.json").catch(() => null);
+  if (PX && PX.length) {
+    const box = document.getElementById("priceChart");
+    const draw = (d) => {
+      const pts = PX.filter(p => p[0] >= Date.now() - d * 864e5);
+      ZCHART.lineChart(box, [{ name: "ZEC", color: "#d39500", points: pts }], { area: true, height: 300, yMin: 0, yFmt: v => ZFMT.usd(v), axisFmt: v => "$" + v.toLocaleString("en-US"), label: "ZEC price in USD" });
+    };
+    draw(365);
+    document.querySelectorAll("#pxRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#pxRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });
+    const y = PX.filter(p => p[0] >= Date.now() - 365 * 864e5).map(p => p[1]);
+    document.getElementById("range52").textContent = ZFMT.usd(Math.min(...y)) + " – " + ZFMT.usd(Math.max(...y));
+    ZCHART.addTable(document.getElementById("priceCard"), ["Month", "Close (USD)"], PX.filter((p, i) => i === PX.length - 1 || new Date(p[0]).getUTCDate() === 1).map(p => [ZFMT.date(p[0]), ZFMT.usd(p[1])]));
   }
   const N = await ZGET("data/news.json").catch(() => null);
   const ul = document.getElementById("homeFeed");
