@@ -1,0 +1,141 @@
+<!--meta
+title: Network data
+description: Live Zcash network metrics: block height, hashrate, transactions, fees, shielded pools, and network upgrade history, read from public chain data.
+nav: network
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Network data · live</p>
+    <h1>The chain, in numbers.</h1>
+    <p class="lede">Live metrics read straight from public chain data. Pool totals are public on Zcash even though shielded balances, senders and receivers are not, so these numbers can be checked without trusting anyone.</p>
+    <p class="asof">Status: <b data-live="sources">loading</b> · block <b data-live="height">—</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g4">
+      <div class="card"><span class="k">Block height</span><div class="kpi-inline" data-live="height">—</div><p class="small muted" style="margin-top:8px">Tip of the chain</p></div>
+      <div class="card"><span class="k">Avg block time (24h)</span><div class="kpi-inline" data-live="blocktime">—</div><p class="small muted" style="margin-top:8px">Target 25 s since NU7</p></div>
+      <div class="card"><span class="k">Transactions (24h)</span><div class="kpi-inline" data-live="tx24">—</div><p class="small muted" style="margin-top:8px">All pools</p></div>
+      <div class="card"><span class="k">Hashrate (24h)</span><div class="kpi-inline" data-live="hashrate">—</div><p class="small muted" style="margin-top:8px">Equihash proof of work</p></div>
+      <div class="card"><span class="k">Median fee (24h)</span><div class="kpi-inline" data-live="fee_med_usd">—</div><p class="small muted" style="margin-top:8px">60% removed by the NSM</p></div>
+      <div class="card"><span class="k">Reachable nodes</span><div class="kpi-inline" data-live="nodes">—</div><p class="small muted" style="margin-top:8px">Blockchair estimate</p></div>
+      <div class="card"><span class="k">Shielded ZEC</span><div class="kpi-inline" data-live="shielded">—</div><p class="small muted" style="margin-top:8px"><span data-live="pct_shielded">—</span> of supply</p></div>
+      <div class="card"><span class="k">Chain size</span><div class="kpi-inline" data-live="chain_size">—</div><p class="small muted" style="margin-top:8px">Full archive</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Sources: public Zebra node (pools, height){{src:node}}, Blockchair (24h activity, hashrate, nodes){{src:blockchair}}. If a source is down, the page shows the last snapshot.</p>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Security</p><h2>Hashrate at all-time highs</h2></div>
+      <p>More hashrate makes the chain costlier to attack. Zcash hashrate rose about 5× from mid-2025, as new pools (Foundry), public-company miners (Cypherpunk) and fresh ASIC deployments arrived.{{src:foundry}}</p>
+    </div>
+    <div class="chart-card" id="hashCard" style="padding-left:0;padding-right:0">
+      <div class="range" role="group" aria-label="Time range" id="hashRange" style="margin-bottom:14px"><button aria-pressed="false" data-y="1">1Y</button><button aria-pressed="true" data-y="3">3Y</button><button aria-pressed="false" data-y="99">All</button></div>
+      <div class="chart" id="hashChart"></div>
+      <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
+    </div>
+    <div class="callout warn"><p><b>Concentration.</b> A few pools produce most blocks: ViaBTC, Foundry, F2Pool and Luxor, plus large self-mining operations. Concentrated mining is a common proof-of-work risk. Crosslink, a proposed hybrid proof-of-stake finality layer, is meant partly to address it. See <a href="risks.html#mining">risks</a>.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Privacy adoption</p><h2>Shielded pools over time</h2></div>
+      <p>The shielded supply has moved between pools as the technology improved. Sapling arrived in 2018, Orchard in 2022 and Ironwood in 2026. Older pools are being wound down: Sprout is frozen, Orchard is spend-only and Sapling is closed to deposits.</p>
+    </div>
+    <div class="chart-card" id="poolHistCard">
+      <div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span></div>
+      <div class="chart" id="poolHist"></div>
+      <div class="chart-foot"><span>Weekly ZEC per shielded pool. Source: ZecHub dataset.</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="chart-card" id="txCard">
+        <h3>Shielded transactions per day</h3>
+        <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
+        <div class="chart" id="txChart"></div>
+        <div class="chart-foot"></div>
+      </div>
+      <div class="chart-card" id="transCard">
+        <h3>Shielded share of supply</h3>
+        <p class="sub">Shielded ZEC ÷ total issued, weekly.</p>
+        <div class="chart" id="shareChart"></div>
+        <div class="chart-foot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="upgrades">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Network upgrades</p><h2>Twelve upgrades, zero chain splits</h2></div>
+      <p>Each upgrade activates at a set block height. Heights and times below are read from the node.</p>
+    </div>
+    <div class="tbl-wrap"><table class="data" id="upTable"><thead><tr><th>Upgrade</th><th class="n">Height</th><th>Activated (UTC)</th><th>What it did</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:10px">Descriptions summarize the deployment ZIPs.{{src:zips}}</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+const UPG = {
+  Overwinter: "Transaction versioning and replay protection",
+  Sapling: "Fast, mobile-friendly shielded transactions (Sapling pool)",
+  Blossom: "Block time 150 s → 75 s",
+  Heartwood: "Shielded coinbase; FlyClient light-client proofs",
+  Canopy: "First halving; 2020–2024 Dev Fund begins",
+  NU5: "Orchard pool and Halo 2 (no trusted setup); unified addresses",
+  NU6: "Second halving; 8% to ZCG, 12% to on-chain lockbox",
+  "NU6.1": "Coinholder-controlled fund (ZIP 1016)",
+  "NU6.2": "Fixed Orchard circuit soundness bug",
+  "NU6.3": "Ironwood shielded pool (quantum-recoverable); Orchard spend-only",
+  NU7: "25-second blocks; 60% of fees removed (NSM); Sprout retired",
+  NU8: "Post-quantum transparent addresses; Sapling closed to deposits; v7 transactions",
+};
+document.addEventListener("DOMContentLoaded", async () => {
+  const H = await ZGET("data/history.json").catch(() => null);
+  if (!H) return;
+  const hashBox = document.getElementById("hashChart");
+  const drawHash = (years) => {
+    const from = Date.now() - years * 365.25 * 864e5;
+    const pts = H.hashrate.filter(p => p[0] >= from);
+    ZCHART.lineChart(hashBox, [{ name: "Hashrate", color: "#d39500", points: pts }], { area: true, height: 300, yMin: 0, axisFmt: v => (v / 1e9).toFixed(0) + " GS", yFmt: v => (v / 1e9).toFixed(1) + " GSol/s", label: "Zcash hashrate" });
+  };
+  drawHash(3);
+  document.querySelectorAll("#hashRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#hashRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawHash(+b.dataset.y); });
+  ZCHART.addTable(document.getElementById("hashCard"), ["Week", "GSol/s"], H.hashrate.slice(-26).map(p => [ZFMT.date(p[0]), (p[1] / 1e9).toFixed(1)]));
+
+  const from = Date.UTC(2018, 9, 1), f = s => (H[s] || []).filter(p => p[0] >= from);
+  ZCHART.lineChart(document.getElementById("poolHist"), [
+    { name: "Ironwood", color: "#d39500", points: f("ironwood").filter(p => p[0] >= Date.UTC(2026, 6, 20)) },
+    { name: "Sapling", color: "#257de0", points: f("sapling") },
+    { name: "Orchard", color: "#e0558f", points: f("orchard").filter(p => p[0] >= Date.UTC(2022, 4, 20)) },
+    { name: "Sprout", color: "#6a4ce2", points: f("sprout") },
+  ], { height: 340, yMin: 0, tipY: v => ZFMT.zec(v), label: "ZEC by shielded pool" });
+  const byWeek = (s) => Object.fromEntries((H[s] || []).map(p => [Math.round(p[0] / 6048e5), p[1]]));
+  const rows = H.shielded.filter((_, i) => i % 13 === 0 || i === H.shielded.length - 1);
+  const pools = ["ironwood", "sapling", "orchard", "sprout"].map(byWeek);
+  ZCHART.addTable(document.getElementById("poolHistCard"), ["Week", "Ironwood", "Sapling", "Orchard", "Sprout"], rows.filter(p => p[0] >= from).map(p => { const w = Math.round(p[0] / 6048e5); return [ZFMT.date(p[0]), ...pools.map(m => ZFMT.int(m[w] || 0))]; }));
+
+  if (H.shielded_tx) {
+    ZCHART.lineChart(document.getElementById("txChart"), [{ name: "Shielded tx", color: "#257de0", points: H.shielded_tx }], { height: 240, yMin: 0, yFmt: v => ZFMT.int(v), label: "Shielded transactions per day" });
+    ZCHART.addTable(document.getElementById("txCard"), ["Week", "Shielded tx / day"], H.shielded_tx.slice(-20).map(p => [ZFMT.date(p[0]), ZFMT.int(p[1])]));
+  }
+  const tot = Object.fromEntries(H.total.map(p => [Math.round(p[0] / 6048e5), p[1]]));
+  const share = H.shielded.map(p => [p[0], tot[Math.round(p[0] / 6048e5)] ? p[1] / tot[Math.round(p[0] / 6048e5)] * 100 : null]).filter(p => p[1] != null && p[0] >= Date.UTC(2019, 0, 1));
+  ZCHART.lineChart(document.getElementById("shareChart"), [{ name: "Shielded share", color: "#d39500", points: share }], { height: 240, yMin: 0, axisFmt: v => v + "%", yFmt: v => v.toFixed(1) + "%", label: "Shielded share of supply" });
+  ZCHART.addTable(document.getElementById("transCard"), ["Week", "Shielded %"], share.filter((_, i) => i % 13 === 0 || i === share.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(1) + "%"]));
+});
+document.addEventListener("zlive", (e) => {
+  const U = e.detail.upgrades; if (!U) return;
+  document.querySelector("#upTable tbody").innerHTML = U.slice().reverse().map(u => `<tr><td><b>${u.name}</b></td><td class="n">${u.height.toLocaleString("en-US")}</td><td>${u.time ? new Date(u.time * 1000).toISOString().slice(0, 16).replace("T", " ") : (u.estimated_time ? "est. " + new Date(u.estimated_time * 1000).toISOString().slice(0, 10) : "—")}</td><td>${UPG[u.name] || ""}</td></tr>`).join("");
+});
+</script>

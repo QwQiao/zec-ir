@@ -21,6 +21,12 @@
       if (a >= 1e4) return pre + (v / 1e3).toFixed(1) + "K";
       return pre + Math.round(v).toLocaleString("en-US");
     },
+    axis(v) {
+      const a = Math.abs(v), t = (x) => (+x.toFixed(2)).toString();
+      if (a >= 1e12) return t(v / 1e12) + "T"; if (a >= 1e9) return t(v / 1e9) + "B";
+      if (a >= 1e6) return t(v / 1e6) + "M"; if (a >= 1e4) return t(v / 1e3) + "K";
+      return v.toLocaleString("en-US");
+    },
     int(v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString("en-US"); },
     pct(v, d = 1) { return v == null || isNaN(v) ? "—" : v.toFixed(d) + "%"; },
     signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%"; },
@@ -232,24 +238,29 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     let ticks = log ? [1, 10, 100, 1000, 10000].filter((v) => v >= y0 && v <= y1) : niceTicks(y0, y1, 4);
     ticks.forEach((v) => {
       el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
-      const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.yFmt || fmt.compact)(v);
+      const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.axisFmt || fmt.axis)(v);
     });
+    const plotW = W - m.l - m.r, maxT = Math.max(2, Math.floor(plotW / 78)), spanD = (x1 - x0) / 864e5;
+    let stepM = [1, 2, 3, 6, 12, 24, 48, 96].find((k) => spanD / 30.4 / k <= maxT) || 96;
     const xt = opts.xTicks ? opts.xTicks(x0, x1) : (() => {
-      const out = [], d0 = new Date(x0), span = (x1 - x0) / 864e5;
-      const stepM = span > 3000 ? 24 : span > 1400 ? 12 : span > 500 ? 3 : span > 120 ? 1 : 0;
-      if (!stepM) { for (let i = 0; i <= 4; i++) out.push(x0 + ((x1 - x0) * i) / 4); return out; }
-      const d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1));
-      while (d.getUTCMonth() % stepM) d.setUTCMonth(d.getUTCMonth() + 1);
+      const out = [];
+      if (spanD < 45) { for (let i = 0; i <= Math.min(4, maxT); i++) out.push(x0 + ((x1 - x0) * i) / Math.min(4, maxT)); stepM = 0; return out; }
+      const d0 = new Date(x0), d = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1));
+      while ((d.getUTCMonth() + (stepM >= 12 ? 0 : 0)) % Math.min(stepM, 12)) d.setUTCMonth(d.getUTCMonth() + 1);
+      if (stepM >= 12) while (d.getUTCFullYear() % (stepM / 12)) d.setUTCFullYear(d.getUTCFullYear() + 1);
       for (; d.getTime() <= x1; d.setUTCMonth(d.getUTCMonth() + stepM)) out.push(d.getTime());
       return out;
     })();
-    const xf = opts.xFmt || ((v) => ((x1 - x0) / 864e5 > 400 ? new Date(v).getUTCFullYear() + (new Date(v).getUTCMonth() ? " " + new Date(v).toLocaleString("en-US", { month: "short", timeZone: "UTC" }) : "") : new Date(v).toLocaleString("en-US", { month: "short", day: (x1 - x0) / 864e5 < 120 ? "numeric" : undefined, timeZone: "UTC" })));
+    const xf = opts.xFmt || ((v) => { const d = new Date(v);
+      if (!stepM) return d.toLocaleString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      if (stepM >= 12) return String(d.getUTCFullYear());
+      return d.getUTCMonth() === 0 ? String(d.getUTCFullYear()) : d.toLocaleString("en-US", { month: "short", timeZone: "UTC" }); });
     xt.forEach((v) => { const t = el("text", { x: X(v), y: H - 8, "text-anchor": "middle" }, ax); t.textContent = xf(v); });
     el("line", { x1: m.l, x2: W - m.r, y1: Y(y0), y2: Y(y0), stroke: "#cfc8c2" }, svg);
     (opts.refs || []).forEach((r) => {
       if (r.y < y0 || r.y > y1) return;
       el("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: "#6b6667", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg);
-      const t = el("text", { x: W - m.r + 6, y: Y(r.y) + 4, class: "lbl-m" }, svg); t.textContent = r.label;
+      const t = el("text", { x: m.l + 6, y: Y(r.y) - 6, class: "lbl-m" }, svg); t.textContent = r.label;
     });
     (opts.marks || []).forEach((mk) => {
       if (mk.x < x0 || mk.x > x1) return;
@@ -262,7 +273,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
       const last = s.points.at(-1);
       el("circle", { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: s.color, stroke: "#fff", "stroke-width": 2 }, svg);
-      if (opts.endLabels !== false) { const t = el("text", { x: X(last[0]) + 9, y: Y(last[1]) + 4, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(last[1]); }
+      if (opts.endLabels !== false && s.label !== false) { const t = el("text", { x: X(last[0]) + 9, y: Y(last[1]) + 4, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(last[1]); }
     });
     // hover crosshair
     const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "#271219", "stroke-width": 1, opacity: 0 }, svg);
@@ -296,7 +307,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "bar chart" }, box);
     const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
     const Y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
-    niceTicks(0, max, 4).forEach((v) => { if (v > max) return; el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g); const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.yFmt || fmt.compact)(v); });
+    niceTicks(0, max, 4).forEach((v) => { if (v > max) return; el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g); const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.axisFmt || fmt.axis)(v); });
     const band = (W - m.l - m.r) / data.length, bw = Math.min(24, band * 0.6), tip = tipFor(box);
     data.forEach((d, i) => {
       const cx = m.l + band * i + band / 2, y = Y(d.value), h = H - m.b - y, r = Math.min(4, h);

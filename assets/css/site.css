@@ -317,3 +317,5 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
   .card, .chart-card { break-inside: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+section[id], [id].card { scroll-margin-top: 140px; }
