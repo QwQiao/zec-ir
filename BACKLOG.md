@@ -20,7 +20,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [ ] Header ticker: show on smaller widths in a compact form
 - [x] Data-freshness badge (green live / amber snapshot)
 
-- [ ] Overview: "This week in Zcash" auto-summary strip (top 3 non-forum items from the last 7 days)
+- [x] Overview: "This week in Zcash" auto-summary strip (top 3 non-forum items from the last 7 days)
 - [x] Signal: tag feed items by topic (upgrade, governance, market, security) using keyword rules
 - [ ] Network page: transparent vs shielded tx share; NSM balance chart
 - [x] Tokenomics: ZCSH + Cypherpunk + lockboxes as "known large holders" visual (share of supply)

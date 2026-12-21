@@ -87,6 +87,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   render();
   document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); cat = b.dataset.c; shown = 40; render(); });
   document.querySelectorAll("#topics button").forEach(b => b.onclick = () => { document.querySelectorAll("#topics button").forEach(x => x.setAttribute("aria-pressed", x === b)); topic = b.dataset.t; shown = 40; render(); });
+  const qt = new URLSearchParams(location.search).get("topic");
+  if (qt) { const b = document.querySelector(`#topics button[data-t="${CSS.escape(qt)}"]`); if (b) b.click(); }
   document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
   document.getElementById("more").onclick = () => { shown += 40; render(); };
   if (V) {

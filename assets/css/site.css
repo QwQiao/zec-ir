@@ -348,3 +348,10 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .hb-t { height: 16px; } .hb-t > div { height: 16px; border-radius: 0 4px 4px 0; }
 .hb-v { text-align: right; font-size: .9rem; color: var(--ink); }
 @media (max-width: 760px) { .hbar { grid-template-columns: 1fr; gap: 6px; } .hb-v { text-align: left; } }
+
+.weekstrip { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 22px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); font-size: .82rem; }
+.weekstrip .ws-k { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); font-weight: 600; margin-right: 4px; }
+.weekstrip .ws-n { color: var(--muted); margin-right: 8px; }
+.weekstrip a { border: 1px solid var(--line); padding: 4px 10px; color: var(--ink); text-decoration: none; }
+.weekstrip a:hover { border-color: var(--ink); }
+.weekstrip a b { font-weight: 600; margin-left: 4px; }

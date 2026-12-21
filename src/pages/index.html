@@ -80,7 +80,7 @@ nav: overview
     <p class="big-statement">The year Zcash rebuilt itself.</p>
     <p class="lede" style="margin-top:28px;color:#d9d0c8">Its original company dissolved, a critical bug was found and fixed, and the network then shipped faster blocks, a new shielded pool and post-quantum addresses. Meanwhile the first ETFs launched. If you last looked at Zcash in 2024, most of what you knew is out of date.</p>
     <div class="grid g4" style="margin-top:48px">
-      <div class="card line"><span class="k">Jan</span><h4>ECC team departs</h4><p class="small muted">The full team resigned after a board dispute and re-formed as ZODL, which raised $25M+ from Paradigm, a16z and others.{{fs:zodlraise}}</p></div>
+      <div class="card line"><span class="k">Jan</span><h4>ECC team departs</h4><p class="small muted">The full team resigned after a board dispute and re-formed as ZODL, which raised a $25M seed round from Paradigm, a16z and others.{{fs:zodlraise}}</p></div>
       <div class="card line"><span class="k">Jun–Jul</span><h4>Orchard bug → Ironwood</h4><p class="small muted">A soundness bug was found by an auditor and fixed within days. A new, formally verified shielded pool followed in July.{{fs:orchardzf}}</p></div>
       <div class="card line"><span class="k">Aug–Nov</span><h4>ETFs go live</h4><p class="small muted">Grayscale's ZCSH listed on NYSE Arca, 21Shares launched in Europe, and Winklevoss and Bitwise filed.{{fs:zcsh8k}}</p></div>
       <div class="card line"><span class="k">Nov–Dec</span><h4>NU7 and NU8</h4><p class="small muted">25-second blocks, fee removal, Sprout retired; then post-quantum transparent addresses and Sapling closed to deposits.{{fs:zip259}}</p></div>
@@ -133,6 +133,7 @@ nav: overview
       <div><p class="eyebrow">Signal</p><h2>Latest from the ecosystem</h2></div>
       <p>Zcash has no single press office. Much of the real news comes from developers, forum posts and calls. We collect it in one feed, refreshed automatically.</p>
     </div>
+    <div class="weekstrip" id="weekStrip" aria-label="Activity in the last 7 days"></div>
     <ul class="feed" id="homeFeed"><li><span class="d">…</span><span class="muted">Loading…</span></li></ul>
     <div class="btns" style="margin-top:28px"><a class="btn" href="signal.html">All news &amp; voices</a><a class="btn ghost" href="calendar.html">Upcoming dates</a></div>
   </div>
@@ -188,7 +189,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const N = await ZGET("data/news.json").catch(() => null);
   const ul = document.getElementById("homeFeed");
   if (N) {
-    const pick = N.items.filter(i => i.cat !== "release" && i.id !== "forum-grants").slice(0, 7);
+    const per = {}, pick = N.items.filter(i => i.cat !== "release" && i.id !== "forum-grants" && (per[i.src] = (per[i.src] || 0) + 1) <= 2).slice(0, 7);
+    const wk = N.items.filter(i => i.ts >= Date.now() - 7 * 864e5), tc = {};
+    wk.forEach(i => (i.tp || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
+    const NAMES = { upgrade: "Upgrades", quantum: "Quantum", security: "Security", governance: "Governance", market: "Market", ecosystem: "Ecosystem", grants: "Grants" };
+    document.getElementById("weekStrip").innerHTML = wk.length ? `<span class="ws-k">Last 7 days</span><span class="ws-n"><b class="num">${wk.length}</b> posts, releases and videos</span>` + Object.entries(tc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<a href="signal.html?topic=${t}#feed">${NAMES[t] || t} <b class="num">${n}</b></a>`).join("") : "";
     ul.innerHTML = pick.map(i => `<li><span class="d">${ZFMT.date(i.ts)}</span><div><a href="${i.u}" rel="noopener" target="_blank">${i.t.replace(/</g,"&lt;")}</a><div class="meta">${i.src}</div></div></li>`).join("");
   } else ul.innerHTML = "<li>Feed unavailable.</li>";
 });
