@@ -184,6 +184,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       $$("[data-live]").forEach((el) => {
         const f = RENDER[el.dataset.live]; if (!f) return;
         el.textContent = f(L); el.classList.remove("skeleton");
+        if (el.dataset.live === "sources") { const live = el.textContent === "live"; el.classList.add("fresh", live ? "is-live" : "is-snap"); el.title = live ? "Fetched from public APIs just now" : "A live source was unreachable; showing the last saved snapshot"; }
         if (/^chg|ath_chg/.test(el.dataset.live)) {
           const v = L[el.dataset.live]; el.classList.toggle("up", v >= 0); el.classList.toggle("down", v < 0);
         }

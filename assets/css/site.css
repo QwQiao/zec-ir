@@ -335,3 +335,8 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .updates .update li { margin-bottom: .7em; }
 @media (max-width: 760px) { .updates .update { grid-template-columns: 1fr; gap: 8px; } }
 @media (max-width: 860px) { #devGrid { grid-template-columns: 1fr !important; } }
+
+.fresh::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.fresh.is-live::before { background: var(--good); box-shadow: 0 0 0 3px rgba(10,125,29,.15); animation: pulse 2s infinite; }
+.fresh.is-snap::before { background: #c98a00; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(10,125,29,.05); } }
