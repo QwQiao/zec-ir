@@ -24,6 +24,7 @@ A page can print its own source list with {{sources}} (only the sources it cited
 import datetime as dt
 import html
 import json
+import hashlib
 import os
 import pathlib
 import re
@@ -182,6 +183,9 @@ def build():
         body = render(raw, ctx, cited)
         body = body.replace("{{sources}}", source_list(cited))
         doc = render(partial("head") + partial("header"), ctx, cited) + body + render(partial("footer"), ctx, cited)
+        for asset in ("assets/css/site.css", "assets/js/site.js"):
+            h = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:10]
+            doc = doc.replace(f'"{asset}"', f'"{asset}?v={h}"')
         # mark current nav item
         doc = re.sub(
             r'(<a [^>]*data-nav="' + re.escape(ctx["nav"]) + r'")',

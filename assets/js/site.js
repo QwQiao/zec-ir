@@ -31,8 +31,8 @@
     pct(v, d = 1) { return v == null || isNaN(v) ? "—" : v.toFixed(d) + "%"; },
     signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%"; },
     zec(v, d = 0) { return v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) + " ZEC"; },
-    date(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }); },
-    month(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short" }); },
+    date(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); },
+    month(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" }); },
   };
   window.ZFMT = fmt;
 

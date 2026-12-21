@@ -147,6 +147,16 @@ def history():
             if d:
                 pts.append((d, float(sum(x.get(k, 0) or 0 for k in ("sprout", "sapling", "orchard", "ironwood")))))
         H["shielded_tx"] = weekly(pts)
+    pq = step("hist-pq", lambda: get(ZH + "transparent_split_series.json"))
+    if pq:
+        last = {}
+        for x in pq:
+            d = parse_date(str(x.get("close", "")))
+            if d is not None:
+                last[d.date()] = [int(d.timestamp() * 1000), round(float(x["pq_zec"]), 2), round(float(x["transparent_total_zec"])), int(x.get("height", 0))]
+        H["pq"] = [last[k] for k in sorted(last)]
+        if pq and "height" in pq[-1]:
+            x = pq[-1]; H["pq"][-1] = [H["pq"][-1][0], round(float(x["pq_zec"]), 2), round(float(x["transparent_total_zec"])), int(x["height"])]
     prev = OUT / "history.json"
     if prev.exists():
         old = json.loads(prev.read_text())

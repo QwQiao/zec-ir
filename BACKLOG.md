@@ -27,6 +27,10 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [ ] Second fact-check pass in ~24h (new news; verify unverified items in research/factcheck-*.md)
 - [ ] Write the next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn, Zebra EOS)
 
+- [x] Post-quantum migration tracker (Network #pq, from ZecHub transparent_split_series)
+- [x] Fix: dates rendered in local time (now UTC); cache-busting ?v=hash on site.css/js
+- [ ] Transparent vs shielded tx share (needs a total-tx daily source; ZecHub transaction_summary is shielded-only)
+
 ## Later
 - [ ] Glossary tooltips inline across pages
 - [ ] Translations (ES, PT-BR, TR: big Zcash communities)

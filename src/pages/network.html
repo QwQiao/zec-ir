@@ -72,6 +72,23 @@ nav: network
   </div>
 </section>
 
+<section class="dark" id="pq">
+  <div class="codebg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Quantum readiness</p><h2>Post-quantum migration tracker</h2></div><p>Since NU8, transparent ZEC can move to Bonsai post-quantum addresses. Coins only gain the protection when their holders move them, so this is the number to watch.{{src:pqblock}}</p></div>
+    <div class="grid g3">
+      <div class="card"><span class="k">ZEC in post-quantum addresses</span><div class="kpi-inline" style="color:#fff" id="pqNow">—</div><p class="small muted" id="pqAsOf" style="margin-top:10px"></p></div>
+      <div class="card"><span class="k">Share of transparent ZEC</span><div class="kpi-inline" style="color:#fff" id="pqShare">—</div><p class="small muted" style="margin-top:10px">Of <span id="pqT">≈12.1M</span> transparent ZEC.</p></div>
+      <div class="card"><span class="k">Shielded ZEC</span><p class="small">Not covered yet. A post-quantum upgrade for the shielded pool is targeted for early 2027 and would not require Ironwood users to move their coins.{{src:pqblock,pqgrigg}}</p></div>
+    </div>
+    <div class="chart-card" id="pqCard" style="margin-top:24px">
+      <h3>ZEC held in post-quantum transparent addresses</h3>
+      <p class="sub">Daily, from NU8 activation (17 Dec 2026). Source: ZecHub dataset, from chain data.{{src:zechubdata}}</p>
+      <div id="pqChart" class="chart"></div>
+    </div>
+  </div>
+</section>
+
 <section class="white" id="dev">
   <div class="wrap">
     <div class="sec-head">
@@ -121,12 +138,23 @@ const UPG = {
 document.addEventListener("DOMContentLoaded", async () => {
   ZGET("data/dev.json").then(D => {
     const wk = D.weeks.slice(-52);
-    ZCHART.barChart(document.getElementById("devChart"), wk.map((w, i) => ({ label: new Date(w[0]).toLocaleDateString("en-GB", { month: "short", year: "2-digit" }), value: w[1], color: "#257de0" })), { height: 260, labelEvery: 8, valFmt: v => ZFMT.int(v) + " commits", label: "Weekly commits" });
+    ZCHART.barChart(document.getElementById("devChart"), wk.map((w, i) => ({ label: new Date(w[0]).toLocaleDateString("en-GB", { timeZone: "UTC", month: "short", year: "2-digit" }), value: w[1], color: "#257de0" })), { height: 260, labelEvery: 8, valFmt: v => ZFMT.int(v) + " commits", label: "Weekly commits" });
     document.getElementById("dev90").textContent = ZFMT.int(wk.slice(-13).reduce((a, w) => a + w[1], 0));
     document.getElementById("devN").textContent = D.repos.length;
     document.querySelector("#devTable tbody").innerHTML = D.repos.map(r => `<tr><td><a href="https://github.com/${r.repo}" rel="noopener" target="_blank">${r.name}</a></td><td class="small">${r.org}</td><td class="n">${ZFMT.int(r.c90)}</td></tr>`).join("");
   }).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
+  if (H && H.pq && H.pq.length) {
+    const P = H.pq, l = P.at(-1);
+    document.getElementById("pqNow").textContent = ZFMT.int(l[1]) + " ZEC";
+    document.getElementById("pqShare").textContent = (l[1] / l[2] * 100).toFixed(l[1] / l[2] < .001 ? 3 : 2) + "%";
+    document.getElementById("pqT").textContent = ZFMT.compact(l[2]);
+    document.getElementById("pqAsOf").textContent = "At block " + ZFMT.int(l[3]) + " (" + ZFMT.date(l[0]) + ").";
+    if (P.length > 1) {
+      ZCHART.lineChart(document.getElementById("pqChart"), [{ name: "PQ", color: "#d39500", points: P.map(p => [p[0], p[1]]) }], { area: true, height: 220, yMin: 0, yFmt: v => ZFMT.int(v) + " ZEC", axisFmt: v => ZFMT.int(v), label: "ZEC in post-quantum transparent addresses" });
+      ZCHART.addTable(document.getElementById("pqCard"), ["Date", "PQ ZEC", "Transparent ZEC"], P.map(p => [ZFMT.date(p[0]), ZFMT.int(p[1]), ZFMT.int(p[2])]));
+    } else document.getElementById("pqCard").remove();
+  } else document.getElementById("pq").remove();
   if (!H) return;
   const hashBox = document.getElementById("hashChart");
   const drawHash = (years) => {
