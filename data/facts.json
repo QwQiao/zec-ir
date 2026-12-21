@@ -203,5 +203,10 @@
   "v": "Foundry launched its Zcash pool in April 2026 with \u224830% of hashrate",
   "src": "foundrypr",
   "as_of": "2026-12-21"
+ },
+ "pq_adoption": {
+  "v": "2.64 ZEC of \u224812.1M transparent ZEC in post-quantum addresses on NU8 launch day (17 Dec 2026)",
+  "src": "pqblock",
+  "as_of": "2026-12-21"
  }
 }
