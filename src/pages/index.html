@@ -122,6 +122,7 @@ nav: overview
       <tr><th>Consensus</th><td>Proof of work (Equihash). Proof-of-stake finality (Crosslink) is in testing.{{src:crosslinkforum}}</td></tr>
       <tr><th>Privacy tech</th><td>zk-SNARKs (Halo 2, no trusted setup) · optional, with viewing keys for selective disclosure</td></tr>
       <tr><th>Exchange-traded products</th><td>ZCSH (US) · ZECX 2x (US) · ZCASH (EU); WINK and Bitwise filed{{fs:zcsh}}{{fs:21shares}}</td></tr>
+      <tr><th>Quantum readiness</th><td>Post-quantum transparent addresses live since NU8 (<a href="network.html#pq"><span id="pqKey">see tracker</span></a>); post-quantum shielded pool targeted for early 2027{{src:pqblock,pqgrigg}}</td></tr>
       <tr><th>Latest upgrade</th><td>{{f:nu8}}</td></tr>
     </table>
   </div>
@@ -160,6 +161,7 @@ nav: overview
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
   const H = await ZGET("data/history.json").catch(() => null);
+  if (H && H.pq && H.pq.length) { const l = H.pq.at(-1); document.getElementById("pqKey").textContent = ZFMT.int(l[1]) + " ZEC migrated so far"; }
   if (H && H.shielded) {
     const pts = H.shielded.filter(p => p[0] >= Date.UTC(2017,0,1));
     ZCHART.lineChart(document.getElementById("shieldChart"), [{ name: "Shielded ZEC", color: "#d39500", points: pts }], {
