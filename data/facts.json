@@ -25,7 +25,7 @@
   "as_of": "2026-12-21"
  },
  "inflation_2028": {
-  "v": "\u22481.9% a year",
+  "v": "\u22481.8% a year",
   "src": "zip237",
   "as_of": "2026-12-21"
  },
@@ -60,7 +60,7 @@
   "as_of": "2026-12-21"
  },
  "fee_min": {
-  "v": "10,000 zatoshi (0.0001 ZEC) minimum; ~$0.005 median in practice",
+  "v": "\u22480.00002\u20130.0001 ZEC per transaction under ZIP 317 wallet conventions; \u2248$0.005 median in practice",
   "src": "zip317",
   "as_of": "2026-12-21"
  },
@@ -155,7 +155,7 @@
   "as_of": "2026-12-21"
  },
  "cyph": {
-  "v": "Cypherpunk Technologies (Nasdaq: CYPH) \u2014 341,859 ZEC at end Q3 2026; targets \u22655% of supply",
+  "v": "Cypherpunk Technologies (Nasdaq: CYPH) \u2014 341,859 ZEC as of mid-Nov 2026 (\u22482% of supply); targets \u22655%",
   "src": "cyphq3",
   "as_of": "2026-12-21"
  },
@@ -170,7 +170,7 @@
   "as_of": "2026-12-21"
  },
  "zodl": {
-  "v": "ZODL (Zcash Open Development Lab) \u2014 the former ECC team; raised $25M+ in March 2026",
+  "v": "ZODL (Zcash Open Development Lab) \u2014 the former ECC team; raised a $25M seed in March 2026",
   "src": "zodlraise",
   "as_of": "2026-12-21"
  },
@@ -195,13 +195,13 @@
   "as_of": "2026-12-21"
  },
  "hashrate_trend": {
-  "v": "\u22487 GSol/s mid-2025 \u2192 \u224840 GSol/s Dec 2026 (all-time high)",
-  "src": "blockchair",
+  "v": "\u224810 GSol/s in Dec 2025 \u2192 \u224838\u201342 GSol/s in Dec 2026, an all-time high",
+  "src": "zechubdata",
   "as_of": "2026-12-21"
  },
  "foundry": {
-  "v": "Foundry reached \u224830% of hashrate within a month of launching its pool (Apr 2026)",
-  "src": "foundry",
+  "v": "Foundry launched its Zcash pool in April 2026 with \u224830% of hashrate",
+  "src": "foundrypr",
   "as_of": "2026-12-21"
  }
 }

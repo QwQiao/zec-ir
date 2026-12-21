@@ -20,7 +20,7 @@ nav: risks
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Regulatory</span></div>
         <h3>Delistings and privacy-coin rules</h3>
         <p class="small">From 10 July 2027, the EU's AMLR bars exchanges and other crypto service providers from handling “anonymity-enhancing coins”.{{src:amlr}} Japan, South Korea, India and Dubai already restrict ZEC on regulated exchanges.{{src:india,dubai}} Exchanges have delisted privacy coins before to lower their own compliance risk.</p>
-        <div class="mit"><b>Mitigation</b>Privacy is optional on Zcash, and viewing keys allow selective disclosure to auditors. Self-custody and peer-to-peer use are outside AMLR's scope. US access widened in 2026 with three exchange-traded products, and the SEC closed its Zcash Foundation probe with no action.{{src:secclosed}}</div>
+        <div class="mit"><b>Mitigation</b>Privacy is optional on Zcash, and viewing keys allow selective disclosure to auditors. Self-custody and peer-to-peer use are outside AMLR's scope. US access widened in 2026: two exchange-traded products are live and two more are filed, and the SEC closed its Zcash Foundation probe with no action.{{src:secclosed}}</div>
       </div>
       <div class="risk" id="technical">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Technical</span></div>
@@ -31,7 +31,7 @@ nav: risks
       <div class="risk" id="quantum">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Technology</span></div>
         <h3>Quantum computing</h3>
-        <p class="small">A large quantum computer could break the elliptic-curve cryptography Zcash uses, like most blockchains. Roughly 7M transparent ZEC sits behind exposed public keys. Shielded ZEC is not yet post-quantum secure.{{src:nu8ci}}</p>
+        <p class="small">A large quantum computer could break the elliptic-curve cryptography Zcash uses, like most blockchains. About 12M ZEC is transparent, and it is protected only once holders move it to the new post-quantum addresses. Shielded ZEC is not yet post-quantum secure.{{src:nu8ci}}</p>
         <div class="mit"><b>Mitigation</b>Further along than most chains. Since NU8, transparent ZEC can move to hash-based post-quantum addresses. Ironwood notes are quantum-recoverable. A post-quantum shielded pool is targeted for Q1 2027, and a draft ZIP would allow an emergency freeze.{{src:pqgrigg,freezezip}} The new Bonsai code has not been audited yet.</div>
       </div>
       <div class="risk" id="governance">
@@ -43,7 +43,7 @@ nav: risks
       <div class="risk" id="mining">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Security</span></div>
         <h3>Mining concentration</h3>
-        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry reached about 30% of hashrate within a month of launching, and ViaBTC has at times exceeded 45%.{{src:foundry,foundry2}} Large public-company miners (Cypherpunk, a DCG affiliate) add concentration.</p>
+        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry launched its pool in April 2026 with about 30% of hashrate, and ViaBTC has at times exceeded 50% (≈54% in 2023, 68% in February 2026).{{src:foundrypr,viabtc2023,foundryct}} Large public-company miners (Cypherpunk, a DCG affiliate) add concentration.</p>
         <div class="mit"><b>Mitigation</b>Hashrate is at an all-time high, which raises the cost of attack. Crosslink would add proof-of-stake finality to prevent deep reorganizations, but it is not scheduled.{{src:crosslinkforum}}</div>
       </div>
       <div class="risk" id="concentration">

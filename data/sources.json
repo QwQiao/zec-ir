@@ -404,5 +404,41 @@
  "zip0": {
   "t": "ZIP 0: ZIP process and editors",
   "u": "https://zips.z.cash/zip-0000"
+ },
+ "viabtc2023": {
+  "t": "The Block \u2014 Coinbase takes precautions as mining pool captures half of Zcash hashrate (2023)",
+  "u": "https://www.theblock.co/post/251974/coinbase-takes-precautions-as-mining-pool-captures-half-of-zcash-hash-rate"
+ },
+ "foundryct": {
+  "t": "Cointelegraph \u2014 Foundry Digital launches Zcash mining pool",
+  "u": "https://cointelegraph.com/news/foundry-digital-launched-zcash-mining-pool"
+ },
+ "foundrypr": {
+  "t": "Foundry press release \u2014 Zcash mining pool (13 Apr 2026)",
+  "u": "https://www.businesswire.com/news/home/20260413929009/en/"
+ },
+ "gemini": {
+  "t": "Gemini \u2014 Shielded Zcash deposits are now available (24 Nov 2026)",
+  "u": "https://gemini.com/blog/shielded-zcash-deposits-are-now-available-on-gemini"
+ },
+ "krakenindia": {
+  "t": "Kraken \u2014 Asset delistings: India",
+  "u": "https://support.kraken.com/articles/asset-delistings-india"
+ },
+ "krakenuae": {
+  "t": "Kraken \u2014 Notice of delistings: UAE",
+  "u": "https://support.kraken.com/articles/notice-of-delistings-uae"
+ },
+ "zecx_pr": {
+  "t": "Grayscale \u2014 2x ZCSH ETF (ZECX) launch release (23 Nov 2026)",
+  "u": "https://www.globenewswire.com/news-release/2026/11/23/3408438/0/en/index.html"
+ },
+ "pqpollblock": {
+  "t": "The Block \u2014 Zcash holders back post-quantum upgrades in near-unanimous vote",
+  "u": "https://theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502"
+ },
+ "zechubdata": {
+  "t": "ZecHub open dataset (pool sizes, hashrate, lockbox)",
+  "u": "https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash"
  }
 }
