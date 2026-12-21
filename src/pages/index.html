@@ -97,7 +97,7 @@ nav: overview
     </div>
     <div class="chart-card" id="shieldCard">
       <h3>Shielded ZEC, all pools</h3>
-      <p class="sub">Weekly, 2017 to today. Source: ZecHub public dataset, from chain data.</p>
+      <p class="sub">Weekly, 2017 to today. <span id="shDelta"></span> Source: ZecHub public dataset, from chain data.</p>
       <div class="chart" id="shieldChart" style="height:320px"></div>
       <div class="chart-foot"><span>Shielded = Sprout + Sapling + Orchard + Ironwood. The lockbox is excluded.</span></div>
     </div>
@@ -165,6 +165,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       area: true, height: 320, label: "Shielded ZEC over time", tipY: v => ZFMT.zec(v),
       marks: [{ x: Date.UTC(2022,4,31), label: "Orchard" }, { x: Date.UTC(2026,6,28), label: "Ironwood" }],
     });
+    const near = (t) => pts.reduce((a, p) => Math.abs(p[0] - t) < Math.abs(a[0] - t) ? p : a, pts[0]);
+    const last = pts.at(-1), m1 = near(last[0] - 30 * 864e5), y1 = near(last[0] - 365 * 864e5);
+    const d = (a, b) => (a >= b ? "+" : "−") + ZFMT.compact(Math.abs(a - b)) + " ZEC";
+    document.getElementById("shDelta").innerHTML = `Change: <b>${d(last[1], m1[1])}</b> over 30 days, <b>${d(last[1], y1[1])}</b> (${last[1] >= y1[1] ? "+" : "−"}${Math.abs((last[1] / y1[1] - 1) * 100).toFixed(0)}%) over a year.`;
     const yearly = {}; pts.forEach(p => yearly[new Date(p[0]).getUTCFullYear()] = p);
     ZCHART.addTable(document.getElementById("shieldCard"), ["Year end", "Shielded ZEC"], Object.entries(yearly).map(([y, p]) => [y, ZFMT.int(p[1])]));
   }

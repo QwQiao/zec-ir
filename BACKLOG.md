@@ -13,7 +13,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [x] Developer activity (GitHub commits across 13 core repos) on Network page
 - [x] Comparables table: ZEC vs BTC, XMR, LTC, DASH (supply cap, inflation, block time, privacy model, market cap from CoinGecko markets)
 - [ ] ETP tracker: ZCSH ZEC holdings over time from SEC filings; AUM; premium/discount note
-- [ ] Shielded pools stacked view on Overview; "% shielded" headline trend
+- [x] Shielded supply trend: 30-day and 1-year change on Overview chart
 - [x] Social share image (og:image) + apple-touch-icon; sitemap.xml, robots.txt, 404 page
 - [ ] Site changelog / "what's new on this site" + RSS of holder updates
 - [x] Accessibility pass: contrast verified AA for all text pairs (lowest 4.92:1); charts have aria labels + data tables
