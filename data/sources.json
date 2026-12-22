@@ -932,5 +932,9 @@
  "fbzec": {
   "t": "Fireblocks Help Center — Zcash (ZEC) transactions on Fireblocks",
   "u": "https://support.fireblocks.io/hc/en-us/articles/26026114047900-Zcash-ZEC-transactions-on-Fireblocks"
+ },
+ "geminihelp": {
+  "t": "Gemini Help Center — What type of Zcash deposit address does Gemini issue? (undated; still says transparent t-addresses)",
+  "u": "https://support.gemini.com/hc/en-us/articles/31670107364891-What-type-of-Zcash-deposit-address-does-Gemini-issue"
  }
 }
