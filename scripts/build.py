@@ -207,6 +207,40 @@ def write_ics():
     (OUT / "calendar.ics").write_text("\r\n".join(cal) + "\r\n")
 
 
+
+def write_csv():
+    """Downloadable CSVs (site/data/*.csv) from the live JSON the site already uses. Returns {name: (rows, first, last)}."""
+    import csv, io
+    D = OUT / "data"
+    day = lambda ms: dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+    meta = {}
+
+    def save(name, header, rows):
+        buf = io.StringIO(); w = csv.writer(buf, lineterminator="\n"); w.writerow(header); w.writerows(rows)
+        (D / name).write_text(buf.getvalue())
+        meta[name] = (len(rows), rows[0][0] if rows else "", rows[-1][0] if rows else "")
+
+    try:
+        usd = {day(t): v for t, v in json.loads((D / "price.json").read_text())}
+        btc = {day(t): v for t, v in json.loads((D / "price_btc.json").read_text())}
+        save("zec-price-daily.csv", ["date", "zec_usd", "zec_btc"], [[d, usd.get(d, ""), btc.get(d, "")] for d in sorted(set(usd) | set(btc))])
+    except Exception as e:
+        print("csv price skipped:", e)
+    try:
+        H = json.loads((D / "history.json").read_text())
+        cols = ["transparent", "sprout", "sapling", "orchard", "ironwood", "shielded", "total"]
+        m = {c: {day(r[0]): r[1] for r in H.get(c, [])} for c in cols}
+        for c in cols:  # drop placeholder zeros before a pool existed
+            first = next((d for d in sorted(m[c]) if m[c][d]), None)
+            m[c] = {d: v for d, v in m[c].items() if first and d >= first}
+        dates = sorted(set().union(*[set(v) for v in m.values()]))
+        save("zec-pools.csv", ["date"] + [c + "_zec" for c in cols], [[d] + [m[c].get(d, "") for c in cols] for d in dates])
+        save("zec-hashrate.csv", ["date", "hashrate_sol_per_s"], [[day(t), v] for t, v in H.get("hashrate", [])])
+    except Exception as e:
+        print("csv history skipped:", e)
+    return meta
+
+
 now = dt.datetime.now(dt.timezone.utc)
 errors = []
 
@@ -358,6 +392,7 @@ def build():
 
     write_rss()
     write_ics()
+    write_csv()
     base = "https://qwqiao.github.io/zec-ir/"
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{base}{'' if p == 'index.html' else p}</loc><lastmod>{now.date()}</lastmod></url>" for p in sitemap if p != "404.html") + "</urlset>")
