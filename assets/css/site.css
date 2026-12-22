@@ -505,3 +505,8 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .btn.gold:hover { background: #fff; border-color: #fff; }
 .btn.ghost.light { color: #fff; border-color: rgba(255,255,255,.5); background: transparent; }
 .btn.ghost.light:hover { background: #fff; color: var(--black); border-color: #fff; }
+
+/* Scroll reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media print { .rv { opacity: 1 !important; transform: none !important; } }

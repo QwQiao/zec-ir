@@ -58,6 +58,14 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
   }
 
+  /* ---------- scroll reveal (progressive: content is visible without JS) ---------- */
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const els = $$(".sec-head, .card, .chart-card, .dcase, .eco-g, .gsteps > li, .thesis > div, .statstrip, .start, .report, .tbl-wrap, .feed li").filter((e) => e.getBoundingClientRect().top > innerHeight * 0.9);
+    els.forEach((e) => e.classList.add("rv"));
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((e) => io.observe(e));
+  }
+
   /* ---------- decorative burst (echoes z.cash hero line art) ---------- */
   $$(".burst").forEach((el) => {
     const n = Math.round((+el.dataset.lines || 120) * 0.6), ns = "http://www.w3.org/2000/svg";
