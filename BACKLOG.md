@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) network#pools chart: numbered event marks with dated legend (NU5 31 May 2022; Orchard bug made public 4 Jun 2026)
 - [x] (22 Dec) network#pools: 'The June dip' note: after the Orchard disclosure, Orchard −790K and transparent +770K ZEC (2→14 Jun, ZecHub); shielded 5.12M→4.37M, recovery from late Aug via Ironwood. Grayscale $1M pledge re-checked: still $400K awarded
 - [x] (22 Dec) FAQ#why-down ZEC/BTC since-peak figures now live from price files; homepage 'deep pullback' links to it
 - [x] (22 Dec) FAQ#why-down: 'Why is ZEC so far below its 2026 peak?': ZEC −64% vs BTC −47% since 27 Sep (same feed), ZCSH 617,643→566,995 ZEC, Nov −41% on closes; coverage (KuCoin/BitcoinWorld, AI-assisted) only for the cited causes
