@@ -409,6 +409,12 @@ def build():
         dangling = set(re.findall(r'href="#src-([\w-]+)"', doc)) - set(re.findall(r'id="src-([\w-]+)"', doc))
         if dangling:
             errors.append(f"{page.name}: citations with no entry in the page's source list (add {{{{sources}}}}?): {sorted(dangling)[:6]}")
+        # report events cite by key via a hidden template (#evSrc): every key used must be in it, or the citation silently vanishes
+        if 'id="evSrc"' in doc:
+            have = set(re.findall(r'href="#src-([\w-]+)"', doc[doc.find('id="evSrc"'):]))
+            used = set(k for m in re.finditer(r'\["[^"]*", "(?:[^"\\]|\\.)*", "([a-z0-9_,]+)"\]', doc) for k in m.group(1).split(","))
+            if used - have:
+                errors.append(f"{page.name}: report event sources missing from #evSrc: {sorted(used - have)}")
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
