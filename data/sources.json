@@ -672,5 +672,9 @@
  "zdocsaddr": {
   "t": "Zcash documentation — Addresses and viewing keys",
   "u": "https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html"
+ },
+ "eccfr": {
+  "t": "Electric Coin Co. — Funding, incentives and governance: the Founders' Reward (2016)",
+  "u": "https://electriccoin.co/blog/funding/"
  }
 }
