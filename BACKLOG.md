@@ -9,7 +9,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [x] research.html (22 Dec): 7 reports (Galaxy ×2, Grayscale, CoinDesk Research ×3, Allium) with disclosed interest + access. Upkeep: add CoinDesk monthly each month; Blockworks/Pine Q-reports if a public page can be checked. Research coverage (analyst-coverage analogue): independent research on ZEC with publisher, date, link; no ratings or price targets reproduced
 - [x] history.html (22 Dec): any date since 29 Oct 2016 vs today, 7 presets, ?d= deep link, CSV. Historical data lookup (Etsy "Historical Data"): pick a date → close price, market cap, supply, shielded share; CSV
 - [x] (22 Dec) home hub: quarter report, holder update, factsheet PDF, data/history + research link. Latest results hub on home (Unilever/Etsy): current quarter's report, fact sheet PDF, holder update, data download in one card
-- [ ] "Reasons to own / reasons to worry" equity-story block on home (Unilever "Five reasons to invest", balanced with risks)
+- [x] (22 Dec, home "Six reasons for caution") "Reasons to own / reasons to worry" equity-story block on home (Unilever "Five reasons to invest", balanced with risks)
 - [ ] Monospace treatment for on-chain values (heights, addresses, tx ids) site-wide
 
 ## Priorities (user, 21 Dec): improve the site, not just refresh data

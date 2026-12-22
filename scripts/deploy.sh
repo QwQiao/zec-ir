@@ -2,6 +2,8 @@
 # Build and publish site/ to the gh-pages branch (GitHub Pages).
 set -e
 cd "$(dirname "$0")/.."
+# pick up merged pull requests before publishing (fast-forward only; never clobbers local work)
+git pull -q --ff-only origin main 2>/dev/null || echo "note: could not fast-forward main (local changes or divergence); deploying local tree"
 python3 scripts/build.py
 if curl -s -o /dev/null http://localhost:8765/; then
   ./scripts/smoke.sh > /tmp/zec-ir-smoke.log 2>&1 || { echo "smoke test failed, not deploying:"; grep FAIL /tmp/zec-ir-smoke.log; exit 1; }

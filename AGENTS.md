@@ -1,0 +1,41 @@
+# Working on this repo (humans, Claude Code, Codex)
+
+Community-run, unaffiliated investor-relations site for Zcash (ZEC). Live: https://qwqiao.github.io/zec-ir/
+Static HTML built by stdlib Python. No frameworks, no npm, no trackers, no cookies, no third-party fonts or scripts.
+
+## Setup (macOS/Linux, Python 3.10+)
+```
+git clone https://github.com/QwQiao/zec-ir.git && cd zec-ir
+python3 scripts/update.py          # fetch live data into site/data/ (~90 s, public APIs, no keys)
+python3 scripts/build.py           # render src/ -> site/ ; must print "built N pages" with no ERRORS
+cd site && python3 -m http.server 8765   # open http://localhost:8765
+```
+`./scripts/smoke.sh` (needs Google Chrome + the server above) loads every page and fails on JS errors.
+
+## Layout
+- `src/pages/*.html` pages (front-matter `<!--meta title/description/nav-->`); `src/partials/` header, footer, head
+- `assets/css/site.css`, `assets/js/site.js` (live data: `ZLIVE()`, `ZGET()`, `ZFMT`, `ZCHART`, `data-live="key"` + RENDER map)
+- `data/sources.json` every citation; `data/facts.json` recurring facts; `data/corrections.json` public corrections log;
+  `data/guard.json` regexes for claims that were wrong once and must never return; `data/events.json`, `data/updates.json`
+- `scripts/update.py` data refresh; `scripts/build.py` build + checks; `scripts/deploy.sh` publish (owner only, see below)
+- `BACKLOG.md` the work queue. Take the top unchecked item, or add a better idea first. Tick it when shipped.
+
+## Accuracy rules (the point of the site; non-negotiable)
+1. Every factual claim carries a citation: `{{src:key}}` with `key` in `data/sources.json` (`{"t": title, "u": url}`).
+   Verify against the primary source (ZIPs, SEC filings, official posts, chain data) before writing. Never invent or estimate figures.
+2. Live numbers come from data, not prose: use `data-live` / `{{f:key}}` facts instead of hard-coding values that change.
+3. Fixing a wrong claim: correct it everywhere (grep all pages incl. es/pt/tr), add an entry to `data/corrections.json`,
+   and add a regex to `data/guard.json` so the build fails if it comes back.
+4. Link to research; never repeat price targets, ratings or advice. "Not investment advice" stays.
+5. Dates in en-GB ("22 Dec 2026"), times in UTC with the label.
+`build.py` fails on unknown source keys, unrendered `{{tags}}`, guard hits, dangling citations and links nested in links. Never bypass it.
+
+## Design
+Match z.cash: light theme, black/gold (#f4b728) accents, serif display headings, Inter body, mono for on-chain values.
+Check every change at 1280 px and 390 px wide: no horizontal scroll (`scrollWidth - clientWidth == 0`).
+
+## Git workflow
+- Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.
+- Don't commit `data/archive/*` changes (the owner's hourly refresh owns them): `git checkout -- data/archive` before committing.
+- `site/` is build output and is gitignored.
+- Only the owner runs `scripts/deploy.sh` (it force-pushes `gh-pages`). After a PR is merged the owner's next hourly refresh publishes it.
