@@ -23,10 +23,10 @@ nav: risks
     <article class="dcase" id="privacy">
       <header><span class="index-n">01</span><h2>Is anyone actually using the privacy?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>Usage has moved from niche to normal. About <b data-live="shielded">4.9M</b> ZEC sits in shielded pools, roughly 29% of supply, up from about 11% in early 2025. Current wallets shield by default, and Gemini added shielded deposits in November 2026.{{src:zeczpools,gemini}}</p>
+        <p>Usage has moved from niche to normal. About <b data-live="shielded">4.9M</b> ZEC sits in shielded pools, roughly <b data-live="pct_shielded">29%</b> of supply, up from about 11% in early 2025. Current wallets shield by default, and Gemini added shielded deposits in November 2026.{{src:zeczpools,gemini}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>Most ZEC is still transparent: about <b data-live="transparent">12.1M</b> coins, or 71% of supply. Shielded supply has gone sideways for a year (<span id="shYear">≈+2%</span>), so most of the 2025 jump was a one-off wave of migration, not lasting growth.{{src:zechubdata}}</p>
+        <p>Most ZEC is still transparent: about <b data-live="transparent">12.1M</b> coins, or about 71% of supply (Nov 2026). Shielded supply has gone sideways for a year (<span id="shYear">≈+2%</span>), so most of the 2025 jump was a one-off wave of migration, not lasting growth.{{src:zechubdata}}</p>
       </div>
       <footer><b>Signal to watch:</b> the shielded share of supply. A new high would support the bull case; a falling share would support the bear case. <a href="index.html#shielded">Live chart →</a></footer>
     </article>
@@ -67,7 +67,7 @@ nav: risks
     <article class="dcase" id="tech">
       <header><span class="index-n">05</span><h2>Is the technology an edge or a liability?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>Zcash ships fast. In 2026 it cut block times 3×, launched a formally verified shielded pool (Ironwood), and became one of the first major chains with post-quantum transparent addresses. A post-quantum shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}}</p>
+        <p>Zcash ships fast. In 2026 it cut block times 3×, launched a formally verified shielded pool (Ironwood), and added post-quantum transparent addresses. A post-quantum shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. It was fixed with no known exploitation, but the next bug may not be. Post-quantum protection also only applies to coins that holders move, and only <span id="pqNowB">a few thousand</span> ZEC has moved so far.{{src:orchardblockhead,pqblock}}</p>
@@ -78,7 +78,7 @@ nav: risks
     <article class="dcase" id="governance">
       <header><span class="index-n">06</span><h2>Is governance a strength or a mess?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>No single company controls Zcash any more. Five independent teams build the core software, two node implementations run the network, and coinholders vote on funding with real turnout (about 2.3M ZEC in recent polls). ZODL raised a $25M seed from Paradigm, a16z crypto and others.{{src:nu71,zodlraise}}</p>
+        <p>No single company controls Zcash any more. Five independent teams build the core software, two node implementations run the network (Zakura builds on Zebra), and coinholders vote on funding with real turnout (1.6M–2.4M ZEC in 2026 polls). ZODL raised a $25M seed from Paradigm, a16z crypto and others.{{src:nu71,zodlraise}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>The road here was messy. The original company's entire team quit in January 2026 after a governance clash, coinholders and the ZCAP advisory panel have disagreed openly, and funding rules changed three times in two years. Fragmented teams can stall on hard decisions.{{src:eccquit,nu71,bankless}}</p>
@@ -89,10 +89,10 @@ nav: risks
     <article class="dcase" id="mining">
       <header><span class="index-n">07</span><h2>Is the network secure?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>Hashrate rose about 4× in 2026 to record highs of roughly <b data-live="hashrate">40 GSol/s</b>, as large miners such as Foundry and Cypherpunk entered. More hashrate makes attacks more expensive.{{src:zechubdata,foundrypr}}</p>
+        <p>Hashrate roughly quadrupled from December 2025 to record highs of roughly <b data-live="hashrate">40 GSol/s</b>, as large miners such as Foundry and Cypherpunk entered. More hashrate makes attacks more expensive.{{src:zechubdata,foundrypr}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>Mining is concentrated. One pool, ViaBTC, has at times produced more than half of all blocks (about 68% in February 2026), and Foundry launched with about 30%. Proof-of-stake finality (Crosslink) is still in testing.{{src:viabtc2023,foundryct,foundrypr,crosslinkforum}}</p>
+        <p>Mining is concentrated. One pool, ViaBTC, has at times produced more than half of all blocks (68% on 27 February 2026), and Foundry launched with about 30%. Proof-of-stake finality (Crosslink) is still in testing.{{src:viabtc2023,foundryct,foundrypr,crosslinkforum}}</p>
       </div>
       <footer><b>Signal to watch:</b> the largest pool's share of blocks, and the Crosslink launch timeline. <a href="roadmap.html">Roadmap →</a></footer>
     </article>
@@ -100,7 +100,7 @@ nav: risks
     <article class="dcase" id="price">
       <header><span class="index-n">08</span><h2>Is the price action a setup or a warning?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>ZEC rose about tenfold in late 2025 and peaked near $1,650 in September 2026, re-rating from a forgotten coin to a top-20 asset (rank <b data-live="rank">#11</b> today). Its fundamentals (shielded usage, ETFs, hashrate) are much stronger than at the last cycle low.{{src:rally2025,high1249,cg}}</p>
+        <p>ZEC rose more than tenfold in late 2025 and peaked near $1,700 in late September 2026, re-rating from a forgotten coin to a top-20 asset (rank <b data-live="rank">#11</b> today). Its fundamentals (shielded usage, ETFs, hashrate) are much stronger than at the last cycle low.{{src:rally2025,high1249,cg,fortunepeak}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>ZEC is extremely volatile and remains <b data-live="ath_chg">−81%</b> below its 2016 all-time high. It has fallen far from the 2026 peak, and past rallies have fully reversed. Big swings in both directions are normal for ZEC.{{src:cg}}</p>

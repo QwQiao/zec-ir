@@ -472,5 +472,25 @@
  "gsadblitz": {
   "t": "The Block \u2014 Grayscale pledges $1 million alongside Zcash ad blitz as token and ETF fall 12% (10 Nov 2026)",
   "u": "https://www.theblock.co/news/markets/2026-11-10-grayscale-pledges-1-million-alongside-zcash-ad-blitz-as-token-and-etf-fall-12-437277"
+ },
+ "zodlswap": {
+  "t": "Zodl support \u2014 Swapping into ZEC",
+  "u": "https://support.zodl.com/article/26-swapping-into-zec"
+ },
+ "thorzodl": {
+  "t": "THORChain blog \u2014 Zodl and THORChain: the case for redundant swap routes (23 Oct 2026)",
+  "u": "https://blog.thorchain.org/zodl-and-thorchain-shielded-zcash-zodl-vault-and-the-case-for-redundant-swap-routes"
+ },
+ "keystoneiw": {
+  "t": "Live Bitcoin News \u2014 Keystone announces day-one Ironwood support (Jun 2026)",
+  "u": "https://www.livebitcoinnews.com/zcash-ironwood-upgrade-gets-keystone-day-one-support-after-orchard-patch-fast/"
+ },
+ "okxrelist": {
+  "t": "OKX \u2014 OKX to list Zcash (ZEC) for spot trading (Nov 2025)",
+  "u": "https://www.okx.com/en-us/help/okx-to-list-zcash-zec-for-spot-trading"
+ },
+ "fortunepeak": {
+  "t": "Fortune \u2014 Zcash hits record high above $1,600 (23 Sep 2026)",
+  "u": "https://fortune.com/2026/09/23/zcash-record-high-1600-token-privacy-narrative-investors/"
  }
 }

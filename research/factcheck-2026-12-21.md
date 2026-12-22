@@ -8,3 +8,8 @@ Kraken delisted India (May 2026) & UAE (Sep 2026); Q3 CCF: ZODL $1.95M, Taylor H
 Still unverified (avoid or caveat): NU7.1 "92.3%" ZCG wind-down figure; 99.86% Ironwood-pause figure; Robinhood listing date (Apr vs Jul 2026);
 ECC-exit -14% price move; Japan/Korea delisting details; DFSA source (blocked); Tachyon testnet/audit dates (CoinDesk blocked).
 DCG in-kind purchase into ZCSH: 85,705 ZEC.
+
+## Pass 2 (page prose: debate, valuation, ecosystem, guide, invest) — 2026-12-21
+Fixed: THORChain not integrated into Zodl; Maya removed from Zodl swaps; ZCSH OTC "three years" → about two; 2025 rally "tenfold" → more than tenfold; peak ≈$1,700 (late Sep) with Fortune source; hashrate base dated (Dec 2025); poll turnout 1.6–2.4M ZEC; "one of the first" PQ claim dropped; ViaBTC 68% dated 27 Feb; shielded % made live; Kraken UAE dates; OKX relist sourced; Keystone day-one support sourced and softened; Vizor not "the" voting client; Zakura described as built on Zebra; Ledger mobile caveat in guide.
+Kept: "a few thousand ZEC" PQ-migrated — the span is live from the ZecHub tracker (5,224 ZEC on 20 Dec).
+Not re-verified: SEC probe closure, Sovright, ZCAP, DFSA item, Trezor, "11% in early 2025".
