@@ -31,7 +31,7 @@ cd site && python3 -m http.server 8765   # open http://localhost:8765
 `build.py` fails on unknown source keys, unrendered `{{tags}}`, guard hits, dangling citations and links nested in links. Never bypass it.
 
 ## Design
-Match z.cash: light theme, black/gold (#f4b728) accents, serif display headings, Inter body, mono for on-chain values.
+Match z.cash: light theme, black/gold (`--gold` #F3B724) accents, DM Serif Display headings, Inter body; reuse the CSS variables in site.css, mono for on-chain values.
 Check every change at 1280 px and 390 px wide: no horizontal scroll (`scrollWidth - clientWidth == 0`).
 
 ## Git workflow
