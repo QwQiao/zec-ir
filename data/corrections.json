@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "roadmap.html#pq",
+  "was": "If a quantum threat emerged, owners could still prove ownership and recover funds",
+  "now": "a future upgrade deploying the ZIP 2005 recovery protocol would let owners recover funds; freeze draft dated, no date set",
+  "why": "Recovery depends on a future upgrade (per the freeze draft and ZIP 2005); same fix as risks.html",
+  "src": "zip2005,freezedraft"
+ },
+ {
+  "d": "2026-12-22",
   "page": "faq.html#why-down",
   "was": "ZCSH holdings have risen since 20 Nov, net creations, not outflows, from late November to mid December",
   "now": "Bottomed ≈526,800 (20 Nov), rose to ≈582,700 (7 Dec), eased to ≈567,000; net creations since the low ≈40,000 ZEC",
