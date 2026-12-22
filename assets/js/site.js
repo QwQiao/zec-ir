@@ -270,6 +270,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     mcap: (L) => fmt.compact(L.mcap, "$"), fdv: (L) => fmt.compact(L.fdv, "$"), vol24: (L) => fmt.compact(L.vol24, "$"),
     rank: (L) => (L.rank ? "#" + L.rank : "—"),
     ath: (L) => fmt.usd(L.ath), ath_chg: (L) => fmt.signed(L.ath_chg, 0), ath_chg_abs: (L) => (L.ath_chg != null ? Math.abs(L.ath_chg).toFixed(0) + "%" : "—"),
+    below_peak26: (L) => (L.price ? Math.round((1 - L.price / 1650) * 100) + "%" : "—"), /* vs the ≈$1,650 daily-close peak of 27 Sep 2026 */
     supply: (L) => fmt.compact(L.supply), supply_full: (L) => fmt.zec(L.supply), circ: (L) => fmt.compact(L.circ),
     pct_mined: (L) => fmt.pct(L.pct_mined), remaining: (L) => fmt.compact(21e6 - L.supply),
     shielded: (L) => fmt.compact(L.shielded), shielded_full: (L) => fmt.zec(L.shielded), pct_shielded: (L) => fmt.pct(L.pct_shielded),
@@ -295,7 +296,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
         const f = RENDER[el.dataset.live]; if (!f) return;
         el.textContent = f(L); el.classList.remove("skeleton");
         if (el.dataset.live === "sources") { const live = el.textContent === "live"; el.classList.add("fresh", live ? "is-live" : "is-snap"); el.title = live ? "Fetched from public APIs just now" : "A live source was unreachable; showing the last saved snapshot"; }
-        if (/^chg|ath_chg/.test(el.dataset.live)) {
+        if (/^chg|^ath_chg$/.test(el.dataset.live)) {
           const v = L[el.dataset.live]; el.classList.toggle("up", v >= 0); el.classList.toggle("down", v < 0);
         }
       });
