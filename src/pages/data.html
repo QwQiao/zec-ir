@@ -1,0 +1,50 @@
+<!--meta
+title: Follow and open data
+description: Follow ZEC investor news without an account: RSS for holder updates and corrections, a subscribable calendar, and free JSON and CSV endpoints for every figure on the site.
+nav: data
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="90" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Follow and open data</p>
+    <h1>No email list. No tracking. Just feeds.</h1>
+    <p class="lede">Listed companies offer email alerts. This site keeps no accounts and stores nothing about you, so instead it publishes open feeds you can follow in any reader or calendar, and every figure as plain JSON or CSV you can pull into your own tools.</p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g3">
+      <div class="card line"><span class="k">RSS</span><h3>Holder updates and corrections</h3><p class="small">Each plain-English holder update, plus every correction to a published claim, as soon as it goes live.</p><p class="small"><a class="textlink" href="updates.xml">updates.xml</a></p></div>
+      <div class="card line"><span class="k">Calendar</span><h3>Upgrades, votes and deadlines</h3><p class="small">Network upgrades, coinholder votes, product and regulatory dates. Subscribed calendars update by themselves.</p><p class="small"><a class="textlink" href="webcal://qwqiao.github.io/zec-ir/calendar.ics">Subscribe</a> · <a class="textlink" href="calendar.ics">calendar.ics</a></p></div>
+      <div class="card line"><span class="k">Changelog</span><h3>Every change to this site</h3><p class="small">The site is a public Git repository: each change is a dated commit, and pull requests are welcome.</p><p class="small"><a class="textlink" href="https://github.com/QwQiao/zec-ir/commits/main">Commit history</a> · <a class="textlink" href="about.html#corrections">Corrections log</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight white" id="endpoints">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Open data</p><h2>Endpoints</h2></div><p>Static files on GitHub Pages, refreshed by the same job that updates the site. No key, no rate limit beyond GitHub's own. Free to reuse; credit the original source named in each file or in <a href="sources.html">Sources</a>.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>File</th><th>What it holds</th><th>Refreshed</th></tr></thead>
+      <tbody>
+        <tr><td class="mono"><a href="data/live.json">data/live.json</a></td><td>Latest price, market cap, block height, issued supply, ZEC in each pool (<span class="mono">pools</span>), hashrate, fees, nodes, upgrade heights</td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/history.json">data/history.json</a></td><td>Time series: each shielded pool, transparent, total supply, hashrate, lockboxes, fee burn (NSM), post-quantum adoption, shielded transactions</td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/price.json">data/price.json</a> · <a href="data/price_btc.json">price_btc.json</a></td><td>Daily ZEC price in US dollars and in bitcoin since 29 Oct 2016, as <span class="mono">[unix_ms, value]</span></td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/zec-price-daily.csv" download>zec-price-daily.csv</a></td><td>The same daily prices as CSV</td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/zec-pools.csv" download>zec-pools.csv</a></td><td>ZEC in each pool and issued supply, weekly then daily</td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/zec-hashrate.csv" download>zec-hashrate.csv</a></td><td>Network hashrate</td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/events.json">data/events.json</a></td><td>Upcoming dated events (the calendar's source)</td><td>On change</td></tr>
+        <tr><td class="mono"><a href="data/facts.json">data/facts.json</a></td><td>Every recurring fact on the site, with its source key and as-of date</td><td>On change</td></tr>
+        <tr><td class="mono"><a href="data/sources.json">data/sources.json</a></td><td>All sources cited on the site: title and URL</td><td>On change</td></tr>
+        <tr><td class="mono"><a href="data/corrections.json">data/corrections.json</a></td><td>Every correction: date, page, what it said, what it says now, why</td><td>On change</td></tr>
+        <tr><td class="mono"><a href="factsheet.pdf">factsheet.pdf</a> · <a href="deck.pdf">deck.pdf</a></td><td>One-page fact sheet and the investor presentation, with figures as of the last refresh</td><td>Each deploy</td></tr>
+      </tbody>
+    </table></div>
+    <h3 style="margin:34px 0 10px">Example</h3>
+    <p class="small">Shielded share of issued supply, from the command line:</p>
+    <pre class="term"><code>curl -s https://qwqiao.github.io/zec-ir/data/live.json \
+  | jq '(.pools.sprout + .pools.sapling + .pools.orchard + .pools.ironwood) / .supply * 100'</code></pre>
+    <p class="small muted">Pool balances in <span class="mono">live.json</span> come from a public Zebra node, so you can <a href="verify.html">check them against your own</a>.</p>
+  </div>
+</section>
