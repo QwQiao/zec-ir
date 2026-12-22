@@ -25,7 +25,7 @@ nav: risks
       <div class="risk" id="technical">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Technical</span></div>
         <h3>Protocol bugs</h3>
-        <p class="small">Zcash is complex cryptography. In May 2026 an auditor found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardzf,sproutbug}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
+        <p class="small">Zcash is complex cryptography. In May 2026 Taylor Hornby, an independent security researcher auditing the protocol for Shielded Labs found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardblockhead,orchardzf,sproutbug}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
         <div class="mit"><b>Mitigation</b>Turnstile accounting caps how much can leave any shielded pool, so a bug cannot inflate total supply. The Orchard fix shipped within five days. Ironwood, the replacement pool, is formally verified. Funded audits are ongoing.{{src:nu63}}</div>
       </div>
       <div class="risk" id="quantum">
@@ -61,7 +61,7 @@ nav: risks
       <div class="risk" id="adoption">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Adoption</span></div>
         <h3>Usage and competition</h3>
-        <p class="small">About 71% of ZEC is still transparent, and fee revenue is tiny. Privacy competitors (Monero, privacy layers on Ethereum and other chains) and stablecoins compete for the same users.</p>
+        <p class="small">About <span data-live="pct_transparent">71%</span> of ZEC is still transparent, and fee revenue is tiny. Privacy competitors (Monero, privacy layers on Ethereum and other chains) and stablecoins compete for the same users.</p>
         <div class="mit"><b>Mitigation</b>Shielded supply roughly tripled in share between 2024 and 2026, and wallets are now shielded by default. Cross-chain swaps (NEAR Intents, THORChain, Maya) make ZEC easy to get.</div>
       </div>
       <div class="risk" id="ops">

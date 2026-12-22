@@ -25,7 +25,7 @@
  },
  {
   "re": "found by an auditor",
-  "why": "reported by researcher Taylor Hornby"
+  "why": "name the finder: Taylor Hornby, independent researcher auditing for Shielded Labs (Blockhead)"
  },
  {
   "re": "En junio de 2026 se encontró|Em junho de 2026 foi encontrada|Haziran 2026'da Orchard",
@@ -48,7 +48,7 @@
   "why": "unconfirmed for 2026"
  },
  {
-  "re": "2-of-3 multisig paying grants",
+  "re": "2-of-3 multisig",
   "why": "CCF multisig threshold is not documented"
  },
  {
@@ -82,5 +82,13 @@
  {
   "re": "4× during 2026",
   "why": "4× holds only from early Dec 2025 (≈10) to Dec 2026 (≈42); within 2026 it is ≈3×"
+ },
+ {
+  "re": "An auditor (working for Shielded Labs )?found",
+  "why": "name the finder: Taylor Hornby (Blockhead)"
+ },
+ {
+  "re": "ZCAP panel \\(about 200 members\\)|miner signalling",
+  "why": "unsourced"
  }
 ]

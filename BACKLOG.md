@@ -48,6 +48,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Network: migration-to-Ironwood tracker (legacy balance, Ironwood share, 30-day outflow); Sprout freeze sourced
 
+- [x] Uncited-claims scan (41 numeric paragraphs without a citation): fixed multisig/lockbox wording, named Orchard finder per Blockhead, sourced Zcon7, ZF stewardship, Sprout freeze; live transparent share; removed unsourced ZCAP size and miner signalling
+
 ## Upkeep
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead)
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)

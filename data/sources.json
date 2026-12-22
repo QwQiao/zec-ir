@@ -552,5 +552,17 @@
  "sproutfreeze": {
   "t": "Cointelegraph \u2014 Zcash NU7 upgrade leaves \u224812,224 Sprout ZEC unspendable (Nov 2026)",
   "u": "https://cointelegraph.com/news/zcash-nu7-upgrade-15m-sprout-funds-unspendable"
+ },
+ "zcon7": {
+  "t": "Crypto Events Global \u2014 Zcon7, Canc\u00fan, 27\u201329 Oct 2026",
+  "u": "https://cryptoevents.global/?p=90135"
+ },
+ "zfassets": {
+  "t": "Odaily \u2014 Zcash Foundation takes over the Zcash GitHub organization, website, domains and @Zcash account (2026)",
+  "u": "https://www.odaily.news/en/newsflash/479827"
+ },
+ "zfzechub": {
+  "t": "CoinLive \u2014 Zcash Foundation funds ZecHub to run the website and @Zcash account day to day",
+  "u": "https://www.coinlive.com/en/news-flash/1100390"
  }
 }
