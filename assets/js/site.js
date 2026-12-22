@@ -446,6 +446,13 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
   }
 
   /* Tall segmented bar (one whole split into parts). parts: [{name,value,color,dark?}] */
+  /* pick dark or white label text by WCAG contrast against the segment colour */
+  function inkBetter(hex) {
+    const m = /^#([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return false;
+    const L = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const l = L(m[1]), ink = L("120d0f");
+    return (l + 0.05) / (ink + 0.05) > 1.05 / (l + 0.05);
+  }
   function segBar(box, parts, opts = {}) {
     const total = parts.reduce((a, p) => a + p.value, 0);
     box.innerHTML = "";
@@ -457,7 +464,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     parts.forEach((p) => {
       if (!p.value) return;
       const s = document.createElement("div"), share = (p.value / total) * 100;
-      s.style.flex = `${p.value} 1 0`; s.style.background = p.color; if (p.dark) s.classList.add("dk");
+      s.style.flex = `${p.value} 1 0`; s.style.background = p.color; if (p.dark || inkBetter(p.color)) s.classList.add("dk");
       s.tabIndex = 0; s.textContent = share >= 7 ? share.toFixed(share >= 10 ? 0 : 1) + "%" : "";
       const show = () => { tip.innerHTML = `<b>${p.name}</b><br>${(opts.fmt || fmt.zec)(p.value)} · ${share.toFixed(2)}%`; tip.style.left = s.offsetLeft + s.offsetWidth / 2 + "px"; tip.style.top = s.offsetTop + "px"; tip.classList.add("on"); };
       s.addEventListener("mouseenter", show); s.addEventListener("focus", show);
