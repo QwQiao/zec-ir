@@ -528,5 +528,33 @@
  "febpoll": {
   "t": "Zcash Community Forum \u2014 2026 sentiment poll results (Zcash Foundation)",
   "u": "https://forum.zcashcommunity.com/t/54775"
+ },
+ "zcshanchorage": {
+  "t": "SEC 8-K \u2014 Grayscale Zcash Trust adds Anchorage Digital as custodian (29 Sep 2026)",
+  "u": "https://www.sec.gov/Archives/edgar/data/1720265/000119312526414257/zcsh-20260929.htm"
+ },
+ "upbit2019": {
+  "t": "Crowdfund Insider \u2014 Upbit delists privacy coins incl. ZEC citing FATF (Sep 2019)",
+  "u": "https://www.crowdfundinsider.com/2019/09/151844-citing-money-laundering-concerns-south-korean-exchange-upbit-delists-privacy-coins-monero-xmr-zcash-zec-dash/"
+ },
+ "keystonefw": {
+  "t": "Zodl support \u2014 Upgrading Keystone firmware for shielded ZEC",
+  "u": "https://support.zodl.com/article/49-upgrading-keystone-firmware"
+ },
+ "zfcampbell2": {
+  "t": "Zcash Community Forum \u2014 Zcash Foundation names David Campbell Executive Director (20 Oct 2026)",
+  "u": "https://forum.zcashcommunity.com/t/zcash-foundation-names-david-campbell-executive-director/58389"
+ },
+ "cdresdec": {
+  "t": "CoinDesk Research \u2014 Zcash monthly: state of encrypted money, December 2026",
+  "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-december-2026-edition"
+ },
+ "nu7results": {
+  "t": "Cointelegraph \u2014 Zcash NU7 poll backs faster blocks, keeps halvings",
+  "u": "https://cointelegraph.com/news/zcash-nu7-poll-faster-blocks-zec-halvings"
+ },
+ "nu63z": {
+  "t": "z.cash \u2014 NU6.3 Ironwood upgrade",
+  "u": "https://z.cash/upgrade/nu6-3/"
  }
 }
