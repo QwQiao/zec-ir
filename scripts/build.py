@@ -123,10 +123,10 @@ def events_html():
     return "\n      ".join(out)
 
 
-def corrections_html():
+def corrections_html(limit=None):
     """Curated corrections log (data/corrections.json): what we said, what we say now, and why."""
     rows = []
-    for c in json.loads((ROOT / "data" / "corrections.json").read_text()):
+    for c in json.loads((ROOT / "data" / "corrections.json").read_text())[:limit]:
         stem = c["page"].split("#")[0].replace(".html", "")
         page = {"index": "Overview", "faq": "FAQ"}.get(stem, stem.capitalize())
         rows.append(f'<tr><td class="n">{fmt_date(c["d"])}</td><td><a href="{c["page"]}">{html.escape(page)}</a></td>'
@@ -284,6 +284,7 @@ def render(text, ctx, cited):
         text = text.replace("{{bibliography}}", bibliography_html())
     if "{{events}}" in text:
         text = text.replace("{{events}}", events_html())
+    text = re.sub(r"\{\{corrections:(\d+)\}\}", lambda m: corrections_html(int(m.group(1))), text)
     if "{{corrections}}" in text:
         text = text.replace("{{corrections}}", corrections_html())
     if "{{changelog}}" in text:

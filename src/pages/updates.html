@@ -8,12 +8,18 @@ nav: updates
   <div class="wrap">
     <p class="eyebrow">Holder updates</p>
     <h1>What changed, and why it matters.</h1>
-    <p class="lede">A plain-English investor letter for Zcash. Each update sums up the period's protocol, governance and market news in plain English, with sources. Subscribe by <a href="updates.xml">RSS</a>. For metrics quarter by quarter, see the <a href="report.html">quarterly report</a>.</p>
+    <p class="lede">A plain-English investor letter for Zcash. Each update sums up the period's protocol, governance and market news, with sources. Subscribe by <a href="updates.xml">RSS</a>. For metrics quarter by quarter, see the <a href="report.html">quarterly report</a>.</p>
   </div>
 </section>
 <section style="padding-top:0">
   <div class="wrap updates">
     {{updates}}
+  </div>
+</section>
+<section class="white" id="recent-corrections">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Corrections</p><h2>Recent corrections</h2></div><p>When we get something wrong, we say so. The latest three are below; every one is in the <a href="about.html#corrections">corrections log</a> and the <a href="updates.xml">RSS feed</a>.</p></div>
+    {{corrections:3}}
   </div>
 </section>
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
