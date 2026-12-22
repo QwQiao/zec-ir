@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Nav: 'Reports & news' two-column menu (Results and reports | News and updates)
 - [x] (22 Dec) data.html 'Follow and open data': RSS, webcal, changelog, JSON/CSV endpoint table, jq example (IR 'email alerts' analogue)
 - [x] (22 Dec) documents.html: SEC filings, product docs, ZIPs by topic, protocol spec, incident reports. Upkeep: add new 8-K/10-Q/S-1 as filed
 - [x] (22 Dec) Sparklines in home stat strip (price 90d, shielded 1y)
