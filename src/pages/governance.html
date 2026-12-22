@@ -56,6 +56,20 @@ nav: governance
 <section id="votes">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Recent votes</p><h2>What coinholders decided in 2026</h2></div><p>Turnout is measured in ZEC. About 17.1M ZEC is issued, and only shielded Ironwood ZEC can vote.</p></div>
+    <div class="vote-top">
+      <div class="card vote-open">
+        <span class="k"><i class="live-dot"></i>Open now</span>
+        <h3>Coinholder fund, Q4 2026 round</h3>
+        <p class="small">55 retroactive grant proposals. Needs the 420,000 ZEC quorum; each proposal passes by simple majority.{{src:ccfq4,zip1016}}</p>
+        <div class="vote-cd" id="voteCd" data-end="2026-12-29T20:00:00Z">—</div>
+        <p class="small muted" style="margin:0">Closes 29 Dec 2026, 20:00 UTC</p>
+      </div>
+      <div class="chart-card">
+        <h3>Turnout in 2026</h3>
+        <p class="sub">ZEC voting as a share of issued supply. Approximate, from published results.</p>
+        <div class="chart" id="turnoutChart"></div>
+      </div>
+    </div>
     <div class="tbl-wrap"><table class="data">
       <thead><tr><th>When</th><th>Vote</th><th class="n">ZEC voting</th><th>Outcome</th></tr></thead>
       <tbody>
@@ -96,3 +110,13 @@ nav: governance
 </section>
 
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const T = [["Feb", 7.0, "NU7 sentiment poll"], ["Aug–Sep", 14.2, "NU7 scope: ≈2.4M ZEC"], ["Nov–Dec", 13.5, "NU7.1 polls: ≈2.3M ZEC"], ["Dec", 9.5, "Post-quantum poll: ≈1.63M ZEC"]];
+  ZCHART.barChart(document.getElementById("turnoutChart"), T.map(t => ({ label: t[0], value: t[1], note: t[2], color: "#d39500", showValue: true })), { height: 200, valFmt: v => v.toFixed(1) + "%", axisFmt: v => v + "%", label: "Coinholder vote turnout in 2026, % of supply" });
+  const cd = document.getElementById("voteCd"), end = Date.parse(cd.dataset.end);
+  const tick = () => { const ms = end - Date.now(); if (ms <= 0) { cd.textContent = "Voting closed"; return; } const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4); cd.innerHTML = `<b>${d}</b>d <b>${h}</b>h <b>${m}</b>m left`; };
+  tick(); setInterval(tick, 30000);
+});
+</script>

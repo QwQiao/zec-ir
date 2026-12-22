@@ -442,3 +442,12 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .eco-t b { color: var(--ink); font-weight: 600; font-size: .98rem; }
 .eco-t span { font-size: .86rem; color: var(--muted); line-height: 1.5; flex: 1; }
 .eco-t em { font-style: normal; font: 500 .64rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); opacity: .7; margin-top: 4px; }
+
+/* Votes */
+.vote-top { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; margin-bottom: 28px; }
+.vote-open { border-top: 3px solid var(--gold); }
+.vote-open h3 { margin: 0 0 8px; font-size: 1.3rem; }
+.vote-cd { font-family: var(--serif); font-size: 2rem; color: var(--ink); margin: 18px 0 4px; }
+.vote-cd b { font-weight: 400; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--good); margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(10,125,29,.15); }
+@media (max-width: 860px) { .vote-top { grid-template-columns: 1fr; } }
