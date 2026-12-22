@@ -66,6 +66,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Accessibility: WCAG AA contrast audit (scripts/contrast.js) over 9 pages; fixed dark-section labels (3.2→6.2:1), segment labels (2.6→7.4:1, auto-picked), invisible citations in white cards on dark sections
 
+- [x] Performance: shared in-flight JSON requests (network page no longer downloads history.json twice, −133 KB)
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

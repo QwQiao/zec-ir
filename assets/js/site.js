@@ -209,7 +209,12 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       return d;
     } finally { clearTimeout(tm); }
   }
-  window.ZGET = getJSON;
+  /* share one in-flight request per URL, so sections that load together fetch once */
+  const inflight = new Map();
+  window.ZGET = (url, ms) => {
+    if (!inflight.has(url)) inflight.set(url, getJSON(url, ms).finally(() => setTimeout(() => inflight.delete(url), 0)));
+    return inflight.get(url);
+  };
 
   let livePromise;
   function loadLive() {
