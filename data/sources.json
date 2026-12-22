@@ -904,5 +904,17 @@
  "binanceann": {
   "t": "Binance — Binance Will Remove the Monitoring Tag for ZEC… on 2025-07-09",
   "u": "https://www.binance.com/en/support/announcement/detail/c2536e8b6ed44c7ba4f62c249dbde9bb"
+ },
+ "fpfzodl": {
+  "t": "FPF grants repo — ZODL Q1 & Q2 2026 core protocol development: $1,950,000 requested, approved by coinholders",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/33"
+ },
+ "fpfhornby": {
+  "t": "FPF grants repo — Orchard counterfeiting bug bounty ($750,000) and Taylor Hornby bonus grant ($750,000), both approved by coinholders",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/53"
+ },
+ "fpfvalar": {
+  "t": "FPF grants repo — Valargroup Ironwood work: $1,203,000 requested; $1,203,000 paid in ZEC on 16 Oct 2026",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/64"
  }
 }

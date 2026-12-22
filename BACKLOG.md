@@ -17,7 +17,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Big improvements (ranked by investor value)
 - [x] (22 Dec) Primary sources beside news-only citations: Binance's own 9 Jul 2025 tag-removal notice (invest), Zakura's GitHub README 'forked from Zebra' (governance, roadmap, report…): 10 citations
-- [ ] Q3 2026 CCF grant amounts (ZODL $1.95M, Hornby $1.5M, Valar $1.2M) still cite crypto.news only: find the FPF/forum results post and add it
+- [x] (22 Dec) Q3 2026 CCF grant amounts now cite FPF's results post (17 of 37 funded) and each approved application on FPF's GitHub (ZODL $1,950,000; Hornby $750K + $750K bonus; Valar $1,203,000, paid 16 Oct); the $8.39M total keeps its news source (not in the results post)
 - [x] (22 Dec) Post-quantum Ironwood timeline (Jan–end Q1 2027) now also cites Grayscale's on-record interview with Jack Grigg, not only a news write-up: 13 citations in en/es/pt/tr + facts
 - [x] (22 Dec) Research coverage: +3 Grayscale pieces read on grayscale.com (17 Dec post-quantum interview with Jack Grigg, 10 Dec 2027 Outlook naming Zcash 'the market leader' in financial privacy, 26 Oct 'How Zcash Keeps Innovating'); duplicate CoinDesk source merged
 - [ ] Weekly: check research.grayscale.com/reports, coindesk.com/research, galaxy.com/insights for new Zcash research → research.html
