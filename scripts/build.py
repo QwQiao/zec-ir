@@ -54,6 +54,27 @@ def updates_html(limit=None):
     return "".join(out)
 
 
+def changelog_html(limit=60):
+    import subprocess
+    try:
+        log = subprocess.run(["git", "log", "--pretty=%h|%ad|%s", "--date=short"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except Exception:
+        return '<p class="small muted">Changelog unavailable.</p>'
+    skip = re.compile(r"^(data refresh|hourly|refresh data|backlog|fact-check notes)", re.I)
+    rows, days = [], {}
+    for line in log.splitlines():
+        h, d, msg = line.split("|", 2)
+        if skip.match(msg):
+            continue
+        days.setdefault(d, []).append((h, msg))
+        if sum(len(v) for v in days.values()) >= limit:
+            break
+    for d, items in days.items():
+        lis = "".join(f'<li>{html.escape(m)} <a class="textlink" href="https://github.com/QwQiao/zec-ir/commit/{h}" rel="noopener">{h}</a></li>' for h, m in items)
+        rows.append(f'<div class="clog"><time datetime="{d}">{fmt_date(d)}</time><ul>{lis}</ul></div>')
+    return "".join(rows)
+
+
 def latest_update_html():
     if not updates:
         return ""
@@ -92,6 +113,8 @@ def render(text, ctx, cited):
         text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: partial(m.group(1)), text)
     if "{{updates}}" in text:
         text = text.replace("{{updates}}", updates_html())
+    if "{{changelog}}" in text:
+        text = text.replace("{{changelog}}", changelog_html())
     if "{{latest_update}}" in text:
         text = text.replace("{{latest_update}}", latest_update_html())
 

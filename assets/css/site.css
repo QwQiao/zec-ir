@@ -562,3 +562,10 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .since button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: #f3f1ef; font-size: 1.3rem; cursor: pointer; padding: 6px 10px; opacity: .7; }
 .since button:hover { opacity: 1; }
 @media print { .since { display: none !important; } }
+
+/* Changelog */
+.clog { display: grid; grid-template-columns: 160px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.clog time { font: 500 .75rem/1.6 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.clog ul { margin: 0; padding-left: 18px; columns: 1; } .clog li { margin: 0 0 8px; font-size: .9rem; }
+.clog .textlink { text-transform: none; letter-spacing: 0; font-size: .75rem; color: var(--muted); margin-left: 4px; font-family: ui-monospace, Menlo, monospace; }
+@media (max-width: 700px) { .clog { grid-template-columns: 1fr; gap: 8px; } }

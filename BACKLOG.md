@@ -34,7 +34,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
 - [ ] Transparent vs shielded tx share (needs a total-tx daily source)
 - [x] Glossary tooltips inline (first mention per page, generated from glossary.html)
-- [x] Compact header ticker on small widths; site changelog (done: compact price + search on phones, 2-line banner)
+- [x] Compact header ticker on small widths (compact price + search on phones, 2-line banner)
+- [x] Site changelog (About → #changelog, generated from git log at build)
 
 ## Shipped earlier
 
@@ -49,7 +50,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] ETP tracker: ZCSH ZEC holdings over time from SEC filings; AUM; premium/discount note
 - [x] Shielded supply trend: 30-day and 1-year change on Overview chart
 - [x] Social share image (og:image) + apple-touch-icon; sitemap.xml, robots.txt, 404 page
-- [ ] Site changelog / "what's new on this site" + RSS of holder updates
+- [x] Site changelog (About → #changelog, generated from git log at build) / "what's new on this site" + RSS of holder updates
 - [x] Accessibility pass: contrast verified AA for all text pairs (lowest 4.92:1); charts have aria labels + data tables
 - [ ] Header ticker: show on smaller widths in a compact form
 - [x] Data-freshness badge (green live / amber snapshot)
