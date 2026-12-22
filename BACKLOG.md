@@ -34,7 +34,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Prune 11 uncited entries from data/sources.json after the full accuracy audit
 
 - [x] Full-site accuracy audit (6 reviewers, ~520 claims, ~60 corrections; research/factcheck-2026-12-21.md)
-- [x] Valour Zcash SEK ETP added (issuer release). [ ] Still to verify: Bonsai audit status, DFSA 1 Jan 2027 rule change
+- [x] Valour Zcash SEK ETP added (issuer release). [ ] Still to verify: DFSA 1 Jan 2027 rule change
 
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)

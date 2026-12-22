@@ -588,5 +588,9 @@
  "cyphnov": {
   "t": "Crypto Briefing \u2014 Cypherpunk Technologies grows Zcash treasury to 349,261 ZEC (30 Nov 2026 update)",
   "u": "https://cryptobriefing.com/cypherpunk-technologies-zcash-holdings-349261-zec/"
+ },
+ "bonsaiaudit": {
+  "t": "Crypto Briefing \u2014 Zcash deploys Bonsai upgrade on testnet; external audit continuing (Dec 2026)",
+  "u": "https://cryptobriefing.com/zcash-quantum-resistant-signatures-testnet-nu8"
  }
 }
