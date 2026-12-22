@@ -948,5 +948,10 @@
  "q4mine": {
   "t": "FPF grants repo — Zcash Community Mining Lab ($550,000 requested, Q4 2026 round)",
   "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/72"
+ },
+ "ccfaddr": {
+  "t": "Coinholder-Controlled Fund multisig t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo — live balance (Blockchair)",
+  "u": "https://blockchair.com/zcash/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo",
+  "d": "Live"
  }
 }

@@ -91,6 +91,12 @@ def live():
                  fee_med_usd=(d.get("median_transaction_fee_24h") or 0) / 1e8 * (d.get("market_price_usd") or 0) or None,
                  fee_avg_usd=(d.get("average_transaction_fee_24h") or 0) / 1e8 * (d.get("market_price_usd") or 0) or None,
                  chain_size=d.get("blockchain_size"), addresses=d.get("hodling_addresses"))
+    # Coinholder-Controlled Fund: the 2-of-3 multisig that received the one-time NU6.1 payout (ZIP 271) and pays approved grants
+    CCF = "t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo"
+    cc = step("ccf-multisig", lambda: get(f"https://api.blockchair.com/zcash/dashboards/address/{CCF}?limit=0"))
+    if cc:
+        a = cc["data"][CCF]["address"]
+        L.update(ccf_bal=a["balance"] / 1e8, ccf_height=cc["context"]["state"])
     prev = OUT / "live.json"
     if prev.exists():  # never regress to emptier data
         old = json.loads(prev.read_text())
