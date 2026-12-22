@@ -862,3 +862,7 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 /* renumbered headings (build.py heading_outline) keep the h4 look over any h3 rule */
 h3:where(.lv4), h2:where(.lv4) { letter-spacing: 0; }
 h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
+
+/* wrapped buttons get breathing room; full-width hero buttons on phones */
+.btn { line-height: 1.3; }
+@media (max-width: 560px) { .hero .btn { width: 100%; justify-content: center; text-align: center; } }

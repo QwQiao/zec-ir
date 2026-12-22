@@ -399,7 +399,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       [t.lb, (P.lockbox || 0) + (P.fdldf || 0), "#8f8580", t.n[5]],
     ];
     const bar = segs.map(s => `<i style="width:${pc(s[1] || 0)}%;background:${s[2]}" title="${s[0]}: ${f2(pc(s[1] || 0))}"></i>`).join("");
-    const cell = (s) => `<div class="ps-c"><span class="ps-sw" style="background:${s[2]}"></span><div><b>${s[0]}</b> <span class="ps-p">${f2(pc(s[1] || 0))}</span><span class="ps-z">${fmt.int(s[1])} ZEC</span><span class="ps-n">${s[3]}</span></div></div>`;
+    const cell = (s) => `<div class="ps-c"><span class="ps-sw" style="background:${s[2]}"></span><div><span class="ps-h"><b>${s[0]}</b> <span class="ps-p">${f2(pc(s[1] || 0))}</span></span><span class="ps-z">${fmt.int(s[1])} ZEC</span><span class="ps-n">${s[3]}</span></div></div>`;
     const html = `<div class="ps-h"><span class="up-k">${t.head}</span><span class="ps-meta">${t.tr} <b>${f2(pc(P.transparent || 0))}</b> · ${t.sh} <b>${f2(pc(sh))}</b> · ${t.lb} <b>${f2(pc((P.lockbox || 0) + (P.fdldf || 0)))}</b></span><a class="textlink" href="tokenomics.html#pools">${t.det}</a></div>
       <div class="ps-bar" role="img" aria-label="${t.aria}">${bar}</div>
       <div class="ps-grid">${cell(segs[0])}<div class="ps-sh"><span class="ps-shl">${t.shp} · ${fmt.int(sh)} ZEC</span><div class="ps-shg">${segs.slice(1, 5).map(cell).join("")}</div></div>${cell(segs[5])}</div>
