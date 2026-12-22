@@ -523,6 +523,70 @@ def source_list(cited):
     return '<ol class="sources">' + "".join(items) + "</ol>"
 
 
+def live_fallback(doc):
+    """Fill empty data-live spans with the latest snapshot (site/data/live.json) so link previews,
+    crawlers, print and no-JS readers see figures instead of dashes; site.js overwrites them on load."""
+    f = OUT / "data" / "live.json"
+    if not f.exists():
+        return doc
+    try:
+        L = json.loads(f.read_text())
+    except Exception:
+        return doc
+    m = re.search(r'<html[^>]*lang="(\w\w)', doc)
+    lang = m.group(1) if m else "en"
+    sep = "," if lang == "en" else "."
+    def grp(n):
+        t = f"{n:,}"
+        if lang == "es" and abs(n) < 10000:
+            t = str(n)
+        return t.replace(",", sep)
+    dec = (lambda t: t) if lang == "en" else (lambda t: t.replace(".", ","))
+    def compact(v, pre=""):
+        a = abs(v)
+        for k, d, u in ((1e12, 2, "T"), (1e9, 2, "B"), (1e6, 2, "M")):
+            if a >= k:
+                return pre + dec(f"{v / k:.{d}f}") + u
+        return pre + (dec(f"{v / 1e3:.1f}") + "K" if a >= 1e4 else grp(round(v)))
+    def usd(v):
+        return "$" + grp(round(v)) if v >= 100 else "$" + dec(f"{v:.2f}")
+    pct = lambda v: dec(f"{v:.1f}") + "%"
+    sgn = lambda v: ("+" if v >= 0 else "−") + dec(f"{abs(v):.1f}") + "%"
+    P = L.get("pools") or {}
+    pr, sup, sh = L.get("price"), L.get("supply"), L.get("shielded")
+    R = {
+        "price": lambda: "$" + grp(int(pr)) + dec(f"{pr % 1:.2f}")[1:],
+        "price0": lambda: usd(pr), "mcap": lambda: compact(L["mcap"], "$"), "fdv": lambda: compact(pr * 21e6, "$"),
+        "vol24": lambda: compact(L["vol24"], "$"), "rank": lambda: "#" + str(L["rank"]),
+        "chg7": lambda: sgn(L["chg7"]), "chg30": lambda: sgn(L["chg30"]), "chg1y": lambda: sgn(L["chg1y"]),
+        "ath": lambda: usd(L["ath"]), "ath_chg_abs": lambda: f"{abs(L['ath_chg']):.0f}%",
+        "below_peak26": lambda: f"{round((1 - pr / 1650) * 100)}%",
+        "supply": lambda: compact(sup), "pct_mined": lambda: pct(sup / 21e6 * 100), "remaining": lambda: compact(21e6 - sup),
+        "shielded": lambda: compact(sh), "pct_shielded": lambda: pct(sh / sup * 100),
+        "pct_transparent": lambda: pct(P["transparent"] / sup * 100), "sapling": lambda: compact(P["sapling"]),
+        "height": lambda: grp(L["height"]), "tx24": lambda: grp(L["tx24"]), "nodes": lambda: grp(L["nodes"]),
+        "hashrate": lambda: dec(f"{L['hashrate'] / 1e9:.1f}") + " GSol/s",
+        "blocktime": lambda: dec(f"{86400 / L['blocks24']:.1f}") + " s",
+        "chain_size": lambda: f"{L['chain_size'] / 1e9:.0f} GB", "fee_med_usd": lambda: "$" + dec(f"{L['fee_med_usd']:.3f}"),
+        "ccf_bal": lambda: grp(round(L["ccf_bal"])), "ccf_usd": lambda: compact(L["ccf_bal"] * pr, "$"),
+        "ccf_cover": lambda: f"{int(L['ccf_bal'] * pr // 5867425)}×",
+        "lockbox_c": lambda: compact(P["lockbox"]), "lockbox_i": lambda: grp(round(P["lockbox"])),
+        "lockbox_usd": lambda: compact(P["lockbox"] * pr, "$"), "fdldf_c": lambda: grp(round(P["fdldf"])),
+        "fdldf_usd": lambda: compact(P["fdldf"] * pr, "$"), "lockboxes_all": lambda: grp(round(P["lockbox"] + P["fdldf"])),
+        "zcg_runway": lambda: f"about {6 * pr / 1300:.1f} years" if lang == "en" else None,
+    }
+    def sub(m):
+        fn = R.get(m.group(2))
+        if not fn:
+            return m.group(0)
+        try:
+            v = fn()
+        except Exception:
+            return m.group(0)
+        return m.group(1) + html.escape(v) + m.group(3) if v else m.group(0)
+    return re.sub(r'(<[a-z0-9]+ [^>]*data-live="(\w+)"[^>]*>)—(</)', sub, doc)
+
+
 def build():
     if OUT.exists():
         for p in OUT.iterdir():
@@ -629,6 +693,7 @@ def build():
             doc = qa_ids(doc)
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
+        doc = live_fallback(doc)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
         (OUT / page.name).write_text(doc)
