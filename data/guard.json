@@ -190,5 +190,9 @@
  {
   "re": "fractions of a cent|(?i:current wallets shield by default|wallets are now shielded by default)|No ZIP or activation height|No chain splits so far|5–6% of supply|carried into NU7 and NU8|gradually moved from organizations to coinholder control",
   "why": "Leftovers corrected in the 22 Dec whole-site sweep"
+ },
+ {
+  "re": "eighth network upgrade|as holders moved to Ironwood|post-quantum private pool\\.\\{\\{",
+  "why": "Second sweep, 22 Dec"
  }
 ]

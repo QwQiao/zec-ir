@@ -39,7 +39,7 @@ nav: updates
 
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Event sources</h4>{{sources}}</div></section>
 
-<template id="evSrc">{{src:gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424}}</template>
+<template id="evSrc">{{src:gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424}}</template>
 
 <script>
 const Q = {
@@ -59,7 +59,7 @@ const Q = {
     ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol"],
     ["28 Jul", "NU6.3 launched Ironwood, a new formally verified shielded pool.", "nu63"],
     ["12 Aug", "Zcash Labs launched as a go-to-market company.", "zcashlabs"],
-    ["25 Aug", "Grayscale's Zcash ETF (ZCSH) began trading on NYSE Arca.", "zcsh8k"],
+    ["25 Aug", "Grayscale's Zcash ETF (ZCSH) began trading on NYSE Arca.", "zcsh8k,zcshdebut"],
     ["Sep", "ZEC passed a $20B market cap and peaked at about $1,650 (daily close, 27 Sep).", "high1249,fortunepeak"],
     ["14 Sep", "Kraken closed ZEC withdrawals for users in the UAE (trading had halted 16 Jun).", "krakenuae"],
     ["22 Sep", "21Shares launched Europe's first physically backed Zcash ETP.", "21shares"],
@@ -72,17 +72,17 @@ const Q = {
     ["Oct – Nov", "ZCSH saw about $46M of net outflows in October. On 10 Nov Grayscale launched an ad campaign and committed $1M in grants to Zcash teams.", "gsadblitz"],
     ["6 Nov", "NU7 activated: 25-second blocks, and 60% of fees removed from circulation.", "zip259"],
     ["17 Nov", "Bitwise filed an S-1 for a Zcash ETF on the Texas Stock Exchange.", "bitwises1"],
-    ["23 Nov", "Grayscale launched ZECX, a 2× leveraged Zcash ETF.", "zecx_pr"],
+    ["23 Nov", "Grayscale launched ZECX, a 2× leveraged ETF on ZCSH.", "zecx_pr"],
     ["24 Nov", "Gemini added shielded ZEC deposits.", "gemini"],
     ["30 Nov", "Cypherpunk, the Nasdaq-listed treasury company, reported holding 349,261 ZEC.", "cyphnov"],
     ["Nov – Dec", "NU7.1 polls: coinholders backed a legal-defense lockbox and ending ZCG's block-reward stream.", "nu71"],
+    ["Nov – Dec", "The Sapling pool shrank 41% in 30 days (about 418,000 to 247,000 ZEC) as holders moved funds out of Sapling, mostly before NU8.", "cnsapling,sapling41"],
     ["8 Dec", "An independent coinholder poll backed post-quantum signatures with 99.95% support.", "pqpollblock,pqpoll"],
     ["15 Dec", "Dubai's DIFC regulator (DFSA) published rules replacing its privacy-token ban with anti-money-laundering and suitability tests, in force 1 Jan 2027.", "dfsacp174"],
     ["17 Dec", "The ZCAP panel re-elected Zerodartz, Hanh and Artkor to the Zcash Community Grants committee for 2027, from 18 candidates.", "zcgresults"],
     ["17 Dec", "NU8 activated: post-quantum transparent addresses, Sapling closed to deposits, and the 8% grants stream moved into a lockbox.", "zip280"],
     ["21 Dec", "Quorint summarized October security reviews commissioned by Valar Group: 35 findings in the Zakura node (1 critical) and 35 in the coinholder voting system (4 critical). Full reports, with remediation status at the time of review, are due after coordinated disclosure with the teams.", "quorint,quorintblog"],
-    ["Nov – Dec", "The Sapling pool shrank 41% in 30 days (about 418,000 to 247,000 ZEC) as holders moved to Ironwood, mostly before NU8.", "cnsapling,sapling41"],
-  ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "Publication of Quorint's Zakura and voting-system reports, and which findings are fixed", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Zebra 8.0 end-of-support height (about 12 Jan)", "Post-quantum protection for the Ironwood pool (targeted January to end of Q1 2027)", "EU AMLR guidance ahead of July 2027"] },
+  ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "Publication of Quorint's Zakura and voting-system reports, and which findings are fixed", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Zebra 8.0.x stops at its end-of-support height (about 12 Jan; warnings from about 5 Jan)", "Post-quantum protection for the Ironwood pool (targeted January to end of Q1 2027)", "EU AMLR guidance ahead of July 2027"] },
 };
 const SRC = {};
 document.addEventListener("DOMContentLoaded", async () => {

@@ -45,7 +45,7 @@
   "date": "2027-01-31",
   "when": "Jan 2027",
   "title": "Shielded Labs “Epoch” proof-system decision (target)",
-  "text": "Choice of proof system for a post-quantum private pool.{{src:cddec}}"
+  "text": "Choice of proof system for Epoch, a separate post-quantum private pool Shielded Labs is designing; ZODL's post-quantum upgrade of Ironwood is a different project.{{src:cddec,pqgrigg}}"
  },
  {
   "date": "2027-03-31",
