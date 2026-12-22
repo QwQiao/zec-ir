@@ -186,5 +186,9 @@
  {
   "re": "(?i:spendable only by vote|spent only by coinholder vote|coinholders vote on spending the 12%)",
   "why": "Lockboxes pay out only via a future upgrade (ZIP 271/1018)"
+ },
+ {
+  "re": "fractions of a cent|(?i:current wallets shield by default|wallets are now shielded by default)|No ZIP or activation height|No chain splits so far|5–6% of supply|carried into NU7 and NU8|gradually moved from organizations to coinholder control",
+  "why": "Leftovers corrected in the 22 Dec whole-site sweep"
  }
 ]

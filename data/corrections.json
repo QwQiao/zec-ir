@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "invest.html",
+  "was": "Network fees are fractions of a cent (invest); first ETFs launched / 21Shares as an ETF (overview); brokerage answer and ES/PT/TR summaries omitted Valour; “wallets shield by default” (FAQ, risks); funding moved “to coinholder control” (tokenomics); NU8 poll implied to cover the lockbox (roadmap); polls “carried into NU7 and NU8” (governance); Crosslink “no ZIP” (roadmap); “no chain splits” (risks); large holders 5–6% (valuation); “Not since 2026” (FAQ).",
+  "now": "Fees ≈2 cents median; ETFs and ETPs; Valour listed everywhere; wallets such as Zodl shield by default; lockboxes plus a one-time-seeded coinholder fund; lockbox backed in the NU7.1 polls; funding and post-quantum polls carried into NU8; draft Crosslink ZIPs unmerged; no lasting mainnet split reported; ≈5.4%; “No.”",
+  "why": "A whole-site sweep for paraphrased copies of earlier corrections and facts stated differently on two pages.",
+  "src": "blockchair,valourpr,nu71,crosslinkzips,zip1016"
+ },
+ {
+  "d": "2026-12-22",
   "page": "faq.html",
   "was": "Lockboxes spent only by coinholder vote or upgrade (FAQ); coinholders vote on spending the 12% share (bull vs bear); spendable only by vote or upgrade (ecosystem map).",
   "now": "Lockboxes can pay out only once a future network upgrade adds a mechanism; coinholder votes direct a separate fund seeded by a one-time payout.",
@@ -179,7 +187,7 @@
   "d": "2026-12-22",
   "page": "governance.html",
   "was": "Coinholders “vote on funding and, more and more, on direction.”",
-  "now": "Grant votes are binding; protocol polls are advisory, and their 2026 results were carried into NU7 and NU8.",
+  "now": "Grant votes are binding; protocol polls are advisory, and the 2026 funding and post-quantum poll results were carried into NU8 (refined 22 Dec: not every poll outcome was adopted).",
   "why": "Only coinholder-fund grant votes are binding under ZIP 1016.",
   "src": "zip1016,nu7vote,zip1018"
  },

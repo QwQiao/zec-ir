@@ -784,5 +784,9 @@
  "freezezippr": {
   "t": "zcash/zips PR #1540 — Add draft ZIP: Emergency Freeze of Shielded Pools (merged 20 Dec 2026)",
   "u": "https://github.com/zcash/zips/pull/1540"
+ },
+ "crosslinkzips": {
+  "t": "GitHub zcash/zips — PR #1216 \"Crosslink ZIPs\" (open since 17 Mar 2026)",
+  "u": "https://github.com/zcash/zips/pull/1216"
  }
 }
