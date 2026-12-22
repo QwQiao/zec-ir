@@ -191,7 +191,7 @@
  },
  "zcashd_eol": {
   "v": "zcashd halted at block 3,417,100 on 18 Jul 2026; Zebra (and Zakura) now run the network",
-  "src": "zcashdeol,zakura",
+  "src": "zcashdeol,zakuragh,zakura",
   "as_of": "2026-12-21"
  },
  "hashrate_trend": {
