@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) governance Q4 card: vote-counting rules from FPF's voting post (Reject and Lower Amount = no; skipping ≠ abstain)
 - [x] (22 Dec) governance: CCF on-chain ledger (78,750 in; net −437 3 Feb, −130 14 Apr, −7,321 16 Oct = 70,863), from Zcash Explorer address page
 - [ ] After Q4 payout (early Jan): add the payout row to the CCF ledger on governance
 - [x] Blockchair 430 on 22 Dec was temporary (200 again within the hour); miners() already runs at most every 6 h
