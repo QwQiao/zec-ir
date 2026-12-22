@@ -87,6 +87,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Valuation: leverage panel (perp open interest and funding: OKX, Hyperliquid live; Binance OI via CoinGecko), hourly, daily archive
 
 - [x] Dilution calculator on tokenomics#dilution (22 Dec): pick a date → projected supply, new ZEC, growth, issuance rate then; optional holding → share now vs then (stays in the browser)
+- [x] Invest#exchanges: NU8 withdrawal guidance (no Sapling; Ironwood or transparent then shield), ZecHub NU8 cited (22 Dec)
+- [ ] Exchange Ironwood status per exchange (Coinbase, Kraken, Gemini, Binance, OKX): no primary source yet as of 22 Dec; check each exchange's status/support pages weekly and fill the table's 'Shielded support' column
 - [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) · [x] factsheet+about+signal+sources (22 Dec: 4 precision fixes; ZCSH 566,994.98 ZEC confirmed in browser) — full pass done; repeat weekly
 
 ## Dated follow-ups
