@@ -48,7 +48,7 @@ document.getElementById("icsBtn").addEventListener("click", () => {
     return ["BEGIN:VEVENT", `UID:zec-ir-${i}-${day(t)}@qwqiao.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day(t + 864e5)}`,
       `SUMMARY:${esc("Zcash: " + title)}`, `DESCRIPTION:${esc(desc + " (" + li.querySelector(".when").textContent.trim() + ") https://qwqiao.github.io/zec-ir/calendar.html")}`, "END:VEVENT"].join("\r\n");
   }).filter(Boolean);
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (unofficial)//Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Zcash dates (unofficial)", ...ev, "END:VCALENDAR"].join("\r\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (community-run)//Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Zcash dates (ZEC IR, community-run)", ...ev, "END:VCALENDAR"].join("\r\n");
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: "zcash-dates.ics" });
   document.body.appendChild(a); a.click(); a.remove();
 });

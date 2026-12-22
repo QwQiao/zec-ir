@@ -824,5 +824,9 @@
  "zebramining": {
   "t": "Zebra book — RPC setup: listen_addr 127.0.0.1:8232, cookie authentication on by default since v2.0.0",
   "u": "https://zebra.zfnd.org/user/mining.html"
+ },
+ "coinmetrics": {
+  "t": "Coin Metrics — community API, ZEC daily reference rate (PriceUSD, PriceBTC) since 29 Oct 2016",
+  "u": "https://docs.coinmetrics.io/api/v4/"
  }
 }

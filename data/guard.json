@@ -198,5 +198,9 @@
  {
   "re": "(?i:full post-quantum protection for shielded)|protección poscuántica completa de los ZEC|proteção pós-quântica completa dos ZEC|tam kuantum sonrası koruma Ocak",
   "why": "Jan–Q1 2027 target is counterfeiting protection only (pqgrigg, pqblock)"
+ },
+ {
+  "re": "(?i:post-quantum protection for the Ironwood)",
+  "why": "Scope is counterfeiting protection (pqgrigg, pqblock); say so"
  }
 ]

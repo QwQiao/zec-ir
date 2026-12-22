@@ -202,8 +202,8 @@ def write_rss():
         body = f"<p><b>Was:</b> {html.escape(c['was'])}</p><p><b>Now:</b> {html.escape(c['now'])}</p><p>{html.escape(c['why'])}</p>"
         items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://qwqiao.github.io/zec-ir/{c['page']}</link>"
                      f"<guid isPermaLink=\"false\">zec-ir-fix-{cid}</guid><pubDate>{eu.format_datetime(d)}</pubDate><category>Correction</category><description>{html.escape(body)}</description></item>")
-    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (unofficial)</title>'
-           '<link>https://qwqiao.github.io/zec-ir/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Unofficial.</description>'
+    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (community-run)</title>'
+           '<link>https://qwqiao.github.io/zec-ir/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Community-run, unaffiliated.</description>'
            + "".join(items) + "</channel></rss>")
     (OUT / "updates.xml").write_text(rss)
 def write_ics():
@@ -243,8 +243,8 @@ def write_ics():
         ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
                fold("SUMMARY:" + esc("Zcash: " + html.unescape(e["title"]))),
                fold("DESCRIPTION:" + esc(text + note + " Source and details: https://qwqiao.github.io/zec-ir/calendar.html")), "END:VEVENT"]
-    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (unofficial)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-           "X-WR-CALNAME:Zcash dates (unofficial)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
+    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (community-run)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+           "X-WR-CALNAME:Zcash dates (ZEC IR, community-run)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
     (OUT / "calendar.ics").write_text("\r\n".join(cal) + "\r\n")
 
 

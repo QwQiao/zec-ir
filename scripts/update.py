@@ -199,6 +199,22 @@ def history():
 
 
 # ---------- price archive ----------
+def backfill(hist, metric, nd):
+    """CoinGecko's free API serves one year. Fill every earlier day once from Coin Metrics' free community API
+    (daily reference rate since 29 Oct 2016). Never overwrites a day we already hold, so CoinGecko wins where both exist."""
+    if hist and min(hist) <= "2016-11-01":
+        return
+    try:
+        d = get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=" + metric
+                + "&frequency=1d&start_time=2016-10-01&page_size=10000&paging_from=start")["data"]
+        for x in d:
+            if x.get(metric):
+                hist.setdefault(x["time"][:10], round(float(x[metric]), nd))
+        status["ok"].append("coinmetrics-" + metric)
+    except Exception as e:
+        status["fail"].append(f"coinmetrics-{metric}: {e}"[:160])
+
+
 def price():
     arch = ARCH / "price_usd.json"
     hist = json.loads(arch.read_text()) if arch.exists() else {}
@@ -206,6 +222,7 @@ def price():
     for ts, v in d["prices"]:
         day = dt.datetime.fromtimestamp(ts / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
         hist[day] = round(v, 2)
+    backfill(hist, "PriceUSD", 2)
     arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
     write("price.json", [[int(dt.datetime.strptime(k, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp() * 1000), v] for k, v in sorted(hist.items())])
     # ZEC priced in BTC (relative performance); same archive approach
@@ -216,6 +233,7 @@ def price():
     for ts, v in d["prices"]:
         day = dt.datetime.fromtimestamp(ts / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
         hb[day] = round(v, 8)
+    backfill(hb, "PriceBTC", 8)
     arch.write_text(json.dumps(dict(sorted(hb.items())), indent=0))
     write("price_btc.json", [[int(dt.datetime.strptime(k, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp() * 1000), v] for k, v in sorted(hb.items())])
 
