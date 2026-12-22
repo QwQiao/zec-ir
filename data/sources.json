@@ -736,5 +736,9 @@
  "zodlraisefo": {
   "t": "Forum — Zcash Open Development Lab raises $25M+ in seed funding (9 Mar 2026)",
   "u": "https://forum.zcashcommunity.com/t/zcash-open-development-lab-raises-25m-in-seed-funding/54916"
+ },
+ "quorintblog": {
+  "t": "Quorint — Security reviews of Zakura and Zcash shielded voting (21 Dec 2026)",
+  "u": "https://www.quorint.xyz/research/zakura-zcash-shielded-voting-security-reviews/"
  }
 }
