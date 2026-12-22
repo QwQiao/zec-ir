@@ -1,0 +1,83 @@
+<!--meta
+title: Verify it yourself
+description: Check every on-chain number on this site against your own Zcash node: the exact Zebra RPC call, the field behind each figure, and the site's current values side by side.
+nav: verify
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="90" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Don't trust, verify</p>
+    <h1>Check our numbers on your own node.</h1>
+    <p class="lede">A listed company points you to audited accounts. A blockchain lets you do the audit yourself. Every on-chain figure on this site (supply, pools, lockboxes, upgrades) can be read from your own copy of the chain with one command.</p>
+    <p class="asof">Our figures below: <span data-live="sources">—</span>, block <span class="mono" data-live="height">—</span></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <ol class="vsteps">
+      <li><div class="vs-n">1</div><div>
+        <h3>Run a Zebra node with RPC on</h3>
+        <p class="small">Zebra is the Zcash Foundation's node, and since zcashd's end of life it is the reference implementation.{{src:zcashdeol}} Add this to <span class="mono">zebrad.toml</span> and let it sync:</p>
+        <pre class="term"><code>[rpc]
+listen_addr = "127.0.0.1:8232"</code></pre>
+        <p class="small muted">RPC calls need a cookie, which Zebra writes to its cache directory while running (on Linux, <span class="mono">~/.cache/zebra/.cookie</span>).{{src:zebramining}}</p>
+      </div></li>
+      <li><div class="vs-n">2</div><div>
+        <h3>Ask it for the chain's books</h3>
+        <pre class="term"><button class="copy" type="button" data-copy="vcmd">Copy</button><code id="vcmd">COOKIE=$(cat ~/.cache/zebra/.cookie)
+curl -s --data-binary '{"jsonrpc":"1.0","id":"verify","method":"getblockchaininfo","params":[]}' \
+  -H 'content-type: application/json' "http://$COOKIE@127.0.0.1:8232/" \
+| jq '.result | {height: .blocks, supply: .chainSupply.chainValue,
+    pools: (.valuePools | map({(.id): .chainValue}) | add),
+    nsm: .nsmValueBalance.chainValue}'</code></pre>
+        <p class="small muted"><span class="mono">getblockchaininfo</span> returns the total supply (<span class="mono">chainSupply</span>), each value pool (<span class="mono">valuePools</span>: transparent, sprout, sapling, orchard, ironwood, lockbox, fdldf) and the Network Sustainability Mechanism balance (<span class="mono">nsmValueBalance</span>).{{src:zebrasnap}}</p>
+      </div></li>
+      <li><div class="vs-n">3</div><div>
+        <h3>Compare with ours</h3>
+        <p class="small">Your node is at the tip; our figures are from the last refresh, so expect small differences from blocks mined since.</p>
+      </div></li>
+    </ol>
+
+    <div class="tbl-wrap"><table class="data vtab">
+      <thead><tr><th>On this site</th><th>Node field</th><th class="n">Our figure (ZEC)</th></tr></thead>
+      <tbody id="vrows">
+        <tr data-k="height"><td>Block height</td><td class="mono">blocks</td><td class="n mono">—</td></tr>
+        <tr data-k="supply"><td>Total issued supply</td><td class="mono">chainSupply.chainValue</td><td class="n mono">—</td></tr>
+        <tr data-k="transparent"><td>Transparent</td><td class="mono">valuePools["transparent"]</td><td class="n mono">—</td></tr>
+        <tr data-k="shielded"><td>Shielded (all pools)</td><td class="mono">sprout + sapling + orchard + ironwood</td><td class="n mono">—</td></tr>
+        <tr data-k="ironwood"><td>Ironwood pool</td><td class="mono">valuePools["ironwood"]</td><td class="n mono">—</td></tr>
+        <tr data-k="orchard"><td>Orchard pool</td><td class="mono">valuePools["orchard"]</td><td class="n mono">—</td></tr>
+        <tr data-k="sapling"><td>Sapling pool</td><td class="mono">valuePools["sapling"]</td><td class="n mono">—</td></tr>
+        <tr data-k="sprout"><td>Sprout pool</td><td class="mono">valuePools["sprout"]</td><td class="n mono">—</td></tr>
+        <tr data-k="lockbox"><td>Coinholder-Controlled Fund lockbox (12% stream)</td><td class="mono">valuePools["lockbox"]</td><td class="n mono">—</td></tr>
+        <tr data-k="fdldf"><td>Future Dev &amp; Legal Defense Fund lockbox (8% stream)</td><td class="mono">valuePools["fdldf"]</td><td class="n mono">—</td></tr>
+        <tr data-k="check"><td><b>Check:</b> pools add up to supply</td><td class="mono">sum(valuePools)</td><td class="n mono">—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:12px">Pool names are Zebra's own identifiers.{{src:zebrasnap}} The two lockboxes are defined in ZIP 1016 and ZIP 1018; the NSM balance is not part of issued supply (ZIP 237), so it is reported separately.{{src:zip1016,zip1018,zip237}} Our figures come from a public explorer that reads a Zebra node.{{src:node}}</p>
+
+    <div class="grid g2" style="margin-top:36px">
+      <div class="card"><span class="k">No node?</span><h3>Use two independent explorers</h3><p class="small">Cross-check against the explorer we read from and Blockchair, which runs its own infrastructure. If they disagree with each other or with us, trust neither until you know why.{{src:node,blockchair}}</p></div>
+      <div class="card"><span class="k">Found a mismatch?</span><h3>Tell us</h3><p class="small">Every correction is public and dated in the <a href="about.html#corrections">corrections log</a>. Open an issue on the site's <a href="https://github.com/QwQiao/zec-ir/issues" rel="noopener" target="_blank">GitHub repository</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", () => {
+    navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); });
+  }));
+  ZLIVE().then(L => {
+    const P = L.pools || {}, z = v => v == null ? "—" : v.toLocaleString("en-US", { minimumFractionDigits: 8, maximumFractionDigits: 8 });
+    const sum = ["transparent", "sprout", "sapling", "orchard", "ironwood", "lockbox", "fdldf"].reduce((a, k) => a + (P[k] || 0), 0);
+    const V = { height: L.height != null ? L.height.toLocaleString("en-US") : "—", supply: z(L.supply), shielded: z(L.shielded),
+      check: L.supply ? z(sum) + (Math.abs(sum - L.supply) < 1e-6 ? " ✓" : " ≠ " + z(L.supply)) : "—" };
+    ["transparent", "ironwood", "orchard", "sapling", "sprout", "lockbox", "fdldf"].forEach(k => V[k] = z(P[k]));
+    document.querySelectorAll("#vrows tr").forEach(r => r.lastElementChild.textContent = V[r.dataset.k] ?? "—");
+  }).catch(() => {});
+});
+</script>

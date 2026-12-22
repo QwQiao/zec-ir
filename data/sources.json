@@ -816,5 +816,13 @@
  "zip248": {
   "t": "ZIP 248: Extensible Transaction Format (draft)",
   "u": "https://zips.z.cash/zip-0248"
+ },
+ "zebrasnap": {
+  "t": "Zebra source — getblockchaininfo response snapshot (chainSupply, valuePools incl. ironwood, lockbox, fdldf; nsmValueBalance)",
+  "u": "https://github.com/ZcashFoundation/zebra/blob/main/zebra-rpc/src/methods/tests/snapshots/get_blockchain_info%40mainnet_10.snap"
+ },
+ "zebramining": {
+  "t": "Zebra book — RPC setup: listen_addr 127.0.0.1:8232, cookie authentication on by default since v2.0.0",
+  "u": "https://zebra.zfnd.org/user/mining.html"
  }
 }

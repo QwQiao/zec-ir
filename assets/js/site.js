@@ -331,8 +331,31 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
         }
       });
       window.ZLAST = L; document.dispatchEvent(new CustomEvent("zlive", { detail: L }));
+      renderPools(L);
       staleNotice(L.snapshot_time);
     });
+  }
+
+  /* ---------- pool split: where every ZEC sits (any [data-pools] element) ---------- */
+  function renderPools(L) {
+    const els = $$("[data-pools]"); if (!els.length || !L.pools || !L.supply) return;
+    const P = L.pools, T = L.supply, pc = (v) => (v / T * 100), f2 = (v) => (v < 0.1 ? v.toFixed(2) : v.toFixed(1)) + "%";
+    const sh = ["ironwood", "sapling", "orchard", "sprout"].reduce((a, k) => a + (P[k] || 0), 0);
+    const segs = [
+      ["Transparent", P.transparent, "#c9c1bb", "Public, like Bitcoin"],
+      ["Ironwood", P.ironwood, "#d39500", "Shielded · the active pool"],
+      ["Sapling", P.sapling, "#257de0", "Shielded · closed to deposits"],
+      ["Orchard", P.orchard, "#e0558f", "Shielded · spend-only"],
+      ["Sprout", P.sprout, "#6a4ce2", "Shielded · frozen"],
+      ["Lockboxes", (P.lockbox || 0) + (P.fdldf || 0), "#8f8580", "Dev-fund lockboxes · not circulating"],
+    ];
+    const bar = segs.map(s => `<i style="width:${pc(s[1] || 0)}%;background:${s[2]}" title="${s[0]}: ${f2(pc(s[1] || 0))}"></i>`).join("");
+    const cell = (s) => `<div class="ps-c"><span class="ps-sw" style="background:${s[2]}"></span><div><b>${s[0]}</b> <span class="ps-p">${f2(pc(s[1] || 0))}</span><span class="ps-z">${fmt.int(s[1])} ZEC</span><span class="ps-n">${s[3]}</span></div></div>`;
+    const html = `<div class="ps-h"><span class="up-k">Where all ZEC sits</span><span class="ps-meta">Transparent <b>${f2(pc(P.transparent || 0))}</b> · Shielded <b>${f2(pc(sh))}</b> · Lockboxes <b>${f2(pc((P.lockbox || 0) + (P.fdldf || 0)))}</b></span><a class="textlink" href="tokenomics.html#pools">Pool details</a></div>
+      <div class="ps-bar" role="img" aria-label="Share of issued ZEC by pool">${bar}</div>
+      <div class="ps-grid">${cell(segs[0])}<div class="ps-sh"><span class="ps-shl">Shielded pools · ${fmt.int(sh)} ZEC</span><div class="ps-shg">${segs.slice(1, 5).map(cell).join("")}</div></div>${cell(segs[5])}</div>
+      <p class="ps-f">Of ${fmt.int(T)} ZEC issued, at block ${fmt.int(L.height)}. Live from a public Zebra node; <a href="verify.html">check it on your own node</a>.</p>`;
+    els.forEach(e => { e.innerHTML = html; });
   }
 
   /* ---------- tiny chart kit (SVG) ---------- */
