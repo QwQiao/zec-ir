@@ -14,6 +14,6 @@ python3 scripts/update.py && python3 scripts/build.py   # local
 cd site && python3 -m http.server 8765
 ```
 
-Contributing (people or AI agents): read [AGENTS.md](AGENTS.md). Live site: https://qwqiao.github.io/zec-ir/
+Contributing (people or AI agents): read [AGENTS.md](AGENTS.md). Live site: https://casezcash.com/
 
 Not affiliated with any Zcash organization. Not investment advice.

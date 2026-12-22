@@ -885,7 +885,7 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   .site-foot { background: #fff !important; color: #333 !important; padding: 8px 0 0 !important; border-top: 1px solid #ccc; font-size: 8pt; }
   .site-foot * { color: #333 !important; background: transparent !important; }
   .site-foot svg, .site-foot img { display: none !important; }
-  .site-foot::before { content: "ZEC Investor Relations (qwqiao.github.io/zec-ir): community-run, unaffiliated with any Zcash organization. Not investment advice. Live figures are as of the time of printing."; display: block; font-weight: 600; margin-bottom: 4px; }
+  .site-foot::before { content: "ZEC Investor Relations (casezcash.com): community-run, unaffiliated with any Zcash organization. Not investment advice. Live figures are as of the time of printing."; display: block; font-weight: 600; margin-bottom: 4px; }
 }
 
 /* glossary: find box, linked term highlight */

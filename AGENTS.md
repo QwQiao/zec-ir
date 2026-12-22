@@ -1,6 +1,6 @@
 # Working on this repo (humans, Claude Code, Codex)
 
-Community-run, unaffiliated investor-relations site for Zcash (ZEC). Live: https://qwqiao.github.io/zec-ir/
+Community-run, unaffiliated investor-relations site for Zcash (ZEC). Live: https://casezcash.com/
 Static HTML built by stdlib Python. No frameworks, no npm, no trackers, no cookies, no third-party fonts or scripts.
 
 ## Setup (macOS/Linux, Python 3.10+)

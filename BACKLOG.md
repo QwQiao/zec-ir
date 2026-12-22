@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Custom domain casezcash.com (user bought on Cloudflare): 4 A + www CNAME, DNS only; Pages cname set; CNAME written by build; all absolute URLs, 404 base and print footer moved; calendar UIDs kept so subscribers don't get duplicates
+- [ ] Enforce HTTPS on Pages once the certificate is issued; then consider Cloudflare proxy (needs SSL mode Full)
 - [x] (22 Dec) News: cross-posted items (same title, same week, e.g. ZecHub newsletter + video) listed once with 'also on <channel>' (update.py merge; index + signal renderers)
 - [x] (22 Dec) network#poolHist: marks for Ironwood launch (28 Jul) and NU8 Sapling closure (17 Dec), event dates cited
 - [x] (22 Dec) Translations: pt-BR now matched (number formats were still US on pt pages); 'last reviewed' = hourly build date replaced by the page's last content change, localized; data-status label translated

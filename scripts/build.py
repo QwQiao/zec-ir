@@ -234,7 +234,7 @@ def write_rss():
     for u in updates:
         d = dt.datetime.fromisoformat(u["date"]).replace(tzinfo=dt.timezone.utc)
         body = re.sub(r"\{\{[^}]+\}\}", "", u["summary"] + "<ul>" + "".join(f"<li>{p}</li>" for p in u["points"]) + "</ul>")
-        items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://qwqiao.github.io/zec-ir/updates.html#u-{u['id']}</link>"
+        items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://casezcash.com/updates.html#u-{u['id']}</link>"
                      f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(body)}</description></item>")
     for c in json.loads((ROOT / "data" / "corrections.json").read_text()):
         d = dt.datetime.fromisoformat(c["d"]).replace(tzinfo=dt.timezone.utc)
@@ -242,10 +242,10 @@ def write_rss():
         page = {"index": "Overview", "faq": "FAQ"}.get(stem, stem.capitalize())
         cid = hashlib.sha1((c["d"] + c["page"] + c["was"]).encode()).hexdigest()[:12]
         body = f"<p><b>Was:</b> {html.escape(c['was'])}</p><p><b>Now:</b> {html.escape(c['now'])}</p><p>{html.escape(c['why'])}</p>"
-        items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://qwqiao.github.io/zec-ir/{c['page']}</link>"
+        items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://casezcash.com/{c['page']}</link>"
                      f"<guid isPermaLink=\"false\">zec-ir-fix-{cid}</guid><pubDate>{eu.format_datetime(d)}</pubDate><category>Correction</category><description>{html.escape(body)}</description></item>")
     rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (community-run)</title>'
-           '<link>https://qwqiao.github.io/zec-ir/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Community-run, unaffiliated.</description>'
+           '<link>https://casezcash.com/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Community-run, unaffiliated.</description>'
            + "".join(items) + "</channel></rss>")
     (OUT / "updates.xml").write_text(rss)
 def write_ics():
@@ -284,7 +284,7 @@ def write_ics():
         uid = hashlib.sha1(e["title"].encode()).hexdigest()[:16]
         ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
                fold("SUMMARY:" + esc("Zcash: " + html.unescape(e["title"]))),
-               fold("DESCRIPTION:" + esc(text + note + " Source and details: https://qwqiao.github.io/zec-ir/calendar.html")), "END:VEVENT"]
+               fold("DESCRIPTION:" + esc(text + note + " Source and details: https://casezcash.com/calendar.html")), "END:VEVENT"]
     cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (community-run)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
            "X-WR-CALNAME:Zcash dates (ZEC IR, community-run)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
     (OUT / "calendar.ics").write_text("\r\n".join(cal) + "\r\n")
@@ -527,6 +527,7 @@ def build():
             shutil.rmtree(p) if p.is_dir() else p.unlink()
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
+    (OUT / "CNAME").write_text("casezcash.com\n")  # GitHub Pages custom domain; deploys force-push, so it must be in every build
     (OUT / "data").mkdir(exist_ok=True)
     # curated data is published too (client JS reads it)
     for p in DATA.glob("*.json"):
@@ -625,14 +626,14 @@ def build():
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         if page.name == "404.html":
-            doc = doc.replace("<head>", '<head>\n<base href="/zec-ir/">', 1)
+            doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
         (OUT / page.name).write_text(doc)
         sitemap.append(page.name)
 
     write_rss()
     write_ics()
     write_csv()
-    base = "https://qwqiao.github.io/zec-ir/"
+    base = "https://casezcash.com/"
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{base}{'' if p == 'index.html' else p}</loc><lastmod>{now.date()}</lastmod></url>" for p in sitemap if p != "404.html") + "</urlset>")
     # site search index: one entry per section with an id, plus the page itself

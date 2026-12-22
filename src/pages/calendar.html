@@ -18,8 +18,8 @@ search: dates, events, upcoming, schedule, ics
     <ol class="timeline" id="cal">
       {{events}}
     </ol>
-    <div class="btns" style="margin:8px 0 10px"><a class="btn" id="subBtn" href="webcal://qwqiao.github.io/zec-ir/calendar.ics">Subscribe (updates automatically)</a><button class="btn ghost" id="icsBtn" type="button">Download once (.ics)</button></div>
-    <p class="small muted" style="margin:0 0 24px">Subscribing adds a read-only calendar that your app refreshes on its own, so new dates and corrections appear without re-downloading. Google Calendar: <i>Other calendars → From URL</i> and paste <code class="num">https://qwqiao.github.io/zec-ir/calendar.ics</code>. No tracking: it is a static file.</p>
+    <div class="btns" style="margin:8px 0 10px"><a class="btn" id="subBtn" href="webcal://casezcash.com/calendar.ics">Subscribe (updates automatically)</a><button class="btn ghost" id="icsBtn" type="button">Download once (.ics)</button></div>
+    <p class="small muted" style="margin:0 0 24px">Subscribing adds a read-only calendar that your app refreshes on its own, so new dates and corrections appear without re-downloading. Google Calendar: <i>Other calendars → From URL</i> and paste <code class="num">https://casezcash.com/calendar.ics</code>. No tracking: it is a static file.</p>
     <p class="note">Block-height dates are projected from the current height at 25 seconds per block and can drift by a day or two; the subscribed calendar re-projects them on every refresh. Recurring: Arborist calls (regular), ZecHub digest (weekly), ZCG minutes (fortnightly). See <a href="signal.html#rhythm">Signal</a>.</p>
   </div>
 </section>
@@ -47,7 +47,7 @@ document.getElementById("icsBtn").addEventListener("click", () => {
     const t = +li.dataset.t || Date.parse(li.dataset.date || ""); if (!t || t < Date.now() - 864e5) return "";
     const title = li.querySelector("h2,h3,h4").textContent.trim(), desc = li.querySelector("p").textContent.trim();
     return ["BEGIN:VEVENT", `UID:zec-ir-${i}-${day(t)}@qwqiao.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day(t + 864e5)}`,
-      `SUMMARY:${esc("Zcash: " + title)}`, `DESCRIPTION:${esc(desc + " (" + li.querySelector(".when").textContent.trim() + ") https://qwqiao.github.io/zec-ir/calendar.html")}`, "END:VEVENT"].join("\r\n");
+      `SUMMARY:${esc("Zcash: " + title)}`, `DESCRIPTION:${esc(desc + " (" + li.querySelector(".when").textContent.trim() + ") https://casezcash.com/calendar.html")}`, "END:VEVENT"].join("\r\n");
   }).filter(Boolean);
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (community-run)//Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Zcash dates (ZEC IR, community-run)", ...ev, "END:VCALENDAR"].join("\r\n");
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: "zcash-dates.ics" });

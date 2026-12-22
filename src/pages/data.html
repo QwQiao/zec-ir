@@ -16,7 +16,7 @@ nav: data
   <div class="wrap">
     <div class="grid g3">
       <div class="card line"><span class="k">RSS</span><h3>Holder updates and corrections</h3><p class="small">Each plain-English holder update, plus every correction to a published claim, as soon as it goes live.</p><p class="small"><a class="textlink" href="updates.xml">updates.xml</a></p></div>
-      <div class="card line"><span class="k">Calendar</span><h3>Upgrades, votes and deadlines</h3><p class="small">Network upgrades, coinholder votes, product and regulatory dates. Subscribed calendars update by themselves.</p><p class="small"><a class="textlink" href="webcal://qwqiao.github.io/zec-ir/calendar.ics">Subscribe</a> · <a class="textlink" href="calendar.ics">calendar.ics</a></p></div>
+      <div class="card line"><span class="k">Calendar</span><h3>Upgrades, votes and deadlines</h3><p class="small">Network upgrades, coinholder votes, product and regulatory dates. Subscribed calendars update by themselves.</p><p class="small"><a class="textlink" href="webcal://casezcash.com/calendar.ics">Subscribe</a> · <a class="textlink" href="calendar.ics">calendar.ics</a></p></div>
       <div class="card line"><span class="k">Changelog</span><h3>Every change to this site</h3><p class="small">The site is a public Git repository: each change is a dated commit, and pull requests are welcome.</p><p class="small"><a class="textlink" href="https://github.com/QwQiao/zec-ir/commits/main">Commit history</a> · <a class="textlink" href="about.html#corrections">Corrections log</a></p></div>
     </div>
   </div>
@@ -45,7 +45,7 @@ nav: data
     </table></div>
     <h3 style="margin:34px 0 10px">Example</h3>
     <p class="small">Shielded share of issued supply, from the command line:</p>
-    <pre class="term"><code>curl -s https://qwqiao.github.io/zec-ir/data/live.json \
+    <pre class="term"><code>curl -s https://casezcash.com/data/live.json \
   | jq '(.pools.sprout + .pools.sapling + .pools.orchard + .pools.ironwood) / .supply * 100'</code></pre>
     <p class="small muted">Pool balances in <span class="mono">live.json</span> come from a public Zebra node, so you can <a href="verify.html">check them against your own</a>.</p>
   </div>
