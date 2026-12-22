@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Share images regenerated with casezcash.com (32 cards + fallback); sitemap/robots/RSS/ICS checked (RSS GUIDs and ICS UIDs unchanged)
 - [x] (22 Dec) Custom domain casezcash.com (user bought on Cloudflare): 4 A + www CNAME, DNS only; Pages cname set; CNAME written by build; all absolute URLs, 404 base and print footer moved; calendar UIDs kept so subscribers don't get duplicates
 - [ ] Enforce HTTPS on Pages once the certificate is issued; then consider Cloudflare proxy (needs SSL mode Full)
 - [x] (22 Dec) News: cross-posted items (same title, same week, e.g. ZecHub newsletter + video) listed once with 'also on <channel>' (update.py merge; index + signal renderers)
