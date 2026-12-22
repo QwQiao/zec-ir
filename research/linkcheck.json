@@ -18,6 +18,12 @@
   "status": "ok"
  },
  {
+  "url": "https://bravenewcoin.com/insights/japan-pressures-exchanges-to-drop-monero-zcash-and-dash",
+  "where": "source:japanfsa2018",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://cdn.21shares.com/uploads/current-documents/factsheets/all/Factsheet_ZCASH.pdf",
   "where": "source:21sharesfs",
   "code": 200,
@@ -46,12 +52,6 @@
   "where": "source:foundryct",
   "code": 200,
   "status": "ok"
- },
- {
-  "url": "https://cointelegraph.com/news/japanese-regulators-discussed-restricting-trade-of-privacy-focused-altcoins-report-says",
-  "where": "source:japanfsa2018",
-  "code": 404,
-  "status": "dead"
  },
  {
   "url": "https://cointelegraph.com/news/south-korean-financial-watchdog-to-ban-privacy-coins",
@@ -186,6 +186,12 @@
   "status": "ok"
  },
  {
+  "url": "https://financefeeds.com/zcash-ecc-team-exits-bootstrap-legal-constraints/",
+  "where": "source:bootstrapside",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://fortune.com/2026/09/23/zcash-record-high-1600-token-privacy-narrative-investors/",
   "where": "source:fortunepeak",
   "code": 200,
@@ -234,6 +240,12 @@
   "status": "ok"
  },
  {
+  "url": "https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295",
+  "where": "source:zodlnu8",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://forum.zcashcommunity.com/t/no-take-backs-crosslink/60102",
   "where": "source:crosslinksplit",
   "code": 200,
@@ -258,8 +270,20 @@
   "status": "ok"
  },
  {
+  "url": "https://forum.zcashcommunity.com/t/nu8-pq-transparent-spends-block-space-cost-measured-on-mainnet/60332",
+  "where": "source:pqsize",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://forum.zcashcommunity.com/t/q4-2026-coinholder-directed-retroactive-grant-program-cdrgp-review-period/59298",
   "where": "source:ccfq4review",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/quorint-s-security-reviews-of-zakura-and-zcash-shielded-voting/60369",
+  "where": "source:quorint",
   "code": 200,
   "status": "ok"
  },
@@ -288,8 +312,20 @@
   "status": "ok"
  },
  {
+  "url": "https://forum.zcashcommunity.com/t/zcap-poll-now-open-zcg-election-december-2026/59894/16",
+  "where": "source:zcgresults",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://forum.zcashcommunity.com/t/zcash-foundation-names-david-campbell-executive-director/58389",
   "where": "source:zfcampbell2",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/zcash-open-development-lab-raises-25m-in-seed-funding/54916",
+  "where": "source:zodlraisefo",
   "code": 200,
   "status": "ok"
  },
@@ -494,8 +530,8 @@
  {
   "url": "https://u.today/binance-u-turn-popular-crypto-asset-saved-from-delisting-risk",
   "where": "source:binancetag",
-  "code": 200,
-  "status": "ok"
+  "code": 403,
+  "status": "blocked"
  },
  {
   "url": "https://unchainedcrypto.com/zakura-aims-to-bring-post-quantum-bonsai-signatures-to-zcash-within-weeks/",
@@ -630,6 +666,12 @@
   "status": "blocked"
  },
  {
+  "url": "https://www.kucoin.com/blog/zcash-nu7-25-second-blocks-nsm-2031",
+  "where": "source:nsm2031",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://www.kucoin.com/news/flash/zcash-new-full-node-client-zakura-launched-supports-ironwood-network-upgrade",
   "where": "source:zakura",
   "code": 200,
@@ -674,6 +716,12 @@
  {
   "url": "https://www.quiverquant.com/news/DeFi+Technologies+Subsidiary+Valour+Launches+Zcash+ETP+on+Spotlight+Stock+Market",
   "where": "source:valourpr",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.quorint.xyz/research/zakura-zcash-shielded-voting-security-reviews/",
+  "where": "source:quorintblog",
   "code": 200,
   "status": "ok"
  },
@@ -900,6 +948,18 @@
   "status": "ok"
  },
  {
+  "url": "https://zechub.wiki/zcash-organizations/zcash-community-grants",
+  "where": "source:zechubzcg",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zechub.wiki/zcash-organizations/zingolabs",
+  "where": "source:zechubzingo",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://zeczcash.com/blog/zcash-shielded-pools-november-2026",
   "where": "source:zeczpools",
   "code": 200,
@@ -998,6 +1058,12 @@
  {
   "url": "https://zips.z.cash/zip-0271",
   "where": "source:zip271",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zips.z.cash/zip-0274",
+  "where": "source:zip274",
   "code": 200,
   "status": "ok"
  },
