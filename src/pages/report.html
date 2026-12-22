@@ -40,7 +40,7 @@ search: quarterly report, annual report, year in review, results, kpi
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Event sources</h3>{{sources}}</div></section>
 
-<template id="evSrc">{{src:gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424}}</template>
+<template id="evSrc">{{src:cg,zakura,gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424}}</template>
 
 <script>
 const Q = {
@@ -57,11 +57,11 @@ const Q = {
     ["29 May – 3 Jun", "A critical soundness bug in the Orchard pool was found by Taylor Hornby during an independent protocol audit for Shielded Labs. The pool was paused and fixed in NU6.2 within days, with no known exploitation.", "orchardblockhead"],
   ], watch: ["Ironwood, a new formally verified shielded pool", "zcashd end of life", "US spot ETF decision"] },
   "2026-Q3": { end: Date.UTC(2026, 9, 1), events: [
-    ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol"],
+    ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol,zakura"],
     ["28 Jul", "NU6.3 launched Ironwood, a new formally verified shielded pool.", "nu63"],
     ["12 Aug", "Zcash Labs launched as a go-to-market company.", "zcashlabs"],
     ["25 Aug", "Grayscale's Zcash ETF (ZCSH) began trading on NYSE Arca.", "zcsh8k,zcshdebut"],
-    ["Sep", "ZEC passed a $20B market cap and peaked at about $1,650 (daily close, 27 Sep).", "high1249,fortunepeak"],
+    ["Sep", "ZEC passed a $20B market cap and reached about $1,650 on 27 Sep (CoinGecko daily price).", "high1249,fortunepeak,cg"],
     ["14 Sep", "Kraken closed ZEC withdrawals for users in the UAE (trading had halted 16 Jun).", "krakenuae"],
     ["22 Sep", "21Shares launched Europe's first physically backed Zcash ETP.", "21shares"],
     ["29 Sep", "Valour listed a Zcash ETP in Sweden with a 1.9% fee, below the 2.5% charged by ZCSH and 21Shares' ZCASH.", "valourpr,zcsh424,21shares"],
@@ -89,10 +89,10 @@ const Q = {
     ["14 Jan", "The Zcash Foundation said the SEC had closed its multi-year inquiry without action.", "secclosed"],
     ["13 Apr", "Foundry launched its Zcash mining pool with about 30% of hashrate.", "foundrypr"],
     ["29 May – 3 Jun", "A critical soundness bug in the Orchard pool was found by Taylor Hornby during an independent protocol audit for Shielded Labs. The pool was paused and fixed in NU6.2 within days, with no known exploitation.", "orchardblockhead"],
-    ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol"],
+    ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol,zakura"],
     ["28 Jul", "NU6.3 launched Ironwood, a new formally verified shielded pool.", "nu63"],
     ["25 Aug", "Grayscale's Zcash ETF (ZCSH) began trading on NYSE Arca.", "zcsh8k,zcshdebut"],
-    ["Sep", "ZEC passed a $20B market cap and peaked at about $1,650 (daily close, 27 Sep).", "high1249,fortunepeak"],
+    ["Sep", "ZEC passed a $20B market cap and reached about $1,650 on 27 Sep (CoinGecko daily price).", "high1249,fortunepeak,cg"],
     ["22 Sep", "21Shares launched Europe's first physically backed Zcash ETP.", "21shares"],
     ["Oct – Nov", "Winklevoss (6 Oct) and Bitwise (17 Nov) filed S-1s for US Zcash ETFs.", "winks1,bitwises1"],
     ["6 Nov", "NU7 activated: 25-second blocks, and 60% of fees removed from circulation.", "zip259"],
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("rpEyebrow").textContent = q.year ? (open ? "Annual review · year to date" : "Annual review") : open ? "Quarter to date" : "Quarter ended " + ZFMT.date(q.end);
     document.getElementById("rpTitle").textContent = (q.year ? k + ", the year in review" : k.replace("-", " ")) + (open ? " (in progress)" : "");
     let hl = "";
-    if (q.year && PX) { const yr = PX.filter(p => p[0] >= q.start && p[0] <= t); if (yr.length) { const hi = yr.reduce((a, p) => p[1] > a[1] ? p : a), lo = yr.reduce((a, p) => p[1] < a[1] ? p : a); hl = ` Daily-close high ${ZFMT.usd(hi[1])} (${ZFMT.date(hi[0])}), low ${ZFMT.usd(lo[1])} (${ZFMT.date(lo[0])}).`; } }
+    if (q.year && PX) { const yr = PX.filter(p => p[0] >= q.start && p[0] <= t); if (yr.length) { const hi = yr.reduce((a, p) => p[1] > a[1] ? p : a), lo = yr.reduce((a, p) => p[1] < a[1] ? p : a); hl = ` Highest daily price ${ZFMT.usd(hi[1])} (${ZFMT.date(hi[0])}), lowest ${ZFMT.usd(lo[1])} (${ZFMT.date(lo[0])}).`; } }
     document.getElementById("rpNote").textContent = (open ? `Figures as of ${ZFMT.date(t)}; final figures after ${ZFMT.date(q.end)}.` : "") + hl;
     const p1 = px(t), p0 = px(prevEnd), s1 = val("total", t), s0 = val("total", prevEnd);
     const sh1 = val("shielded", t), sh0 = val("shielded", prevEnd);
