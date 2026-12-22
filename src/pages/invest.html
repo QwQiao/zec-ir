@@ -56,6 +56,9 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <p class="sub">Holdings peaked at about <b>644,900 ZEC</b> on 22 Sep, fell to about <b>526,800</b> on 20 Nov, then rose to about <b>582,700</b> on 7 Dec before easing to about <b>567,100</b> (18 Dec): still net creations in December so far.{{src:zcshxls}}</p>
       <div class="chart" id="etfDailyChart"></div>
       <ol class="marks" id="etfMarks" aria-label="Events marked on the chart"></ol>
+      <h4 style="margin:22px 0 6px">Week by week: net change in ZEC held</h4>
+      <p class="small muted" style="margin:0 0 8px">Creations minus redemptions and the fee, Friday to Friday (or the last trading day of the week). Same calculation as the chart.</p>
+      <div class="tbl-wrap"><table class="data wk" id="etfWeeks" style="max-width:560px"><thead><tr><th>Week to</th><th class="n">ZEC held</th><th class="n">Net change</th></tr></thead><tbody></tbody></table></div>
       <div class="chart-foot"><span>Our calculation: shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee, which the trust pays in ZEC. Each figure in the spreadsheet is the previous trading day's close: the 10-Q's 23,167,900 shares at 30 Sep appear on Grayscale's 1 Oct row. Checked against the 10-Q: 617,642 ZEC vs 617,643 reported for 30 Sep.{{src:zcshxls,zcsh10q,zcshxbrl,zcshdcg8k,gsadblitz}} We do not convert flows to dollars, because the result depends on which day's price is used.</span></div>
     </div>
   </div>
@@ -211,6 +214,11 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/markets.json").th
 
 <script>
 document.addEventListener("DOMContentLoaded", () => ZGET("assets/data/zcsh-daily.json").then((P) => {
+  const wk = new Map();
+  P.forEach(([t, v]) => { const d = new Date(t), f = new Date(t + ((5 - d.getUTCDay() + 7) % 7) * 864e5); wk.set(f.toISOString().slice(0, 10), [t, v]); });
+  const W = [...wk.values()], rows = [];
+  for (let i = Math.max(1, W.length - 8); i < W.length; i++) { const c = W[i][1] - W[i - 1][1]; rows.unshift(`<tr><td>${ZFMT.date(W[i][0])}</td><td class="n">${ZFMT.int(W[i][1])}</td><td class="n ${c >= 0 ? "pos" : "neg"}">${(c >= 0 ? "+" : "−") + ZFMT.int(Math.abs(c))}</td></tr>`); }
+  document.querySelector("#etfWeeks tbody").innerHTML = rows.join("");
   ZCHART.lineChart(document.getElementById("etfDailyChart"), [{ name: "ZEC held by ZCSH", color: "#d39500", points: P }], { area: true, height: 260, yMin: 0, tipY: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => Math.round(v / 1000) + "K", label: "ZEC held by ZCSH, daily", marksList: document.getElementById("etfMarks"), marks: [{ x: Date.UTC(2026, 8, 8), label: "DCG contributes 85,705 ZEC in kind" }, { x: Date.UTC(2026, 10, 10), label: "Grayscale ad campaign and $1M pledge" }] });
 }).catch(() => {}));
 </script>

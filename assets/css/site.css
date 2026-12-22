@@ -957,3 +957,6 @@ details.qa, #glT tr { scroll-margin-top: 110px; }
 .qa-link { display: inline-block; margin: 2px 0 6px; font-size: .78rem; color: var(--muted, #6b625d); text-decoration: underline; text-underline-offset: 3px; }
 .qa-link:hover { color: inherit; }
 @media print { .qa-link { display: none; } }
+
+table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:first-child { white-space: nowrap; }
+@media (max-width: 560px) { table.wk { min-width: 0 !important; width: 100%; } table.wk th, table.wk td { padding-left: 6px; padding-right: 6px; } }
