@@ -371,24 +371,39 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
   }
 
   /* ---------- pool split: where every ZEC sits (any [data-pools] element) ---------- */
+  const POOL_T = {
+    en: { head: "Where all ZEC sits", tr: "Transparent", sh: "Shielded", lb: "Lockboxes", det: "Pool details", shp: "Shielded pools", aria: "Share of issued ZEC by pool",
+      n: ["Public, like Bitcoin", "Shielded · the active pool", "Shielded · closed to deposits", "Shielded · spend-only", "Shielded · frozen", "Dev-fund lockboxes · not circulating"],
+      f: (T, h) => `Of ${T} ZEC issued, at block ${h}. Live from a public Zebra node; <a href="verify.html">check it on your own node</a>.` },
+    es: { head: "Dónde está todo el ZEC", tr: "Transparente", sh: "Blindado", lb: "Lockboxes", det: "Detalle de pools", shp: "Pools blindados", aria: "Parte del ZEC emitido por pool",
+      n: ["Público, como Bitcoin", "Blindado · el pool activo", "Blindado · cerrado a depósitos", "Blindado · solo retiros", "Blindado · congelado", "Lockboxes del fondo de desarrollo · fuera de circulación"],
+      f: (T, h) => `De ${T} ZEC emitidos, en el bloque ${h}. En vivo desde un nodo Zebra público; <a href="verify.html">compruébalo en tu propio nodo</a>.` },
+    pt: { head: "Onde está todo o ZEC", tr: "Transparente", sh: "Blindado", lb: "Lockboxes", det: "Detalhes dos pools", shp: "Pools blindados", aria: "Parcela do ZEC emitido por pool",
+      n: ["Público, como o Bitcoin", "Blindado · o pool ativo", "Blindado · fechado a depósitos", "Blindado · apenas saques", "Blindado · congelado", "Lockboxes do fundo de desenvolvimento · fora de circulação"],
+      f: (T, h) => `De ${T} ZEC emitidos, no bloco ${h}. Ao vivo de um nó Zebra público; <a href="verify.html">confira no seu próprio nó</a>.` },
+    tr: { head: "Tüm ZEC nerede", tr: "Şeffaf", sh: "Korumalı", lb: "Kilitli kasalar", det: "Havuz ayrıntıları", shp: "Korumalı havuzlar", aria: "Havuza göre çıkarılmış ZEC payı",
+      n: ["Herkese açık, Bitcoin gibi", "Korumalı · aktif havuz", "Korumalı · yatırmaya kapalı", "Korumalı · yalnızca harcama", "Korumalı · dondurulmuş", "Geliştirme fonu kasaları · dolaşımda değil"],
+      f: (T, h) => `Çıkarılmış ${T} ZEC'nin dağılımı, blok ${h}. Herkese açık bir Zebra düğümünden canlı; <a href="verify.html">kendi düğümünüzde doğrulayın</a>.` },
+  };
   function renderPools(L) {
     const els = $$("[data-pools]"); if (!els.length || !L.pools || !L.supply) return;
+    const t = POOL_T[(document.documentElement.lang || "en").slice(0, 2)] || POOL_T.en;
     const P = L.pools, T = L.supply, pc = (v) => (v / T * 100), f2 = (v) => (v < 0.1 ? v.toFixed(2) : v.toFixed(1)) + "%";
     const sh = ["ironwood", "sapling", "orchard", "sprout"].reduce((a, k) => a + (P[k] || 0), 0);
     const segs = [
-      ["Transparent", P.transparent, "#c9c1bb", "Public, like Bitcoin"],
-      ["Ironwood", P.ironwood, "#d39500", "Shielded · the active pool"],
-      ["Sapling", P.sapling, "#257de0", "Shielded · closed to deposits"],
-      ["Orchard", P.orchard, "#e0558f", "Shielded · spend-only"],
-      ["Sprout", P.sprout, "#6a4ce2", "Shielded · frozen"],
-      ["Lockboxes", (P.lockbox || 0) + (P.fdldf || 0), "#8f8580", "Dev-fund lockboxes · not circulating"],
+      [t.tr, P.transparent, "#c9c1bb", t.n[0]],
+      ["Ironwood", P.ironwood, "#d39500", t.n[1]],
+      ["Sapling", P.sapling, "#257de0", t.n[2]],
+      ["Orchard", P.orchard, "#e0558f", t.n[3]],
+      ["Sprout", P.sprout, "#6a4ce2", t.n[4]],
+      [t.lb, (P.lockbox || 0) + (P.fdldf || 0), "#8f8580", t.n[5]],
     ];
     const bar = segs.map(s => `<i style="width:${pc(s[1] || 0)}%;background:${s[2]}" title="${s[0]}: ${f2(pc(s[1] || 0))}"></i>`).join("");
     const cell = (s) => `<div class="ps-c"><span class="ps-sw" style="background:${s[2]}"></span><div><b>${s[0]}</b> <span class="ps-p">${f2(pc(s[1] || 0))}</span><span class="ps-z">${fmt.int(s[1])} ZEC</span><span class="ps-n">${s[3]}</span></div></div>`;
-    const html = `<div class="ps-h"><span class="up-k">Where all ZEC sits</span><span class="ps-meta">Transparent <b>${f2(pc(P.transparent || 0))}</b> · Shielded <b>${f2(pc(sh))}</b> · Lockboxes <b>${f2(pc((P.lockbox || 0) + (P.fdldf || 0)))}</b></span><a class="textlink" href="tokenomics.html#pools">Pool details</a></div>
-      <div class="ps-bar" role="img" aria-label="Share of issued ZEC by pool">${bar}</div>
-      <div class="ps-grid">${cell(segs[0])}<div class="ps-sh"><span class="ps-shl">Shielded pools · ${fmt.int(sh)} ZEC</span><div class="ps-shg">${segs.slice(1, 5).map(cell).join("")}</div></div>${cell(segs[5])}</div>
-      <p class="ps-f">Of ${fmt.int(T)} ZEC issued, at block ${fmt.int(L.height)}. Live from a public Zebra node; <a href="verify.html">check it on your own node</a>.</p>`;
+    const html = `<div class="ps-h"><span class="up-k">${t.head}</span><span class="ps-meta">${t.tr} <b>${f2(pc(P.transparent || 0))}</b> · ${t.sh} <b>${f2(pc(sh))}</b> · ${t.lb} <b>${f2(pc((P.lockbox || 0) + (P.fdldf || 0)))}</b></span><a class="textlink" href="tokenomics.html#pools">${t.det}</a></div>
+      <div class="ps-bar" role="img" aria-label="${t.aria}">${bar}</div>
+      <div class="ps-grid">${cell(segs[0])}<div class="ps-sh"><span class="ps-shl">${t.shp} · ${fmt.int(sh)} ZEC</span><div class="ps-shg">${segs.slice(1, 5).map(cell).join("")}</div></div>${cell(segs[5])}</div>
+      <p class="ps-f">${t.f(fmt.int(T), fmt.int(L.height))}</p>`;
     els.forEach(e => { e.innerHTML = html; });
   }
 
