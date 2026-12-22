@@ -848,5 +848,13 @@
  "cfigsai": {
   "t": "Crowdfund Insider — Grayscale Research releases Zcash financial-privacy report, 1 Apr 2026",
   "u": "https://www.crowdfundinsider.com/2026/04/269620-zcash-zec-may-address-financial-privacy-concerns-amid-ai-adoption-surge-report-claims/"
+ },
+ "protospec": {
+  "t": "Zcash Protocol Specification (current version, PDF)",
+  "u": "https://zips.z.cash/protocol/protocol.pdf"
+ },
+ "zcshedgar": {
+  "t": "SEC EDGAR — Grayscale Zcash Trust / The Zcash ETF (CIK 1720265), all filings",
+  "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001720265&type=&dateb=&owner=include&count=40"
  }
 }
