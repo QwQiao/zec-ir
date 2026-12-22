@@ -668,5 +668,9 @@
  "korea2021": {
   "t": "Cointelegraph — South Korean financial watchdog to ban privacy coins (FSC rules from March 2021)",
   "u": "https://cointelegraph.com/news/south-korean-financial-watchdog-to-ban-privacy-coins"
+ },
+ "zdocsaddr": {
+  "t": "Zcash documentation — Addresses and viewing keys",
+  "u": "https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html"
  }
 }
