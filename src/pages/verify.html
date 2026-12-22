@@ -34,6 +34,16 @@ curl -s --data-binary '{"jsonrpc":"1.0","id":"verify","method":"getblockchaininf
         <p class="small muted"><span class="mono">getblockchaininfo</span> returns the total supply (<span class="mono">chainSupply</span>), each value pool (<span class="mono">valuePools</span>: transparent, sprout, sapling, orchard, ironwood, lockbox, fdldf) and the Network Sustainability Mechanism balance (<span class="mono">nsmValueBalance</span>).{{src:zebrasnap}}</p>
       </div></li>
       <li><div class="vs-n">3</div><div>
+        <h3>Check the coinholder fund's balance</h3>
+        <pre class="term"><button class="copy" type="button" data-copy="vccf">Copy</button><code id="vccf">curl -s --data-binary '{"jsonrpc":"1.0","id":"verify",
+  "method":"getaddressbalance",
+  "params":[{"addresses":["t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo"]}]}' \
+  -H 'content-type: application/json' "http://$COOKIE@127.0.0.1:8232/" \
+| jq '.result | {balance_zec: (.balance / 1e8),
+    received_zec: (.received / 1e8)}'</code></pre>
+        <p class="small muted">This is the 2-of-3 multisig that received the one-time 78,750 ZEC at NU6.1 and pays approved grants.{{src:zip271}} Zebra returns both figures in zatoshis (1 ZEC = 100,000,000).{{src:zebraaddrbal}}</p>
+      </div></li>
+      <li><div class="vs-n">4</div><div>
         <h3>Compare with ours</h3>
         <p class="small">Your node is at the tip; our figures are from the last refresh, so expect small differences from blocks mined since.</p>
       </div></li>
@@ -52,6 +62,7 @@ curl -s --data-binary '{"jsonrpc":"1.0","id":"verify","method":"getblockchaininf
         <tr data-k="sprout"><td>Sprout pool</td><td class="mono">valuePools["sprout"]</td><td class="n mono">—</td></tr>
         <tr data-k="lockbox"><td>Coinholder-Controlled Fund lockbox (12% stream)</td><td class="mono">valuePools["lockbox"]</td><td class="n mono">—</td></tr>
         <tr data-k="fdldf"><td>Future Dev &amp; Legal Defense Fund lockbox (8% stream)</td><td class="mono">valuePools["fdldf"]</td><td class="n mono">—</td></tr>
+        <tr data-k="ccf_bal"><td>Coinholder-Controlled Fund multisig (spendable)</td><td class="mono">getaddressbalance → balance</td><td class="n mono">—</td></tr>
         <tr data-k="check"><td><b>Check:</b> pools add up to supply</td><td class="mono">sum(valuePools)</td><td class="n mono">—</td></tr>
       </tbody>
     </table></div>
@@ -77,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const V = { height: L.height != null ? L.height.toLocaleString("en-US") : "—", supply: z(L.supply), shielded: z(L.shielded),
       check: L.supply ? z(sum) + (Math.abs(sum - L.supply) < 1e-6 ? " ✓" : " ≠ " + z(L.supply)) : "—" };
     ["transparent", "ironwood", "orchard", "sapling", "sprout", "lockbox", "fdldf"].forEach(k => V[k] = z(P[k]));
+    V.ccf_bal = z(L.ccf_bal);
     document.querySelectorAll("#vrows tr").forEach(r => r.lastElementChild.textContent = V[r.dataset.k] ?? "—");
   }).catch(() => {});
 });
