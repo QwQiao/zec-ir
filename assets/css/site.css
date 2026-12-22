@@ -932,3 +932,7 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
 .barlist .bl-b i { display: block; height: 100%; background: var(--s1); border-radius: 4px; }
 .barlist .bl-v { text-align: right; font-family: var(--mono); font-size: .8rem; }
 @media (max-width: 560px) { .barlist li { grid-template-columns: 1fr 3.8em; } .barlist .bl-b { grid-column: 1 / -1; grid-row: 2; } }
+.ledger table.facts td, .ledger table.facts th { padding: 6px 8px; font-size: .82rem; }
+.ledger table.facts td.num, .ledger table.facts th.num { text-align: right; white-space: nowrap; }
+.ledger summary { cursor: pointer; }
+@media (max-width: 560px) { .ledger table.facts tr { display: table-row !important; } .ledger table.facts td, .ledger table.facts th { display: table-cell !important; } }

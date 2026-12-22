@@ -953,5 +953,9 @@
   "t": "Coinholder-Controlled Fund multisig t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo — live balance (Blockchair)",
   "u": "https://blockchair.com/zcash/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo",
   "d": "Live"
+ },
+ "ccfexp": {
+  "t": "Zcash Explorer — Coinholder-Controlled Fund multisig t3ev37Q…nUwYo: transactions and balance",
+  "u": "https://mainnet.zcashexplorer.app/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo"
  }
 }
