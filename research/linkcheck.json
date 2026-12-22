@@ -42,12 +42,6 @@
   "status": "ok"
  },
  {
-  "url": "https://cointelegraph.com/news/why-zec-fell-after-zcash-orchard-bug-fix",
-  "where": "source:orchardct",
-  "code": 200,
-  "status": "ok"
- },
- {
   "url": "https://cointelegraph.com/news/zcash-highest-price-market-cap-20-billion",
   "where": "source:high1249",
   "code": 200,
@@ -56,6 +50,12 @@
  {
   "url": "https://cointelegraph.com/news/zcash-nu7-poll-faster-blocks-zec-halvings",
   "where": "source:nu7results",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://cointelegraph.com/news/zcash-nu7-upgrade-15m-sprout-funds-unspendable",
+  "where": "source:sproutfreeze",
   "code": 200,
   "status": "ok"
  },
@@ -84,8 +84,8 @@
   "status": "ok"
  },
  {
-  "url": "https://cryptonews.com/news/foundry-zcash-hashrate-pool-launch/",
-  "where": "source:foundry2",
+  "url": "https://cryptoevents.global/?p=90135",
+  "where": "source:zcon7",
   "code": 200,
   "status": "ok"
  },
@@ -98,6 +98,12 @@
  {
   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001720265.json",
   "where": "source:zcshxbrl",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://dfsaen.thomsonreuters.com/sites/default/files/net_file_store/Feedback_statement_on_CP174_part_2.pdf",
+  "where": "source:dfsacp174",
   "code": 200,
   "status": "ok"
  },
@@ -116,7 +122,7 @@
  {
   "url": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng",
   "where": "source:amlr",
-  "code": 200,
+  "code": 202,
   "status": "ok"
  },
  {
@@ -162,12 +168,6 @@
   "status": "ok"
  },
  {
-  "url": "https://forum.zcashcommunity.com/t/a-message-from-the-bootstrap-board/54329",
-  "where": "source:bootstrapstmt",
-  "code": 200,
-  "status": "ok"
- },
- {
   "url": "https://forum.zcashcommunity.com/t/announcing-zcash-labs-a-zcash-go-to-market-company/56975",
   "where": "source:zcashlabs",
   "code": 200,
@@ -188,12 +188,6 @@
  {
   "url": "https://forum.zcashcommunity.com/t/nu7-coinholder-vote/56912",
   "where": "source:nu7votethread",
-  "code": 200,
-  "status": "ok"
- },
- {
-  "url": "https://forum.zcashcommunity.com/t/nu8-updates/60063",
-  "where": "source:nu8forum",
   "code": 200,
   "status": "ok"
  },
@@ -342,20 +336,8 @@
   "status": "ok"
  },
  {
-  "url": "https://theblock.co/news/ecosystems/2026-08-22-zcash-hits-eight-year-high-near-850-with-futures-volume-near-10-billion-amid-grayscale-etf-push-412528",
-  "where": "source:high850",
-  "code": 200,
-  "status": "ok"
- },
- {
   "url": "https://theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502",
   "where": "source:pqpollblock",
-  "code": 200,
-  "status": "ok"
- },
- {
-  "url": "https://theblock.co/news/regulation/2026-08-25-grayscale-debuts-zcash-etf-412654",
-  "where": "source:zcshlaunch",
   "code": 200,
   "status": "ok"
  },
@@ -414,12 +396,6 @@
   "status": "ok"
  },
  {
-  "url": "https://www.coindesk.com/business/2026/04/13/foundry-unveils-zcash-block-explorer-as-mining-pool-reaches-30-of-hashrate",
-  "where": "source:foundry",
-  "code": 429,
-  "status": "blocked"
- },
- {
   "url": "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor",
   "where": "source:pqpollcd",
   "code": 429,
@@ -456,12 +432,6 @@
   "status": "blocked"
  },
  {
-  "url": "https://www.coindesk.com/tech/2026/09/29/zcash-s-faster-private-payment-code-is-being-rebuilt-for-its-bigger-scaling-plan",
-  "where": "source:cdudon",
-  "code": 429,
-  "status": "blocked"
- },
- {
   "url": "https://www.coindesk.com/tech/2026/11/12/zcash-holders-to-vote-on-pulling-50-000-zec-from-grants-treasury",
   "where": "source:zcg50k",
   "code": 429,
@@ -482,6 +452,12 @@
  {
   "url": "https://www.coininsider.org/news/zcash-nu8-mainnet-post-quantum-payments/",
   "where": "source:nu8ci",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.coinlive.com/en/news-flash/1100390",
+  "where": "source:zfzechub",
   "code": 200,
   "status": "ok"
  },
@@ -524,6 +500,12 @@
  {
   "url": "https://www.livebitcoinnews.com/zcash-ironwood-upgrade-gets-keystone-day-one-support-after-orchard-patch-fast/",
   "where": "source:keystoneiw",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.odaily.news/en/newsflash/479827",
+  "where": "source:zfassets",
   "code": 200,
   "status": "ok"
  },
@@ -624,12 +606,6 @@
   "status": "ok"
  },
  {
-  "url": "https://www.theblock.co/news/markets/2026-04-29-zcash-etf-volume-doubles-zec-shielded-supply-record-highs-399264",
-  "where": "source:etfvol",
-  "code": 200,
-  "status": "ok"
- },
- {
   "url": "https://www.theblock.co/news/markets/2026-11-10-grayscale-pledges-1-million-alongside-zcash-ad-blitz-as-token-and-etf-fall-12-437277",
   "where": "source:gsadblitz",
   "code": 200,
@@ -684,20 +660,8 @@
   "status": "ok"
  },
  {
-  "url": "https://z.cash/",
-  "where": "source:zcash",
-  "code": 200,
-  "status": "ok"
- },
- {
   "url": "https://z.cash/upgrade/nu6-3/",
   "where": "source:nu63z",
-  "code": 200,
-  "status": "ok"
- },
- {
-  "url": "https://z.cash/upgrade/nu7/",
-  "where": "source:zecnu7",
   "code": 200,
   "status": "ok"
  },
@@ -728,12 +692,6 @@
  {
   "url": "https://zechub.wiki",
   "where": "page:ecosystem.html",
-  "code": 200,
-  "status": "ok"
- },
- {
-  "url": "https://zechub.wiki/zcash-tech/nu8",
-  "where": "source:nu8wiki",
   "code": 200,
   "status": "ok"
  },

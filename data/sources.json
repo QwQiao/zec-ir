@@ -564,5 +564,53 @@
  "zfzechub": {
   "t": "CoinLive \u2014 Zcash Foundation funds ZecHub to run the website and @Zcash account day to day",
   "u": "https://www.coinlive.com/en/news-flash/1100390"
+ },
+ "zcashd610": {
+  "t": "zcashd 6.10.0 release notes (4 Oct 2025): NU6.1 at height 3,146,400, approximately 23 Nov 2025",
+  "u": "https://github.com/zcash/zcash/releases/tag/v6.10.0"
+ },
+ "zcashd620": {
+  "t": "zcashd 6.20.0 release notes (Jun 2026): NU6.2 at height 3,364,600, approximately 03:00 UTC 3 Jun 2026",
+  "u": "https://github.com/zcash/zcash/releases/tag/v6.20.0"
+ },
+ "zcashdsupport": {
+  "t": "zcashd release-support table: 6.20.0 end-of-support estimate 21 Jul 2026; halt height 3,417,100 reached 18 Jul 2026",
+  "u": "https://zcash.github.io/zcash/user/release-support.html"
+ },
+ "ironwoodslip": {
+  "t": "TechTimes \u2014 Ironwood launches; originally scheduled for 21 July, pushed back a week at the request of exchanges, pools and wallets (27 Jul 2026)",
+  "u": "https://www.techtimes.com/articles/321738/20260727/zcash-ironwood-launches-tuesday-supply-verification-checkpoint-closes-four-year-flaw.htm"
+ },
+ "ironwoodct": {
+  "t": "Cointelegraph \u2014 Zcash targets July 28 launch for Ironwood network upgrade (10 Jul 2026)",
+  "u": "https://cointelegraph.com/news/zcash-targets-july-28-launch-for-ironwood-network-upgrade"
+ },
+ "keystone302": {
+  "t": "Keystone firmware 3.0.2 release (27 Jul 2026): adds Zcash Ironwood support",
+  "u": "https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/3.0.2"
+ },
+ "crosslinkszn": {
+  "t": "Zcash Community Forum \u2014 Crosslink incentivized feature net: first season scheduled to begin 15 April (2 Apr 2026)",
+  "u": "https://forum.zcashcommunity.com/t/crosslink-incentivized-feature-nets/55210"
+ },
+ "nu7oct25": {
+  "t": "Zcash Community Forum \u2014 NU7 timeline: 'optimistic' activation sometime in October 2025, not a commitment (22 Jan 2025)",
+  "u": "https://forum.zcashcommunity.com/t/nu7-timeline-and-the-dev-fund-expiration/50134"
+ },
+ "nu7nov5": {
+  "t": "crypto.news \u2014 Zcash targets November 5 for NU7 mainnet activation (Sep 2026)",
+  "u": "https://crypto.news/zcash-targets-nov-5-for-nu7-mainnet-upgrade/"
+ },
+ "zebra700": {
+  "t": "Zebra 7.0.0 release: NU7 on Mainnet at height 3,543,405",
+  "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0"
+ },
+ "zsah2": {
+  "t": "Zcash Community Forum \u2014 QEDIT: ZSAs in NU7, H2 2025 extension (21 May 2025)",
+  "u": "https://forum.zcashcommunity.com/t/zsas-in-nu7-h2-2025-extension/51298"
+ },
+ "zip226": {
+  "t": "ZIP 226: Transfer and Burn of Zcash Shielded Assets (not scheduled for a network upgrade)",
+  "u": "https://zips.z.cash/zip-0226"
  }
 }

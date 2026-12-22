@@ -368,7 +368,7 @@ def dev():
 
 # ---------- block producers (coinbase tags of recent blocks, Blockchair) ----------
 POOL_TAGS = [("Foundry", r"Foundry Zcash Pool"), ("Luxor", r"Mined by Luxor"), ("ViaBTC", r"ViaBTC"), ("2Miners", r"2miners"),
-             ("F2Pool", r"f2pool"), ("Sluicey", r"sluicey"), ("zecminingpool.com", r"zecminingpool"), ("Kryptex", r"kryptex"), ("NiceHash", r"nicehash"),
+             ("F2Pool", r"f2pool"), ("Sluicey", r"sluicey"), ("zecminingpool.com", r"zecminingpool"), ("Kryptex", r"kryptex"), ("NiceHash", r"nicehash"), ("KuPool", r"kupool"),
              ("Binance Pool", r"binance"), ("AntPool", r"antpool"), ("Fortitude", r"fortitude")]
 
 
