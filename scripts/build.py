@@ -192,8 +192,11 @@ def latest_results_html():
     q = (today.month - 1) // 3 + 1
     qend = dt.date(today.year, 3 * q, [31, 30, 30, 31][q - 1])
     u = updates[0] if updates else None
+    # December and January: the annual review leads (report.html#YYYY must exist in report.html's Q table)
+    yr = today.year if today.month == 12 else today.year - 1 if today.month == 1 else None
+    first = (f"report.html#{yr}", f"{yr} annual review", "Year to date · closes 31 Dec" if today.month == 12 else "Full year", "The year against 1 January: price, shielded supply, hashrate and usage, with the year's twelve key events.") if yr and f'"{yr}": {{ year: true' in (SRC / "pages" / "report.html").read_text() else None
     tiles = [
-        ("report.html", f"Q{q} {today.year} report", f"Quarter to date · closes {qend.day} {qend.strftime('%b')}", "Supply, shielded share, price and network metrics against last quarter, with the quarter's events."),
+        first or ("report.html", f"Q{q} {today.year} report", f"Quarter to date · closes {qend.day} {qend.strftime('%b')}", "Supply, shielded share, price and network metrics against last quarter, with the quarter's events."),
         (f"updates.html#u-{u['id']}" if u else "updates.html", "Holder update", fmt_date(u["date"]) if u else "", u["title"] if u else "Monthly letter"),
         ("factsheet.pdf", "Factsheet (PDF)", "One page · updated with the site", "Key figures, supply schedule, access and risks on a single page to save or print."),
         ("deck.html", "Investor presentation", "10 slides · PDF", "The overview deck: supply, adoption, 2026 upgrades, access, governance, security, risks."),
