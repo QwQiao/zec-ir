@@ -84,6 +84,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Concentration panel: daily archive of top-address balances; weekly change appears from 29 Dec
 
+- [x] Valuation: leverage panel (perp open interest and funding: OKX, Hyperliquid live; Binance OI via CoinGecko), hourly, daily archive
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

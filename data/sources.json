@@ -636,5 +636,17 @@
  "gbtc55": {
   "t": "Decrypt: Grayscale Bitcoin Trust BTC holdings dropped 55% in first half of 2024",
   "u": "https://decrypt.co/242930/grayscale-bitcoin-trust-btc-holdings-dropped-55-percent"
+ },
+ "okxapi": {
+  "t": "OKX public API: ZEC-USDT perpetual open interest and funding rate (live)",
+  "u": "https://www.okx.com/docs-v5/en/#public-data-rest-api-get-open-interest"
+ },
+ "hlapi": {
+  "t": "Hyperliquid public info API: ZEC perpetual open interest and funding (live)",
+  "u": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals"
+ },
+ "cgderiv": {
+  "t": "CoinGecko: crypto derivatives tickers, incl. Binance ZECUSDT open interest (live)",
+  "u": "https://www.coingecko.com/en/derivatives"
  }
 }

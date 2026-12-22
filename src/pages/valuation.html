@@ -92,6 +92,16 @@ nav: tokenomics
     </div>
     <p class="note" style="margin-top:14px" id="rsDays"></p>
     <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
+    <div class="migr" id="lev" style="margin-top:28px">
+      <div class="migr-h"><span class="up-k">Leverage: ZEC perpetual futures</span><span class="small muted" id="levAsOf"></span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">Open interest, 3 venues</span><b id="levOi">—</b><span class="small muted" id="levOiS"></span></div>
+        <div><span class="k">As a share of all ZEC</span><b id="levPct">—</b><span class="small muted">open futures positions ÷ issued supply</span></div>
+        <div><span class="k">Funding, annualized</span><b id="levFund">—</b><span class="small muted" id="levFundS"></span></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:14px"><table class="data" id="levTable"><thead><tr><th>Venue</th><th class="n">Open interest (ZEC)</th><th class="n">USD</th><th class="n">Funding, annualized</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" style="margin:12px 0 0">Open interest is the value of futures positions still open: a measure of leverage, which can amplify moves when positions are forced to close. Positive funding means long positions pay short ones (traders lean bullish). Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
+    </div>
   </div>
 </section>
 
@@ -180,6 +190,22 @@ document.addEventListener("DOMContentLoaded", async () => {
   ZCHART.addTable(document.getElementById("rbCard"), ["Date", "BTC per ZEC"], P.filter((p, i) => i % 7 === 0 || i === P.length - 1).map((p) => [ZFMT.date(p[0]), f(p[1])]));
 });
 
+/* Perpetual-futures leverage (data/derivs.json, hourly) */
+document.addEventListener("DOMContentLoaded", async () => {
+  const D = await ZGET("data/derivs.json").catch(() => null), box = document.getElementById("lev");
+  if (!D || !D.venues || !D.venues.length) { box.hidden = true; return; }
+  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
+  const usd = D.venues.reduce((a, v) => a + v.oi_usd, 0);
+  document.getElementById("levOi").textContent = (D.oi_zec / 1e3).toFixed(0) + "K ZEC";
+  document.getElementById("levOiS").textContent = "≈" + ZFMT.compact(usd, "$");
+  document.getElementById("levPct").textContent = L && L.supply ? (D.oi_zec / L.supply * 100).toFixed(1) + "%" : "—";
+  const f = D.venues.filter((v) => v.funding_apr != null), fw = f.reduce((a, v) => a + v.funding_apr * v.oi_zec, 0) / f.reduce((a, v) => a + v.oi_zec, 0);
+  const pf = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + "%";
+  document.getElementById("levFund").textContent = f.length ? pf(fw) : "—";
+  document.getElementById("levFundS").textContent = f.length ? "weighted by open interest, " + f.map((v) => v.venue).join(" and ") + " (" + (fw >= 0 ? "longs pay shorts" : "shorts pay longs") + ")" : "";
+  document.querySelector("#levTable tbody").innerHTML = D.venues.sort((a, b) => b.oi_zec - a.oi_zec).map((v) => `<tr><td>${v.venue}${v.via ? ` <span class="small muted">(via ${v.via})</span>` : ""}</td><td class="n">${Math.round(v.oi_zec).toLocaleString("en-US")}</td><td class="n">${ZFMT.compact(v.oi_usd, "$")}</td><td class="n">${v.funding_apr == null ? "—" : pf(v.funding_apr)}</td></tr>`).join("");
+  document.getElementById("levAsOf").textContent = "As of " + new Date(D.t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+});
 /* Risk statistics from daily closes: ZEC/USD and ZEC/BTC give BTC/USD on the same days */
 document.addEventListener("DOMContentLoaded", async () => {
   const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);

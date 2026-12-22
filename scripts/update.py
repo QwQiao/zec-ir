@@ -420,6 +420,33 @@ def markets():
 
 
 # ---------- concentration of the transparent supply (Blockchair top 100 addresses) ----------
+def derivs():
+    """Perpetual-futures open interest and funding for ZEC on venues with open public APIs (hourly), plus a daily archive."""
+    import urllib.request as ur
+    V = []
+    o = get("https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=ZEC-USDT-SWAP")["data"][0]
+    f = get("https://www.okx.com/api/v5/public/funding-rate?instId=ZEC-USDT-SWAP")["data"][0]
+    V.append({"venue": "OKX", "oi_zec": float(o["oiCcy"]), "oi_usd": float(o["oiUsd"]), "funding_apr": float(f["fundingRate"]) * 3 * 365 * 100})
+    req = ur.Request("https://api.hyperliquid.xyz/info", data=b'{"type":"metaAndAssetCtxs"}', headers={"Content-Type": "application/json", "User-Agent": UA})
+    with ur.urlopen(req, timeout=25) as r:
+        meta, ctx = json.loads(r.read())
+    i = [a["name"] for a in meta["universe"]].index("ZEC"); c = ctx[i]
+    V.append({"venue": "Hyperliquid", "oi_zec": float(c["openInterest"]), "oi_usd": float(c["openInterest"]) * float(c["markPx"]),
+              "funding_apr": float(c["funding"]) * 24 * 365 * 100})
+    try:  # Binance's API is geo-restricted here; CoinGecko republishes its open interest (USD)
+        for x in get("https://api.coingecko.com/api/v3/derivatives"):
+            if x.get("market") == "Binance (Futures)" and x.get("symbol") == "ZECUSDT" and x.get("open_interest"):
+                V.append({"venue": "Binance", "oi_usd": float(x["open_interest"]), "oi_zec": float(x["open_interest"]) / float(x["price"]), "funding_apr": None, "via": "CoinGecko"})
+    except Exception as e:
+        print("  binance OI via CoinGecko skipped:", e)
+    arch = ARCH / "derivs.json"
+    hist = json.loads(arch.read_text()) if arch.exists() else {}
+    hist[NOW.strftime("%Y-%m-%d")] = [round(v["oi_zec"]) for v in V if v["venue"] in ("OKX", "Hyperliquid")]
+    arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
+    write("derivs.json", {"t": NOW.isoformat(timespec="seconds"), "venues": V, "oi_zec": round(sum(v["oi_zec"] for v in V)),
+                          "hist": [[k, sum(v)] for k, v in sorted(hist.items())]})
+
+
 def richlist():
     D = get("https://api.blockchair.com/zcash/addresses?s=balance(desc)&limit=100")["data"]
     b = [x["balance"] / 1e8 for x in D]
@@ -447,6 +474,8 @@ if __name__ == "__main__":
         step("dev", dev)
     if not only or "richlist" in only:
         step("richlist", richlist)
+    if not only or "derivs" in only:
+        step("derivs", derivs)
     if not only or "markets" in only:
         step("markets", markets)
     if not only or "miners" in only:
