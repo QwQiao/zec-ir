@@ -6,30 +6,32 @@
   const ZAT = 1e8;
 
   /* ---------- formatting ---------- */
+  const LOC = { es: "es-ES", pt: "pt-BR", tr: "tr-TR" }[document.documentElement.lang] || "en-US";
+  const dec = (t) => (LOC === "en-US" ? t : t.replace(".", ","));
   const fmt = {
     usd(v, d) {
       if (v == null || isNaN(v)) return "—";
       if (d == null) d = v >= 100 ? 0 : v >= 1 ? 2 : 4;
-      return "$" + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+      return "$" + v.toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d });
     },
     compact(v, pre = "") {
       if (v == null || isNaN(v)) return "—";
       const a = Math.abs(v);
-      if (a >= 1e12) return pre + (v / 1e12).toFixed(2) + "T";
-      if (a >= 1e9) return pre + (v / 1e9).toFixed(2) + "B";
-      if (a >= 1e6) return pre + (v / 1e6).toFixed(2) + "M";
-      if (a >= 1e4) return pre + (v / 1e3).toFixed(1) + "K";
-      return pre + Math.round(v).toLocaleString("en-US");
+      if (a >= 1e12) return pre + dec((v / 1e12).toFixed(2)) + "T";
+      if (a >= 1e9) return pre + dec((v / 1e9).toFixed(2)) + "B";
+      if (a >= 1e6) return pre + dec((v / 1e6).toFixed(2)) + "M";
+      if (a >= 1e4) return pre + dec((v / 1e3).toFixed(1)) + "K";
+      return pre + Math.round(v).toLocaleString(LOC);
     },
     axis(v) {
       const a = Math.abs(v), t = (x) => (+x.toFixed(2)).toString();
       if (a >= 1e12) return t(v / 1e12) + "T"; if (a >= 1e9) return t(v / 1e9) + "B";
       if (a >= 1e6) return t(v / 1e6) + "M"; if (a >= 1e4) return t(v / 1e3) + "K";
-      return v.toLocaleString("en-US");
+      return v.toLocaleString(LOC);
     },
-    int(v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString("en-US"); },
-    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : v.toFixed(d) + "%"; },
-    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%"; },
+    int(v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString(LOC); },
+    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : dec(v.toFixed(d)) + "%"; },
+    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + dec(Math.abs(v).toFixed(d)) + "%"; },
     zec(v, d = 0) { return v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) + " ZEC"; },
     date(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); },
     month(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", timeZone: "UTC" }); },

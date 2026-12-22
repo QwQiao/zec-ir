@@ -234,5 +234,13 @@
  {
   "re": "more than 30% within days of the Orchard",
   "why": "Orchard-disclosure drop was ≈42% on daily closes (4→7 Jun 2026); don't understate"
+ },
+ {
+  "re": "net creations, not outflows, from late November",
+  "why": "hid the 7–16 Dec redemptions"
+ },
+ {
+  "re": "Ironwood notes are designed to be recoverable later",
+  "why": "recovery needs a future upgrade"
  }
 ]

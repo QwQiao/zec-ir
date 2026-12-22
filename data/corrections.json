@@ -1,6 +1,38 @@
 [
  {
   "d": "2026-12-22",
+  "page": "faq.html#why-down",
+  "was": "ZCSH holdings have risen since 20 Nov, net creations, not outflows, from late November to mid December",
+  "now": "Bottomed ≈526,800 (20 Nov), rose to ≈582,700 (7 Dec), eased to ≈567,000; net creations since the low ≈40,000 ZEC",
+  "why": "Holdings fell 7 trading days in a row (7–16 Dec); the original wording hid that",
+  "src": "zcshxls"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html",
+  "was": "Ironwood notes are designed to be recoverable later",
+  "now": "recoverable once a future upgrade deploys a recovery protocol",
+  "why": "The draft ZIP makes Ironwood recovery conditional on a future upgrade too",
+  "src": "freezedraft"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "calendar.html",
+  "was": "Fee-reinvestment pledge runs out by 25 Aug 2027, counted from the listing; for Zcash development and marketing",
+  "now": "By 24 Aug 2027, 12 months from the registration's effectiveness; also covers marketing the trust itself",
+  "why": "The prospectus counts from effectiveness (EDGAR EFFECT 24 Aug 2026) and includes trust marketing",
+  "src": "zcsh424"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "es.html / pt.html / tr.html",
+  "was": "every payout can be checked on-chain; 70,863 (US digit grouping)",
+  "now": "every outflow from the fund is publicly recorded on-chain; 70.863, and live numbers now use local separators",
+  "why": "Shielded recipients aren't visible; in these languages a comma is the decimal mark",
+  "src": "ccfaddr"
+ },
+ {
+  "d": "2026-12-22",
   "page": "risks.html#volatility",
   "was": "daily closes, $621 on 4 June to $362 on 7 June",
   "now": "$621 just before the disclosure to $362 three days later (CoinGecko prices at 00:00 UTC on 4 and 7 June)",

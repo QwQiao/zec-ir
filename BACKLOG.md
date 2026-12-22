@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) fact-check of 22 Dec diff: 6 fixes (ZCSH Dec dip wording ×2, Ironwood recovery conditional, fee pledge date/scope, es/pt/tr payout wording + local number formatting site-wide on those pages, data.html wording); logged + guarded
 - [ ] Check Actions run history each iteration (`gh run list --workflow refresh.yml`); fix repeated failures
 - [x] (22 Dec) data page: zcsh-zec-daily.csv (82 trading days, derived estimate, method linked)
 - [x] (22 Dec) ETF rebound since 20 Nov low (≈526,800 → 566,995) added to FAQ why-down, debate bear row, invest outflows card
