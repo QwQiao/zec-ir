@@ -1,6 +1,30 @@
 [
  {
   "d": "2026-12-22",
+  "page": "updates.html",
+  "was": "21 Dec letter: after the funding change, “Coinholders backed it: ≈1.63M ZEC voted in the 5–8 Dec poll.”",
+  "now": "The funding change was backed in the NU7.1 polls (≈2.3M ZEC, 99.2% for the lockbox); the 5–8 Dec poll covered NU8's security measures.",
+  "why": "The 5–8 Dec poll had no funding question (independent fact-check).",
+  "src": "nu71,pqpoll"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "es.html",
+  "was": "ES/PT/TR: ZEC “rose strongly in 2025 and 2026”; in Dubai licensed firms cannot use privacy tokens.",
+  "now": "Adds the ≈$1,650 September 2026 peak and the fall of more than half since; the Dubai ban is attributed to mainland Dubai (VARA).",
+  "why": "The translations left out the 2026 drawdown, and the DIFC changes its rules on 1 Jan 2027 (independent fact-check).",
+  "src": "cg,fortunepeak,vara2023"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "guide.html#wallet",
+  "was": "Use a wallet that shields by default, such as Zodl, or Zingo, Edge, Unstoppable or Vizor.",
+  "now": "Zodl is named; for other wallets, check for Ironwood support first, since Ironwood is the only shielded pool accepting deposits (all four languages). Also: delete the test restore, and sharing a viewing key cannot be undone.",
+  "why": "Shield-by-default and Ironwood support were unsourced for those wallets (independent fact-check).",
+  "src": "nu63z,zip280"
+ },
+ {
+  "d": "2026-12-22",
   "page": "risks.html#regulatory",
   "was": "The EU's AMLR bars service providers from handling “anonymity-enhancing coins” (also FAQ, bull vs bear, calendar, ES/PT/TR).",
   "now": "It bars them from keeping accounts that allow “anonymisation or increased obfuscation of transactions, including through anonymity-enhancing coins” (Art. 79).",

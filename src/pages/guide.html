@@ -37,13 +37,13 @@ nav: invest
       </div></li>
       <li id="wallet"><div class="gs-n">2</div><div>
         <h2>Pick a shielded wallet</h2>
-        <p>Use a current wallet that shields by default, such as <b>Zodl</b> (from the former ECC team), or Zingo, Edge, Unstoppable or Vizor. For larger amounts, a hardware wallet keeps your keys offline: <b>Ledger</b> (shielded on desktop; mobile coming) and <b>Keystone</b> support shielded Ironwood ZEC; Trezor supports only transparent ZEC.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <p>Use a current wallet that shields by default, such as <b>Zodl</b> (from the former ECC team). Other Zcash wallets include Zingo, Edge, Unstoppable and Vizor; check a wallet's release notes for Ironwood support first, because Ironwood is now the only shielded pool that accepts deposits.{{src:nu63z,zip280}} For larger amounts, a hardware wallet keeps your keys offline: <b>Ledger</b> (shielded on desktop; mobile coming) and <b>Keystone</b> support shielded Ironwood ZEC; Trezor supports only transparent ZEC.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
         <div class="gs-tip"><b>Check:</b> download wallets only from the developer's own site or official app store listing. Fake wallet apps are a common scam.</div>
       </div></li>
       <li id="backup"><div class="gs-n">3</div><div>
         <h2>Back up your recovery phrase, offline</h2>
         <p>Your wallet shows a recovery phrase (usually 24 words) once. Write it on paper or metal, store it somewhere safe, and never type it into a website, a chat or a photo. Anyone with the phrase controls the funds; without it, a lost phone means lost ZEC. Note your wallet's <b>birthday height</b> too, so a restore is fast.</p>
-        <div class="gs-tip"><b>Test it:</b> before sending a large amount, restore the wallet from the phrase on a second device with a small balance.</div>
+        <div class="gs-tip"><b>Test it:</b> before sending a large amount, restore the wallet from the phrase on a second device with a small balance, then delete it from that device so only your backup remains.</div>
       </div></li>
       <li id="withdraw"><div class="gs-n">4</div><div>
         <h2>Withdraw from the exchange, then shield</h2>
@@ -52,12 +52,12 @@ nav: invest
       </div></li>
       <li id="migrate"><div class="gs-n">5</div><div>
         <h2>Move old funds forward</h2>
-        <p>If you hold ZEC in an old wallet, update it. Since NU8 (December 2026), the Sapling pool no longer accepts deposits; existing Sapling funds stay spendable. Zodl recommends moving them out: its Orchard-to-Ironwood tool is live, while a Sapling-to-Ironwood tool is still in development. Only ZEC in Ironwood counts in coinholder votes.{{src:zip280,sapling41,ironwoodmove,zodlnu8}}</p>
+        <p>If you hold ZEC in an old wallet, update it. Since NU8 (December 2026), the Sapling pool no longer accepts deposits; existing Sapling funds stay spendable. Zodl recommends moving them out: its Orchard-to-Ironwood tool is live, while a Sapling-to-Ironwood tool is still in development. Only ZEC in Ironwood counts in coinholder votes.{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
         <p class="small">Holding transparent ZEC long-term? Since NU8 it can move to a post-quantum (Bonsai) transparent address; Zodl 3.23 supports this, and ZODL recommends it for legacy transparent funds. Moving shielded ZEC there would make it public.{{src:zodlnu8,pqblock}} <a href="network.html#pq">Migration tracker →</a></p>
       </div></li>
       <li id="disclose"><div class="gs-n">6</div><div>
         <h2>Know how to show your history</h2>
-        <p>Shielded doesn't mean unaccountable. A <b>viewing key</b> lets you share read-only access to your transactions with an accountant, auditor or tax authority, without giving anyone the power to spend.{{src:zdocsaddr}} Keep records of purchases and transfers for tax purposes, as you would for any asset.</p>
+        <p>Shielded doesn't mean unaccountable. A <b>viewing key</b> lets you share read-only access to your transactions with an accountant, auditor or tax authority, without giving anyone the power to spend.{{src:zdocsaddr}} Sharing one cannot be undone: whoever holds it can keep seeing that wallet's activity, so consider a separate wallet for funds you need to disclose. Keep records of purchases and transfers for tax purposes, as you would for any asset.</p>
       </div></li>
       <li id="scams"><div class="gs-n">7</div><div>
         <h2>Ignore anyone who contacts you first</h2>

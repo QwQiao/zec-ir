@@ -86,7 +86,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Valuation: leverage panel (perp open interest and funding: OKX, Hyperliquid live; Binance OI via CoinGecko), hourly, daily archive
 
-- [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [ ] guide+translations
+- [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) — full pass done; repeat weekly
 
 ## Dated follow-ups
 - [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table, report Q4 highlights, holder update

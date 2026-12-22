@@ -178,5 +178,9 @@
  {
   "re": "from handling [“\"]?anonymity-enhancing|lockboxes that coinholders control",
   "why": "AMLR Art. 79 wording; lockboxes cannot currently pay out"
+ },
+ {
+  "re": "subió con fuerza en 2025 y 2026|subiu forte em 2025 e 2026|2025 ve 2026'da güçlü yükseldi",
+  "why": "Translations must include the 2026 drawdown"
  }
 ]
