@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Homepage/calendar Q4 vote card: ≈$5.87M requested, fund holds ≈70,863 ZEC, link to the ballot breakdown (ics strips the link)
 - [x] (22 Dec) Independent fact-check of today's claims: 0 wrong; applied: risks June-drop day labels (00:00 UTC = prior close; correction logged), ECC 14% attributed to CoinDesk's 24h window, Winklevoss passage is bracketed in the draft S-1 ('draft'), '27 of 54 grants ≤ $25K' now cited, nov42 title no longer claims ETF outflows
 - [x] (22 Dec) verify.html: step 3 'Check the coinholder fund's balance' (Zebra getaddressbalance on t3ev37…, confirmed in Zebra source) + live comparison row; data.html documents ccf_bal/ccf_height
 - [x] (22 Dec) roadmap open commitments re-checked: ZCG 50K→NSM still pending (due ≈16 Jan); Zodl Sapling→Ironwood: work items librustzcash #3483, android-sdk #76, swift-sdk #125 opened 8 Dec, open → cited in row
