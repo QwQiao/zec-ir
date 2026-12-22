@@ -2,8 +2,8 @@
  {
   "d": "2026-12-22",
   "page": "guide.html#migrate",
-  "was": "Current wallets let you move Sapling funds to Ironwood; up-to-date wallets prompt you to move funds to Ironwood.",
-  "now": "Zodl's Orchard-to-Ironwood tool is live; its Sapling-to-Ironwood tool is still in development (guide in all four languages, and the FAQ).",
+  "was": "Current wallets let you move Sapling funds to Ironwood; up-to-date wallets prompt you to move funds to Ironwood. Invest: “most current wallets do this automatically.”",
+  "now": "Zodl's Orchard-to-Ironwood tool is live; its Sapling-to-Ironwood tool is still in development (guide in all four languages, FAQ, invest and network pages).",
   "why": "ZODL's 18 Dec NU8 guide says the Sapling tool is not yet available.",
   "src": "zodlnu8,ironwoodmove"
  },
