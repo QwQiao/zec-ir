@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) FAQ 'Is Zcash quantum-safe?': emergency-freeze draft (20 Dec) and conditional Ironwood recovery, linked to the risk factor
 - [x] (22 Dec) a11y sweep of all 32 pages: only issue = unlabeled site search input (aria-label added); FAQ hits were collapsed-details false positives
 - [ ] Watch github.com/anthropics/crypto-notes for note 000012-pq-zcash (linked from 000001 but not published as of 22 Dec 20:30 UTC; X posts quote it calling Zcash's cryptography 'perhaps the most sophisticated ever deployed'). If published: add to research.html + quantum section, quoting the primary text only
 - [x] (22 Dec) Share images regenerated with casezcash.com (32 cards + fallback); sitemap/robots/RSS/ICS checked (RSS GUIDs and ICS UIDs unchanged)
