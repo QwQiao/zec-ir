@@ -673,3 +673,5 @@ table.cx td.n { white-space: nowrap; }
   table.cx td:nth-child(2) { font-size: .8rem; }
   table.cx td:last-child { display: block; margin-top: 6px; }
 }
+.cx-filter { margin: 0 0 14px; font-size: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cx-filter select { font: inherit; padding: 8px 12px; border: 1px solid #c9c1bb; border-radius: 6px; background: #fff; color: var(--ink, #271219); max-width: 100%; }

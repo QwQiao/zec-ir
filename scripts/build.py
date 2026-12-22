@@ -125,17 +125,35 @@ def events_html():
     return "\n      ".join(out)
 
 
+CX_NAMES = {"index": "Overview", "faq": "FAQ", "es": "Español", "pt": "Português", "tr": "Türkçe", "guide-es": "Guía (ES)",
+            "guide-pt": "Guia (PT)", "guide-tr": "Rehber (TR)", "debate": "Bull vs bear", "invest": "Invest", "guide": "Holding ZEC safely",
+            "report": "Quarterly report", "updates": "Holder updates", "factsheet": "Fact sheet", "network": "Network data"}
+
+
 def corrections_html(limit=None):
-    """Curated corrections log (data/corrections.json): what we said, what we say now, and why."""
-    rows = []
+    """Curated corrections log (data/corrections.json): what we said, what we say now, and why.
+    The full log gets a page filter; ?page=<stem> preselects it (footer links use this)."""
+    rows, counts = [], {}
     for c in json.loads((ROOT / "data" / "corrections.json").read_text())[:limit]:
         stem = c["page"].split("#")[0].replace(".html", "")
-        page = {"index": "Overview", "faq": "FAQ"}.get(stem, stem.capitalize())
-        rows.append(f'<tr><td class="n">{fmt_date(c["d"])}</td><td><a href="{c["page"]}">{html.escape(page)}</a></td>'
+        page = CX_NAMES.get(stem, stem.capitalize())
+        counts[stem] = counts.get(stem, 0) + 1
+        rows.append(f'<tr data-page="{stem}"><td class="n">{fmt_date(c["d"])}</td><td><a href="{c["page"]}">{html.escape(page)}</a></td>'
                     f'<td><span class="cx-was"><b>Was:</b> <s>{html.escape(c["was"])}</s></span><span class="cx-now"><b>Now:</b> {html.escape(c["now"])}</span>'
                     f'<span class="cx-why">{html.escape(c["why"])}{{{{src:{c["src"]}}}}}</span></td></tr>')
-    return ('<div class="tbl-wrap"><table class="data cx"><thead><tr><th>Date</th><th>Page</th><th>Correction</th></tr></thead><tbody>'
-            + "".join(rows) + "</tbody></table></div>")
+    table = ('<div class="tbl-wrap"><table class="data cx"><thead><tr><th>Date</th><th>Page</th><th>Correction</th></tr></thead><tbody>'
+             + "".join(rows) + "</tbody></table></div>")
+    if limit is not None:
+        return table
+    total = sum(counts.values())
+    opts = "".join(f'<option value="{k}">{html.escape(CX_NAMES.get(k, k.capitalize()))} ({n})</option>'
+                   for k, n in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+    return (f'<p class="cx-filter"><label for="cxPage">Show corrections for</label> <select id="cxPage"><option value="">All pages ({total})</option>{opts}</select></p>'
+            + table +
+            '<script>(()=>{const s=document.getElementById("cxPage"),rows=[...document.querySelectorAll("table.cx tbody tr")];'
+            'const apply=()=>rows.forEach(r=>{r.hidden=!!s.value&&r.dataset.page!==s.value});'
+            'const q=new URLSearchParams(location.search).get("page");if(q&&[...s.options].some(o=>o.value===q)){s.value=q;apply();}'
+            's.addEventListener("change",()=>{apply();const u=new URL(location);s.value?u.searchParams.set("page",s.value):u.searchParams.delete("page");history.replaceState(null,"",u);});})();</script>')
 
 
 def changelog_html(limit=120):
@@ -390,7 +408,7 @@ def build():
             if (now.date() - d).days > 30:
                 warnings.append(f"{page.name}: last independent fact-check {fc} is over 30 days old")
             ctx["factcheck"] = (f'<br>This page was fact-checked claim by claim against primary sources on <span class="num">{d.day} {d.strftime("%B %Y")}</span>'
-                                + (f'; <a href="about.html#corrections">{ncx} correction{"s" if ncx != 1 else ""} logged</a>.' if ncx else ".") )
+                                + (f'; <a href="about.html?page={page.stem}#corrections">{ncx} correction{"s" if ncx != 1 else ""} logged</a>.' if ncx else ".") )
         else:
             ctx["factcheck"] = ""
         cited = []
