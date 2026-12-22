@@ -448,8 +448,8 @@ def miners(n=3000):
 
 # ---------- where ZEC trades (CoinGecko tickers, top 100 markets by volume) ----------
 def markets():
-    d = get("https://api.coingecko.com/api/v3/coins/zcash/tickers?order=volume_desc")
-    ex, quote, n = {}, {}, 0
+    d = get("https://api.coingecko.com/api/v3/coins/zcash/tickers?order=volume_desc&depth=true")
+    ex, quote, n, depth = {}, {}, 0, {}
     STABLE = {"USDT", "USDC", "FDUSD", "USD1", "DAI", "TUSD", "USDE", "RLUSD", "PYUSD"}
     FIAT = {"USD", "EUR", "GBP", "KRW", "JPY", "TRY", "BRL", "AUD", "CAD", "INR", "IDR", "UAH", "PLN", "CHF"}
     for t in d["tickers"]:
@@ -464,9 +464,17 @@ def markets():
         q = t.get("target", "")
         kind = "Stablecoins" if q in STABLE else "Fiat currency" if q in FIAT else "Bitcoin" if q == "BTC" else "Other crypto"
         quote[kind] = quote.get(kind, 0) + v
+        up, dn = t.get("cost_to_move_up_usd"), t.get("cost_to_move_down_usd")  # ±2% order-book depth (CoinGecko, depth=true)
+        if up and dn and kind in ("Stablecoins", "Fiat currency"):
+            e = depth.setdefault(name, [0, 0, None])
+            e[0] += float(up); e[1] += float(dn)
+            sp = t.get("bid_ask_spread_percentage")
+            if sp is not None and (e[2] is None or float(sp) < e[2]):
+                e[2] = float(sp)
     write("markets.json", {"t": NOW.isoformat(timespec="seconds"), "markets": n, "total": round(sum(ex.values())),
                            "exchanges": sorted(([k, round(v)] for k, v in ex.items()), key=lambda kv: -kv[1]),
-                           "quote": sorted(([k, round(v)] for k, v in quote.items()), key=lambda kv: -kv[1])})
+                           "quote": sorted(([k, round(v)] for k, v in quote.items()), key=lambda kv: -kv[1]),
+                           "depth": sorted(([k, round(u), round(d), sp] for k, (u, d, sp) in depth.items()), key=lambda r: -(r[1] + r[2]))[:10]})
 
 
 # ---------- concentration of the transparent supply (Blockchair top 100 addresses) ----------

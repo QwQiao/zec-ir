@@ -972,3 +972,4 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .ticker { padding-left: 14px; }
   .search-btn { margin-left: 2px; }
 }
+@media (max-width: 600px) { #mktDepth table.data th, #mktDepth table.data td { padding: 10px 6px; letter-spacing: .04em; white-space: normal; } #mktDepth table.data { font-size: .82rem; } }
