@@ -186,10 +186,19 @@ nav: tokenomics
 
 <section id="holders">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Concentration</p><h2>Known large holders</h2></div><p>Holdings disclosed in filings or visible on-chain. Most ZEC is held anonymously, by design, so this list covers only what is public.{{src:zcsh10q,cyphq3,zcg50k,zechubdata}}</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Concentration</p><h2>Known large holders</h2></div><p>Holdings disclosed in filings or visible on-chain. Most ZEC is held anonymously, by design, so this list covers only what is public.{{src:zcshfund,cyphnov,zcg50k,zechubdata}}</p></div>
     <div class="chart-card" id="holdCard">
       <div id="holdBars"></div>
-      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest filings; fund balances are live from the chain.</span></div>
+      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest disclosures; fund balances are live from the chain.</span></div>
+    </div>
+    <div class="migr" id="rich" style="margin-top:24px">
+      <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated</span><span class="small muted" id="richAsOf"></span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">Largest single address</span><b id="rk1">—</b><span class="small muted" id="rk1s"></span></div>
+        <div><span class="k">Top 10 addresses</span><b id="rk10">—</b><span class="small muted" id="rk10s"></span></div>
+        <div><span class="k">Top 100 addresses</span><b id="rk100">—</b><span class="small muted" id="rk100s"></span></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Balances of the largest public (transparent) addresses, from Blockchair, refreshed hourly.{{src:blockchair}} An address is not an owner: a large one may belong to an exchange or custodian holding many customers' coins, and one owner can use many addresses. Shielded balances cannot be ranked at all; that is the point of shielding.</p>
     </div>
   </div>
 </section>
@@ -268,5 +277,17 @@ document.addEventListener("zlive", (e) => {
   ];
   ZCHART.segBar(document.getElementById("poolsBar"), rows.filter(r => r[1] !== "fdldf" && r[1] !== "lockbox").map(r => ({ name: r[0], value: P[r[1]] || 0, color: r[2], dark: r[1] === "transparent" })));
   document.querySelector("#poolsTable tbody").innerHTML = rows.map(r => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r[2]};margin-right:8px"></span>${r[0]}</td><td>${r[3]}</td><td class="n">${ZFMT.int(P[r[1]])}</td><td class="n">${((P[r[1]] || 0) / tot * 100).toFixed(2)}%</td></tr>`).join("") + `<tr><td><b>Total issued</b></td><td></td><td class="n"><b>${ZFMT.int(tot)}</b></td><td class="n">100%</td></tr>`;
+});
+
+/* Transparent-address concentration (data/richlist.json) */
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!document.getElementById("rich")) return;
+  const [R, L] = await Promise.all([ZGET("data/richlist.json").catch(() => null), window.ZLAST || new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }))]);
+  if (!R || !L || !L.supply) { document.getElementById("rich").hidden = true; return; }
+  const tr = L.pools && L.pools.transparent;
+  const k = (v) => (v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.round(v / 1e3) + "K") + " ZEC";
+  const sub = (v) => `${(v / L.supply * 100).toFixed(1)}% of all ZEC` + (tr ? ` · ${(v / tr * 100).toFixed(0)}% of transparent` : "");
+  [["rk1", R.top1], ["rk10", R.top10], ["rk100", R.top100]].forEach(([id, v]) => { document.getElementById(id).textContent = k(v); document.getElementById(id + "s").textContent = sub(v); });
+  document.getElementById("richAsOf").textContent = "As of " + new Date(R.t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 });
 </script>

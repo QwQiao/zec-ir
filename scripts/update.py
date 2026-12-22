@@ -419,6 +419,14 @@ def markets():
                            "quote": sorted(([k, round(v)] for k, v in quote.items()), key=lambda kv: -kv[1])})
 
 
+# ---------- concentration of the transparent supply (Blockchair top 100 addresses) ----------
+def richlist():
+    D = get("https://api.blockchair.com/zcash/addresses?s=balance(desc)&limit=100")["data"]
+    b = [x["balance"] / 1e8 for x in D]
+    write("richlist.json", {"t": NOW.isoformat(timespec="seconds"), "n": len(b), "top1": round(b[0]), "top10": round(sum(b[:10])),
+                            "top100": round(sum(b)), "t_addr": sum(1 for x in D if x["address"].startswith("t3"))})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -432,6 +440,8 @@ if __name__ == "__main__":
         step("news", news)
     if not only or "dev" in only:
         step("dev", dev)
+    if not only or "richlist" in only:
+        step("richlist", richlist)
     if not only or "markets" in only:
         step("markets", markets)
     if not only or "miners" in only:
