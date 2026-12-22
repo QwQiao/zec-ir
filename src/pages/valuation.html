@@ -22,7 +22,10 @@ nav: tokenomics
   </div>
 </div>
 
-<section>
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#peers">Peers</a><a href="#privacy-value">Privacy premium</a><a href="#vs-btc">vs Bitcoin</a><a href="#risk-stats">Risk statistics</a><a href="#caveats">Caveats</a>
+</div></nav>
+<section id="peers">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Peers</p><h2>Supply pressure and security budget</h2></div><p>Two ratios that matter for any proof-of-work coin. <b>New supply per year</b> is the value of coins miners create, which the market has to absorb. <b>Security budget</b> is what miners are paid to secure the chain, as a share of what they secure. Fees are excluded for all four coins; they are usually small next to block rewards.</p></div>
     <div class="tbl-wrap"><table class="data" id="peerTable">
@@ -74,8 +77,10 @@ nav: tokenomics
       <div class="card"><span class="k">1-year range</span><div class="kpi-inline" id="rbRange" style="font-size:clamp(1.5rem,2.4vw,2rem);white-space:nowrap">—</div><p class="small muted" id="rbRangeS">low – high</p></div>
     </div>
     <div class="chart-card" id="rbCard">
-      <h3>ZEC/BTC, daily, last 12 months</h3>
-      <p class="sub">BTC per 1 ZEC, daily close from CoinGecko, refreshed hourly.</p>
+      <h3>ZEC/BTC, daily</h3>
+      <p class="sub">BTC per 1 ZEC, daily close: CoinGecko for the last year, Coin Metrics before that. Refreshed hourly.</p>
+      <div class="range" role="group" aria-label="Time range" id="rbRangeBtns" style="margin:0 0 10px"><button aria-pressed="true" data-d="365">1Y</button><button aria-pressed="false" data-d="1826">5Y</button><button aria-pressed="false" data-d="99999">Since 2017</button></div>
+      <p class="small muted" style="margin:0 0 8px">Launch weeks (Oct–Dec 2016) are left out of the chart: ZEC traded above 1 BTC in its first weeks (2.85 BTC on 29 Oct 2016), which would flatten everything after.{{src:coinmetrics}}</p>
       <div id="rbChart"></div>
     </div>
     <p class="small muted" style="margin-top:14px">Past relative performance says nothing about the future. A ratio chart also hides whether both assets rose or fell in dollars; see the <a href="index.html#market">USD price chart</a> for that.</p>
@@ -105,7 +110,7 @@ nav: tokenomics
   </div>
 </section>
 
-<section>
+<section id="caveats">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Caveats</p><h2>What these numbers can't tell you</h2></div><p>Read these before leaning on any ratio above.</p></div>
     <div class="grid g3">
@@ -177,7 +182,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const P = await ZGET("data/price_btc.json").catch(() => null);
   if (!P || P.length < 30) { document.getElementById("vs-btc").remove(); return; }
   const last = P[P.length - 1], yr = P.find((p) => p[0] >= last[0] - 365 * 864e5) || P[0];
-  const lo = P.reduce((a, b) => (b[1] < a[1] ? b : a)), hi = P.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const P1 = P.filter((p) => p[0] >= last[0] - 365 * 864e5);
+  const lo = P1.reduce((a, b) => (b[1] < a[1] ? b : a)), hi = P1.reduce((a, b) => (b[1] > a[1] ? b : a));
   const f = (v) => v.toFixed(v < .01 ? 5 : 4);
   const c = (last[1] / yr[1] - 1) * 100;
   document.getElementById("rbNow").textContent = f(last[1]) + " BTC";
@@ -186,7 +192,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("rb1yS").textContent = "since " + ZFMT.date(yr[0]);
   document.getElementById("rbRange").textContent = f(lo[1]) + " – " + f(hi[1]);
   document.getElementById("rbRangeS").textContent = "low " + ZFMT.date(lo[0]) + " · high " + ZFMT.date(hi[0]);
-  ZCHART.lineChart(document.getElementById("rbChart"), [{ name: "ZEC/BTC", color: "#d39500", points: P }], { area: true, height: 280, yMin: 0, yFmt: (v) => f(v) + " BTC", axisFmt: (v) => v.toFixed(3), label: "ZEC price in BTC" });
+  const box = document.getElementById("rbChart"), from2017 = Date.UTC(2017, 0, 1);
+  const draw = (d) => { const pts = P.filter((p) => p[0] >= Math.max(from2017, last[0] - d * 864e5));
+    ZCHART.lineChart(box, [{ name: "ZEC/BTC", color: "#d39500", points: pts }], { area: true, height: 280, yMin: 0, yFmt: (v) => f(v) + " BTC", axisFmt: (v) => v.toFixed(3), label: "ZEC price in BTC" }); };
+  draw(365);
+  document.querySelectorAll("#rbRangeBtns button").forEach((b) => b.onclick = () => { document.querySelectorAll("#rbRangeBtns button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });
   ZCHART.addTable(document.getElementById("rbCard"), ["Date", "BTC per ZEC"], P.filter((p, i) => i % 7 === 0 || i === P.length - 1).map((p) => [ZFMT.date(p[0]), f(p[1])]));
 });
 
