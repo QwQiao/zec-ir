@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Sparklines in home stat strip (price 90d, shielded 1y)
 - [x] (22 Dec) 'This week in numbers' (7-day change: price, supply, each pool, PQ, NSM, hashrate) on network + updates
 - [x] (22 Dec) Investor presentation deck.html: 10 slides from sourced facts + live data, deck.pdf built on deploy (16:9). Next: link from home results hub
 - [x] (22 Dec) Return calculator on history.html: $X on any date → ZEC bought, worth today, same money in BTC

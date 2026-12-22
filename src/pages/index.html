@@ -18,10 +18,10 @@ nav: overview
 
 <div class="wrap">
   <div class="statstrip">
-    <div class="stat"><div class="v" data-live="price0">—</div><div class="l">Price (USD)</div><div class="d"><span data-live="chg24"></span> 24h</div></div>
+    <div class="stat"><div class="v" data-live="price0">—</div><div class="l">Price (USD)</div><div class="d"><span data-live="chg24"></span> 24h</div><svg class="spark" id="spPx" aria-hidden="true"></svg><div class="sp-l">90 days</div></div>
     <div class="stat"><div class="v" data-live="mcap">—</div><div class="l">Market cap</div><div class="d">Rank <span data-live="rank">—</span></div></div>
     <div class="stat"><div class="v" data-live="supply">—</div><div class="l">Supply of 21M</div><div class="d"><span data-live="pct_mined">—</span> issued</div></div>
-    <div class="stat"><div class="v" data-live="shielded">—</div><div class="l">Shielded ZEC</div><div class="d"><span data-live="pct_shielded">—</span> of supply</div></div>
+    <div class="stat"><div class="v" data-live="shielded">—</div><div class="l">Shielded ZEC</div><div class="d"><span data-live="pct_shielded">—</span> of supply</div><svg class="spark" id="spSh" aria-hidden="true"></svg><div class="sp-l">1 year</div></div>
   </div>
   <div class="pools-split" data-pools></div>
   <div class="since" id="since" hidden style="margin:28px 0 0"></div>
@@ -188,7 +188,16 @@ nav: overview
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
+  const spark = (el, pts) => { if (!el || !pts || pts.length < 2) return; const W = 160, Hh = 34;
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const X = (x) => (x - x0) / (x1 - x0 || 1) * W, Y = (y) => Hh - 2 - (y - y0) / (y1 - y0 || 1) * (Hh - 4);
+    const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+    const up = ys[ys.length - 1] >= ys[0];
+    el.setAttribute("viewBox", `0 0 ${W} ${Hh}`); el.setAttribute("preserveAspectRatio", "none");
+    el.innerHTML = `<path d="${d}L${W} ${Hh}L0 ${Hh}Z" fill="${up ? "rgba(211,149,0,.14)" : "rgba(179,38,30,.10)"}"/><path d="${d}" fill="none" stroke="${up ? "#d39500" : "#b3261e"}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`; };
+  ZGET("data/price.json").then(P => spark(document.getElementById("spPx"), P.filter(p => p[0] >= Date.now() - 90 * 864e5))).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
+  if (H && H.shielded) spark(document.getElementById("spSh"), H.shielded.filter(p => p[0] >= Date.now() - 365 * 864e5));
   if (H && H.pq && H.pq.length) { const l = H.pq.at(-1); document.getElementById("pqKey").textContent = ZFMT.int(l[1]) + " ZEC migrated so far"; }
   if (H && H.shielded) {
     const pts = H.shielded.filter(p => p[0] >= Date.UTC(2017,0,1));

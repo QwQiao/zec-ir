@@ -843,3 +843,7 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 .wk-h { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; margin-bottom: 10px; }
 .wk-t td.pos { color: #1f7a3f; } .wk-t td.neg { color: #b3261e; } .wk-t tbody th { text-align: left; font-weight: 600; }
 @media (max-width: 600px) { .wk-t { font-size: .78rem; } .wk-t th:last-child, .wk-t td:last-child { display: none; } }
+/* stat sparklines */
+.statstrip .spark { display: block; width: 100%; max-width: 180px; height: 34px; margin-top: 12px; overflow: visible; }
+.statstrip .sp-l { font: 400 .68rem/1 var(--mono); letter-spacing: .08em; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
+.statstrip .spark { margin-left: auto; margin-right: auto; }
