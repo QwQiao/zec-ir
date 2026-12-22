@@ -1,6 +1,22 @@
 [
  {
   "d": "2026-12-22",
+  "page": "roadmap.html#pq",
+  "was": "NU8 backed by more than 99.8% of ≈1.63M ZEC; Tachyon aims for more than 50,000 private payments per second.",
+  "now": "More than 99.5% on each question (99.95% for post-quantum signatures); Tachyon aims for thousands of shielded transactions per second.",
+  "why": "Neither figure appears in the cited sources (independent fact-check).",
+  "src": "pqpoll,pqpollblock,cdtachyon"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#security",
+  "was": "Self-reported by two mining companies: Fortitude mined 8,269 ZEC.",
+  "now": "Fortitude's figure is a third-party analysis of chain data (OnchainBeat via Blockchair); only Cypherpunk's 5,199 ZEC is self-reported.",
+  "why": "Source attribution (independent fact-check).",
+  "src": "fortnov,cyphnov"
+ },
+ {
+  "d": "2026-12-22",
   "page": "tokenomics.html#funding",
   "was": "Since NU6.1 the 12% lockbox has funded the Coinholder-Controlled Fund; spending the 20% needs coinholder approval.",
   "now": "NU6.1 paid the lockbox out once (78,750 ZEC) to the fund's multisig; what has accrued since in either lockbox cannot be spent until a future ZIP defines how (also glossary).",
@@ -177,7 +193,7 @@
  },
  {
   "d": "2026-12-21",
-  "page": "roadmap.html",
+  "page": "roadmap.html#pq",
   "was": "A “post-quantum shielded pool” (five places).",
   "now": "Post-quantum protection for the existing Ironwood pool.",
   "why": "The work upgrades Ironwood; it is not a new pool.",
