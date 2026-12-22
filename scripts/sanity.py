@@ -77,6 +77,30 @@ if m:
 else:
     fails.append("index.html: pool split did not render")
 
+# Historical lookup renders a full comparison; return calculator filled
+h = cache.get("history.html", "")
+if len(re.findall(r'<tr[^>]*><th>', h[h.find('id="hlT"'):])) < 10:
+    fails.append("history.html: comparison table did not render")
+if not re.search(r'id="hlV">\$[\d,]+<', h):
+    fails.append("history.html: return calculator empty")
+
+# This week in numbers: rows present, and every 'Compared with' date within 21 days
+for pg in ("network.html", "updates.html"):
+    w = cache.get(pg, "")
+    seg = w[w.find('class="data wk-t"'):]
+    rows = re.findall(r"<tr><th>", seg[:seg.find("</table>")])
+    if len(rows) < 6:
+        fails.append(f"{pg}: weekly table has {len(rows)} rows")
+    for d in dates(text(seg[:seg.find("</table>")])):
+        if (TODAY - d).days > 21:
+            fails.append(f"{pg}: weekly table compares with {d}")
+            break
+
+# Deck: KPI slide filled
+dk = cache.get("deck.html", "")
+if re.search(r'<div><b data-live="(price0|supply|pct_shielded)"[^>]*>—</b>', dk):
+    fails.append("deck.html: KPI slide shows placeholders")
+
 for f in fails:
     print("FAIL", f)
 print(f"sanity: {len(pages)} pages, {len(fails)} failures")
