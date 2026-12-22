@@ -90,7 +90,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Invest#exchanges: NU8 withdrawal guidance (no Sapling; Ironwood or transparent then shield), ZecHub NU8 cited (22 Dec)
 - [ ] Exchange Ironwood status per exchange (Coinbase, Kraken, Gemini, Binance, OKX): no primary source yet as of 22 Dec; check each exchange's status/support pages weekly and fill the table's 'Shielded support' column
 - [x] Guide#nu8: 'What should I do since NU8?' picker by where your ZEC is (exchange, fund, transparent, Sapling, Orchard, Ironwood, not sure), all cited; linked from home (22 Dec)
-- [ ] Translate the NU8 picker into guide-es/pt/tr
+- [x] Translate the NU8 picker into guide-es/pt/tr (22 Dec)
 - [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) · [x] factsheet+about+signal+sources (22 Dec: 4 precision fixes; ZCSH 566,994.98 ZEC confirmed in browser) — full pass done; repeat weekly
 
 ## Dated follow-ups
