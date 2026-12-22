@@ -203,7 +203,7 @@ def latest_results_html():
         ("history.html", "Data and history", "CSV · any day since launch", "Look up any date against today, or download the daily price and pool datasets."),
     ]
     cells = "".join(f'<a class="card link lr-c" href="{h}"><span class="arrow">→</span><span class="k">{k}</span><b class="lr-m">{m}</b><p class="small muted">{d}</p></a>' for h, k, m, d in tiles)
-    return f'<div class="lr"><div class="up-h"><span class="up-k">Latest results and reports</span><a class="textlink" href="research.html">Third-party research</a></div><div class="grid g4 lr-g">{cells}</div></div>'
+    return f'<div class="lr"><div class="up-h"><span class="up-k">Latest results and reports</span><a class="textlink" href="research.html">Third-party research</a></div><div class="grid g4 lr-g swipe" tabindex="0" role="region" aria-label="Latest results and reports">{cells}</div></div>'
 
 
 def write_rss():

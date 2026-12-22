@@ -904,3 +904,9 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   #glT tr:target { padding-left: 12px; padding-right: 12px; margin: 0 -12px; box-shadow: inset 3px 0 0 var(--gold); }
   #glT tr:target th { box-shadow: none; }
 }
+/* phones: card rows swipe sideways (next card peeks in) instead of stacking */
+@media (max-width: 560px) {
+  .swipe { display: grid !important; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 10px; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); scroll-padding-left: 0; scrollbar-width: thin; }
+  .swipe > * { scroll-snap-align: start; min-width: 0; }
+  .swipe:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
+}

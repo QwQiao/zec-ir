@@ -28,7 +28,7 @@ nav: overview
   <div style="margin-top:28px">{{latest_results}}</div>
   <div class="upnext" id="upnext" hidden>
     <div class="up-h"><span class="up-k">Coming up</span><a class="textlink" href="calendar.html">Full calendar · add to your calendar</a></div>
-    <div class="up-cards" id="upCards"></div>
+    <div class="up-cards swipe" id="upCards" tabindex="0" role="region" aria-label="Coming up"></div>
     <ol id="upSrc" hidden>{{events}}</ol>
   </div>
   <p class="asof">Data: <b data-live="sources">loading</b> · market data from CoinGecko, chain data from a public Zebra node. <a href="network.html">All network data →</a></p>

@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Homepage on phones: 'Latest results' and 'Coming up' cards swipe sideways with the next card peeking (≈900px shorter page); desktop unchanged
 - [x] (22 Dec) FAQ: 'What happens to my ZEC if an exchange delists it?' with Kraken India/UAE timelines from Kraken's own notices, self-custody, OKX re-listing
 - [x] (22 Dec) Glossary usable as a reference: A–Z order and an anchor for every term (build), find box, tooltips' 'Glossary →' opens the exact term highlighted, stacked rows on phones
 - [x] (22 Dec) Glossary +11 investor terms (ETF/ETP, SEC filings, AMLR, DFSA/VARA, Founders' Reward, Dev Fund, activation height, snapshot, finality, multisig, post-quantum), each sourced; tooltips appear site-wide
