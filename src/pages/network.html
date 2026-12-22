@@ -54,12 +54,21 @@ nav: network
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Privacy adoption</p><h2>Shielded pools over time</h2></div>
-      <p>The shielded supply has moved between pools as the technology improved. Sapling arrived in 2018, Orchard in 2022 and Ironwood in 2026. Older pools are being wound down: Sprout is frozen, Orchard is spend-only and Sapling is closed to deposits.</p>
+      <p>The shielded supply has moved between pools as the technology improved. Sapling arrived in 2018, Orchard in 2022 and Ironwood in 2026. Older pools are being wound down: Sprout is frozen, Orchard is spend-only and Sapling is closed to deposits.{{src:sproutfreeze,nu63z,zip280}}</p>
     </div>
     <div class="chart-card" id="poolHistCard">
       <div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span></div>
       <div class="chart" id="poolHist"></div>
       <div class="chart-foot"><span>Weekly ZEC per shielded pool. Source: ZecHub dataset.</span></div>
+    </div>
+    <div class="migr" id="migr">
+      <div class="migr-h"><span class="up-k">Migration to Ironwood</span><span class="small muted" id="migrAsOf"></span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">Still in legacy pools</span><b id="mgLeft">—</b><span class="small muted" id="mgLeftSub">Sapling + Orchard + Sprout</span></div>
+        <div><span class="k">Ironwood's share of shielded ZEC</span><b id="mgShare">—</b><span class="small muted">the rest sits in older pools</span></div>
+        <div><span class="k">Moved out in the last 30 days</span><b id="mg30">—</b><span class="small muted" id="mg30Sub"></span></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Why it matters: only ZEC in Ironwood counts in coinholder votes,{{src:nu7vote}} Orchard has been spend-only since NU6.3 and Sapling stopped taking deposits at NU8.{{src:nu63z,zip280}} Sapling and Orchard funds can still be withdrawn, and most current wallets move them automatically.{{src:ironwoodmove}} Sprout's 12,224 ZEC has been unspendable since NU7 and may never be re-enabled.{{src:sproutfreeze}}</p>
     </div>
     <div class="grid g2" style="margin-top:24px">
       <div class="chart-card" id="txCard">
@@ -251,4 +260,23 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/miners.json").the
   if (top.length === 2) document.getElementById("minersSum").textContent = `The two largest identified pools, ${top[0][0]} and ${top[1][0]}, made ${Math.round((top[0][1] + top[1][1]) / M.n * 100)}% of recent blocks, and ${Math.round(untag / M.n * 100)}% carry no readable tag.`;
   box.innerHTML = M.pools.map(([k, v]) => `<div class="hbar"><div class="hb-l"><b>${k.replace(/</g, "&lt;")}</b></div><div class="hb-t"><div style="width:${v / max * 100}%;background:${named(k) ? "#d39500" : "#c9c1bb"}"></div></div><div class="hb-v num">${(v / M.n * 100).toFixed(1)}% · ${v.toLocaleString("en-US")} blocks</div></div>`).join("");
 }).catch(() => { const c = document.getElementById("minersCard"); if (c) c.hidden = true; }));
+
+/* Migration to Ironwood: live pool balances + 30-day change from the weekly history */
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!document.getElementById("migr")) return;
+  const [L, H] = await Promise.all([window.ZLAST || new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true })), ZGET("data/history.json").catch(() => null)]);
+  const P = L && L.pools; if (!P) return;
+  const legacy = (P.sapling || 0) + (P.orchard || 0) + (P.sprout || 0), iw = P.ironwood || 0;
+  const k = (v) => ZFMT.int(Math.round(v / 1e3)) + "K ZEC";
+  document.getElementById("mgLeft").textContent = k(legacy);
+  document.getElementById("mgLeftSub").textContent = `Sapling ${k(P.sapling || 0)} · Orchard ${k(P.orchard || 0)} · Sprout ${k(P.sprout || 0)}`;
+  document.getElementById("mgShare").textContent = (iw / (iw + legacy) * 100).toFixed(1) + "%";
+  if (H) {
+    const sum = (t) => ["sapling", "orchard", "sprout"].reduce((a, n) => { const s = H[n] || []; let best = null; for (const p of s) if (p[0] <= t) best = p; return a + (best ? best[1] : 0); }, 0);
+    const t0 = Date.now() - 30 * 864e5, then = sum(t0), moved = then - legacy;
+    document.getElementById("mg30").textContent = (moved >= 0 ? "" : "+") + k(Math.abs(moved));
+    document.getElementById("mg30Sub").textContent = then ? `${(moved / then * 100).toFixed(0)}% of what was there 30 days ago` : "";
+  }
+  document.getElementById("migrAsOf").textContent = "Live pool balances from a public Zebra node";
+});
 </script>

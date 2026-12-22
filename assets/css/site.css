@@ -624,3 +624,11 @@ section[id], [id].card { scroll-margin-top: 140px; }
   body.pg-factsheet .site-foot { display: none !important; }
   a { text-decoration: none !important; }
 }
+
+/* Migration tracker (network) */
+.migr { margin-top: 24px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--gold); padding: 20px 24px; }
+.migr-h { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 14px; }
+.migr-k > div { display: flex; flex-direction: column; gap: 4px; }
+.migr-k .k { font: 600 .68rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.migr-k b { font: 700 1.6rem/1.1 var(--sans); color: var(--ink); letter-spacing: -.01em; }
+@media (max-width: 520px) { .migr { padding: 16px; } }

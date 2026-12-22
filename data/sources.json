@@ -548,5 +548,9 @@
  "dfsacp174": {
   "t": "DFSA \u2014 Feedback Statement on CP 174 Part 2: Crypto and Investment Tokens (15 Dec 2026; rules in force 1 Jan 2027)",
   "u": "https://dfsaen.thomsonreuters.com/sites/default/files/net_file_store/Feedback_statement_on_CP174_part_2.pdf"
+ },
+ "sproutfreeze": {
+  "t": "Cointelegraph \u2014 Zcash NU7 upgrade leaves \u224812,224 Sprout ZEC unspendable (Nov 2026)",
+  "u": "https://cointelegraph.com/news/zcash-nu7-upgrade-15m-sprout-funds-unspendable"
  }
 }
