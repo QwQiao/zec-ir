@@ -86,6 +86,12 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Valuation: leverage panel (perp open interest and funding: OKX, Hyperliquid live; Binance OI via CoinGecko), hourly, daily archive
 
+## Dated follow-ups
+- [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table, report Q4 highlights, holder update
+- [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
+- [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
+- [ ] 1 Jan: DIFC rules in force; close Q4 in report.html (quarter-end metrics), start Q1 2027
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
