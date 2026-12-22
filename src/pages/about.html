@@ -59,7 +59,7 @@ nav: about
 </section>
 <script>
 fetch("data/status.json").then(r => r.json()).then(s => {
-  document.getElementById("status").textContent = `Last refresh ${new Date(s.run).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}: ${s.ok.length} sources OK, ${s.fail.length} failed.`;
+  document.getElementById("status").textContent = `Last refresh ${new Date(s.run).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC"}: ${s.ok.length} sources OK, ${s.fail.length} failed.`;
 }).catch(() => document.getElementById("status").textContent = "Status unavailable.");
 
 /* Changelog filter: corrections only */

@@ -31,8 +31,8 @@
     pct(v, d = 1) { return v == null || isNaN(v) ? "—" : v.toFixed(d) + "%"; },
     signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(d) + "%"; },
     zec(v, d = 0) { return v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) + " ZEC"; },
-    date(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); },
-    month(ts) { return new Date(ts).toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" }); },
+    date(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); },
+    month(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", timeZone: "UTC" }); },
   };
   window.ZFMT = fmt;
 
@@ -314,7 +314,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     nodes: (L) => fmt.int(L.nodes), fee_med_usd: (L) => (L.fee_med_usd != null ? "$" + L.fee_med_usd.toFixed(3) : "—"),
     chain_size: (L) => (L.chain_size ? (L.chain_size / 1e9).toFixed(0) + " GB" : "—"),
     blocktime: (L) => (L.blocks24 ? (86400 / L.blocks24).toFixed(1) + " s" : "—"),
-    market_time: (L) => (L.market_time ? new Date(L.market_time).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "—"),
+    market_time: (L) => (L.market_time ? new Date(L.market_time).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "—"),
     sources: (L) => (L.sources.market === "live" && L.sources.chain === "live" ? "live" : "snapshot" + (L.snapshot_time ? " from " + ageText(L.snapshot_time) : "")),
   };
   window.ZRENDER = RENDER;
@@ -395,9 +395,9 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       return out;
     })();
     const xf = opts.xFmt || ((v) => { const d = new Date(v);
-      if (!stepM) return d.toLocaleString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      if (!stepM) return d.toLocaleString("en-GB", { month: "short", day: "numeric", timeZone: "UTC" });
       if (stepM >= 12) return String(d.getUTCFullYear());
-      return d.getUTCMonth() === 0 ? String(d.getUTCFullYear()) : d.toLocaleString("en-US", { month: "short", timeZone: "UTC" }); });
+      return d.getUTCMonth() === 0 ? String(d.getUTCFullYear()) : d.toLocaleString("en-GB", { month: "short", timeZone: "UTC" }); });
     xt.forEach((v) => { const t = el("text", { x: X(v), y: H - 8, "text-anchor": "middle" }, ax); t.textContent = xf(v); });
     el("line", { x1: m.l, x2: W - m.r, y1: Y(y0), y2: Y(y0), stroke: "#cfc8c2" }, svg);
     (opts.refs || []).forEach((r) => {

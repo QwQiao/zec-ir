@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const [N, V] = await Promise.all([ZGET("data/news.json").catch(() => null), ZGET("data/voices.json").catch(() => null)]);
   const list = document.getElementById("feedList"); let cat = "all", topic = "all", q = "", shown = 40;
-  if (N) document.getElementById("feedUpdated").textContent = new Date(N.updated).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+  if (N) document.getElementById("feedUpdated").textContent = new Date(N.updated).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
   const label = { official: "Organization", forum: "Forum", community: "Community", voices: "Voice", video: "Video", release: "Release" };
   const render = () => {
     if (!N) { list.innerHTML = "<li>Feed unavailable.</li>"; return; }
