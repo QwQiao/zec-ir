@@ -258,6 +258,16 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/miners.json").the
   const max = M.pools[0][1];
   const named = (k) => !/^(No readable tag|Other tag|Unnamed pool)/.test(k);
   const top = M.pools.filter(([k]) => named(k)).slice(0, 2), untag = (M.pools.find(([k]) => k === "No readable tag") || [0, 0])[1];
+  /* trend: largest named pool's share at the earliest reading at least 7 days back */
+  if (M.hist && M.hist.length > 1 && top.length) {
+    const back = M.hist.filter((h) => Date.parse(h[0]) <= Date.now() - 7 * 864e5).at(-1);
+    if (back && back[1][top[0][0]] != null) {
+      const now = top[0][1] / M.n * 100, then = back[1][top[0][0]], el = document.createElement("p");
+      el.className = "small muted"; el.style.margin = "8px 0 0";
+      el.textContent = `${top[0][0]}: ${now.toFixed(0)}% of recent blocks, vs ${then.toFixed(0)}% on ${new Date(back[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}.`;
+      document.getElementById("minersBars").after(el);
+    }
+  }
   if (top.length === 2) document.getElementById("minersSum").textContent = `The two largest identified pools, ${top[0][0]} and ${top[1][0]}, made ${Math.round((top[0][1] + top[1][1]) / M.n * 100)}% of recent blocks, and ${Math.round(untag / M.n * 100)}% carry no readable tag.`;
   box.innerHTML = M.pools.map(([k, v]) => `<div class="hbar"><div class="hb-l"><b>${k.replace(/</g, "&lt;")}</b></div><div class="hb-t"><div style="width:${v / max * 100}%;background:${named(k) ? "#d39500" : "#c9c1bb"}"></div></div><div class="hb-v num">${(v / M.n * 100).toFixed(1)}% · ${v.toLocaleString("en-US")} blocks</div></div>`).join("");
 }).catch(() => { const c = document.getElementById("minersCard"); if (c) c.hidden = true; }));

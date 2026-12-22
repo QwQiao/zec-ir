@@ -391,9 +391,14 @@ def miners(n=3000):
             name = "Unnamed pool (tags \u201cMined by <account>\u201d)" if _re.search(r"Mined by \w", t) else ("No readable tag" if not _re.sub(r"\s", "", t).strip(":|\"'") or len(_re.sub(r"[^A-Za-z]", "", t)) < 4 else "Other tag")
         c[name] = c.get(name, 0) + 1
     hs = [b["id"] for b in rows]
+    arch = ARCH / "miners.json"  # daily share of blocks per pool, so concentration can be tracked over time
+    hist = json.loads(arch.read_text()) if arch.exists() else {}
+    hist[NOW.strftime("%Y-%m-%d")] = {k: round(v / len(rows) * 100, 1) for k, v in c.items()}
+    arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0, ensure_ascii=False))
     write("miners.json", {"t": int(NOW.timestamp()), "from": min(hs), "to": max(hs), "n": len(rows),
                           "first": rows[-1]["time"], "last": rows[0]["time"],
-                          "pools": sorted(c.items(), key=lambda kv: -kv[1])})
+                          "pools": sorted(c.items(), key=lambda kv: -kv[1]),
+                          "hist": [[k, v] for k, v in sorted(hist.items())][-60:]})
 
 
 # ---------- where ZEC trades (CoinGecko tickers, top 100 markets by volume) ----------
