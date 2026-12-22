@@ -220,7 +220,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 document.addEventListener("DOMContentLoaded", async () => {
   const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
   if (!Z || !R) { document.getElementById("risk-stats").hidden = true; return; }
-  const day = (t) => Math.floor(t / 864e5), zm = new Map(Z.map(([t, v]) => [day(t), v])), rows = R.filter(([t]) => zm.has(day(t))).map(([t, r]) => [t, zm.get(day(t)), zm.get(day(t)) / r]).sort((a, b) => a[0] - b[0]);
+  const day = (t) => Math.floor(t / 864e5), zm = new Map(Z.map(([t, v]) => [day(t), v])), rows = R.filter(([t]) => zm.has(day(t))).map(([t, r]) => [t, zm.get(day(t)), zm.get(day(t)) / r]).sort((a, b) => a[0] - b[0]).filter((x, i, A) => x[0] >= A[A.length - 1][0] - 365 * 864e5);
   if (rows.length < 100) return;
   const ret = (i) => rows.slice(1).map((x, k) => Math.log(x[i] / rows[k][i]));
   const zr = ret(1), br = ret(2);
