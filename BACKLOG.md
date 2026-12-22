@@ -16,6 +16,12 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Independent investor-eye review: 5 cross-page contradictions fixed (hashrate baseline, premine/Founders' Reward on home, ZODL raise month, review dates, FAQ shielded share)
+- [ ] Glossary auto-linking at build time: first use of each glossary term per page links to glossary anchor (+ title tooltip); add ids to all glossary rows; add missing terms (Zakura, Epoch, ZODL, NU8/NU9)
+- [ ] Home order: slim Sapling banner at top; 'Start here' + 'ZEC in 60 seconds' right after KPIs; 'Coming up' trimmed to next 4–5 dates (full list on calendar)
+- [ ] Static fallbacks: build-time snapshot of live values (from site/data/live.json at build) into data-live spans with 'as of' so crawls/prints/link previews aren't dashes
+- [ ] Navigation: group results pages under one Reports hub; rename 'Signal' → 'News & voices'; move the git-hash changelog off About into a plain 'Changelog' page
+- [ ] Market depth: ±2% order-book depth by venue from CoinGecko tickers (cost_to_move_up/down_usd) on invest#markets, with caveats
 - [x] (22 Dec) es/pt/tr: 4-question FAQ (privacy default, premine, EU AMLR, quantum + Sapling), localized 'link to this answer'; roadmap open commitments: NU9 recovery
 - [x] (22 Dec) guide#nu8 Sapling: tools to move out now (Zkool video, Argos rescue wallet), zcashd-export warning; FAQ#dec22; debate#tech Anthropic note both sides
 - [x] (22 Dec) Events: optional end date (home shows 'open now' while a window runs; ICS spans the window); day labels by UTC calendar day (was 'today' for tomorrow); es/pt/tr Sapling notice
