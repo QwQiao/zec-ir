@@ -140,8 +140,8 @@
   "as_of": "2026-12-21"
  },
  "zcash_etp_eu": {
-  "v": "21Shares Zcash ETP (ZCASH), Euronext Paris & Amsterdam — since 22 Sep 2026; 2.5% fee",
-  "src": "21shares",
+  "v": "21Shares Zcash ETP (ZCASH), Euronext Paris & Amsterdam — since 22 Sep 2026, also on Borsa Italiana; 2.5% fee",
+  "src": "21shares,21sharesfs",
   "as_of": "2026-12-21"
  },
  "wink": {

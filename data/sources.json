@@ -15,11 +15,11 @@
   "d": "Live"
  },
  "zip218": {
-  "t": "ZIP 218: Block time reduction to 25 seconds",
+  "t": "ZIP 218: 25-second Block Target Spacing",
   "u": "https://zips.z.cash/zip-0218"
  },
  "zip237": {
-  "t": "ZIP 237: Halving-preserving issuance",
+  "t": "ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance",
   "u": "https://zips.z.cash/zip-0237"
  },
  "zip235": {
@@ -47,7 +47,7 @@
   "u": "https://zips.z.cash/zip-0255"
  },
  "zip214": {
-  "t": "ZIP 214: Consensus rules for development funding",
+  "t": "ZIP 214: Consensus rules for a Zcash Development Fund",
   "u": "https://zips.z.cash/zip-0214"
  },
  "zip1014": {
@@ -63,11 +63,11 @@
   "u": "https://zips.z.cash/zip-1016"
  },
  "zip271": {
-  "t": "ZIP 271: Deferred dev fund lockbox disbursement",
+  "t": "ZIP 271: Dev Fund Extension and One-Time Disbursement",
   "u": "https://zips.z.cash/zip-0271"
  },
  "zip1018": {
-  "t": "ZIP 1018: Future Dev and Legal Defense Fund",
+  "t": "ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism",
   "u": "https://zips.z.cash/zip-1018"
  },
  "zip317": {
@@ -75,7 +75,7 @@
   "u": "https://zips.z.cash/zip-0317"
  },
  "zip2005": {
-  "t": "ZIP 2005: Quantum recoverability",
+  "t": "ZIP 2005: Ironwood Quantum Recoverability",
   "u": "https://zips.z.cash/zip-2005"
  },
  "zips": {
@@ -486,7 +486,7 @@
   "u": "https://forum.zcashcommunity.com/t/54775"
  },
  "zcshanchorage": {
-  "t": "SEC 8-K — Grayscale Zcash Trust adds Anchorage Digital as custodian (29 Sep 2026)",
+  "t": "SEC 8-K — The Zcash ETF adds Anchorage Digital as custodian (event 29 Sep 2026, filed 5 Oct 2026)",
   "u": "https://www.sec.gov/Archives/edgar/data/1720265/000119312526414257/zcsh-20260929.htm"
  },
  "upbit2019": {
@@ -860,5 +860,9 @@
  "nu7cn": {
   "t": "crypto.news — Zcash holders back 25-second blocks in NU7 vote (16 Sep 2026): nearly 2.4M ZEC participated",
   "u": "https://crypto.news/zcash-holders-back-25-second-blocks-in-nu7-vote/"
+ },
+ "zebra500": {
+  "t": "Zebra v5.0.0 release notes (2 Jun 2026): activates NU6.2, re-enables Orchard actions",
+  "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v5.0.0"
  }
 }

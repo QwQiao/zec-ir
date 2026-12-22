@@ -1,6 +1,30 @@
 [
  {
   "d": "2026-12-22",
+  "page": "documents.html",
+  "was": "ZIP 271 'Deferred dev fund lockbox disbursement'; ZIP 2005 'Quantum recoverability'; other ZIP titles paraphrased.",
+  "now": "Official titles: 'Dev Fund Extension and One-Time Disbursement', 'Ironwood Quantum Recoverability', '25-second Block Target Spacing', etc.",
+  "why": "The documents page should quote the rulebook exactly.",
+  "src": "zip271,zip2005,zip218,zip214,zip1018,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "documents.html",
+  "was": "Anchorage 8-K listed as filed by 'Grayscale Zcash Trust' on 29 Sep 2026; dates mixed event, period and filing dates.",
+  "now": "Registrant 'The Zcash ETF', filed 5 Oct 2026 (event 29 Sep); the table now uses EDGAR filing dates throughout.",
+  "why": "EDGAR filing record.",
+  "src": "zcshanchorage"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html",
+  "was": "21Shares ZCASH listed on Euronext Paris & Amsterdam.",
+  "now": "Also listed on Borsa Italiana.",
+  "why": "The 18 Dec 2026 factsheet lists three venues.",
+  "src": "21sharesfs"
+ },
+ {
+  "d": "2026-12-22",
   "page": "valuation.html#risk-stats",
   "was": "For a few hours after the price history was extended to 2016: 'Worst fall from a high −99% (29 Oct 2016 to 5 Jul 2024)' and '185 days up >10%, 148 down' labelled as the past year.",
   "now": "Past year only: worst fall −64% (30 Dec 2025 to 8 Mar 2026); 24 days up >10%, 16 down.",
