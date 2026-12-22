@@ -32,9 +32,9 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
-- [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)
+- [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
-- [ ] Transparent vs shielded tx share (needs a total-tx daily source)
+- [x] Transparent vs shielded tx share: weekly chart on network.html#usage (ZecHub weekly CSV), plus node software counts
 - [x] Glossary tooltips inline (first mention per page, generated from glossary.html)
 - [x] Compact header ticker on small widths (compact price + search on phones, 2-line banner)
 - [x] Site changelog (About → #changelog, generated from git log at build)
@@ -45,33 +45,30 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Price section on Overview: 1Y chart, returns (7d/30d/1y), drawdown from ATH, 2026 range
 - [x] Mobile QA pass at 390px on every page (nav, stat strip, tables, charts)
 - [x] "Holder update" weekly brief page: IR-style dated summaries of what changed, generated from the news feed and edited by hand
-- [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user). Until then, refresh and deploy from the session
 
 - [x] Developer activity (GitHub commits across 13 core repos) on Network page
 - [x] Comparables table: ZEC vs BTC, XMR, LTC, DASH (supply cap, inflation, block time, privacy model, market cap from CoinGecko markets)
-- [ ] ETP tracker: ZCSH ZEC holdings over time from SEC filings; AUM; premium/discount note
+- [x] ETP tracker: ZCSH ZEC holdings over time from SEC filings; AUM; premium/discount note
 - [x] Shielded supply trend: 30-day and 1-year change on Overview chart
 - [x] Social share image (og:image) + apple-touch-icon; sitemap.xml, robots.txt, 404 page
 - [x] Site changelog (About → #changelog, generated from git log at build) / "what's new on this site" + RSS of holder updates
 - [x] Accessibility pass: contrast verified AA for all text pairs (lowest 4.92:1); charts have aria labels + data tables
-- [ ] Header ticker: show on smaller widths in a compact form
+- [x] Header ticker: show on smaller widths in a compact form
 - [x] Data-freshness badge (green live / amber snapshot)
 
 - [x] Overview: "This week in Zcash" auto-summary strip (top 3 non-forum items from the last 7 days)
 - [x] Signal: tag feed items by topic (upgrade, governance, market, security) using keyword rules
 - [x] NSM balance chart (Tokenomics). [ ] transparent vs shielded tx share still open
 - [x] Tokenomics: ZCSH + Cypherpunk + lockboxes as "known large holders" visual (share of supply)
-- [ ] Second fact-check pass in ~24h (new news; verify unverified items in research/factcheck-*.md)
-- [ ] Write the next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn, Zebra EOS)
+- [ ] Third fact-check pass ~22 Dec (SEC probe closure, Sovright, ZCAP, DFSA, Trezor, '11% early 2025')
 
 - [x] Post-quantum migration tracker (Network #pq, from ZecHub transparent_split_series)
 - [x] Fix: dates rendered in local time (now UTC); cache-busting ?v=hash on site.css/js
-- [ ] Transparent vs shielded tx share (needs a total-tx daily source; ZecHub transaction_summary is shielded-only)
 
-- [ ] Glossary tooltips inline across pages
+- [x] Glossary tooltips inline across pages
 - [x] Turkish overview page (tr.html)
 - [ ] Translate guide.html (custody) into ES/PT/TR
-- [ ] Coinholder-vote tracker page (all votes, turnout, results)
+- [x] Coinholder-vote tracker: covered by governance.html#votes (countdown, table, turnout chart)
 - [ ] Mining page: pool distribution (when a reliable source exists), Cypherpunk/Fortitude share
 
 ## Done

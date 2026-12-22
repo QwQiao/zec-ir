@@ -72,6 +72,30 @@ nav: network
   </div>
 </section>
 
+<section class="white" id="usage">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Private activity</p><h2>How many transactions are shielded</h2></div><p>Holding ZEC shielded is one measure of adoption; actually transacting privately is another. This is the share of each week's transactions that touched a shielded pool (Sapling, Orchard or Ironwood).{{src:zechubweekly}}</p></div>
+    <div class="grid g3" style="margin-bottom:22px">
+      <div class="card" style="background:var(--bg)"><span class="k">Last week</span><div class="kpi-inline" id="usNow">—</div><p class="small muted" id="usNowS">of transactions shielded</p></div>
+      <div class="card" style="background:var(--bg)"><span class="k">A year earlier</span><div class="kpi-inline" id="usYr">—</div><p class="small muted" id="usYrS">same week, 2025</p></div>
+      <div class="card" style="background:var(--bg)"><span class="k">Peak week</span><div class="kpi-inline" id="usPk">—</div><p class="small muted" id="usPkS">—</p></div>
+    </div>
+    <div class="chart-card" id="usCard" style="background:var(--bg)">
+      <h3>Shielded share of weekly transactions</h3>
+      <p class="sub">Percent of all transactions each week. Weekly figures from ZecHub, built from chain data.</p>
+      <div id="usChart"></div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
+
+    <div class="sec-head" style="margin-top:56px"><div><p class="eyebrow">Node software</p><h2>Who runs the network</h2></div><p>Publicly reachable full nodes by software, as counted each week. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet.{{src:zechubweekly}}</p></div>
+    <div class="chart-card" id="ndCard" style="background:var(--bg)">
+      <h3>Reachable nodes by software, latest week</h3>
+      <p class="sub" id="ndSub">Count of nodes seen by a crawler. Nodes behind firewalls are not counted.</p>
+      <div id="ndBars"></div>
+    </div>
+  </div>
+</section>
+
 <section class="dark" id="pq">
   <div class="codebg" aria-hidden="true"></div>
   <div class="wrap">
@@ -144,6 +168,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.querySelector("#devTable tbody").innerHTML = D.repos.map(r => `<tr><td><a href="https://github.com/${r.repo}" rel="noopener" target="_blank">${r.name}</a></td><td class="small">${r.org}</td><td class="n">${ZFMT.int(r.c90)}</td></tr>`).join("");
   }).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
+  if (H && H.weekly && H.weekly.length > 10) {
+    const W = H.weekly.map((r) => [r[0], r[2] / r[1] * 100]), last = W.at(-1);
+    const yr = H.weekly.reduce((b, r) => Math.abs(r[0] - (last[0] - 365 * 864e5)) < Math.abs(b[0] - (last[0] - 365 * 864e5)) ? r : b);
+    const pk = W.reduce((a, b) => (b[1] > a[1] ? b : a));
+    document.getElementById("usNow").textContent = last[1].toFixed(0) + "%";
+    document.getElementById("usNowS").textContent = "of transactions, week of " + ZFMT.date(last[0]);
+    document.getElementById("usYr").textContent = (yr[2] / yr[1] * 100).toFixed(0) + "%";
+    document.getElementById("usYrS").textContent = "week of " + ZFMT.date(yr[0]);
+    document.getElementById("usPk").textContent = pk[1].toFixed(0) + "%";
+    document.getElementById("usPkS").textContent = "week of " + ZFMT.date(pk[0]);
+    ZCHART.lineChart(document.getElementById("usChart"), [{ name: "Shielded share", color: "#d39500", points: W }], { area: true, height: 260, yMin: 0, yMax: 100, yFmt: (v) => v.toFixed(1) + "%", axisFmt: (v) => v.toFixed(0) + "%", label: "Shielded share of weekly transactions" });
+    ZCHART.addTable(document.getElementById("usCard"), ["Week of", "All transactions", "Shielded", "Share"], H.weekly.slice().reverse().map((r) => [ZFMT.date(r[0]), ZFMT.int(r[1]), ZFMT.int(r[2]), (r[2] / r[1] * 100).toFixed(1) + "%"]));
+    const n = H.weekly.at(-1), items = [["Zebra", n[4], "#d39500", "Zcash Foundation"], ["Zakura", n[6], "#257de0", "built on Zebra"], ["zcashd", n[5], "#c9c1bb", "retired original client"]];
+    const max = Math.max(...items.map((r) => r[1]), 1);
+    document.getElementById("ndSub").textContent = "Week of " + ZFMT.date(n[0]) + ". Count of nodes seen by a crawler; nodes behind firewalls are not counted.";
+    document.getElementById("ndBars").innerHTML = items.map((r) => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b><span class="small muted" style="display:block">${r[3]}</span></div><div class="hb-t"><div style="width:${Math.max(r[1] / max * 100, r[1] ? 1 : 0)}%;background:${r[2]}"></div></div><div class="hb-v num">${ZFMT.int(r[1])} nodes</div></div>`).join("");
+    ZCHART.addTable(document.getElementById("ndCard"), ["Week of", "Zebra", "Zakura", "zcashd"], H.weekly.slice(-26).reverse().map((r) => [ZFMT.date(r[0]), r[4], r[6], r[5]]));
+  } else document.getElementById("usage").remove();
   if (H && H.pq && H.pq.length) {
     const P = H.pq, l = P.at(-1);
     document.getElementById("pqNow").textContent = ZFMT.int(l[1]) + " ZEC";

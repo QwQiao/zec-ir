@@ -164,6 +164,24 @@ def history():
             if d is not None:
                 last[d.date()] = [int(d.timestamp() * 1000), round(float(x["pq_zec"]), 2), round(float(x["transparent_total_zec"])), int(x.get("height", 0))]
         H["pq"] = [last[k] for k in sorted(last)]
+    # weekly transaction mix and node implementations (ZecHub weekly metrics)
+    wk = step("hist-weekly", lambda: get(ZH + "ZecHubWeeklyZECmetrics.csv", raw=True).decode("utf-8", "replace"))
+    if wk:
+        import csv, io
+        rows = []
+        num = lambda v: float(v) if v not in ("", "na", None) else None
+        for x in csv.DictReader(io.StringIO(wk)):
+            try:
+                d = dt.datetime.strptime(x["Dates"].strip(), "%Y/%m/%d").replace(tzinfo=dt.timezone.utc)
+            except Exception:
+                continue
+            tx = num(x.get("Transactions"))
+            sh = sum(num(x.get(k)) or 0 for k in ("Total_Sapling_TXs", "Total_Orchard_TXs", "Total_Ironwood_TXs"))
+            if not tx:
+                continue
+            rows.append([int(d.timestamp() * 1000), int(tx), int(sh), int(num(x.get("Total_Transparent_TXs")) or 0),
+                         int(num(x.get("Zebra_Nodes")) or 0), int(num(x.get("Zcashd_Nodes")) or 0), int(num(x.get("Zakura_Nodes")) or 0)])
+        H["weekly"] = rows  # [ts, all txs, shielded txs, transparent txs, zebra, zcashd, zakura]
         if pq and "height" in pq[-1]:
             x = pq[-1]; H["pq"][-1] = [H["pq"][-1][0], round(float(x["pq_zec"]), 2), round(float(x["transparent_total_zec"])), int(x["height"])]
     prev = OUT / "history.json"
