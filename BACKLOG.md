@@ -56,7 +56,10 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Roadmap: 'Promised vs shipped' delivery record (9 targets vs block-timestamp actuals, 2025–2026, each quote verified)
 
+- [x] ZCSH holdings refreshed from Grayscale fund page (566,995 ZEC, 21 Dec; −8.2% since Q3) across access, debate, factsheet, tokenomics, translations
+
 ## Upkeep
+- [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
