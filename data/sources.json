@@ -632,5 +632,9 @@
  "cnsapling": {
   "t": "crypto.news: Zcash holders move $110M out of Sapling (Sapling 418,000 → 247,000 ZEC in 30 days)",
   "u": "https://crypto.news/zcash-sapling-pool-shrinks-ironwood-migration/"
+ },
+ "gbtc55": {
+  "t": "Decrypt: Grayscale Bitcoin Trust BTC holdings dropped 55% in first half of 2024",
+  "u": "https://decrypt.co/242930/grayscale-bitcoin-trust-btc-holdings-dropped-55-percent"
  }
 }
