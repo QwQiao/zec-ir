@@ -67,7 +67,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Glossary tooltips inline across pages
 - [x] Turkish overview page (tr.html)
-- [ ] Translate guide.html (custody) into ES/PT/TR
+- [x] Translate guide.html (custody) into ES/PT/TR (guide-es/pt/tr.html)
 - [x] Coinholder-vote tracker: covered by governance.html#votes (countdown, table, turnout chart)
 - [ ] Mining page: pool distribution (when a reliable source exists), Cypherpunk/Fortitude share
 

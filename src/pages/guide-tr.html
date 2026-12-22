@@ -1,0 +1,72 @@
+<!--meta
+title: ZEC'i güvenle saklamak
+description: Zcash'i (ZEC) güvenle saklamak için sade bir rehber: ETF, borsa ve öz saklama arasında seçim, korumalı cüzdan seçimi, yedekleme, borsadan çekim, eski fonların taşınması, görüntüleme anahtarları ve dolandırıcılıktan korunma.
+nav: invest
+lang: tr
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Rehber</p>
+    <h1>ZEC'i güvenle saklamak.</h1>
+    <p class="lede">"Fiyata maruz kalmak istiyorum"dan "ZEC'im gizli, yedekli ve tamamen bana ait"e yedi adım. Sizin için geçerli olmayanları atlayın. Bu genel bilgidir; durumunuza özel finansal ya da güvenlik tavsiyesi değildir.</p>
+    <p class="small">Buradan bağlantı verilen ayrıntılı sayfalar İngilizcedir.</p>
+    <p class="asof">Son gözden geçirme: <b>{{build_date}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Nasıl tutuyorsunuz</th><th>Anahtarlar sizde mi</th><th>Gizlilik</th><th>Oy verebilir misiniz</th><th>Başlıca risk</th></tr></thead>
+      <tbody>
+        <tr><td>Aracı kurum hesabında <b>ETF / ETP</b> (ZCSH, ZCASH)</td><td>Hayır</td><td>Yok</td><td>Hayır</td><td>Ücretler (ZCSH için yıllık %2,5) ve takip hatası{{src:zcsh424}}</td></tr>
+        <tr><td><b>Borsa hesabı</b></td><td>Hayır</td><td>Borsada durduğu sürece yok</td><td>Hayır</td><td>Borsanın batması, varlıkların dondurulması veya listeden çıkarılma{{src:krakenindia}}</td></tr>
+        <tr><td>Kontrolü sizde olan <b>korumalı cüzdan</b></td><td>Evet</td><td>Korumalıyken tam</td><td>Evet (Ironwood)</td><td>Kurtarma ifadenizi kaybetmek</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Nasıl tutmak istediğinize karar verin</h2>
+        <p>Yalnızca bir emeklilik ya da aracı kurum hesabında fiyata maruz kalmak istiyorsanız, borsada işlem gören bir ürün en basit yoldur; gerçek ZEC'e sahip olmaz ve gizliliğini kullanmazsınız. Zcash'i kullanmak ya da coin sahiplerinin oylamalarına katılmak istiyorsanız, kontrolü sizde olan bir cüzdana ihtiyacınız var. Pek çok kişi ikisini birden yapar.</p>
+        <p class="small"><a href="invest.html" hreflang="en">Fiyata maruz kalmanın tüm yolları (İngilizce) →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Korumalı bir cüzdan seçin</h2>
+        <p>Varsayılan olarak koruma uygulayan güncel bir cüzdan kullanın: örneğin <b>Zodl</b> (eski ECC ekibinden) ya da Zingo, Edge, Unstoppable veya Vizor. Daha büyük tutarlar için donanım cüzdanı anahtarlarınızı çevrimdışı tutar: <b>Ledger</b> (masaüstünde korumalı; mobil yakında) ve <b>Keystone</b> korumalı Ironwood ZEC'i destekler; Trezor yalnızca şeffaf ZEC'i destekler.{{src:zodlrename,ledger,keystoneiw}}</p>
+        <div class="gs-tip"><b>Kontrol edin:</b> cüzdanları yalnızca geliştiricinin kendi sitesinden veya resmî uygulama mağazası sayfasından indirin. Sahte cüzdan uygulamaları yaygın bir dolandırıcılık yöntemidir.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Kurtarma ifadenizi çevrimdışı yedekleyin</h2>
+        <p>Cüzdanınız kurtarma ifadesini (genellikle 24 kelime) yalnızca bir kez gösterir. Kâğıda veya metale yazın, güvenli bir yerde saklayın ve asla bir web sitesine ya da sohbete yazmayın, fotoğrafını da çekmeyin. İfadeye sahip olan herkes fonları kontrol eder; ifade olmadan telefonunuzu kaybetmek ZEC'inizi kaybetmek demektir. Geri yüklemenin hızlı olması için cüzdanınızın <b>doğum yüksekliğini</b> (birthday height) de not edin.</p>
+        <div class="gs-tip"><b>Test edin:</b> büyük bir tutar göndermeden önce, küçük bir bakiyeyle cüzdanı ikinci bir cihazda ifadeden geri yükleyin.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Borsadan çekin, sonra koruma altına alın</h2>
+        <p>Borsalar birbirinden farklıdır. Gemini korumalı çekimleri ve Kasım 2026'dan beri korumalı yatırmaları destekler. Coinbase korumalı adreslerden alım yapabilir ancak yalnızca şeffaf adreslere gönderir; bu yüzden cüzdanınızın şeffaf adresine çekin, ardından fonları korumalı havuza taşımak için cüzdanın <b>koruma</b> (shield) seçeneğini kullanın.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>İpucu:</b> önce küçük bir test tutarı gönderin ve geri kalanını göndermeden önce ulaşmasını bekleyin.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Eski fonları ileri taşıyın</h2>
+        <p>ZEC'iniz eski bir cüzdandaysa cüzdanı güncelleyin. NU8'den (Aralık 2026) beri Sapling havuzu yeni yatırma kabul etmiyor; Sapling'deki mevcut fonlar harcanabilir durumda kalıyor ve güncel cüzdanlar bunları Ironwood'a taşıyor. Coin sahiplerinin oylamalarında yalnızca Ironwood'daki ZEC sayılır.{{src:zip280,sapling41}}</p>
+        <p class="small">Şeffaf ZEC'i uzun vadeli mi tutuyorsunuz? NU8'den beri, cüzdanlar destek ekledikçe kuantum sonrası (Bonsai) şeffaf adreslere de taşınabiliyor. <a href="network.html#pq" hreflang="en">Geçiş takibi (İngilizce) →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Geçmişinizi nasıl göstereceğinizi bilin</h2>
+        <p>Korumalı olmak hesap verilemez olmak demek değildir. Bir <b>görüntüleme anahtarı</b> (viewing key), işlemlerinize salt okunur erişimi bir muhasebeci, denetçi veya vergi idaresiyle, kimseye harcama yetkisi vermeden paylaşmanızı sağlar. Her varlıkta olduğu gibi, vergi amacıyla alım ve transfer kayıtlarınızı saklayın.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Sizinle ilk temas kuran herkesi görmezden gelin</h2>
+        <p>Hiçbir Zcash kuruluşu size fonlarınızla ilgili mesaj atmaz, kurtarma ifadenizi istemez ya da cüzdan bağlamanız gereken bir "airdrop" veya "geçiş" teklif etmez. Yükseltmeler zaten kullandığınız cüzdan yazılımında gerçekleşir. Şüpheye düştüğünüzde <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">topluluk forumunu</a> veya <a href="signal.html" hreflang="en">son haberleri (İngilizce)</a> kontrol edin.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">Cüzdan ve borsa desteği sık değişir. Fon taşımadan önce her sağlayıcının güncel belgelerini kontrol edin. Ayrıca bakınız (İngilizce): <a href="invest.html#where" hreflang="en">erişimin kısıtlı olduğu yerler</a> ve <a href="risks.html" hreflang="en">risk faktörleri</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Kaynaklar</h4>{{sources}}</div></section>

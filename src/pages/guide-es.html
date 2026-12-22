@@ -1,0 +1,72 @@
+<!--meta
+title: Cómo guardar ZEC de forma segura
+description: Guía en lenguaje sencillo para guardar Zcash (ZEC) de forma segura: elegir entre un ETF, un exchange y la autocustodia, escoger una cartera blindada, hacer copias de seguridad, retirar de exchanges, mover fondos antiguos, claves de visualización y cómo evitar estafas.
+nav: invest
+lang: es
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Guía</p>
+    <h1>Cómo guardar ZEC de forma segura.</h1>
+    <p class="lede">Siete pasos para pasar de "quiero exposición" a "mis ZEC son privados, tienen copia de seguridad y son míos". Omite lo que no te aplique. Esto es información general, no asesoramiento financiero ni de seguridad para tu situación.</p>
+    <p class="small">Las páginas detalladas enlazadas desde aquí están en inglés.</p>
+    <p class="asof">Última revisión: <b>{{build_date}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Cómo lo tienes</th><th>Controlas las claves</th><th>Privacidad</th><th>Puedes votar</th><th>Riesgo principal</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> en una cuenta de bróker (ZCSH, ZCASH)</td><td>No</td><td>Ninguna</td><td>No</td><td>Comisiones (2,5 % anual en ZCSH) y error de seguimiento{{src:zcsh424}}</td></tr>
+        <tr><td><b>Cuenta en un exchange</b></td><td>No</td><td>Ninguna mientras esté en el exchange</td><td>No</td><td>Quiebra del exchange, congelaciones o exclusión de la cotización{{src:krakenindia}}</td></tr>
+        <tr><td><b>Cartera blindada</b> que tú controlas</td><td>Sí</td><td>Total, cuando está blindado</td><td>Sí (Ironwood)</td><td>Perder tu frase de recuperación</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Decide cómo quieres tenerlo</h2>
+        <p>Si solo quieres exposición al precio en una cuenta de jubilación o de bróker, un producto cotizado es lo más sencillo; no tendrás ZEC reales ni usarás su privacidad. Si quieres usar Zcash, o votar en las consultas de poseedores, necesitas una cartera que controles tú. Mucha gente hace ambas cosas.</p>
+        <p class="small"><a href="invest.html" hreflang="en">Todas las formas de obtener exposición (inglés) →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Elige una cartera blindada</h2>
+        <p>Usa una cartera actual que blinde por defecto, como <b>Zodl</b> (del antiguo equipo de ECC), o Zingo, Edge, Unstoppable o Vizor. Para importes mayores, una cartera de hardware mantiene tus claves sin conexión: <b>Ledger</b> (blindado en escritorio; en móvil, próximamente) y <b>Keystone</b> admiten ZEC blindado en Ironwood; Trezor solo admite ZEC transparente.{{src:zodlrename,ledger,keystoneiw}}</p>
+        <div class="gs-tip"><b>Comprueba:</b> descarga carteras solo desde el sitio web del propio desarrollador o desde su ficha oficial en la tienda de aplicaciones. Las apps de cartera falsas son una estafa habitual.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Haz una copia de tu frase de recuperación, sin conexión</h2>
+        <p>Tu cartera muestra una frase de recuperación (normalmente de 24 palabras) una sola vez. Escríbela en papel o metal, guárdala en un lugar seguro y nunca la introduzcas en un sitio web ni en un chat, ni le hagas una foto. Quien tenga la frase controla los fondos; sin ella, perder el teléfono significa perder tus ZEC. Anota también la <b>altura de nacimiento</b> (birthday height) de tu cartera, para que la restauración sea rápida.</p>
+        <div class="gs-tip"><b>Pruébala:</b> antes de enviar un importe grande, restaura la cartera a partir de la frase en un segundo dispositivo con un saldo pequeño.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Retira del exchange y luego blinda</h2>
+        <p>Cada exchange es distinto. Gemini admite retiradas blindadas y, desde noviembre de 2026, depósitos blindados. Coinbase puede recibir desde direcciones blindadas, pero solo envía a direcciones transparentes, así que retira a la dirección transparente de tu cartera y después usa la opción <b>blindar</b> (shield) de la cartera para mover los fondos al fondo blindado.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>Consejo:</b> envía primero una pequeña cantidad de prueba y espera a que llegue antes de enviar el resto.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Pon al día los fondos antiguos</h2>
+        <p>Si tienes ZEC en una cartera antigua, actualízala. Desde NU8 (diciembre de 2026), el fondo Sapling ya no acepta depósitos; los fondos existentes en Sapling siguen pudiendo gastarse y las carteras actuales los mueven a Ironwood. Solo los ZEC en Ironwood cuentan en las votaciones de poseedores.{{src:zip280,sapling41}}</p>
+        <p class="small">¿Tienes ZEC transparentes a largo plazo? Desde NU8 también pueden pasar a direcciones transparentes poscuánticas (Bonsai) a medida que las carteras añadan soporte. <a href="network.html#pq" hreflang="en">Seguimiento de la migración (inglés) →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Aprende a mostrar tu historial</h2>
+        <p>Blindado no significa que no puedas rendir cuentas. Una <b>clave de visualización</b> (viewing key) te permite compartir acceso de solo lectura a tus transacciones con un contable, un auditor o la autoridad fiscal, sin dar a nadie la capacidad de gastar. Guarda registros de compras y transferencias a efectos fiscales, como harías con cualquier activo.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Ignora a cualquiera que te contacte primero</h2>
+        <p>Ninguna organización de Zcash te enviará mensajes sobre tus fondos, te pedirá tu frase de recuperación ni te ofrecerá un "airdrop" o una "migración" para la que debas conectar una cartera. Las actualizaciones se hacen en el software de cartera que ya usas. Si tienes dudas, consulta el <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">foro de la comunidad</a> o las <a href="signal.html" hreflang="en">noticias recientes (inglés)</a>.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">El soporte de carteras y exchanges cambia a menudo. Consulta la documentación actual de cada proveedor antes de mover fondos. Ver también (en inglés): <a href="invest.html#where" hreflang="en">dónde está restringido el acceso</a> y <a href="risks.html" hreflang="en">factores de riesgo</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Fuentes</h4>{{sources}}</div></section>
