@@ -74,5 +74,9 @@
  {
   "re": "DFSA\\) (prohíbe|proíbe)|Dubai düzenleyicisi \\(DFSA\\)|\\(VARA 2023, DFSA Jan 2026\\)",
   "why": "DIFC replaces its explicit privacy-token ban with traceability tests from 1 Jan 2027 (DFSA CP174 feedback)"
+ },
+ {
+  "re": "none opposed",
+  "why": "PQ poll was >99.5% in favour, not unanimous"
  }
 ]

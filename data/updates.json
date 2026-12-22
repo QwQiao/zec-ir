@@ -7,10 +7,11 @@
   "points": [
    "<b>NU8 activated</b> at block 3,685,000 on 17 Dec. It adds Bonsai hash-based signatures for transparent addresses (opt-in: holders must move coins), closes Sapling to new deposits (withdrawals still work), and brings v7 transactions with explicit fees. {{src:zip280,pqblock}}",
    "<b>Funding change (ZIP 1018).</b> The 8% that went to Zcash Community Grants now goes to a Future Dev &amp; Legal Defense Fund lockbox with no spending mechanism yet. ZCG must send 50,000 ZEC to the NSM by about mid-January. {{src:zip1018}}",
-   "<b>Coinholders backed it</b>: \u22481.63M ZEC voted in the 5\u20138 Dec poll, with more than 99.5% in favour of each measure, with none opposed. ZODL publicly disputed the poll's authority over security decisions. {{src:pqpoll,zodlpos}}",
+   "<b>Coinholders backed it</b>: ≈1.63M ZEC voted in the 5–8 Dec poll, with more than 99.5% in favour of each measure. ZODL publicly disputed the poll's authority over security decisions. {{src:pqpoll,zodlpos}}",
    "<b>Next quantum step</b>: a post-quantum protection for the Ironwood shielded pool, targeted for January to end of Q1 2027. A draft ZIP for emergency freezes of the shielded pools was merged. {{src:pqgrigg,freezezip}}",
+   "<b>Dubai's financial centre changes its rules on 1 Jan 2027.</b> The DFSA drops its explicit privacy-token ban in the DIFC and relies on anti-money-laundering and suitability tests instead: a firm may not use a token it cannot trace. Mainland Dubai (VARA) still bars privacy tokens. {{src:dfsacp174,dubai}}",
    "<b>Open now</b>: the Q4 coinholder grant vote (55 proposals) closes 29 Dec. {{src:ccfq4}}",
-   "<b>Action for node operators</b>: Zebra 8.0.x stops at \u224812 Jan 2027, so upgrade before then. {{src:zebra800}}"
+   "<b>Action for node operators</b>: Zebra 8.0.x stops at ≈12 Jan 2027, so upgrade before then. {{src:zebra800}}"
   ],
   "tags": [
    "Upgrade",
@@ -24,9 +25,9 @@
   "title": "November: 25-second blocks, a 2x ETF, and a fight over grants",
   "summary": "NU7 tripled block speed without changing issuance and started removing 60% of fees from circulation. Grayscale launched a leveraged ZCSH fund and Bitwise filed for a spot ETF. Coinholders voted to wind down the grants committee's funding stream.",
   "points": [
-   "<b>NU7 activated</b> on 6 Nov (block 3,543,405): 25-second blocks, the Network Sustainability Mechanism, and Sprout retired (\u224812,224 ZEC stranded). {{src:zip259,nu7block}}",
+   "<b>NU7 activated</b> on 6 Nov (block 3,543,405): 25-second blocks, the Network Sustainability Mechanism, and Sprout retired (≈12,224 ZEC stranded). {{src:zip259,nu7block}}",
    "<b>Products</b>: Grayscale's 2x ZCSH ETF (ZECX) began trading 23 Nov. Bitwise filed an S-1 for a spot Zcash ETF on 17 Nov. {{src:zecx,bitwises1}}",
-   "<b>NU7.1 polls</b>: coinholders (\u22482.3M ZEC) backed ending ZCG's block-reward stream and voted 99% for a new legal-defense lockbox. The ZCAP panel disagreed on ZCG. The five core teams declared rough consensus on 1 Dec. {{src:nu71}}",
+   "<b>NU7.1 polls</b>: coinholders (≈2.3M ZEC) backed ending ZCG's block-reward stream and voted 99% for a new legal-defense lockbox. The ZCAP panel disagreed on ZCG. The five core teams declared rough consensus on 1 Dec. {{src:nu71}}",
    "<b>Treasury buying</b>: Cypherpunk Technologies kept accumulating and mining ZEC through the dip. {{src:cyphdip}}"
   ],
   "tags": [
@@ -39,7 +40,7 @@
   "id": "2026-10-31",
   "date": "2026-10-31",
   "title": "October: Zcon7, leadership change at the Zcash Foundation, Winklevoss files",
-  "summary": "Zcash turned ten at Zcon7 in Canc\u00fan. The Zcash Foundation named a new executive director, and the Winklevoss twins filed for a 0.25%-fee Zcash ETF that would undercut Grayscale's 2.5%.",
+  "summary": "Zcash turned ten at Zcon7 in Cancún. The Zcash Foundation named a new executive director, and the Winklevoss twins filed for a 0.25%-fee Zcash ETF that would undercut Grayscale's 2.5%.",
   "points": [
    "<b>Zcash Foundation</b>: Alex Bornstein is stepping down. David Campbell was named Executive Director, with the handover through January 2027. {{src:zfed}}",
    "<b>Winklevoss Zcash ETF</b> (WINK, Nasdaq) S-1 filed 6 Oct, with a 0.25% fee proposed. {{src:winks1}}",
