@@ -113,18 +113,18 @@ nav: risks
 
 <section class="white" id="watch">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Scorecard</p><h2>What would change the picture</h2></div><p>The developments that would most clearly strengthen or weaken the case over the next year. All are public and dated.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Scorecard</p><h2>What would change the picture</h2></div><p>The developments that would most clearly strengthen or weaken the case over the next year, and where each stands today. Live cells update from public data.</p></div>
     <div class="tbl-wrap"><table class="data">
-      <thead><tr><th>Development</th><th>When</th><th>Would support</th></tr></thead>
+      <thead><tr><th>Development</th><th>When</th><th>Would support</th><th>Where it stands</th></tr></thead>
       <tbody>
-        <tr><td>Post-quantum Ironwood upgrade ships without incident</td><td>Targeted early 2027</td><td>Bull</td></tr>
-        <tr><td>Shielded share of supply returns above 30% and keeps rising</td><td>Ongoing</td><td>Bull</td></tr>
-        <tr><td>More US products launch (Winklevoss, Bitwise) and ETF holdings grow</td><td>Filed Oct–Nov 2026</td><td>Bull</td></tr>
-        <tr><td>Crosslink proof-of-stake finality reaches mainnet</td><td>In testing</td><td>Bull</td></tr>
-        <tr><td>EU supervisors confirm a strict reading of AMLR for optional-privacy coins</td><td>Before 10 Jul 2027</td><td>Bear</td></tr>
-        <tr><td>Another critical protocol bug, or one that is exploited</td><td>Unpredictable</td><td>Bear</td></tr>
-        <tr><td>Sustained ETF outflows or treasury-company selling</td><td>Quarterly filings</td><td>Bear</td></tr>
-        <tr><td>A single mining pool holding over 50% of blocks for a long period</td><td>Ongoing</td><td>Bear</td></tr>
+        <tr><td>Post-quantum Ironwood upgrade ships without incident</td><td>Targeted early 2027</td><td>Bull</td><td>Not yet scheduled; target January to end of Q1 2027{{src:pqgrigg}}</td></tr>
+        <tr><td>Shielded share of supply returns above 30% and keeps rising</td><td>Ongoing</td><td>Bull</td><td><b data-live="pct_shielded">28.7%</b> now, live</td></tr>
+        <tr><td>More US products launch (Winklevoss, Bitwise) and ETF holdings grow</td><td>Filed Oct–Nov 2026</td><td>Bull</td><td>Both filed; no launch reported as of 21 Dec. ZCSH holdings down 8% since 30 Sep{{src:winks1,bitwises1,zcshfund}}</td></tr>
+        <tr><td>Crosslink proof-of-stake finality reaches mainnet</td><td>In testing</td><td>Bull</td><td>Incentivized test network since April 2026; no ZIP or activation height{{src:crosslinkszn,crosslinkforum}}</td></tr>
+        <tr><td>EU supervisors confirm a strict reading of AMLR for optional-privacy coins</td><td>Before 10 Jul 2027</td><td>Bear</td><td>Open; exchanges asked to review ZEC before mid-2027{{src:amlrct}}</td></tr>
+        <tr><td>Another critical protocol bug, or one that is exploited</td><td>Unpredictable</td><td>Bear</td><td>Last critical bug: Orchard, found 29 May 2026, fixed within days, no known exploitation{{src:orchardblockhead}}</td></tr>
+        <tr><td>Sustained ETF outflows or treasury-company selling</td><td>Quarterly filings</td><td>Bear</td><td>ZCSH: 617,643 → 566,995 ZEC (30 Sep → 21 Dec). Cypherpunk still adding: 349,261 ZEC on 30 Nov{{src:zcsh10q,zcshfund,cyphnov}}</td></tr>
+        <tr><td>A single mining pool holding over 50% of blocks for a long period</td><td>Ongoing</td><td>Bear</td><td id="topPool">Largest named pool in recent blocks: see <a href="network.html#minersCard">network</a></td></tr>
       </tbody>
     </table></div>
     <p class="note" style="margin-top:22px">Our framing, not investment advice. Read the full <a href="risks.html">risk factors</a> and the <a href="faq.html#myths">common misconceptions</a>.</p>
@@ -134,6 +134,12 @@ nav: risks
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
 
 <script>
+document.addEventListener("DOMContentLoaded", () => ZGET("data/miners.json").then((M) => {
+  const named = M.pools.filter(([k]) => !/^(No readable tag|Other tag|Unnamed pool)/.test(k));
+  if (!named.length) return;
+  const [k, v] = named[0];
+  document.getElementById("topPool").innerHTML = `Largest named pool: <b>${k} ${(v / M.n * 100).toFixed(0)}%</b> of the last ${M.n.toLocaleString("en-US")} blocks (<a href="network.html#minersCard">details</a>)`;
+}).catch(() => {}));
 document.addEventListener("DOMContentLoaded", async () => {
   const H = await ZGET("data/history.json").catch(() => null);
   if (!H) return;

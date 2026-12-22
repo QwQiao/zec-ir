@@ -62,6 +62,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Tokenomics: transparent-address concentration (top 1/10/100 balances, Blockchair, hourly) with ownership caveats
 
+- [x] Debate scorecard: 'Where it stands' column (live shielded share and largest pool; sourced status for the rest)
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
