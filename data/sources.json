@@ -103,7 +103,7 @@
   "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-november-2026-edition"
  },
  "cdtachyon": {
-  "t": "CoinDesk Research — Building the Zcash machine: Tachyon and quantum readiness",
+  "t": "CoinDesk Research — \"Building the Zcash Machine: Tachyon and Quantum Readiness\", 30 Jun 2026 (updated 29 Jul), commissioned by GenZcash",
   "u": "https://www.coindesk.com/research/building-the-zcash-machine-tachyon-and-quantum-readiness"
  },
  "nu63": {
@@ -828,5 +828,25 @@
  "coinmetrics": {
   "t": "Coin Metrics — community API, ZEC daily reference rate (PriceUSD, PriceBTC) since 29 Oct 2016",
   "u": "https://docs.coinmetrics.io/api/v4/"
+ },
+ "galaxyironwood": {
+  "t": "Galaxy Research — Lucas Tcheyan, \"Zcash's Ironwood Upgrade Sharpens Chain's Privacy Features\", 31 Jul 2026",
+  "u": "https://www.galaxy.com/insights/research/zcash-ironwood-upgrade"
+ },
+ "galaxysoared": {
+  "t": "Galaxy Research — Will Owens, \"Why Has Zcash Suddenly Soared?\", 4 Nov 2025",
+  "u": "https://www.galaxy.com/insights/research/zcash-price-zec-near-intents-zashi-wallet-privacy-zero-knowledge-proofs"
+ },
+ "alliumjune": {
+  "t": "Allium — Olivia Denk, \"Zcash (ZEC) Onchain Report, June 2026\", 8 Jun 2026 (full report email-gated)",
+  "u": "https://www.allium.so/reports/zcash-zec-june-2026"
+ },
+ "gsprivacyai": {
+  "t": "Grayscale Research — Zach Pandl, \"Zcash: Financial Privacy in the Age of AI\"",
+  "u": "https://research.grayscale.com/reports/zcash-financial-privacy-in-the-age-of-ai"
+ },
+ "cfigsai": {
+  "t": "Crowdfund Insider — Grayscale Research releases Zcash financial-privacy report, 1 Apr 2026",
+  "u": "https://www.crowdfundinsider.com/2026/04/269620-zcash-zec-may-address-financial-privacy-concerns-amid-ai-adoption-surge-report-claims/"
  }
 }

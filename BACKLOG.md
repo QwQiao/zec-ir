@@ -6,7 +6,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [x] Chain strip: live node-style status line (block, NU8, block time, shielded %) in mono, merged with a short disclaimer, every page (22 Dec)
 - [x] verify.html (22 Dec): Zebra RPC setup + one command + field-by-field table with our live figures and a sum check. "Verify it yourself": for each headline metric, the node RPC call / explorer link that proves it (supply, pools, lockboxes, PQ) — the crypto-native answer to audited numbers
 - [x] Pool split component (user, 22 Dec: "can't easily find transparent vs shielded pools"): live bar + per-pool ZEC/% on home (under headline stats) and top of Network; links to tokenomics#pools and verify
-- [ ] Research coverage (analyst-coverage analogue): independent research on ZEC with publisher, date, link; no ratings or price targets reproduced
+- [x] research.html (22 Dec): 7 reports (Galaxy ×2, Grayscale, CoinDesk Research ×3, Allium) with disclosed interest + access. Upkeep: add CoinDesk monthly each month; Blockworks/Pine Q-reports if a public page can be checked. Research coverage (analyst-coverage analogue): independent research on ZEC with publisher, date, link; no ratings or price targets reproduced
 - [ ] Historical data lookup (Etsy "Historical Data"): pick a date → close price, market cap, supply, shielded share; CSV
 - [ ] Latest results hub on home (Unilever/Etsy): current quarter's report, fact sheet PDF, holder update, data download in one card
 - [ ] "Reasons to own / reasons to worry" equity-story block on home (Unilever "Five reasons to invest", balanced with risks)
