@@ -440,5 +440,17 @@
  "zechubdata": {
   "t": "ZecHub open dataset (pool sizes, hashrate, lockbox)",
   "u": "https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash"
+ },
+ "btcsupply": {
+  "t": "Bitcoin Wiki \u2014 Controlled supply (3.125 BTC per block since April 2024)",
+  "u": "https://en.bitcoin.it/wiki/Controlled_supply"
+ },
+ "xmrtail": {
+  "t": "getmonero.org \u2014 Moneropedia: tail emission (0.6 XMR per block)",
+  "u": "https://www.getmonero.org/resources/moneropedia/tail-emission.html"
+ },
+ "ltchalving": {
+  "t": "FXStreet \u2014 Litecoin completes third halving; reward now 6.25 LTC (Aug 2023)",
+  "u": "https://fxstreet.com/cryptocurrencies/news/breaking-litecoin-completes-third-halving-event-block-rewards-slashed-to-625-ltc-202308021526"
  }
 }

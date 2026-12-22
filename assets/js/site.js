@@ -189,7 +189,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
           const v = L[el.dataset.live]; el.classList.toggle("up", v >= 0); el.classList.toggle("down", v < 0);
         }
       });
-      document.dispatchEvent(new CustomEvent("zlive", { detail: L }));
+      window.ZLAST = L; document.dispatchEvent(new CustomEvent("zlive", { detail: L }));
     });
   }
 

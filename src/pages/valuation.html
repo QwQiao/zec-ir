@@ -1,0 +1,109 @@
+<!--meta
+title: Valuation
+description: How to think about ZEC's valuation: market cap and fully diluted value, the yearly value of new supply, the mining security budget, the value of the shielded pool and how these compare with Bitcoin, Monero and Litecoin. Live figures, no price targets.
+nav: tokenomics
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Valuation</p>
+    <h1>What the market is paying for.</h1>
+    <p class="lede">There is no earnings figure for a cryptocurrency, so valuation comes down to a few ratios: how much new supply the market must absorb, how much is spent securing the network, and how much value people keep private. Here they are for ZEC and its closest peers, computed live. No price targets.</p>
+    <p class="asof">Market data live from CoinGecko · <span data-live="sources">loading</span></p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="statstrip">
+    <div class="stat"><div class="v" id="vMcap">—</div><div class="l">Market cap</div><div class="d">Rank <span data-live="rank">—</span></div></div>
+    <div class="stat"><div class="v" id="vFdv">—</div><div class="l">Fully diluted (21M)</div><div class="d" id="vFdvGap">—</div></div>
+    <div class="stat"><div class="v" id="vIss">—</div><div class="l">New supply per year</div><div class="d" id="vIssPct">—</div></div>
+    <div class="stat"><div class="v" id="vShv">—</div><div class="l">Value kept shielded</div><div class="d" id="vShvPct">—</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Peers</p><h2>Supply pressure and security budget</h2></div><p>Two ratios that matter for any proof-of-work coin. <b>New supply per year</b> is the value of coins miners create, which the market has to absorb. <b>Security budget</b> is what miners are paid to secure the chain, as a share of what they secure. Fees are excluded for all four coins; they are usually small next to block rewards.</p></div>
+    <div class="tbl-wrap"><table class="data" id="peerTable">
+      <thead><tr><th>Coin</th><th class="n">Market cap</th><th class="n">New coins per day</th><th class="n">New supply per year</th><th class="n">As % of market cap</th><th class="n">Paid to miners per year</th></tr></thead>
+      <tbody>
+        <tr data-id="zcash"><td><b>ZEC</b></td><td class="n">—</td><td class="n">1,800</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr data-id="bitcoin"><td>BTC</td><td class="n">—</td><td class="n">450</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr data-id="monero"><td>XMR</td><td class="n">—</td><td class="n">432</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr data-id="litecoin"><td>LTC</td><td class="n">—</td><td class="n">3,600</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:14px">New coins per day from each protocol's rules: ZEC 1,800 (0.52083 ZEC per 25-second block; 80% to miners, 20% to development lockboxes), BTC 450 (3.125 per block, 144 blocks), XMR 432 (0.6 per block, 720 blocks), LTC 3,600 (6.25 per block, 576 blocks).{{src:zip237,zip1018,btcsupply,xmrtail,ltchalving}}</p>
+    <div class="grid g2" style="margin-top:30px">
+      <div class="card"><span class="k">How to read it</span><p class="small">ZEC has the highest ratio of the four: new supply worth about 3.8% of its market cap each year, roughly twice Litecoin's and over four times Bitcoin's or Monero's. That is a real headwind for price, and it also pays for more security per dollar of market cap. The ratio doesn't depend on price; it falls by about half at the November 2028 halving.{{src:zip237}}</p></div>
+      <div class="card"><span class="k">What's different about ZEC</span><p class="small">One fifth of new ZEC doesn't go to miners. It goes to lockboxes that coinholders control, so not all of it is sold straight away. Some may sit unspent for years.{{src:zip1018}}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="privacy-value">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">The privacy premium</p><h2>How much value is kept private</h2></div><p>Monero is private by default, so its whole market cap is "private value". On Zcash, privacy is optional, so the useful number is the value held in shielded pools.</p></div>
+    <div class="chart-card" id="pvCard" style="background:var(--bg)">
+      <h3>Private value: ZEC shielded pools vs all of Monero</h3>
+      <p class="sub">US dollars, live. ZEC shielded supply from a public Zebra node; prices from CoinGecko.</p>
+      <div id="pvBars"></div>
+    </div>
+    <p class="small muted" style="margin-top:14px">This is one lens, not a fair value. Private value only counts what is shielded today. Supporters argue ZEC's optional design lets regulated products hold it, while Monero has been delisted more widely; critics argue that optional privacy is weaker privacy.{{src:node,cg}}</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Caveats</p><h2>What these numbers can't tell you</h2></div><p>Read these before leaning on any ratio above.</p></div>
+    <div class="grid g3">
+      <div class="card line"><span class="k">No cash flows</span><p class="small">ZEC has no earnings or dividends. These ratios describe supply and security, not intrinsic value.</p></div>
+      <div class="card line"><span class="k">Market cap overstates liquidity</span><p class="small">Market cap is price × all circulating coins. Far fewer trade on any day, and large holders (ETFs, treasury companies) hold about 5–6% of supply.{{src:zcsh10q,cyphq3}}</p></div>
+      <div class="card line"><span class="k">Peers differ</span><p class="small">Bitcoin's scale, Monero's delistings and Litecoin's payments focus all affect their prices. No peer is a clean comparison.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">Not investment advice. See the <a href="debate.html">bull vs bear case</a> and the <a href="risks.html">risk factors</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  let LIVE = null, drawn = null;
+  document.addEventListener("zlive", e => { LIVE = e.detail; if (drawn) drawn(LIVE); });
+  const DAILY = { zcash: 1800, bitcoin: 450, monero: 432, litecoin: 3600 }, MINER = { zcash: 0.8, bitcoin: 1, monero: 1, litecoin: 1 };
+  const rows = await ZGET("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=zcash,bitcoin,monero,litecoin").catch(() => null);
+  const by = {}; (rows || []).forEach(c => by[c.id] = c);
+  if (rows) Object.keys(DAILY).forEach(id => {
+    const c = by[id], tr = document.querySelector(`#peerTable tr[data-id="${id}"]`); if (!c || !tr) return;
+    const td = tr.querySelectorAll("td"), yr = DAILY[id] * 365 * c.current_price;
+    td[1].textContent = ZFMT.compact(c.market_cap, "$");
+    td[3].textContent = ZFMT.compact(yr, "$");
+    td[4].textContent = (yr / c.market_cap * 100).toFixed(2) + "%";
+    td[5].textContent = ZFMT.compact(yr * MINER[id], "$");
+  });
+  const draw = (L) => {
+    const z = by.zcash, price = (z && z.current_price) || L.price, mcap = (z && z.market_cap) || L.mcap;
+    if (!price) return;
+    document.getElementById("vMcap").textContent = ZFMT.compact(mcap, "$");
+    document.getElementById("vFdv").textContent = ZFMT.compact(21e6 * price, "$");
+    document.getElementById("vFdvGap").textContent = mcap ? ((21e6 * price / mcap - 1) * 100).toFixed(0) + "% above market cap" : "";
+    const iss = 1800 * 365 * price;
+    document.getElementById("vIss").textContent = ZFMT.compact(iss, "$");
+    document.getElementById("vIssPct").textContent = (iss / mcap * 100).toFixed(1) + "% of market cap";
+    const sh = L.shielded || null;
+    if (sh) {
+      const shv = sh * price;
+      document.getElementById("vShv").textContent = ZFMT.compact(shv, "$");
+      document.getElementById("vShvPct").textContent = (sh / L.supply * 100).toFixed(1) + "% of supply";
+      const xmr = by.monero ? by.monero.market_cap : null, items = [["ZEC in shielded pools", shv, "#d39500"]];
+      if (xmr) items.push(["Monero, entire market cap", xmr, "#c9c1bb"]);
+      const max = Math.max(...items.map(i => i[1]));
+      document.getElementById("pvBars").innerHTML = items.map(r => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b></div><div class="hb-t"><div style="width:${r[1] / max * 100}%;background:${r[2]}"></div></div><div class="hb-v num">${ZFMT.compact(r[1], "$")}</div></div>`).join("");
+      ZCHART.addTable(document.getElementById("pvCard"), ["Measure", "USD"], items.map(r => [r[0], ZFMT.usd(r[1])]));
+    }
+  };
+  drawn = draw; LIVE = LIVE || window.ZLAST || null; if (LIVE) draw(LIVE);
+});
+</script>
