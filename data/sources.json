@@ -716,5 +716,9 @@
  "pqsize": {
   "t": "Forum — NU8 PQ transparent spends: block space cost, measured on mainnet (19 Dec 2026)",
   "u": "https://forum.zcashcommunity.com/t/nu8-pq-transparent-spends-block-space-cost-measured-on-mainnet/60332"
+ },
+ "nsm2031": {
+  "t": "KuCoin — Zcash votes for 25-second blocks in NU7, delays NSM reissuance to 2031 (21 Sep 2026)",
+  "u": "https://www.kucoin.com/blog/zcash-nu7-25-second-blocks-nsm-2031"
  }
 }
