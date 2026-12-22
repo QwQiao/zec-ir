@@ -18,6 +18,7 @@ import re
 import sys
 import time
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
@@ -34,8 +35,16 @@ status = {"run": NOW.isoformat(timespec="seconds"), "ok": [], "fail": []}
 
 def get(url, timeout=25, raw=False, ua=UA):
     req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "*/*"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        b = r.read()
+    for attempt in range(3):  # back off on rate limits (CoinGecko free tier returns 429)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                b = r.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 2:
+                raise
+            ra = e.headers.get("Retry-After")
+            time.sleep(min(int(ra) if ra and ra.isdigit() else 20 * (attempt + 1), 65))
     return b if raw else json.loads(b)
 
 
