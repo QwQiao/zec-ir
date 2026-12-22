@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) calendar: 'By 25 Aug 2027 Grayscale's ZCSH fee-reinvestment pledge runs out' (zcsh424, gsadblitz); RSS feed validated (60 items)
 - [x] (22 Dec) report Q3: Ironwood migration (≈3.99M ZEC by 27 Sep; Orchard 3.77M→0.38M; shielded 4.38M→4.89M, ZecHub)
 - [x] (22 Dec) report Q2: '4–14 Jun' aftermath of the Orchard disclosure (≈42% drop, ≈790K ZEC out of Orchard)
 - [x] (22 Dec) report Q4 events: 16 Oct Q3 grants paid (≈7,321 ZEC at $1,146.09, matches $8.39M; ≈70,863 left)
