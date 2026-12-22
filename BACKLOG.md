@@ -52,6 +52,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Access: where ZEC trades (24h spot volume by exchange and quote currency, CoinGecko, hourly)
 
+- [x] About: changelog 'Corrections only' filter; footer links to about.html#corrections
+
 ## Upkeep
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)

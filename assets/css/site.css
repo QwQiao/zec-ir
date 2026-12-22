@@ -632,3 +632,7 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .migr-k .k { font: 600 .68rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .migr-k b { font: 700 1.6rem/1.1 var(--sans); color: var(--ink); letter-spacing: -.01em; }
 @media (max-width: 520px) { .migr { padding: 16px; } }
+
+/* Changelog corrections filter */
+.only-fix li:not(.fix) { display: none; }
+.clog li.fix::marker { color: #d39500; }

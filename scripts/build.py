@@ -123,7 +123,7 @@ def events_html():
     return "\n      ".join(out)
 
 
-def changelog_html(limit=60):
+def changelog_html(limit=120):
     import subprocess
     try:
         log = subprocess.run(["git", "log", "--pretty=%h|%ad|%s", "--date=short"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
@@ -139,7 +139,8 @@ def changelog_html(limit=60):
         if sum(len(v) for v in days.values()) >= limit:
             break
     for d, items in days.items():
-        lis = "".join(f'<li>{html.escape(m)} <a class="textlink" href="https://github.com/QwQiao/zec-ir/commit/{h}" rel="noopener">{h}</a></li>' for h, m in items)
+        fixre = re.compile(r"accura|correct|\bfix|wrong|fact-?check|audit|guard|reappear", re.I)
+        lis = "".join(f'<li{' class="fix"' if fixre.search(m) else ''}>{html.escape(m)} <a class="textlink" href="https://github.com/QwQiao/zec-ir/commit/{h}" rel="noopener">{h}</a></li>' for h, m in items)
         rows.append(f'<div class="clog"><time datetime="{d}">{fmt_date(d)}</time><ul>{lis}</ul></div>')
     return "".join(rows)
 
