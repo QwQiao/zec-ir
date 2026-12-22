@@ -35,6 +35,8 @@ cd site && python3 -m http.server 8765   # open http://localhost:8765
 Match z.cash: light theme, black/gold (`--gold` #F3B724) accents, DM Serif Display headings, Inter body; reuse the CSS variables in site.css, mono for on-chain values.
 Check every change at 1280 px and 390 px wide: no horizontal scroll (`scrollWidth - clientWidth == 0`).
 
+Type scale: use only the rem steps listed at the top of assets/css/site.css (.68 label, .75 caption, .84 small, .9 table, 1 ui, 1.0625 body, 1.15 lead, 1.35 h3, 1.5+ display).
+
 ## Git workflow
 - Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.
 - Don't commit `data/archive/*` changes (the owner's hourly refresh owns them): `git checkout -- data/archive` before committing.

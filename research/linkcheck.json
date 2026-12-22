@@ -90,6 +90,12 @@
   "status": "ok"
  },
  {
+  "url": "https://crypto.news/zcash-holders-back-25-second-blocks-in-nu7-vote/",
+  "where": "source:nu7cn",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://crypto.news/zcash-price-holds-1400-as-holders-approve-8-4m-grants/",
   "where": "source:ccfq3",
   "code": 200,
@@ -144,8 +150,26 @@
   "status": "ok"
  },
  {
+  "url": "https://decrypt.co/376420",
+  "where": "source:zcshdebut",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://decrypt.co/382962/grayscale-bets-1-million-on-zcash-as-privacy-coin-tumbles",
+  "where": "source:gsdecrypt",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://dfsaen.thomsonreuters.com/sites/default/files/net_file_store/Feedback_statement_on_CP174_part_2.pdf",
   "where": "source:dfsacp174",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://docs.coinmetrics.io/api/v4/",
+  "where": "source:coinmetrics",
   "code": 200,
   "status": "ok"
  },
@@ -218,6 +242,18 @@
  {
   "url": "https://forum.zcashcommunity.com/t/54775",
   "where": "source:febpoll",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/57909",
+  "where": "source:ccfq3res",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/57910",
+  "where": "source:ccfq3vote",
   "code": 200,
   "status": "ok"
  },
@@ -307,7 +343,7 @@
  },
  {
   "url": "https://forum.zcashcommunity.com/t/zcap-poll-now-open-zcg-election-december-2026/59894",
-  "where": "source:zcgelect",
+  "where": "source:zcgelect26",
   "code": 200,
   "status": "ok"
  },
@@ -366,6 +402,30 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/QwQiao/zec-ir/commits/main",
+  "where": "page:data.html",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/QwQiao/zec-ir/issues",
+  "where": "page:research.html",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/ZcashFoundation/zebra/blob/main/zebra-rpc/src/methods/tests/snapshots/get_blockchain_info%40mainnet_10.snap",
+  "where": "source:zebrasnap",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v5.0.0",
+  "where": "source:zebra500",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/ZcashFoundation/zebra/releases/tag/v7.0.0",
   "where": "source:zebra700",
   "code": 200,
@@ -410,6 +470,24 @@
  {
   "url": "https://github.com/zcash/zips/issues/1539",
   "where": "source:freezezip",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/zips/pull/1216",
+  "where": "source:crosslinkzips",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/zips/pull/1499",
+  "where": "source:pqprivzip",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/zips/pull/1540",
+  "where": "source:freezezippr",
   "code": 200,
   "status": "ok"
  },
@@ -462,6 +540,12 @@
   "status": "ok"
  },
  {
+  "url": "https://research.grayscale.com/reports/zcash-financial-privacy-in-the-age-of-ai",
+  "where": "source:gsprivacyai",
+  "code": 429,
+  "status": "blocked"
+ },
+ {
   "url": "https://shieldedlabs.net/crosslink-faq/",
   "where": "source:crosslinkfaq",
   "code": 200,
@@ -494,6 +578,18 @@
  {
   "url": "https://support.zodl.com/article/49-upgrading-keystone-firmware",
   "where": "source:keystonefw",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://support.zodl.com/article/60-migrating-to-ironwood-ios",
+  "where": "source:zodlios",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://support.zodl.com/article/61-migrating-to-ironwood-android",
+  "where": "source:zodlandroid",
   "code": 200,
   "status": "ok"
  },
@@ -536,6 +632,12 @@
  {
   "url": "https://unchainedcrypto.com/zakura-aims-to-bring-post-quantum-bonsai-signatures-to-zcash-within-weeks/",
   "where": "source:bonsaiunch",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.allium.so/reports/zcash-zec-june-2026",
+  "where": "source:alliumjune",
   "code": 200,
   "status": "ok"
  },
@@ -654,8 +756,50 @@
   "status": "ok"
  },
  {
+  "url": "https://www.crowdfundinsider.com/2026/04/269620-zcash-zec-may-address-financial-privacy-concerns-amid-ai-adoption-surge-report-claims/",
+  "where": "source:cfigsai",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.crowdfundinsider.com/2026/09/313488-grayscale-files-for-zcash-income-etf-designed-to-pay-investors-every-two-weeks/",
+  "where": "source:zcshincome",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.elliptic.co/blog/analysis/crypto-regulatory-affairs-dubai-s-vara-rolls-out-digital-asset-regs-includes-privacy-coin-ban",
+  "where": "source:vara2023",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.financemagnates.com/cryptocurrency/news/self-regulating-body-prohibits-anonymous-cryptocurrencies-japanese-exchanges",
+  "where": "source:jvcea2018",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.galaxy.com/insights/research/zcash-ironwood-upgrade",
+  "where": "source:galaxyironwood",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.galaxy.com/insights/research/zcash-price-zec-near-intents-zashi-wallet-privacy-zero-knowledge-proofs",
+  "where": "source:galaxysoared",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://www.getmonero.org/resources/moneropedia/tail-emission.html",
   "where": "source:xmrtail",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.gibsondunn.com/new-crypto-tokens-regime-in-the-dubai-international-financial-centre/",
+  "where": "source:dfsa2022",
   "code": 200,
   "status": "ok"
  },
@@ -780,8 +924,20 @@
   "status": "blocked"
  },
  {
+  "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001720265&type=&dateb=&owner=include&count=40",
+  "where": "source:zcshedgar",
+  "code": 403,
+  "status": "blocked"
+ },
+ {
   "url": "https://www.techtimes.com/articles/321738/20260727/zcash-ironwood-launches-tuesday-supply-verification-checkpoint-closes-four-year-flaw.htm",
   "where": "source:ironwoodslip",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theblock.co/news/business/2025-12-30-bitwise-crypto-strategy-etfs-384026",
+  "where": "source:bitwisestrat",
   "code": 200,
   "status": "ok"
  },
@@ -924,6 +1080,12 @@
   "status": "ok"
  },
  {
+  "url": "https://zebra.zfnd.org/user/mining.html",
+  "where": "source:zebramining",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://zechub.substack.com/",
   "where": "page:signal.html",
   "code": 200,
@@ -960,6 +1122,12 @@
   "status": "ok"
  },
  {
+  "url": "https://zechub.wiki/zcash-tech/nu8",
+  "where": "source:zechubnu8",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://zeczcash.com/blog/zcash-shielded-pools-november-2026",
   "where": "source:zeczpools",
   "code": 200,
@@ -986,6 +1154,12 @@
  {
   "url": "https://zips.z.cash/",
   "where": "source:zips",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zips.z.cash/protocol/protocol.pdf",
+  "where": "source:protospec",
   "code": 200,
   "status": "ok"
  },
@@ -1028,6 +1202,12 @@
  {
   "url": "https://zips.z.cash/zip-0237",
   "where": "source:zip237",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zips.z.cash/zip-0248",
+  "where": "source:zip248",
   "code": 200,
   "status": "ok"
  },
