@@ -35,6 +35,17 @@ nav: tokenomics
       </tbody>
     </table></div>
     <p class="small muted" style="margin-top:14px">New coins per day from each protocol's rules: ZEC 1,800 (0.52083 ZEC per 25-second block; 80% to miners, 20% to development lockboxes), BTC 450 (3.125 per block, 144 blocks), XMR 432 (0.6 per block, 720 blocks), LTC 3,600 (6.25 per block, 576 blocks).{{src:zip237,zip1018,btcsupply,xmrtail,ltchalving}}</p>
+    <h3 style="margin:40px 0 6px" id="peer-returns">Price performance against the same peers</h3>
+    <p class="small muted" style="margin:0 0 14px">Change in US-dollar price, live from CoinGecko.{{src:cg}} Past returns do not predict future ones.</p>
+    <div class="tbl-wrap"><table class="data" id="retTable">
+      <thead><tr><th>Coin</th><th class="n">7 days</th><th class="n">30 days</th><th class="n">1 year</th><th class="n">Below all-time high</th></tr></thead>
+      <tbody>
+        <tr data-id="zcash"><td><b>ZEC</b></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr data-id="bitcoin"><td>BTC</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr data-id="monero"><td>XMR</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+        <tr data-id="litecoin"><td>LTC</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      </tbody>
+    </table></div>
     <div class="grid g2" style="margin-top:30px">
       <div class="card"><span class="k">How to read it</span><p class="small">ZEC has the highest ratio of the four: new supply worth about 3.8% of its market cap each year, roughly twice Litecoin's and over four times Bitcoin's or Monero's. That is a real headwind for price, and it also pays for more security per dollar of market cap. The ratio doesn't depend on price; it falls by about half at the November 2028 halving.{{src:zip237}}</p></div>
       <div class="card"><span class="k">What's different about ZEC</span><p class="small">One fifth of new ZEC doesn't go to miners. It goes to lockboxes that coinholders control, so not all of it is sold straight away. Some may sit unspent for years.{{src:zip1018}}</p></div>
@@ -103,7 +114,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let LIVE = null, drawn = null;
   document.addEventListener("zlive", e => { LIVE = e.detail; if (drawn) drawn(LIVE); });
   const DAILY = { zcash: 1800, bitcoin: 450, monero: 432, litecoin: 3600 }, MINER = { zcash: 0.8, bitcoin: 1, monero: 1, litecoin: 1 };
-  const rows = await ZGET("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=zcash,bitcoin,monero,litecoin").catch(() => null);
+  const rows = await ZGET("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=zcash,bitcoin,monero,litecoin&price_change_percentage=7d,30d,1y").catch(() => null);
   const by = {}; (rows || []).forEach(c => by[c.id] = c);
   if (rows) Object.keys(DAILY).forEach(id => {
     const c = by[id], tr = document.querySelector(`#peerTable tr[data-id="${id}"]`); if (!c || !tr) return;
@@ -112,6 +123,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     td[3].textContent = ZFMT.compact(yr, "$");
     td[4].textContent = (yr / c.market_cap * 100).toFixed(2) + "%";
     td[5].textContent = ZFMT.compact(yr * MINER[id], "$");
+  });
+  if (rows) Object.keys(DAILY).forEach(id => {
+    const c = by[id], tr = document.querySelector(`#retTable tr[data-id="${id}"]`); if (!c || !tr) return;
+    const td = tr.querySelectorAll("td");
+    const pc = (v) => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + "%";
+    [c.price_change_percentage_7d_in_currency, c.price_change_percentage_30d_in_currency, c.price_change_percentage_1y_in_currency].forEach((v, i) => {
+      td[i + 1].textContent = pc(v); td[i + 1].className = "n " + (v == null ? "" : v >= 0 ? "up" : "down"); });
+    td[4].textContent = c.ath_change_percentage == null ? "—" : pc(c.ath_change_percentage) + " (" + new Date(c.ath_date).getUTCFullYear() + ")";
   });
   const draw = (L) => {
     const z = by.zcash, price = (z && z.current_price) || L.price, mcap = (z && z.market_cap) || L.mcap;
