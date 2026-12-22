@@ -29,7 +29,7 @@ nav: tokenomics
       <div>
         <h2>The rules</h2>
         <p>Zcash launched on 28 October 2016 with no premine sale. New ZEC is created only as a block reward. The schedule is enforced by every node, and changing it would take a network upgrade that node operators choose to run.</p>
-        <p>In November 2026, NU7 cut the block time from 75 to 25 seconds. The per-block reward was cut to a third at the same moment, so daily issuance and the halving dates did not change.{{src:zip218,zip237}}</p>
+        <p>In November 2026, NU7 cut the block time from 75 to 25 seconds. The per-block reward was cut to a third at the same moment, so daily issuance and the halving dates did not change.{{src:zip218}}</p>
       </div>
       <table class="facts">
         <tr><th>Maximum supply</th><td>{{f:max_supply}}</td></tr>
@@ -53,7 +53,7 @@ nav: tokenomics
     <div class="chart-card" id="supplyCard" style="padding-left:0;padding-right:0">
       <div class="legend"><span><i style="background:#d39500"></i>Issued (chain data)</span><span><i style="background:#257de0"></i>Projected (protocol schedule)</span></div>
       <div class="chart" id="supplyChart"></div>
-      <div class="chart-foot"><span>Projection assumes 25-second blocks and the current halving schedule (ZIP 237). It ignores re-issuance of removed fees, which is very small.</span></div>
+      <div class="chart-foot"><span>Projection assumes 25-second blocks and the current halving schedule (ZIP 218). It ignores re-issuance of removed fees, which is very small.</span></div>
     </div>
     <div class="tbl-wrap" style="margin-top:32px">
       <table class="data">
@@ -115,12 +115,12 @@ nav: tokenomics
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Network Sustainability Mechanism</p><h2>Fees that leave circulation</h2></div>
-      <p>Since NU7, 60% of every transaction fee is removed from circulation instead of going to the miner. Since NU8, anyone can also burn ZEC to the NSM voluntarily.</p>
+      <p>Since NU7, 60% of every transaction fee is removed from circulation instead of going to the miner. Since NU8, anyone can also burn ZEC to the NSM voluntarily.{{src:zip233}}</p>
     </div>
     <div class="grid g3">
       <div class="card"><span class="k">Removed so far</span><div class="kpi-inline" style="color:#fff" data-live="removed">—</div><p class="small muted" style="margin-top:10px">Includes 368.58 ZEC of historically unclaimed value seeded at NU7.{{src:zip237}}</p></div>
       <div class="card"><span class="k">How it works</span><p class="small">{{f:nsm_fee}}. Removed ZEC is not destroyed. {{fv:nsm_reissue}}, which spreads it over future block rewards and keeps the 21M cap intact.{{src:zip237}}</p></div>
-      <div class="card"><span class="k">Pending</span><p class="small">{{f:zcg_burn}}. Once that happens, the NSM balance will grow about 100×.</p></div>
+      <div class="card"><span class="k">Pending</span><p class="small">{{f:zcg_burn}}. Once that happens, the NSM balance will grow more than 100-fold.{{src:zip1018}}</p></div>
     </div>
     <div class="chart-card" id="nsmCard" style="margin-top:24px">
       <h3>NSM balance since NU7</h3>
@@ -128,7 +128,7 @@ nav: tokenomics
       <div id="nsmChart" class="chart"></div>
       <div class="chart-foot"><span>Source: ZecHub dataset, from chain data.{{src:zechubdata}}</span></div>
     </div>
-    <p class="small muted" style="margin-top:24px">Context: fees are tiny (a median of about half a cent), so fee removal is not yet a big supply factor. It matters more as usage grows. Issuance smoothing (ZIP 234) was proposed and rejected by coinholders.</p>
+    <p class="small muted" style="margin-top:24px">Context: fees are tiny (a median of about half a cent), so fee removal is not yet a big supply factor. It matters more as usage grows. Coinholders voted 98.9% to keep halvings rather than adopt issuance smoothing (ZIP 234).{{src:nu7vote}}</p>
   </div>
 </section>
 
@@ -142,7 +142,7 @@ nav: tokenomics
       <table class="data">
         <thead><tr><th>Period</th><th>Model</th><th>Who received the 20%</th><th>Source</th></tr></thead>
         <tbody>
-          <tr><td>Oct 2016 – Nov 2020</td><td>Founders' Reward</td><td>Founders, early investors, employees, ECC and the Zcash Foundation (vested)</td><td><a href="https://z.cash/learn/what-is-the-zcash-dev-fund/" rel="noopener">z.cash</a></td></tr>
+          <tr><td>Oct 2016 – Nov 2020</td><td>Founders' Reward</td><td>Founders, early investors, employees, ECC and the Zcash Foundation (vested)</td><td><a href="https://zips.z.cash/zip-0214" rel="noopener">ZIP 214</a></td></tr>
           <tr><td>Nov 2020 – Nov 2024</td><td>Dev Fund (ZIP 1014)</td><td>ECC/Bootstrap 7% · Zcash Foundation 5% · Major Grants (later ZCG) 8%</td><td>{{src:zip1014}}</td></tr>
           <tr><td>Nov 2024 – Nov 2025</td><td>NU6 (ZIP 1015)</td><td>ZCG 8% · lockbox 12% (no spend path)</td><td>{{src:zip1015}}</td></tr>
           <tr><td>Nov 2025 – Dec 2026</td><td>NU6.1 (ZIP 1016, 271)</td><td>ZCG 8% · lockbox 12%; 78,750 ZEC released to a coinholder-controlled 2-of-3 multisig</td><td>{{src:zip1016,zip271}}</td></tr>
@@ -160,7 +160,7 @@ nav: tokenomics
       </div>
       <div>
         <h3>How coinholder grants work</h3>
-        <p>Teams apply publicly at least 30 days before a vote. Holders of shielded ZEC vote with their coins. A grant passes when {{f:ccf_quorum}}. The key-holders (Zcash Foundation, Shielded Labs and, under ZIP 1016, ECC) can veto only on legal grounds or by a two-signer objection.</p>
+        <p>Teams apply publicly at least 30 days before a vote. In recent votes, voting power has come from shielded ZEC held at a snapshot. A grant passes if {{f:ccf_quorum}}. The key-holder organisations named in ZIP 271 (Zcash Foundation, Electric Coin Company and Shielded Labs) can veto a grant only on legal grounds, or when two or more raise a principled objection.{{src:zip1016,zip271}}</p>
         <table class="facts">
           <tr><th>Q3 2026 round</th><td>{{f:ccf_q3}}</td></tr>
           <tr><th>Largest Q3 grants</th><td>ZODL $1.95M · Taylor Hornby (security research) $1.5M · Valar Group $1.2M{{src:ccfq3}}</td></tr>

@@ -15,27 +15,27 @@
   "as_of": "2026-12-21"
  },
  "daily_issuance": {
-  "v": "\u22481,800 ZEC per day",
-  "src": "zip237",
+  "v": "≈1,800 ZEC per day",
+  "src": "zip218",
   "as_of": "2026-12-21"
  },
  "inflation_now": {
-  "v": "\u22483.8% a year",
+  "v": "≈3.8% a year",
   "src": "zip237",
   "as_of": "2026-12-21"
  },
  "inflation_2028": {
-  "v": "\u22481.8% a year",
+  "v": "≈1.8% a year",
   "src": "zip237",
   "as_of": "2026-12-21"
  },
  "next_halving": {
-  "v": "block 6,132,390 \u2014 about late November 2028",
+  "v": "block 6,132,390 — about late November 2028",
   "src": "zip237",
   "as_of": "2026-12-21"
  },
  "halving_interval": {
-  "v": "5,040,000 blocks (\u22484 years)",
+  "v": "5,040,000 blocks (≈4 years)",
   "src": "zip237",
   "as_of": "2026-12-21"
  },
@@ -45,7 +45,7 @@
   "as_of": "2026-12-21"
  },
  "split_now": {
-  "v": "80% miners \u00b7 12% Deferred Dev Fund lockbox \u00b7 8% Future Dev & Legal Defense Fund lockbox",
+  "v": "80% miners · 12% Deferred Dev Fund lockbox · 8% Future Dev & Legal Defense Fund lockbox",
   "src": "zip1018",
   "as_of": "2026-12-21"
  },
@@ -60,42 +60,42 @@
   "as_of": "2026-12-21"
  },
  "fee_min": {
-  "v": "\u22480.00002\u20130.0001 ZEC per transaction under ZIP 317 wallet conventions; \u2248$0.005 median in practice",
+  "v": "≈0.00002–0.0001 ZEC per transaction under ZIP 317 wallet conventions; ≈$0.005 median in practice",
   "src": "zip317",
   "as_of": "2026-12-21"
  },
  "ccf_quorum": {
-  "v": "420,000 ZEC must vote; simple majority",
+  "v": "at least 420,000 ZEC vote and a simple majority is in favour",
   "src": "zip1016",
   "as_of": "2026-12-21"
  },
  "ccf_q3": {
-  "v": "17 of 37 proposals approved, \u2248$8.39M (Q3 2026 round)",
+  "v": "17 of 37 proposals approved, ≈$8.39M (Q3 2026 round)",
   "src": "ccfq3",
   "as_of": "2026-12-21"
  },
  "zcg_burn": {
-  "v": "ZCG must send 50,000 ZEC to the NSM within 30 days of NU8 (\u2248 mid-Jan 2027)",
+  "v": "ZCG must send 50,000 ZEC to the NSM within 30 days of NU8 (≈ mid-Jan 2027)",
   "src": "zip1018",
   "as_of": "2026-12-21"
  },
  "nu7": {
-  "v": "NU7 \u2014 6 Nov 2026, block 3,543,405: 25-second blocks, NSM fee removal, Sprout retired",
+  "v": "NU7 — 6 Nov 2026, block 3,543,405: 25-second blocks, NSM fee removal, Sprout retired",
   "src": "zip259",
   "as_of": "2026-12-21"
  },
  "nu8": {
-  "v": "NU8 \u2014 17 Dec 2026, block 3,685,000: post-quantum (Bonsai) transparent addresses; Sapling closed to new deposits",
+  "v": "NU8 — 17 Dec 2026, block 3,685,000: post-quantum (Bonsai) transparent addresses; Sapling closed to new deposits",
   "src": "zip280",
   "as_of": "2026-12-21"
  },
  "nu63": {
-  "v": "NU6.3 \u201cIronwood\u201d \u2014 28 Jul 2026, block 3,428,143: new shielded pool, quantum-recoverable",
+  "v": "NU6.3 “Ironwood” — 28 Jul 2026, block 3,428,143: new shielded pool, quantum-recoverable",
   "src": "zip258",
   "as_of": "2026-12-21"
  },
  "nu62": {
-  "v": "NU6.2 \u2014 3 Jun 2026, block 3,364,600: fixed an Orchard circuit soundness bug",
+  "v": "NU6.2 — 3 Jun 2026, block 3,364,600: fixed an Orchard circuit soundness bug",
   "src": "zip257",
   "as_of": "2026-12-21"
  },
@@ -105,57 +105,57 @@
   "as_of": "2026-12-21"
  },
  "pq_poll": {
-  "v": "Dec 2026 coinholder poll: \u22481.63M ZEC voted, >99.8% in favour of all three PQ measures",
+  "v": "Dec 2026 coinholder poll: ≈1.63M ZEC voted, >99.8% in favour of all three PQ measures",
   "src": "pqpoll",
   "as_of": "2026-12-21"
  },
  "nu7_vote": {
-  "v": "Sep 2026 coinholder vote: \u22482.4M ZEC voted; 25-second blocks 99.9% in favour",
+  "v": "Sep 2026 coinholder vote: ≈2.4M ZEC voted; 25-second blocks 99.9% in favour",
   "src": "nu7vote",
   "as_of": "2026-12-21"
  },
  "ath": {
-  "v": "$3,191.93 on 28\u201329 Oct 2016 (launch-week scarcity)",
+  "v": "$3,191.93 on 28–29 Oct 2016 (launch-week scarcity)",
   "src": "cg",
   "as_of": "2026-12-21"
  },
  "high_2026": {
-  "v": "\u2248$1,650\u20131,700 in late September 2026 (sources differ)",
+  "v": "≈$1,650–1,700 in late September 2026 (sources differ)",
   "src": "cyphdip",
   "as_of": "2026-12-21"
  },
  "zcsh": {
-  "v": "The Zcash ETF (ZCSH), NYSE Arca \u2014 trading since 25 Aug 2026; 2.5% fee",
+  "v": "The Zcash ETF (ZCSH), NYSE Arca — trading since 25 Aug 2026; 2.5% fee",
   "src": "zcsh424",
   "as_of": "2026-12-21"
  },
  "zcsh_holdings": {
-  "v": "617,643 ZEC at 30 Sep 2026 (\u22483.6% of supply)",
+  "v": "617,643 ZEC at 30 Sep 2026 (≈3.6% of supply)",
   "src": "zcsh10q",
   "as_of": "2026-12-21"
  },
  "zecx": {
-  "v": "Grayscale 2x ZCSH ETF (ZECX), since 23 Nov 2026 \u2014 leveraged, holds no ZEC",
+  "v": "Grayscale 2x ZCSH ETF (ZECX), since 23 Nov 2026 — leveraged, holds no ZEC",
   "src": "zecx",
   "as_of": "2026-12-21"
  },
  "zcash_etp_eu": {
-  "v": "21Shares Zcash ETP (ZCASH), Euronext Paris & Amsterdam \u2014 since 22 Sep 2026; 2.5% fee",
+  "v": "21Shares Zcash ETP (ZCASH), Euronext Paris & Amsterdam — since 22 Sep 2026; 2.5% fee",
   "src": "21shares",
   "as_of": "2026-12-21"
  },
  "wink": {
-  "v": "Winklevoss Zcash ETF (WINK), Nasdaq \u2014 S-1 filed 6 Oct 2026; 0.25% fee proposed; not yet effective",
+  "v": "Winklevoss Zcash ETF (WINK), Nasdaq — S-1 filed 6 Oct 2026; 0.25% fee proposed; not yet effective",
   "src": "winks1",
   "as_of": "2026-12-21"
  },
  "bitwise": {
-  "v": "Bitwise Zcash ETF \u2014 S-1 filed 17 Nov 2026; not yet launched",
+  "v": "Bitwise Zcash ETF — S-1 filed 17 Nov 2026; not yet launched",
   "src": "bitwises1",
   "as_of": "2026-12-21"
  },
  "cyph": {
-  "v": "Cypherpunk Technologies (Nasdaq: CYPH) \u2014 341,859 ZEC as of mid-Nov 2026 (\u22482% of supply); targets \u22655%",
+  "v": "Cypherpunk Technologies (Nasdaq: CYPH) — 341,859 ZEC as of mid-Nov 2026 (≈2% of supply); targets ≥5%",
   "src": "cyphq3",
   "as_of": "2026-12-21"
  },
@@ -170,7 +170,7 @@
   "as_of": "2026-12-21"
  },
  "zodl": {
-  "v": "ZODL (Zcash Open Development Lab) \u2014 the former ECC team; raised a $25M seed in March 2026",
+  "v": "ZODL (Zcash Open Development Lab) — the former ECC team; raised a $25M seed in March 2026",
   "src": "zodlraise",
   "as_of": "2026-12-21"
  },
@@ -195,17 +195,17 @@
   "as_of": "2026-12-21"
  },
  "hashrate_trend": {
-  "v": "\u224810 GSol/s in Dec 2025 \u2192 \u224838\u201342 GSol/s in Dec 2026, an all-time high",
+  "v": "≈10 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026, an all-time high",
   "src": "zechubdata",
   "as_of": "2026-12-21"
  },
  "foundry": {
-  "v": "Foundry launched its Zcash pool in April 2026 with \u224830% of hashrate",
+  "v": "Foundry launched its Zcash pool in April 2026 with ≈30% of hashrate",
   "src": "foundrypr",
   "as_of": "2026-12-21"
  },
  "pq_adoption": {
-  "v": "2.64 ZEC of \u224812.1M transparent ZEC in post-quantum addresses on NU8 launch day (17 Dec 2026)",
+  "v": "2.64 ZEC of ≈12.1M transparent ZEC in post-quantum addresses on NU8 launch day (17 Dec 2026)",
   "src": "pqblock",
   "as_of": "2026-12-21"
  }

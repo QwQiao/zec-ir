@@ -508,5 +508,25 @@
  "zhsupply": {
   "t": "ZecHub dataset \u2014 shielded and total ZEC supply, weekly",
   "u": "https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash"
+ },
+ "zip233": {
+  "t": "ZIP 233: Network Sustainability Mechanism \u2014 removing funds from circulation (voluntary burns)",
+  "u": "https://zips.z.cash/zip-0233"
+ },
+ "bonsaiunch": {
+  "t": "Unchained \u2014 Zakura aims to bring post-quantum Bonsai signatures to Zcash (Dec 2026)",
+  "u": "https://unchainedcrypto.com/zakura-aims-to-bring-post-quantum-bonsai-signatures-to-zcash-within-weeks/"
+ },
+ "pqpollcd": {
+  "t": "CoinDesk \u2014 Zcash's quantum-safe signatures go live on testnet after 99.95% vote (9 Dec 2026)",
+  "u": "https://www.coindesk.com/markets/2026/12/09/zcash-s-quantum-safe-signatures-go-live-on-testnet-after-99-95-vote-in-favor"
+ },
+ "nu7votethread": {
+  "t": "Zcash Community Forum \u2014 NU7 coinholder vote",
+  "u": "https://forum.zcashcommunity.com/t/nu7-coinholder-vote/56912"
+ },
+ "febpoll": {
+  "t": "Zcash Community Forum \u2014 2026 sentiment poll results (Zcash Foundation)",
+  "u": "https://forum.zcashcommunity.com/t/54775"
  }
 }
