@@ -1,21 +1,162 @@
 [
- {"d":"2026-12-22","page":"tokenomics.html#supply","was":"The supply projection credited the halving schedule to ZIP 218.","now":"ZIP 218 is cited for 25-second blocks and ZIP 237 for the halving schedule.","why":"ZIP 218 only changes the block time.","src":"zip218,zip237"},
- {"d":"2026-12-22","page":"network.html#security","was":"Crosslink “is meant partly to address” mining concentration.","now":"Crosslink would make confirmed blocks irreversible, protecting against rollbacks and double-spends.","why":"That is what the Crosslink FAQ says; it does not frame it as a fix for concentration.","src":"crosslinkfaq"},
- {"d":"2026-12-22","page":"governance.html","was":"Coinholders “vote on funding and, more and more, on direction.”","now":"Grant votes are binding; protocol polls are advisory, and their 2026 results were carried into NU7 and NU8.","why":"Only coinholder-fund grant votes are binding under ZIP 1016.","src":"zip1016,nu7vote,zip1018"},
- {"d":"2026-12-22","page":"glossary.html","was":"ZCAP has “about 200 community members.”","now":"The member count is removed.","why":"No source for the number.","src":"zcgelect"},
- {"d":"2026-12-22","page":"faq.html","was":"Burned fees are re-issued “from about 2031.”","now":"Coinholders chose February 2031 in the NU7 vote; ZIP 237 sets the height.","why":"The date is a vote outcome and should be stated as one.","src":"nsm2031,zip237"},
- {"d":"2026-12-22","page":"ecosystem.html","was":"“Since 2026, no single company runs Zcash.”","now":"The ECC team resigned in January 2026 and formed ZODL; development is spread across several teams.","why":"Replace a characterization with what happened.","src":"eccquit,eccform"},
- {"d":"2026-12-22","page":"roadmap.html#history","was":"Launch was “the first production use of zk-SNARKs.”","now":"“The first widespread application of zk-SNARKs,” as z.cash puts it.","why":"We could not source the stronger claim.","src":"zksnark"},
- {"d":"2026-12-22","page":"invest.html#where","was":"Japan: FSA pressure on exchanges stated as fact.","now":"“Reportedly,” as the 2018 reports say; the dead source link was replaced.","why":"The reports cite unnamed sources.","src":"japanfsa2018"},
- {"d":"2026-12-21","page":"tokenomics.html","was":"Launch paragraph said only “no premine sale.”","now":"It also discloses the Founders' Reward: 20% of block rewards for four years, 10% of eventual supply.","why":"Material to investors and was missing.","src":"eccfr,zip214"},
- {"d":"2026-12-21","page":"faq.html","was":"zk-SNARKs “hide everything within one large anonymity set.”","now":"Transactions are hidden among all notes in the same shielded pool.","why":"Each shielded pool is a separate anonymity set.","src":"zdocsaddr"},
- {"d":"2026-12-21","page":"invest.html#where","was":"South Korea: “major exchanges delisted ZEC in 2019.” EU: “expect exchanges to review ZEC.” Japan: “not offered by registered exchanges.”","now":"Names Upbit and the 2021 FSC rule; gives the EU compliance date; describes Japan's 2018 delistings.","why":"Each said more than its source.","src":"upbit2019,korea2021,amlr,coincheck2018"},
- {"d":"2026-12-21","page":"index.html#thesis","was":"Lockbox funds “can only be spent through coinholder votes.”","now":"Lockbox funds move only when a network upgrade releases them; coinholder-fund money is then granted by vote. Same fix in Spanish, Portuguese and Turkish.","why":"ZIPs 1016, 271 and 1018.","src":"zip1016,zip271,zip1018"},
- {"d":"2026-12-21","page":"roadmap.html","was":"A “post-quantum shielded pool” (five places).","now":"Post-quantum protection for the existing Ironwood pool.","why":"The work upgrades Ironwood; it is not a new pool.","src":"pqgrigg"},
- {"d":"2026-12-21","page":"tokenomics.html#funding","was":"An earlier correction removed “2-of-3 multisig” as undocumented.","now":"Restored: ZIP 271 specifies a 2-of-3 multisig, now held by the Zcash Foundation, Shielded Labs and ZODL.","why":"Our earlier correction was wrong.","src":"zip271,ccfq4review"},
- {"d":"2026-12-21","page":"governance.html","was":"Coinholder polls “have decided nearly everything” in 2026.","now":"The 2026 polls on funding and post-quantum signatures were carried into NU8, though ZODL disputed the post-quantum poll's authority.","why":"Replace a generalization with the record.","src":"zip1018,pqpoll,zodlpos"},
- {"d":"2026-12-21","page":"risks.html","was":"Lower-fee ETFs from Winklevoss and Bitwise.","now":"Only Winklevoss's 0.25% fee is known; Bitwise's filing leaves the fee blank.","why":"The Bitwise S-1 does not state a fee.","src":"winks1,bitwises1"},
- {"d":"2026-12-21","page":"guide.html","was":"Wallets move old funds to Ironwood automatically.","now":"Wallets let you move them, with a prompt you confirm.","why":"The move is not automatic.","src":"zip280"},
- {"d":"2026-12-21","page":"updates.html","was":"ZEC “fell about 22% over the month.”","now":"Dated figures: −12% for ZEC and −21% for Bitcoin, 21 Nov to 21 Dec.","why":"The original depended on the window chosen.","src":"cg"},
- {"d":"2026-12-21","page":"invest.html","was":"Valour's product had the lowest fee of the ZEC products.","now":"Lowest among spot (unleveraged) products only.","why":"ZECX's net fee is lower.","src":"valourpr,zecx"}
+ {
+  "d": "2026-12-22",
+  "page": "calendar.html",
+  "was": "Calendar event titled “Post-quantum shielded upgrade.”",
+  "now": "“Post-quantum protection for Ironwood.”",
+  "why": "Same fix as on the roadmap: the work protects the existing Ironwood pool.",
+  "src": "pqgrigg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "tokenomics.html#supply",
+  "was": "The supply projection credited the halving schedule to ZIP 218.",
+  "now": "ZIP 218 is cited for 25-second blocks and ZIP 237 for the halving schedule.",
+  "why": "ZIP 218 only changes the block time.",
+  "src": "zip218,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#security",
+  "was": "Crosslink “is meant partly to address” mining concentration.",
+  "now": "Crosslink would make confirmed blocks irreversible, protecting against rollbacks and double-spends.",
+  "why": "That is what the Crosslink FAQ says; it does not frame it as a fix for concentration.",
+  "src": "crosslinkfaq"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html",
+  "was": "Coinholders “vote on funding and, more and more, on direction.”",
+  "now": "Grant votes are binding; protocol polls are advisory, and their 2026 results were carried into NU7 and NU8.",
+  "why": "Only coinholder-fund grant votes are binding under ZIP 1016.",
+  "src": "zip1016,nu7vote,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "glossary.html",
+  "was": "ZCAP has “about 200 community members.”",
+  "now": "The member count is removed.",
+  "why": "No source for the number.",
+  "src": "zcgelect"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "faq.html",
+  "was": "Burned fees are re-issued “from about 2031.”",
+  "now": "Coinholders chose February 2031 in the NU7 vote; ZIP 237 sets the height.",
+  "why": "The date is a vote outcome and should be stated as one.",
+  "src": "nsm2031,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "ecosystem.html",
+  "was": "“Since 2026, no single company runs Zcash.”",
+  "now": "The ECC team resigned in January 2026 and formed ZODL; development is spread across several teams.",
+  "why": "Replace a characterization with what happened.",
+  "src": "eccquit,eccform"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "roadmap.html#history",
+  "was": "Launch was “the first production use of zk-SNARKs.”",
+  "now": "“The first widespread application of zk-SNARKs,” as z.cash puts it.",
+  "why": "We could not source the stronger claim.",
+  "src": "zksnark"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html#where",
+  "was": "Japan: FSA pressure on exchanges stated as fact.",
+  "now": "“Reportedly,” as the 2018 reports say; the dead source link was replaced.",
+  "why": "The reports cite unnamed sources.",
+  "src": "japanfsa2018"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "tokenomics.html",
+  "was": "Launch paragraph said only “no premine sale.”",
+  "now": "It also discloses the Founders' Reward: 20% of block rewards for four years, 10% of eventual supply.",
+  "why": "Material to investors and was missing.",
+  "src": "eccfr,zip214"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "faq.html",
+  "was": "zk-SNARKs “hide everything within one large anonymity set.”",
+  "now": "Transactions are hidden among all notes in the same shielded pool.",
+  "why": "Each shielded pool is a separate anonymity set.",
+  "src": "zdocsaddr"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "invest.html#where",
+  "was": "South Korea: “major exchanges delisted ZEC in 2019.” EU: “expect exchanges to review ZEC.” Japan: “not offered by registered exchanges.”",
+  "now": "Names Upbit and the 2021 FSC rule; gives the EU compliance date; describes Japan's 2018 delistings.",
+  "why": "Each said more than its source.",
+  "src": "upbit2019,korea2021,amlr,coincheck2018"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "index.html#thesis",
+  "was": "Lockbox funds “can only be spent through coinholder votes.”",
+  "now": "Lockbox funds move only when a network upgrade releases them; coinholder-fund money is then granted by vote. Same fix in Spanish, Portuguese and Turkish.",
+  "why": "ZIPs 1016, 271 and 1018.",
+  "src": "zip1016,zip271,zip1018"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "roadmap.html",
+  "was": "A “post-quantum shielded pool” (five places).",
+  "now": "Post-quantum protection for the existing Ironwood pool.",
+  "why": "The work upgrades Ironwood; it is not a new pool.",
+  "src": "pqgrigg"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "tokenomics.html#funding",
+  "was": "An earlier correction removed “2-of-3 multisig” as undocumented.",
+  "now": "Restored: ZIP 271 specifies a 2-of-3 multisig, now held by the Zcash Foundation, Shielded Labs and ZODL.",
+  "why": "Our earlier correction was wrong.",
+  "src": "zip271,ccfq4review"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "governance.html",
+  "was": "Coinholder polls “have decided nearly everything” in 2026.",
+  "now": "The 2026 polls on funding and post-quantum signatures were carried into NU8, though ZODL disputed the post-quantum poll's authority.",
+  "why": "Replace a generalization with the record.",
+  "src": "zip1018,pqpoll,zodlpos"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "risks.html",
+  "was": "Lower-fee ETFs from Winklevoss and Bitwise.",
+  "now": "Only Winklevoss's 0.25% fee is known; Bitwise's filing leaves the fee blank.",
+  "why": "The Bitwise S-1 does not state a fee.",
+  "src": "winks1,bitwises1"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "guide.html",
+  "was": "Wallets move old funds to Ironwood automatically.",
+  "now": "Wallets let you move them, with a prompt you confirm.",
+  "why": "The move is not automatic.",
+  "src": "zip280"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "updates.html",
+  "was": "ZEC “fell about 22% over the month.”",
+  "now": "Dated figures: −12% for ZEC and −21% for Bitcoin, 21 Nov to 21 Dec.",
+  "why": "The original depended on the window chosen.",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "invest.html",
+  "was": "Valour's product had the lowest fee of the ZEC products.",
+  "now": "Lowest among spot (unleveraged) products only.",
+  "why": "ZECX's net fee is lower.",
+  "src": "valourpr,zecx"
+ }
 ]

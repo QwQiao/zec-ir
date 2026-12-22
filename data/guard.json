@@ -16,7 +16,7 @@
   "why": "only the 12% CCF share is spent by vote; the 8% has no mechanism"
  },
  {
-  "re": "(?i)post-quantum shielded pool|fully post-quantum|fondo blindado poscuántico a principios|pool blindado pós-quântico está previsto|Kuantum sonrası korumalı havuz 2027",
+  "re": "(?i)post-quantum shielded (pool|upgrade)|fully post-quantum|fondo blindado poscuántico a principios|pool blindado pós-quântico está previsto|Kuantum sonrası korumalı havuz 2027",
   "why": "the PQ work upgrades Ironwood; it is not a new pool"
  },
  {
