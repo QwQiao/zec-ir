@@ -27,7 +27,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Watch github.com/anthropics/crypto-notes for note 000012-pq-zcash (linked from 000001 but not published as of 22 Dec 20:30 UTC; X posts quote it calling Zcash's cryptography 'perhaps the most sophisticated ever deployed'). If published: add to research.html + quantum section, quoting the primary text only
 - [x] (22 Dec) Share images regenerated with casezcash.com (32 cards + fallback); sitemap/robots/RSS/ICS checked (RSS GUIDs and ICS UIDs unchanged)
 - [x] (22 Dec) Custom domain casezcash.com (user bought on Cloudflare): 4 A + www CNAME, DNS only; Pages cname set; CNAME written by build; all absolute URLs, 404 base and print footer moved; calendar UIDs kept so subscribers don't get duplicates
-- [ ] Enforce HTTPS on Pages once the certificate is issued; then consider Cloudflare proxy (needs SSL mode Full)
+- [x] (22 Dec) HTTPS enforced on casezcash.com. Optional later: consider Cloudflare proxy (needs SSL mode Full)
 - [x] (22 Dec) News: cross-posted items (same title, same week, e.g. ZecHub newsletter + video) listed once with 'also on <channel>' (update.py merge; index + signal renderers)
 - [x] (22 Dec) network#poolHist: marks for Ironwood launch (28 Jul) and NU8 Sapling closure (17 Dec), event dates cited
 - [x] (22 Dec) Translations: pt-BR now matched (number formats were still US on pt pages); 'last reviewed' = hourly build date replaced by the page's last content change, localized; data-status label translated
