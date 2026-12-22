@@ -10,6 +10,7 @@
    "<b>Why.</b> The authors cite improving attacks on the BLS12 pairing-based curves that Sapling uses. They say they know of no active attack on Sapling. Sapling holds under 1.5% of circulating ZEC.{{src:saplingpause}}",
    "<b>How it gets decided.</b> A coinholder poll and a Zcash Foundation community (ZCAP) poll, both non-binding, run 23 December to 5 January; miners must also agree to the soft fork.{{src:saplingpause}}",
    "<b>What to do.</b> If you hold ZEC in Sapling, the proposers advise moving it to Ironwood or a post-quantum transparent address before 12 January. Funds from non-standard setups, such as keys exported from zcashd, may not be recoverable. Never follow a “migration” link someone sends you. <a href=\"guide.html#nu8\">Steps by where your ZEC is</a>.{{src:saplingpause}}",
+   "<b>Price.</b> ZEC rose from about $600 to as high as $750 on 22 Dec, shortly after Anthropic published research notes that include one exploring post-quantum replacements for Zcash's cryptography; the note says it is not a proposal for Zcash. The Block reported the move and linked the two by timing only.{{src:theblockanth,anthpqz}}",
    "<b>Also this week.</b> The Q4 coinholder grants vote closes 29 December at 20:00 UTC. <a href=\"governance.html#howtovote\">How to vote</a>.{{src:ccfq4,zecblockgov}}"
   ],
   "tags": [
