@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "tr.html",
+  "was": "Turkish summary: the ETF and a listed company hold ≈5.6% of supply (September figures).",
+  "now": "≈5.4%, using ZCSH's 21 Dec and Cypherpunk's 30 Nov holdings, as on the English pages. Spanish and Portuguese now cite the same sources.",
+  "why": "ZCSH's holdings fell from 617,643 to 566,995 ZEC.",
+  "src": "zcshfund,cyphnov"
+ },
+ {
+  "d": "2026-12-22",
   "page": "calendar.html",
   "was": "Calendar event titled “Post-quantum shielded upgrade.”",
   "now": "“Post-quantum protection for Ironwood.”",
