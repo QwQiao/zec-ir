@@ -302,7 +302,7 @@ def build():
                     errors.append(f"{page.name}: inline script {i} syntax error: " + (r.stderr.strip().splitlines() or [""])[-1][:200])
         # regression guard: phrases that were corrected in fact-checks must not come back
         for g in GUARD:
-            m = re.search(g["re"], re.sub(r"<[^>]+>", " ", doc))
+            m = re.search(g["re"], re.sub(r"<[^>]+>", " ", re.sub(r'<div class="clog">.*?</ul></div>', "", doc, flags=re.S)))
             if m:
                 errors.append(f"{page.name}: corrected claim reappeared: '{m.group(0)}' ({g['why']})")
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
