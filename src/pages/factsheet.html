@@ -51,7 +51,7 @@ nav: factsheet
     <p class="note" style="margin-top:32px">Community-run summary; not affiliated with any Zcash organization; not investment advice. Live data: CoinGecko, Blockchair, Zebra node, ZecHub; printed <span class="num">{{build_date}}</span>. Full sources: see each page of this site.</p>
   </div>
 </section>
-<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
 <script>
 document.addEventListener("DOMContentLoaded", () => ZGET("data/history.json").then((H) => {
   const l = H && H.pq && H.pq.at(-1);

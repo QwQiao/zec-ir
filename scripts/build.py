@@ -312,6 +312,46 @@ def partial(name):
     return p.read_text()
 
 
+def heading_outline(doc):
+    """Renumber headings inside <main> so levels never skip (h2 -> h4 becomes h2 -> h3), for screen-reader outlines.
+    A renumbered heading keeps its original look through class lvN (site.css styles .lvN like hN). <template> skipped."""
+    a, b = doc.find("<main"), doc.rfind("</main>")
+    if a < 0 or b < 0:
+        return doc
+    main = doc[a:b]
+    parts = re.split(r"(<template\b.*?</template>)", main, flags=re.S)
+    stack = []
+    def fix(m):
+        L = int(m.group(2))
+        while stack and stack[-1][0] >= L:
+            stack.pop()
+        new = min(L, stack[-1][1] + 1) if stack else min(L, 1)
+        stack.append((L, new))
+        if m.group(1) == "/":
+            raise AssertionError
+        attrs = m.group(3)
+        if new != L:
+            if 'class="' in attrs:
+                attrs = attrs.replace('class="', f'class="lv{L} ', 1)
+            else:
+                attrs = f' class="lv{L}"' + attrs
+        return f"<h{new}{attrs}>", (L, new)
+    out = []
+    for part in parts:
+        if part.startswith("<template"):
+            out.append(part); continue
+        res, pos, closes = [], 0, []
+        for m in re.finditer(r"<(/?)h([1-6])\b([^>]*)>", part):
+            res.append(part[pos:m.start()]); pos = m.end()
+            if m.group(1) == "/":
+                L = int(m.group(2)); new = closes.pop() if closes else L
+                res.append(f"</h{new}>")
+            else:
+                tag, (L, new) = fix(m); closes.append(new); res.append(tag)
+        res.append(part[pos:]); out.append("".join(res))
+    return doc[:a] + "".join(out) + doc[b:]
+
+
 def mono_onchain(doc):
     """Typeset block heights in monospace (crypto-native, and tabular for scanning). Text nodes in <body> only;
     skips script/style/title/textarea/pre and anything already inside a .mono element."""
@@ -505,7 +545,7 @@ def build():
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
-        doc = mono_onchain(doc)
+        doc = heading_outline(mono_onchain(doc))
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/zec-ir/">', 1)
         (OUT / page.name).write_text(doc)
@@ -528,7 +568,7 @@ def build():
         main = re.sub(r'<a class="src"[^>]*>.*?</a>', "", main)
         main = re.sub(r'<div class="srch" id="srch".*?<ol class="srch-r"[^>]*></ol>\s*</div>\s*</div>', " ", main, flags=re.S)  # search dialog markup
         lang = (re.search(r'<html lang="([a-z]+)"', d) or [None, "en"])[1]
-        main = re.sub(r'<h4 class="eyebrow">[^<]*Sources</h4><ol class="sources".*?</ol>', " ", main, flags=re.S | re.I)  # source lists
+        main = re.sub(r'<h3 class="eyebrow">[^<]*Sources</h3><ol class="sources".*?</ol>', " ", main, flags=re.S | re.I)  # source lists
         main = re.sub(r'<span class="cx-was">.*?</span>', " ", main, flags=re.S)  # corrected (old) claims in the corrections log
         main = re.sub(r">\s*(Loading…|—)\s*<", "><", main)  # placeholders filled by JavaScript
         title = re.search(r"<title>(.*?)</title>", d, re.S).group(1).split(" · ")[0]

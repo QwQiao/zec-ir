@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Accessibility: proper heading outline on every page (build pass + lvN look classes), checked in sanity.py; visual diff unchanged
 - [x] (22 Dec) Pool split localized (ES/PT/TR) and added to the translated overview pages
 - [x] (22 Dec) Chart kit: end labels de-collide (pools chart Sapling/Orchard overlap)
 - [x] (22 Dec) scripts/sanity.py: rendered-number checks gate every deploy (caught the backfill regression in test)

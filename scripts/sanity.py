@@ -56,6 +56,17 @@ for p in pages:
             fails.append(f"{p}: '{bad}' rendered: …{t[max(0, m.start() - 60):m.end() + 40]}…")
             break
 
+# Heading outline: exactly one h1, no skipped levels (screen readers navigate by these)
+for p, d in cache.items():
+    b = re.sub(r"<(script|template)\b.*?</\1>", "", d, flags=re.S)
+    hs = [int(x) for x in re.findall(r"<h([1-6])\b", b)]
+    if hs.count(1) != 1:
+        fails.append(f"{p}: {hs.count(1)} h1 headings")
+    for x, y in zip(hs, hs[1:]):
+        if y > x + 1:
+            fails.append(f"{p}: heading skips h{x} -> h{y}")
+            break
+
 # Valuation: past-year statistics
 v = cache.get("valuation.html", "")
 within_year("valuation.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))
