@@ -228,7 +228,14 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     if (!t || Date.now() - Date.parse(t) < 6 * 36e5 || document.getElementById("staleNote")) return;
     const n = document.createElement("div");
     n.id = "staleNote"; n.className = "stale-note"; n.setAttribute("role", "status");
-    n.innerHTML = `This site's hourly data refresh last ran ${ageText(t)}. Live prices still load directly, but charts and archives may be out of date. <a href="about.html#method">How data is updated</a>`;
+    const h = Math.round((Date.now() - Date.parse(t)) / 36e5), d = Math.round(h / 24);
+    const T = {
+      en: `This site's hourly data refresh last ran ${ageText(t)}. Live prices still load directly, but charts and archives may be out of date. <a href="about.html#method">How data is updated</a>`,
+      es: `La actualización horaria de datos de este sitio se ejecutó por última vez hace ${h < 48 ? h + " h" : d + " días"}. Los precios en vivo siguen cargando, pero los gráficos pueden estar desactualizados.`,
+      pt: `A atualização horária de dados deste site rodou pela última vez há ${h < 48 ? h + " h" : d + " dias"}. Os preços ao vivo continuam carregando, mas os gráficos podem estar desatualizados.`,
+      tr: `Bu sitenin saatlik veri güncellemesi en son ${h < 48 ? h + " saat" : d + " gün"} önce çalıştı. Canlı fiyatlar yüklenmeye devam ediyor, ancak grafikler güncel olmayabilir.`,
+    };
+    n.innerHTML = T[document.documentElement.lang] || T.en;
     const main = document.querySelector("main"); if (main) main.prepend(n);
   }
 
