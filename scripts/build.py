@@ -165,6 +165,48 @@ def write_rss():
            '<link>https://qwqiao.github.io/zec-ir/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Unofficial.</description>'
            + "".join(items) + "</channel></rss>")
     (OUT / "updates.xml").write_text(rss)
+def write_ics():
+    """Subscribable calendar (calendar.ics) from data/events.json; block-height dates projected at 25 s/block.
+    UIDs are stable per event title so subscribed calendars update in place."""
+    import hashlib
+    try:
+        height = json.loads((OUT / "data" / "live.json").read_text()).get("height")
+    except Exception:
+        height = None
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    esc = lambda x: re.sub(r"([\\;,])", r"\\\1", x).replace("\n", " ")
+    def fold(line):  # RFC 5545: lines at most 75 octets, continuation lines start with a space
+        out, cur = [], ""
+        for ch in line:
+            if len((cur + ch).encode()) > 73:
+                out.append(cur); cur = ""
+            cur += ch
+        return "\r\n ".join(out + [cur])
+    ev = []
+    for e in json.loads((DATA / "events.json").read_text()):
+        if e.get("height"):
+            if not height:
+                continue
+            t = now + dt.timedelta(seconds=(e["height"] - height) * 25)
+            note = f" Projected from block {e['height']:,}; can drift by days."
+        else:
+            t = dt.datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
+            note = ""
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=dt.timezone.utc)
+        if t < now - dt.timedelta(days=30):
+            continue
+        d0, d1 = t.strftime("%Y%m%d"), (t + dt.timedelta(days=1)).strftime("%Y%m%d")
+        text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"\{\{[^}]+\}\}", "", e["text"]))).strip()
+        uid = hashlib.sha1(e["title"].encode()).hexdigest()[:16]
+        ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
+               fold("SUMMARY:" + esc("Zcash: " + html.unescape(e["title"]))),
+               fold("DESCRIPTION:" + esc(text + note + " Source and details: https://qwqiao.github.io/zec-ir/calendar.html")), "END:VEVENT"]
+    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (unofficial)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+           "X-WR-CALNAME:Zcash dates (unofficial)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
+    (OUT / "calendar.ics").write_text("\r\n".join(cal) + "\r\n")
+
+
 now = dt.datetime.now(dt.timezone.utc)
 errors = []
 
@@ -315,6 +357,7 @@ def build():
         sitemap.append(page.name)
 
     write_rss()
+    write_ics()
     base = "https://qwqiao.github.io/zec-ir/"
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{base}{'' if p == 'index.html' else p}</loc><lastmod>{now.date()}</lastmod></url>" for p in sitemap if p != "404.html") + "</urlset>")

@@ -70,6 +70,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Valuation: risk statistics (annualized volatility vs BTC, correlation, max drawdown, ±10% days), computed live from daily closes
 
+- [x] Calendar: subscribable calendar.ics built from events.json (stable UIDs, block dates re-projected each build)
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

@@ -17,8 +17,9 @@ nav: calendar
     <ol class="timeline" id="cal">
       {{events}}
     </ol>
-    <div class="btns" style="margin:8px 0 24px"><button class="btn" id="icsBtn" type="button">Add all dates to your calendar (.ics)</button></div>
-    <p class="note">Block-height dates are projected from the current height at 25 seconds per block and can drift by a day or two; re-download nearer the time. Recurring: Arborist calls (fortnightly), ZecHub digest (weekly), ZCG minutes (fortnightly). See <a href="signal.html#rhythm">Signal</a>.</p>
+    <div class="btns" style="margin:8px 0 10px"><a class="btn" id="subBtn" href="webcal://qwqiao.github.io/zec-ir/calendar.ics">Subscribe (updates automatically)</a><button class="btn ghost" id="icsBtn" type="button">Download once (.ics)</button></div>
+    <p class="small muted" style="margin:0 0 24px">Subscribing adds a read-only calendar that your app refreshes on its own, so new dates and corrections appear without re-downloading. Google Calendar: <i>Other calendars → From URL</i> and paste <code class="num">https://qwqiao.github.io/zec-ir/calendar.ics</code>. No tracking: it is a static file.</p>
+    <p class="note">Block-height dates are projected from the current height at 25 seconds per block and can drift by a day or two; the subscribed calendar re-projects them on every refresh. Recurring: Arborist calls (fortnightly), ZecHub digest (weekly), ZCG minutes (fortnightly). See <a href="signal.html#rhythm">Signal</a>.</p>
   </div>
 </section>
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
