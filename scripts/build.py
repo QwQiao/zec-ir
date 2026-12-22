@@ -175,6 +175,7 @@ def build():
             "description": meta.get("description", ""),
             "nav": meta.get("nav", page.stem),
             "path": page.name,
+            "ogimg": f"og/{page.stem}.png" if (ROOT / "assets" / "img" / "og" / f"{page.stem}.png").exists() else "og.png",
             "build_date": now.strftime("%-d %B %Y"),
             "build_iso": now.isoformat(timespec="minutes"),
             "feedcount": str(len(json.loads((DATA / "feeds.json").read_text()))),

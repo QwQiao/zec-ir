@@ -20,6 +20,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Grouped dropdown navigation (The asset / Project / Invest / News), price ticker back on desktop
 
+- [x] Per-page social share cards (scripts/og/make.py → assets/img/og/<page>.png; rerun when a page title changes)
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)
