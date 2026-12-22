@@ -656,3 +656,20 @@ section[id], [id].card { scroll-margin-top: 140px; }
 
 .stale-note { background: #fff4d6; border-bottom: 1px solid #e9d28f; color: var(--ink); font-size: .84rem; padding: 10px 24px; text-align: center; }
 .stale-note a { color: var(--gold-ink); }
+/* Corrections log */
+table.cx td { vertical-align: top; }
+table.cx td.n { white-space: nowrap; }
+.cx-was, .cx-now, .cx-why { display: block; }
+.cx-was { color: var(--muted); }
+.cx-was s { text-decoration-color: rgba(107,102,103,.6); }
+.cx-now { margin-top: 4px; }
+.cx-why { margin-top: 4px; font-size: .84rem; color: var(--muted); }
+@media (max-width: 640px) {
+  table.cx thead { display: none; }
+  table.cx, table.cx tbody, table.cx tr { display: block; width: 100%; }
+  table.cx tr { padding: 12px 0; border-bottom: 1px solid var(--line, #e4dfda); }
+  table.cx td { display: inline; border: 0; padding: 0; }
+  table.cx td.n { font-size: .8rem; color: var(--muted); margin-right: 8px; }
+  table.cx td:nth-child(2) { font-size: .8rem; }
+  table.cx td:last-child { display: block; margin-top: 6px; }
+}

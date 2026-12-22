@@ -123,6 +123,19 @@ def events_html():
     return "\n      ".join(out)
 
 
+def corrections_html():
+    """Curated corrections log (data/corrections.json): what we said, what we say now, and why."""
+    rows = []
+    for c in json.loads((ROOT / "data" / "corrections.json").read_text()):
+        stem = c["page"].split("#")[0].replace(".html", "")
+        page = {"index": "Overview", "faq": "FAQ"}.get(stem, stem.capitalize())
+        rows.append(f'<tr><td class="n">{fmt_date(c["d"])}</td><td><a href="{c["page"]}">{html.escape(page)}</a></td>'
+                    f'<td><span class="cx-was"><b>Was:</b> <s>{html.escape(c["was"])}</s></span><span class="cx-now"><b>Now:</b> {html.escape(c["now"])}</span>'
+                    f'<span class="cx-why">{html.escape(c["why"])}{{{{src:{c["src"]}}}}}</span></td></tr>')
+    return ('<div class="tbl-wrap"><table class="data cx"><thead><tr><th>Date</th><th>Page</th><th>Correction</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
+
 def changelog_html(limit=120):
     import subprocess
     try:
@@ -263,6 +276,8 @@ def render(text, ctx, cited):
         text = text.replace("{{bibliography}}", bibliography_html())
     if "{{events}}" in text:
         text = text.replace("{{events}}", events_html())
+    if "{{corrections}}" in text:
+        text = text.replace("{{corrections}}", corrections_html())
     if "{{changelog}}" in text:
         text = text.replace("{{changelog}}", changelog_html())
     if "{{latest_update}}" in text:
@@ -379,7 +394,7 @@ def build():
                     errors.append(f"{page.name}: inline script {i} syntax error: " + (r.stderr.strip().splitlines() or [""])[-1][:200])
         # regression guard: phrases that were corrected in fact-checks must not come back
         for g in GUARD:
-            m = re.search(g["re"], re.sub(r"<[^>]+>", " ", re.sub(r'<div class="clog">.*?</ul></div>', "", doc, flags=re.S)))
+            m = re.search(g["re"], re.sub(r"<[^>]+>", " ", re.sub(r'<div class="clog">.*?</ul></div>|<span class="cx-was">.*?</span>', "", doc, flags=re.S)))
             if m:
                 errors.append(f"{page.name}: corrected claim reappeared: '{m.group(0)}' ({g['why']})")
         dangling = set(re.findall(r'href="#src-([\w-]+)"', doc)) - set(re.findall(r'id="src-([\w-]+)"', doc))
