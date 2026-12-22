@@ -88,6 +88,7 @@ nav: overview
         <tr><th>30 days</th><td data-live="chg30">—</td></tr>
         <tr><th>1 year</th><td data-live="chg1y">—</td></tr>
         <tr><th>52-week range</th><td id="range52">—</td></tr>
+        <tr><th>Volatility, 1 year</th><td><span id="vol1y">—</span> <a class="small" href="valuation.html#risk-stats">vs Bitcoin →</a></td></tr>
         <tr><th>24h volume</th><td data-live="vol24">—</td></tr>
         <tr><th>All-time high</th><td><span data-live="ath">—</span> · 2016{{fs:ath}}</td></tr>
         <tr><th>From ATH</th><td data-live="ath_chg">—</td></tr>
@@ -228,6 +229,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.querySelectorAll("#pxRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#pxRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });
     const y = PX.filter(p => p[0] >= Date.now() - 365 * 864e5).map(p => p[1]);
     document.getElementById("range52").textContent = ZFMT.usd(Math.min(...y)) + " – " + ZFMT.usd(Math.max(...y));
+    if (y.length > 100) { const r = y.slice(1).map((v, i) => Math.log(v / y[i])), m = r.reduce((a, v) => a + v, 0) / r.length;
+      document.getElementById("vol1y").textContent = (Math.sqrt(r.reduce((a, v) => a + (v - m) ** 2, 0) / (r.length - 1)) * Math.sqrt(365) * 100).toFixed(0) + "% a year"; }
     ZCHART.addTable(document.getElementById("priceCard"), ["Month", "Close (USD)"], PX.filter((p, i) => i === PX.length - 1 || new Date(p[0]).getUTCDate() === 1).map(p => [ZFMT.date(p[0]), ZFMT.usd(p[1])]));
   }
   const N = await ZGET("data/news.json").catch(() => null);
