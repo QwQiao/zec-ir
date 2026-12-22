@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Post-quantum Ironwood timeline (Jan–end Q1 2027) now also cites Grayscale's on-record interview with Jack Grigg, not only a news write-up: 13 citations in en/es/pt/tr + facts
 - [x] (22 Dec) Research coverage: +3 Grayscale pieces read on grayscale.com (17 Dec post-quantum interview with Jack Grigg, 10 Dec 2027 Outlook naming Zcash 'the market leader' in financial privacy, 26 Oct 'How Zcash Keeps Innovating'); duplicate CoinDesk source merged
 - [ ] Weekly: check research.grayscale.com/reports, coindesk.com/research, galaxy.com/insights for new Zcash research → research.html
 - [x] (22 Dec) About page: corrections log shows latest 10, changelog latest 15, each with 'Show all'; filters and ?page= links show everything (phones 32k→11k px). Fixed: corrections page filter never hid rows on phones
