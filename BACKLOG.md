@@ -10,7 +10,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Homepage first-impression rework: sharper lede, audience buttons, "Start here" 4-step path (hero visual still to revisit in design polish)
 - [x] Valuation page: market cap vs peers, mcap per shielded ZEC, fees and security budget (miner revenue per day), honest caveats; no price targets
 - [x] Quarterly report page (2026 Q1–Q4): auto KPIs vs prior quarter, sourced events, what to watch, printable. Finalize Q4 after 31 Dec; add 2027-Q1 entry in January
-- [ ] Ecosystem map: teams, wallets, exchanges, bridges and integrations, with logos replaced by clean text tiles
+- [x] Ecosystem map: teams, wallets, exchanges, bridges and integrations, with logos replaced by clean text tiles
 - [ ] Coinholder-vote tracker page (all votes, turnout, results, upcoming)
 - [ ] ETP tracker: ZCSH and other products' ZEC holdings over time from filings, fees compared
 - [ ] Guided "How to hold ZEC safely" (buy, withdraw to shielded, back up, viewing keys) with wallet comparison

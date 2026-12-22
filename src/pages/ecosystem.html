@@ -1,0 +1,96 @@
+<!--meta
+title: Ecosystem map
+description: Who's who in the Zcash ecosystem: core teams, node software, funding bodies, wallets, exchanges, investment products, miners, cross-chain routes and data sources, with what each does and where to read more.
+nav: governance
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Ecosystem map</p>
+    <h1>Who's who in Zcash.</h1>
+    <p class="lede">Since 2026, no single company runs Zcash. This map shows the teams, funds, products and venues that make up the ecosystem, what each one does, and where to read more on this site. Inclusion is not an endorsement.</p>
+    <p class="asof">Last reviewed <b>{{build_date}}</b></p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#build">Build</a><a href="#fund">Fund &amp; govern</a><a href="#hold">Hold</a><a href="#trade">Trade &amp; invest</a><a href="#secure">Secure</a><a href="#data">Data</a>
+</div></nav>
+
+<section class="tight">
+  <div class="wrap eco">
+
+    <div class="eco-g" id="build">
+      <div class="eco-h"><span class="index-n">01</span><h2>Build the protocol</h2><p class="small muted">Teams that write the core software, and the node software that runs the network.</p></div>
+      <div class="eco-tiles">
+        <a class="eco-t" href="governance.html"><b>Zcash Foundation</b><span>Nonprofit. Builds Zebra, the main node; holds the Zcash trademark.</span><em>Core team</em></a>
+        <a class="eco-t" href="governance.html"><b>ZODL</b><span>The former ECC team. Builds the Zodl wallet and core Rust libraries.</span><em>Core team</em></a>
+        <a class="eco-t" href="governance.html"><b>Shielded Labs</b><span>Building Crosslink, a proof-of-stake finality layer.</span><em>Core team</em></a>
+        <a class="eco-t" href="governance.html"><b>Project Tachyon</b><span>Scaling research: recursive proofs and fast private sync.</span><em>Core team</em></a>
+        <a class="eco-t" href="governance.html"><b>Valar Group</b><span>Builds Zakura, the second full-node implementation.</span><em>Core team</em></a>
+        <a class="eco-t" href="signal.html"><b>Zingo Labs</b><span>Zingo wallet, the zingolib library and the Zaino indexer.</span><em>Contributor</em></a>
+        <a class="eco-t" href="roadmap.html"><b>QEDIT</b><span>Zcash Shielded Assets (ZSA) research and code.</span><em>Contributor</em></a>
+        <a class="eco-t" href="network.html#upgrades"><b>Zebra · Zakura</b><span>The two node implementations running mainnet. zcashd was retired in July 2026.</span><em>Node software</em></a>
+      </div>
+    </div>
+
+    <div class="eco-g" id="fund">
+      <div class="eco-h"><span class="index-n">02</span><h2>Fund &amp; govern</h2><p class="small muted">Where development money sits and who decides how it's spent.</p></div>
+      <div class="eco-tiles">
+        <a class="eco-t" href="governance.html"><b>Coinholder voting</b><span>ZEC holders vote on funding and major changes, weighted by ZEC.</span><em>Governance</em></a>
+        <a class="eco-t" href="tokenomics.html#funding"><b>Coinholder-Controlled Fund</b><span>2-of-3 multisig paying grants approved by coinholder vote.</span><em>Fund</em></a>
+        <a class="eco-t" href="tokenomics.html#funding"><b>Development lockboxes</b><span>On-chain funds receiving 20% of new ZEC; spendable only by vote or upgrade.</span><em>Fund</em></a>
+        <a class="eco-t" href="governance.html"><b>Zcash Community Grants</b><span>Grants body; its block-reward stream ended with NU8.</span><em>Grants</em></a>
+        <a class="eco-t" href="governance.html"><b>ZIP editors</b><span>Review Zcash Improvement Proposals, the formal specs for changes.</span><em>Process</em></a>
+      </div>
+    </div>
+
+    <div class="eco-g" id="hold">
+      <div class="eco-h"><span class="index-n">03</span><h2>Hold ZEC</h2><p class="small muted">Wallets that support shielded ZEC. Use one you control for self-custody.</p></div>
+      <div class="eco-tiles">
+        <a class="eco-t" href="invest.html#self"><b>Zodl</b><span>Shielded-by-default mobile wallet from ZODL (formerly Zashi).</span><em>Mobile wallet</em></a>
+        <a class="eco-t" href="invest.html#self"><b>Zingo · Edge · Unstoppable · Vizor</b><span>Other shielded wallets; Vizor also serves as a voting client.</span><em>Wallets</em></a>
+        <a class="eco-t" href="invest.html#self"><b>Ledger · Keystone</b><span>Hardware wallets with shielded support. Trezor is transparent-only.</span><em>Hardware</em></a>
+        <a class="eco-t" href="signal.html"><b>Sovright</b><span>Nonprofit building wallet recovery tools.</span><em>Tooling</em></a>
+      </div>
+    </div>
+
+    <div class="eco-g" id="trade">
+      <div class="eco-h"><span class="index-n">04</span><h2>Trade &amp; invest</h2><p class="small muted">Exchanges, exchange-traded products and listed holders. Check local rules.</p></div>
+      <div class="eco-tiles">
+        <a class="eco-t" href="invest.html#etp"><b>Grayscale ZCSH</b><span>Spot Zcash ETF on NYSE Arca since August 2026.</span><em>ETF · US</em></a>
+        <a class="eco-t" href="invest.html#etp"><b>Grayscale ZECX</b><span>2× leveraged Zcash ETF, launched November 2026.</span><em>ETF · US</em></a>
+        <a class="eco-t" href="invest.html#etp"><b>21Shares ZCASH</b><span>Physically backed ETP on Euronext Paris and Amsterdam.</span><em>ETP · EU</em></a>
+        <a class="eco-t" href="invest.html#pending"><b>Winklevoss · Bitwise</b><span>Spot ETF filings on Nasdaq and the Texas Stock Exchange.</span><em>Filed</em></a>
+        <a class="eco-t" href="invest.html#treasury"><b>Cypherpunk Technologies</b><span>Nasdaq-listed company holding about 2% of ZEC supply.</span><em>Treasury company</em></a>
+        <a class="eco-t" href="invest.html#exchanges"><b>Coinbase · Kraken · Gemini · Binance · OKX</b><span>Major exchanges listing ZEC; shielded support varies.</span><em>Exchanges</em></a>
+        <a class="eco-t" href="invest.html"><b>THORChain</b><span>Native cross-chain swaps, integrated into Zodl.</span><em>Cross-chain</em></a>
+        <a class="eco-t" href="signal.html"><b>Zcash Labs</b><span>Go-to-market company formed in 2026 to drive adoption.</span><em>Business development</em></a>
+      </div>
+    </div>
+
+    <div class="eco-g" id="secure">
+      <div class="eco-h"><span class="index-n">05</span><h2>Secure the network</h2><p class="small muted">Proof-of-work mining (Equihash). A handful of pools produce most blocks.</p></div>
+      <div class="eco-tiles">
+        <a class="eco-t" href="risks.html"><b>Foundry</b><span>Large US pool; launched with about 30% of hashrate in April 2026.</span><em>Mining pool</em></a>
+        <a class="eco-t" href="risks.html"><b>ViaBTC</b><span>Long-time largest pool; has at times exceeded 50% of blocks.</span><em>Mining pool</em></a>
+        <a class="eco-t" href="network.html"><b>Cypherpunk mining</b><span>Treasury company mining ZEC since August 2026.</span><em>Miner</em></a>
+      </div>
+    </div>
+
+    <div class="eco-g" id="data">
+      <div class="eco-h"><span class="index-n">06</span><h2>Learn &amp; check the data</h2><p class="small muted">Independent sources this site relies on.</p></div>
+      <div class="eco-tiles">
+        <a class="eco-t" href="https://zechub.wiki" rel="noopener" target="_blank"><b>ZecHub</b><span>Community wiki, newsletter and open on-chain dataset.</span><em>Education · data</em></a>
+        <a class="eco-t" href="https://mainnet.zcashexplorer.app" rel="noopener" target="_blank"><b>Zcash Explorer</b><span>Block explorer with a public node API.</span><em>Explorer</em></a>
+        <a class="eco-t" href="https://z.cash" rel="noopener" target="_blank"><b>z.cash</b><span>The official Zcash site.</span><em>Official</em></a>
+        <a class="eco-t" href="https://forum.zcashcommunity.com" rel="noopener" target="_blank"><b>Community forum</b><span>Where proposals, grants and polls are discussed.</span><em>Forum</em></a>
+        <a class="eco-t" href="signal.html#voices"><b>Developers on X</b><span>Much of Zcash's real-time news comes from individual contributors.</span><em>Voices</em></a>
+      </div>
+    </div>
+
+    <p class="small muted">Descriptions summarise facts sourced elsewhere on this site. {{src:tm2019,zfcampbell,zodlabout,crosslinkfaq,cdtachyon,zakura,zsahub,zcashdeol,zip1016,zip271,zip1018,bankless,zip0,zodlrename,ledger,sovright,zcsh8k,zecx_pr,21shares,winks1,bitwises1,cyphq3,thorchain,zcashlabs,foundrypr,viabtc2023}}</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
