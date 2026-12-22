@@ -6,7 +6,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
-- [ ] Bull vs bear case page: the strongest honest argument on each side, each point sourced, with "what would change our mind" signals
+- [x] Bull vs bear case page: the strongest honest argument on each side, each point sourced, with "what would change our mind" signals
 - [ ] Homepage first-impression rework: clearer 5-second story, stronger hero visual, "Start here" path for new investors (3 steps)
 - [ ] Valuation page: market cap vs peers, mcap per shielded ZEC, fees and security budget (miner revenue per day), honest caveats; no price targets
 - [ ] Quarterly report (Q4 2026), IR-style: KPIs vs last quarter, key events, outlook; printable

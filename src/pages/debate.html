@@ -1,0 +1,148 @@
+<!--meta
+title: Bull vs bear
+description: The strongest honest case for and against owning ZEC, side by side: privacy demand, monetary policy, institutions, regulation, technology, governance, mining and price, each point sourced, with the signals to watch.
+nav: risks
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Bull vs bear</p>
+    <h1>The case for ZEC, and the case against.</h1>
+    <p class="lede">Most crypto sites only argue one side. Here are the strongest honest arguments on both, topic by topic, with sources. For each topic we also name the signal that would settle it, and link to where you can watch it live. This is not a recommendation either way.</p>
+    <p class="asof">Last reviewed <b>{{build_date}}</b> · Live figures update on page load</p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#privacy">Privacy demand</a><a href="#money">Monetary policy</a><a href="#institutions">Institutions</a><a href="#regulation">Regulation</a><a href="#tech">Technology</a><a href="#governance">Governance</a><a href="#mining">Mining</a><a href="#price">Price</a><a href="#watch">What to watch</a>
+</div></nav>
+
+<section class="tight">
+  <div class="wrap debate">
+
+    <article class="dcase" id="privacy">
+      <header><span class="index-n">01</span><h2>Is anyone actually using the privacy?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>Usage has moved from niche to normal. About <b data-live="shielded">4.9M</b> ZEC sits in shielded pools, roughly 29% of supply, up from about 11% in early 2025. Current wallets shield by default, and Gemini added shielded deposits in November 2026.{{src:zeczpools,gemini}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>Most ZEC is still transparent: about <b data-live="transparent">12.1M</b> coins, or 71% of supply. Shielded supply has gone sideways for a year (<span id="shYear">≈+2%</span>), so most of the 2025 jump was a one-off wave of migration, not lasting growth.{{src:zechubdata}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> the shielded share of supply. A new high would support the bull case; a falling share would support the bear case. <a href="index.html#shielded">Live chart →</a></footer>
+    </article>
+
+    <article class="dcase" id="money">
+      <header><span class="index-n">02</span><h2>Is the monetary policy really “Bitcoin’s”?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>The 21M cap and four-year halvings are unchanged. Since NU8, no organization receives new coins directly, and 60% of every fee is removed from circulation. The next halving is in November 2028.{{src:zip1018,zip235,zip237}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>Inflation is still about 3.8% a year, well above Bitcoin’s (<a href="tokenomics.html#compare">see comparables</a>). 20% of new issuance goes into lockboxes that coinholders can vote to spend. Fees are tiny (a median of about half a cent), so fee removal barely affects supply yet.{{src:zip1018,zip237}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> how lockbox funds get spent, and whether fee removal grows with usage. <a href="tokenomics.html#nsm">Fee removal chart →</a></footer>
+    </article>
+
+    <article class="dcase" id="institutions">
+      <header><span class="index-n">03</span><h2>Are institutions a tailwind or a crowd?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>ZEC now has regulated access on both sides of the Atlantic: Grayscale's ZCSH on NYSE Arca holds about 617,643 ZEC (≈3.6% of supply), and products have launched or been filed by Grayscale, 21Shares, Winklevoss and Bitwise. A Nasdaq-listed company, Cypherpunk, holds about 2% of supply and wants 5%.{{src:zcsh10q,21shares,winks1,bitwises1,cyphq3}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>Two holders control about 5.6% of supply between them, and both can become sellers: ETF redemptions in a downturn, or a treasury company under pressure. ZCSH charges 2.5% a year. Flows that drove the 2026 rally can reverse.{{src:zcsh10q,cyphq3,zcsh424}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> ZEC held by ETFs and treasury companies in each filing. <a href="tokenomics.html#holders">Large holders →</a></footer>
+    </article>
+
+    <article class="dcase" id="regulation">
+      <header><span class="index-n">04</span><h2>Will regulators allow privacy coins?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>The US has gone the other way: the SEC closed its probe of the Zcash Foundation with no action, and US regulators let ZEC exchange-traded products list. Zcash's privacy is optional, and viewing keys let holders show their history to an auditor.{{src:secclosed,zcsh8k}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>From 10 July 2027, the EU's AMLR bars crypto service providers from handling "anonymity-enhancing" coins. Exchanges have already delisted ZEC in India, Dubai and parts of Kraken's market. If the EU rule is applied strictly, European liquidity could shrink.{{src:amlr,india,dubai,krakenindia}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> how EU regulators apply AMLR to optional-privacy coins before July 2027. <a href="risks.html">Risk factors →</a></footer>
+    </article>
+
+    <article class="dcase" id="tech">
+      <header><span class="index-n">05</span><h2>Is the technology an edge or a liability?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>Zcash ships fast. In 2026 it cut block times 3×, launched a formally verified shielded pool (Ironwood), and became one of the first major chains with post-quantum transparent addresses. A post-quantum shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. It was fixed with no known exploitation, but the next bug may not be. Post-quantum protection also only applies to coins that holders move, and only <span id="pqNowB">a few thousand</span> ZEC has moved so far.{{src:orchardblockhead,pqblock}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> how many coins migrate to post-quantum addresses, and whether the 2027 shielded upgrade ships on time. <a href="network.html#pq">Migration tracker →</a></footer>
+    </article>
+
+    <article class="dcase" id="governance">
+      <header><span class="index-n">06</span><h2>Is governance a strength or a mess?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>No single company controls Zcash any more. Five independent teams build the core software, two node implementations run the network, and coinholders vote on funding with real turnout (about 2.3M ZEC in recent polls). ZODL raised a $25M seed from Paradigm, a16z crypto and others.{{src:nu71,zodlraise}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>The road here was messy. The original company's entire team quit in January 2026 after a governance clash, coinholders and the ZCAP advisory panel have disagreed openly, and funding rules changed three times in two years. Fragmented teams can stall on hard decisions.{{src:eccquit,nu71,bankless}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> turnout and outcomes of coinholder votes; the Q4 grants vote closes 29 Dec 2026. <a href="governance.html">Governance →</a></footer>
+    </article>
+
+    <article class="dcase" id="mining">
+      <header><span class="index-n">07</span><h2>Is the network secure?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>Hashrate rose about 4× in 2026 to record highs of roughly <b data-live="hashrate">40 GSol/s</b>, as large miners such as Foundry and Cypherpunk entered. More hashrate makes attacks more expensive.{{src:zechubdata,foundrypr}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>Mining is concentrated. One pool, ViaBTC, has at times produced more than half of all blocks (about 68% in February 2026), and Foundry launched with about 30%. Proof-of-stake finality (Crosslink) is still in testing.{{src:viabtc2023,foundryct,foundrypr,crosslinkforum}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> the largest pool's share of blocks, and the Crosslink launch timeline. <a href="roadmap.html">Roadmap →</a></footer>
+    </article>
+
+    <article class="dcase" id="price">
+      <header><span class="index-n">08</span><h2>Is the price action a setup or a warning?</h2></header>
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>ZEC rose about tenfold in late 2025 and peaked near $1,650 in September 2026, re-rating from a forgotten coin to a top-20 asset (rank <b data-live="rank">#11</b> today). Its fundamentals (shielded usage, ETFs, hashrate) are much stronger than at the last cycle low.{{src:rally2025,high1249,cg}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>ZEC is extremely volatile and remains <b data-live="ath_chg">−81%</b> below its 2016 all-time high. It has fallen far from the 2026 peak, and past rallies have fully reversed. Big swings in both directions are normal for ZEC.{{src:cg}}</p>
+      </div>
+      <footer><b>Signal to watch:</b> whether shielded usage and ETF holdings keep growing while the price falls. That would mean the fundamentals and the price have diverged. <a href="index.html#market">Price and returns →</a></footer>
+    </article>
+
+  </div>
+</section>
+
+<section class="white" id="watch">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Scorecard</p><h2>What would change the picture</h2></div><p>The developments that would most clearly strengthen or weaken the case over the next year. All are public and dated.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Development</th><th>When</th><th>Would support</th></tr></thead>
+      <tbody>
+        <tr><td>Post-quantum shielded pool ships without incident</td><td>Targeted early 2027</td><td>Bull</td></tr>
+        <tr><td>Shielded share of supply passes 30% and keeps rising</td><td>Ongoing</td><td>Bull</td></tr>
+        <tr><td>More US products launch (Winklevoss, Bitwise) and ETF holdings grow</td><td>Filed Oct–Nov 2026</td><td>Bull</td></tr>
+        <tr><td>Crosslink proof-of-stake finality reaches mainnet</td><td>In testing</td><td>Bull</td></tr>
+        <tr><td>EU supervisors confirm a strict reading of AMLR for optional-privacy coins</td><td>Before 10 Jul 2027</td><td>Bear</td></tr>
+        <tr><td>Another critical protocol bug, or one that is exploited</td><td>Unpredictable</td><td>Bear</td></tr>
+        <tr><td>Sustained ETF outflows or treasury-company selling</td><td>Quarterly filings</td><td>Bear</td></tr>
+        <tr><td>A single mining pool holding over 50% of blocks for a long period</td><td>Ongoing</td><td>Bear</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:22px">Our framing, not investment advice. Read the full <a href="risks.html">risk factors</a> and the <a href="faq.html#myths">common misconceptions</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const H = await ZGET("data/history.json").catch(() => null);
+  if (!H) return;
+  if (H.pq && H.pq.length) document.getElementById("pqNowB").textContent = ZFMT.int(H.pq.at(-1)[1]);
+  if (H.shielded && H.shielded.length > 60) {
+    const p = H.shielded, last = p.at(-1), t = last[0] - 365 * 864e5;
+    const y1 = p.reduce((a, x) => Math.abs(x[0] - t) < Math.abs(a[0] - t) ? x : a, p[0]);
+    const ch = (last[1] / y1[1] - 1) * 100;
+    document.getElementById("shYear").textContent = (ch >= 0 ? "+" : "−") + Math.abs(ch).toFixed(0) + "% in 12 months";
+  }
+});
+</script>
