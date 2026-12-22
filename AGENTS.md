@@ -44,3 +44,5 @@ Search: a page's `<!--meta` block may carry `search: term, term` (what people ty
 - Don't commit `data/archive/*` changes (the owner's hourly refresh owns them): `git checkout -- data/archive` before committing.
 - `site/` is build output and is gitignored.
 - Only the owner runs `scripts/deploy.sh` (it force-pushes `gh-pages`). After a PR is merged the owner's next hourly refresh publishes it.
+
+- Print outputs are deploy gates: factsheet.pdf must be 1 page and deck.pdf one page per slide (deploy.sh stops otherwise). Adding sources to either page can trip this.

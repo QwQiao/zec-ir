@@ -838,7 +838,7 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
   .sl-note, .sl-foot { font-size: 11pt; }
   .sl-stat { font-size: 16pt; } .sl-stat b { font-size: 40pt; }
   .sl-pools .ps-c b, .sl-pools .ps-p { font-size: 13pt; } .sl-pools .ps-z { font-size: 11pt; } .sl-pools .ps-n, .sl-pools .ps-f, .sl-pools .ps-meta { font-size: 10pt; } .sl-pools .ps-bar { height: 22px; }
-  .sl-src .sl-note { font-size: 10pt; } .sl-src ol, .sl-src .sources-list { font-size: 7.5pt; }
+  .sl-src .sl-note { font-size: 10pt; } .sl-src ol, .sl-src .sources-list { font-size: 7.6pt; line-height: 1.3; columns: 3; column-gap: 18pt; } .sl-src ol li { margin-bottom: 2.5pt; }
 }
 @media (min-width: 1001px) { .lr-g { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 /* this week in numbers */

@@ -24,6 +24,11 @@ if [ -s site/factsheet.pdf ]; then
   PAGES=$(python3 -c "import re,sys;print(len(re.findall(rb'/Type\s*/Page[^s]',open('site/factsheet.pdf','rb').read())))")
   [ "$PAGES" = "1" ] || { echo "factsheet.pdf is $PAGES pages (must be 1), not deploying: tighten print CSS or content"; exit 1; }
 fi
+if [ -s site/deck.pdf ]; then
+  DP=$(python3 -c "import re;print(len(re.findall(rb'/Type\s*/Page[^s]',open('site/deck.pdf','rb').read())))")
+  DS=$(grep -o '<section class="slide' site/deck.html | wc -l | tr -d ' ')
+  [ "$DP" = "$DS" ] || { echo "deck.pdf is $DP pages for $DS slides (a slide overflows), not deploying"; exit 1; }
+fi
 REMOTE=$(git remote get-url origin)
 TMP=$(mktemp -d)
 cp -R site/. "$TMP/"

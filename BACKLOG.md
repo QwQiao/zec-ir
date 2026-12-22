@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Investor deck PDF: sources slide no longer spills onto a 12th page (3 columns in print); deploy now stops if deck pages ≠ slides or the fact sheet is over 1 page
 - [x] (22 Dec) Primary sources beside news-only citations: Binance's own 9 Jul 2025 tag-removal notice (invest), Zakura's GitHub README 'forked from Zebra' (governance, roadmap, report…): 10 citations
 - [x] (22 Dec) Q3 2026 CCF grant amounts now cite FPF's results post (17 of 37 funded) and each approved application on FPF's GitHub (ZODL $1,950,000; Hornby $750K + $750K bonus; Valar $1,203,000, paid 16 Oct); the $8.39M total keeps its news source (not in the results post)
 - [x] (22 Dec) Post-quantum Ironwood timeline (Jan–end Q1 2027) now also cites Grayscale's on-record interview with Jack Grigg, not only a news write-up: 13 citations in en/es/pt/tr + facts
