@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) es/pt/tr: open-vote notice (deadline, wallets, never send ZEC) linking to governance#howtovote
+- [x] (22 Dec) Header overflowed 4–47px at 1141–1280px viewports with classic scrollbars (search button squashed): tighter gaps 1181–1360px, menu breakpoint 1140→1180px
 - [x] (22 Dec) valuation#yearly: calendar-year returns 2017–YTD, ZEC vs Bitcoin and ZEC priced in BTC, computed live from daily closes
 - [x] (22 Dec) governance#howtovote: 3-step guide for the Q4 vote (Zodl/Vizor/Zkool, snapshot eligibility, Accept/Reject/Lower/Abstain, two polls 23+32), scam warning; fixed the 'step-by-step guides' overclaim on the forum link
 - [x] (22 Dec) Energy/ESG: network#energy + FAQ — MiCA disclosure 322,297,411.65 kWh/yr (Crypto Risk Metrics, 25 Dec 2025, via CheckSig) and hashrate now ≈4.9× that period's average
