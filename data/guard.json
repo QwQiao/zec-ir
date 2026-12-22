@@ -138,5 +138,9 @@
  {
   "re": "%5,6'sını|≈5[.,]6 ?%",
   "why": "ZCSH+Cypherpunk ≈5.4% (21 Dec / 30 Nov); 5.6% used September holdings"
+ },
+ {
+  "re": "current wallets let you move them to Ironwood|up-to-date wallets prompt you to move funds to Ironwood",
+  "why": "Zodl's Sapling-to-Ironwood tool is still in development (ZODL, 18 Dec 2026)"
  }
 ]
