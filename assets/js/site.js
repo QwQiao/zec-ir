@@ -75,10 +75,11 @@
     window.addEventListener("hashchange", openQA); openQA();
     document.querySelectorAll("details.qa[id] > .a").forEach((a) => {
       const id = a.parentElement.id, l = document.createElement("a");
-      l.className = "qa-link"; l.href = "#" + id; l.textContent = "Link to this answer";
+      const QL = { es: ["Enlace a esta respuesta", "Enlace copiado"], pt: ["Link para esta resposta", "Link copiado"], tr: ["Bu yanıtın bağlantısı", "Bağlantı kopyalandı"] }[document.documentElement.lang.slice(0, 2)] || ["Link to this answer", "Link copied"];
+      l.className = "qa-link"; l.href = "#" + id; l.textContent = QL[0];
       l.addEventListener("click", (e) => {
         const url = location.href.split("#")[0] + "#" + id;
-        if (navigator.clipboard) { e.preventDefault(); history.replaceState(null, "", "#" + id); navigator.clipboard.writeText(url).then(() => { l.textContent = "Link copied"; setTimeout(() => (l.textContent = "Link to this answer"), 1500); }); }
+        if (navigator.clipboard) { e.preventDefault(); history.replaceState(null, "", "#" + id); navigator.clipboard.writeText(url).then(() => { l.textContent = QL[1]; setTimeout(() => (l.textContent = QL[0]), 1500); }); }
       });
       a.appendChild(l);
     });

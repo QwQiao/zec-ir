@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) es/pt/tr: 4-question FAQ (privacy default, premine, EU AMLR, quantum + Sapling), localized 'link to this answer'; roadmap open commitments: NU9 recovery
 - [x] (22 Dec) guide#nu8 Sapling: tools to move out now (Zkool video, Argos rescue wallet), zcashd-export warning; FAQ#dec22; debate#tech Anthropic note both sides
 - [x] (22 Dec) Events: optional end date (home shows 'open now' while a window runs; ICS spans the window); day labels by UTC calendar day (was 'today' for tomorrow); es/pt/tr Sapling notice
 - [x] (22 Dec) Sapling proposal carried into deck (Next 90 days), factsheet (Post-quantum row) and report Q4 timeline
