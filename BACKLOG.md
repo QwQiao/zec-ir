@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Print/PDF of any page: compact sections, buttons and filters hidden, rows/answers/callouts never split, footer prints as light text with the community-run / not-advice disclaimer (factsheet and deck keep their own layouts)
 - [x] (22 Dec) Content gaps from zero-result searches: FAQ 'Are there token unlocks or vesting schedules?' (live lockbox balance, NU6.1 precedent); search terms for scams (guide) and 2027 roadmap; no-match hint layout fixed. Still unanswered: energy use (no maintained primary estimate found), price predictions (out of scope)
 - [x] (22 Dec) Site search quality: fixed pt-BR pages leaking into English results, hidden placeholders mislabelling homepage results, page-title/whole-word/keyword ranking (`search:` page meta), new FAQ 'Can I stake ZEC?'
 - [x] (22 Dec) Signal feed relevance: optional per-feed `match` filter in data/feeds.json; personal accounts keep only Zcash posts (dropped 10 off-topic posts); disclosed on the page
