@@ -15,6 +15,9 @@ CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 if [ -x "$CH" ] && curl -s -o /dev/null http://localhost:8765/; then
   "$CH" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=site/factsheet.pdf "http://localhost:8765/factsheet.html?pdf=$(date +%s)" 2>/dev/null || true
 fi
+if [ -x "$CH" ] && curl -s -o /dev/null http://localhost:8765/; then
+  "$CH" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=site/deck.pdf "http://localhost:8765/deck.html?pdf=$(date +%s)" 2>/dev/null || true
+fi
 [ -s site/factsheet.pdf ] || echo "note: factsheet.pdf not generated"
 if [ -s site/factsheet.pdf ]; then
   PAGES=$(python3 -c "import re,sys;print(len(re.findall(rb'/Type\s*/Page[^s]',open('site/factsheet.pdf','rb').read())))")

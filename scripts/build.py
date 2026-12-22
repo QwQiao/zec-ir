@@ -196,6 +196,7 @@ def latest_results_html():
         ("report.html", f"Q{q} {today.year} report", f"Quarter to date · closes {qend.day} {qend.strftime('%b')}", "Supply, shielded share, price and network metrics against last quarter, with the quarter's events."),
         (f"updates.html#u-{u['id']}" if u else "updates.html", "Holder update", fmt_date(u["date"]) if u else "", u["title"] if u else "Monthly letter"),
         ("factsheet.pdf", "Factsheet (PDF)", "One page · updated with the site", "Key figures, supply schedule, access and risks on a single page to save or print."),
+        ("deck.html", "Investor presentation", "10 slides · PDF", "The overview deck: supply, adoption, 2026 upgrades, access, governance, security, risks."),
         ("history.html", "Data and history", "CSV · any day since launch", "Look up any date against today, or download the daily price and pool datasets."),
     ]
     cells = "".join(f'<a class="card link lr-c" href="{h}"><span class="arrow">→</span><span class="k">{k}</span><b class="lr-m">{m}</b><p class="small muted">{d}</p></a>' for h, k, m, d in tiles)

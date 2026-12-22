@@ -1,0 +1,139 @@
+<!--meta
+title: Investor presentation
+description: Zcash (ZEC) investor presentation: ten slides on supply, privacy adoption, 2026 upgrades, access, governance, security and risks, with live figures and sources. Print or download as PDF.
+nav: deck
+-->
+<style>
+@page { size: 13.333in 7.5in; margin: 0; }
+</style>
+<section class="page-hero dk-hero" style="padding-bottom:20px">
+  <div class="wrap">
+    <p class="eyebrow">Investor presentation · figures as of <span data-live="market_time">—</span></p>
+    <h1 style="font-size:clamp(2.2rem,4vw,3.4rem)">Zcash (ZEC) in ten slides.</h1>
+    <p class="lede">The equity-style overview deck: what ZEC is, how supply works, who uses it, how to hold it, and what could go wrong. Live figures; every claim sourced on the last slide.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn" href="deck.pdf" download>Download PDF</a><button class="btn ghost" type="button" onclick="print()">Print</button></div>
+  </div>
+</section>
+
+<div class="deck">
+
+<section class="slide sl-title">
+  <div class="sl-k">ZEC · Investor presentation</div>
+  <h2 class="sl-big">Encrypted money with Bitcoin's monetary policy.</h2>
+  <p class="sl-sub">Zcash (ZEC): a fixed 21M supply, optional end-to-end encryption, and no company taking a cut of issuance.</p>
+  <div class="sl-foot"><span>Community-run, unaffiliated with any Zcash organization. Not investment advice.</span><span>qwqiao.github.io/zec-ir</span></div>
+</section>
+
+<section class="slide">
+  <div class="sl-k">01 · At a glance</div>
+  <h2>The numbers today</h2>
+  <div class="sl-kpis">
+    <div><b data-live="price0">—</b><span>Price (USD)</span></div>
+    <div><b data-live="mcap">—</b><span>Market cap · rank <span data-live="rank">—</span></span></div>
+    <div><b data-live="supply">—</b><span>Issued of 21M</span></div>
+    <div><b data-live="pct_shielded">—</b><span>Of supply shielded</span></div>
+    <div><b data-live="height">—</b><span>Block height</span></div>
+    <div><b>25 s</b><span>Block time since NU7{{fs:block_time}}</span></div>
+  </div>
+  <p class="sl-note">Market data from CoinGecko; chain data from a public Zebra node, read live when this page loads.{{src:cg,node}}</p>
+</section>
+
+<section class="slide">
+  <div class="sl-k">02 · Monetary policy</div>
+  <h2>Hard cap, halvings, no premine</h2>
+  <ul class="sl-list">
+    <li><b>Cap:</b> {{fv:max_supply}}.{{fs:max_supply}}</li>
+    <li><b>Issuance:</b> {{fv:block_subsidy}}, {{fv:daily_issuance}}; inflation {{fv:inflation_now}} now, {{fv:inflation_2028}} after the next halving.{{fs:inflation_now}}</li>
+    <li><b>Next halving:</b> {{fv:next_halving}}.{{fs:next_halving}}</li>
+    <li><b>Who gets new ZEC:</b> {{fv:split_now}}.{{fs:split_now}}</li>
+    <li><b>Fee burn-and-reissue:</b> {{fv:nsm_fee}}.{{fs:nsm_fee}}</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="sl-k">03 · Adoption</div>
+  <h2>Privacy that is actually used</h2>
+  <p class="sl-stat"><b data-live="pct_shielded">—</b> of all ZEC sits in shielded pools, where amounts and owners are encrypted.</p>
+  <div class="pools-split sl-pools" data-pools></div>
+  <p class="sl-note">Shielded ZEC hides sender, receiver and amount; pool totals stay public, so this split is verifiable on any node.{{src:node}}</p>
+</section>
+
+<section class="slide">
+  <div class="sl-k">04 · Delivery</div>
+  <h2>2026: a network that ships</h2>
+  <ul class="sl-list sl-tl">
+    <li><b>Jun</b> {{fv:nu62}}.{{fs:nu62}}</li>
+    <li><b>Jul</b> {{fv:zcashd_eol}}.{{fs:zcashd_eol}}</li>
+    <li><b>Jul</b> {{fv:nu63}}.{{fs:nu63}}</li>
+    <li><b>Nov</b> {{fv:nu7}}.{{fs:nu7}}</li>
+    <li><b>Dec</b> {{fv:nu8}}.{{fs:nu8}}</li>
+  </ul>
+  <p class="sl-note">Also in 2026: {{fv:orchard_bug}}.{{fs:orchard_bug}}</p>
+</section>
+
+<section class="slide">
+  <div class="sl-k">05 · Access</div>
+  <h2>Regulated ways to hold ZEC</h2>
+  <ul class="sl-list">
+    <li>{{fv:zcsh}}. Holds {{fv:zcsh_holdings}}.{{fs:zcsh_holdings}}</li>
+    <li>{{fv:zcash_etp_eu}}.{{fs:zcash_etp_eu}} Valour also lists a Zcash ETP in Sweden (1.9% fee).{{src:valourpr}}</li>
+    <li>Filed: {{fv:wink}}.{{fs:wink}} {{fv:bitwise}}.{{fs:bitwise}}</li>
+    <li>Listed treasury company: {{fv:cyph}}.{{fs:cyph}}</li>
+  </ul>
+  <p class="sl-note">Self-custody: shielded wallets such as Zodl. See the holder guide on the site.</p>
+</section>
+
+<section class="slide">
+  <div class="sl-k">06 · Governance and funding</div>
+  <h2>Coinholders vote; lockboxes hold dev funds</h2>
+  <ul class="sl-list">
+    <li><b>Funding:</b> {{fv:split_now}}. Lockbox funds move only when a network upgrade releases them.{{fs:split_now}}</li>
+    <li><b>Coinholder fund grants:</b> pass if {{fv:ccf_quorum}}. Last round: {{fv:ccf_q3}}.{{fs:ccf_q3}}</li>
+    <li><b>Protocol polls:</b> {{fv:nu7_vote}}.{{fs:nu7_vote}} Post-quantum poll: {{fv:pq_poll}}.{{fs:pq_poll}}</li>
+    <li><b>Builders:</b> {{fv:zodl}}.{{fs:zodl}} {{fv:zf_ed}}.{{fs:zf_ed}}</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="sl-k">07 · Security</div>
+  <h2>Hashrate at a record; quantum migration started</h2>
+  <ul class="sl-list">
+    <li><b>Hashrate:</b> {{fv:hashrate_trend}}.{{fs:hashrate_trend}}</li>
+    <li><b>Concentration:</b> {{fv:foundry}}.{{fs:foundry}}</li>
+    <li><b>Post-quantum, transparent:</b> {{fv:pq_adoption}}.{{fs:pq_adoption}}</li>
+    <li><b>Post-quantum, shielded:</b> {{fv:pq_shielded}}.{{fs:pq_shielded}}</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="sl-k">08 · Risks</div>
+  <h2>What could go wrong</h2>
+  <ul class="sl-list sl-2c">
+    <li><b>Privacy-coin rules.</b> {{fv:amlr}}.{{fs:amlr}}</li>
+    <li><b>Protocol bugs.</b> The Orchard soundness bug was live from 2022 to May 2026.{{src:orchardblockhead}}</li>
+    <li><b>Volatility.</b> About <span data-live="below_peak26">—</span> below the Sept 2026 high and <span data-live="ath_chg_abs">—</span> below the 2016 high.{{src:cg}}</li>
+    <li><b>Mining concentration.</b> A few pools produce most blocks.{{src:foundryct}}</li>
+    <li><b>Holder concentration.</b> ZCSH and Cypherpunk hold about 5.4% of supply.{{src:zcshfund,cyphnov}}</li>
+    <li><b>Governance.</b> {{fv:ecc_exit}}; funding after 2028 is undecided.{{fs:ecc_exit}}{{src:zip1018}}</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="sl-k">09 · What to watch</div>
+  <h2>Next 90 days</h2>
+  <ul class="sl-list sl-tl">
+    <li><b>29 Dec</b> Coinholder fund Q4 vote closes.{{src:ccfq4}}</li>
+    <li><b>1 Jan</b> Dubai DIFC replaces its privacy-token ban with traceability tests.{{src:dfsacp174}}</li>
+    <li><b>≈16 Jan</b> {{fv:zcg_burn}}.{{fs:zcg_burn}}</li>
+    <li><b>Q1 2027</b> {{fv:pq_shielded}}.{{fs:pq_shielded}}</li>
+    <li><b>Pending</b> SEC decisions on the Winklevoss and Bitwise Zcash ETFs.{{src:winks1,bitwises1}}</li>
+  </ul>
+</section>
+
+<section class="slide sl-src">
+  <div class="sl-k">Sources and disclaimer</div>
+  <p class="sl-note" style="margin-top:0">Community-run, unaffiliated with any Zcash organization. Not investment advice; you can lose all the money you put into any crypto-asset. Full detail, risk factors and corrections log at qwqiao.github.io/zec-ir.</p>
+  {{sources}}
+</section>
+
+</div>
