@@ -452,5 +452,21 @@
  "ltchalving": {
   "t": "FXStreet \u2014 Litecoin completes third halving; reward now 6.25 LTC (Aug 2023)",
   "u": "https://fxstreet.com/cryptocurrencies/news/breaking-litecoin-completes-third-halving-event-block-rewards-slashed-to-625-ltc-202308021526"
+ },
+ "zcshxbrl": {
+  "t": "SEC EDGAR \u2014 Grayscale Zcash Trust (CIK 1720265) XBRL company facts: quarterly ZEC holdings",
+  "u": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001720265.json"
+ },
+ "zcsh10k25": {
+  "t": "Grayscale Zcash Trust \u2014 Form 10-K, year ended 31 Dec 2025 (premium/discount history)",
+  "u": "https://www.sec.gov/Archives/edgar/data/1720265/000119312526104253/zcsh-20251231.htm"
+ },
+ "zcshdcg8k": {
+  "t": "The Zcash ETF \u2014 Form 8-K, DCG in-kind contribution (8 Sep 2026)",
+  "u": "https://www.sec.gov/Archives/edgar/data/1720265/000119312526385317/zcsh-20260908.htm"
+ },
+ "21sharesfs": {
+  "t": "21Shares Zcash ETP (ZCASH) \u2014 factsheet",
+  "u": "https://cdn.21shares.com/uploads/current-documents/factsheets/all/Factsheet_ZCASH.pdf"
  }
 }

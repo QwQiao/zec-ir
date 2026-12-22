@@ -510,3 +510,8 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
 .rv.in { opacity: 1; transform: none; }
 @media print { .rv { opacity: 1 !important; transform: none !important; } }
+
+.etf-g { grid-template-columns: 1.6fr 1fr; gap: 24px; }
+.etf-side { display: grid; gap: 16px; align-content: start; }
+.etf-side .card { padding: 22px 24px; background: var(--bg); }
+@media (max-width: 900px) { .etf-g { grid-template-columns: 1fr; } }

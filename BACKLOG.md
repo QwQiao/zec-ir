@@ -12,7 +12,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Quarterly report page (2026 Q1–Q4): auto KPIs vs prior quarter, sourced events, what to watch, printable. Finalize Q4 after 31 Dec; add 2027-Q1 entry in January
 - [x] Ecosystem map: teams, wallets, exchanges, bridges and integrations, with logos replaced by clean text tiles
 - [x] Coinholder-vote tracker: open-vote countdown + 2026 turnout chart on Governance #votes (refresh when new votes open)
-- [ ] ETP tracker: ZCSH and other products' ZEC holdings over time from filings, fees compared
+- [x] ETP tracker (Access #etf-tracker): ZCSH and other products' ZEC holdings over time from filings, fees compared
 - [x] Guided "How to hold ZEC safely" (buy, withdraw to shielded, back up, viewing keys) with wallet comparison
 - [x] Narrative charts: annotate key events on price and shielded-supply charts (NU launches, ETF launches, ECC exit)
 - [~] Design polish pass vs z.cash (slices 1–2 done: bold burst, statement band, scroll reveal; next: type scale, spacing rhythm, card variety): type scale, spacing rhythm, card styles, illustration/burst art variety, motion on scroll (no libraries)

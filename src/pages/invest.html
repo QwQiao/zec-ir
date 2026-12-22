@@ -14,7 +14,7 @@ nav: invest
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#etp">Exchange-traded products</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
+  <a href="#etp">Exchange-traded products</a><a href="#etf-tracker">ETF tracker</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
 </div></nav>
 
 <section id="etp">
@@ -29,6 +29,24 @@ nav: invest
       </tbody>
     </table></div>
     <div class="callout"><p><b>Fees compound.</b> A 2.5% annual fee costs about 12% over five years compared with holding ZEC directly. ZCSH also traded at large premiums and discounts in its trust years. Check the price against net asset value before buying.</p></div>
+  </div>
+</section>
+
+<section class="white" id="etf-tracker">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">ETF tracker</p><h2>How much ZEC the ETF holds</h2></div><p>Grayscale's trust held roughly 390,000 ZEC for three years as an over-the-counter product. After it listed on NYSE Arca in August 2026, new money lifted it to about 617,600 ZEC by 30 September. Quarter-end figures from SEC filings.{{src:zcshxbrl,zcsh10q}}</p></div>
+    <div class="grid etf-g">
+      <div class="chart-card" id="etfCard" style="background:var(--bg)">
+        <h3>ZCSH: ZEC held at each quarter end</h3>
+        <p class="sub">Share of issued supply in the tooltip. Next figure due with the 2026 annual report.</p>
+        <div class="chart" id="etfChart"></div>
+      </div>
+      <div class="etf-side">
+        <div class="card"><span class="k">Q3 2026 flows</span><p class="small"><b>+269,102 ZEC</b> created ($318M), <b>−37,338 ZEC</b> redeemed ($50M), including an 85,705 ZEC in-kind contribution from DCG on 8 Sep.{{src:zcsh10q,zcshdcg8k}}</p></div>
+        <div class="card"><span class="k">Premium / discount</span><p class="small">As an OTC trust, ZCSH swung between a 240% premium and a 55% discount to its holdings (Oct 2021 to Dec 2025). Since listing, creations and redemptions keep the price close to its net asset value.{{src:zcsh10k25,zcsh424}}</p></div>
+        <div class="card"><span class="k">21Shares ZCASH (EU)</span><p class="small">Still small: about $2.3M in assets on 18 Dec 2026, three months after launch.{{src:21sharesfs}}</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -103,3 +121,17 @@ nav: invest
 </section>
 
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const E = [["2023-12-31",323614.62,8.961e6],["2024-03-31",326802.40,9.971e6],["2024-06-30",381877.91,7.84e6],["2024-09-30",384059.31,10.769e6],["2024-12-31",392723.59,22.04e6],["2025-03-31",395184.26,15.049e6],["2025-06-30",392728.70,15.324e6],["2025-09-30",394550.35,29.757e6],["2025-12-31",393522.33,200.441e6],["2026-03-31",391103.89,99.446e6],["2026-06-30",388673.68,155.252e6],["2026-09-30",617643.15,875.62e6]].map(r => [Date.parse(r[0]), r[1], r[2]]);
+  const H = await ZGET("data/history.json").catch(() => null);
+  const sup = (t) => { if (!H || !H.total) return null; const p = H.total.reduce((a, x) => Math.abs(x[0] - t) < Math.abs(a[0] - t) ? x : a, H.total[0]); return p[1]; };
+  ZCHART.lineChart(document.getElementById("etfChart"), [{ name: "ZEC held", color: "#d39500", points: E.map(r => [r[0], r[1]]) }], {
+    area: true, height: 260, yMin: 0, label: "ZEC held by ZCSH at quarter ends", tipX: t => ZFMT.date(t),
+    tipY: v => { const r = E.find(x => x[1] === v), s = r && sup(r[0]); return ZFMT.int(v) + " ZEC" + (s ? ` · ${(v / s * 100).toFixed(2)}% of supply` : ""); },
+    marks: [{ x: Date.UTC(2026,7,25), label: "Lists on NYSE Arca" }],
+  });
+  ZCHART.addTable(document.getElementById("etfCard"), ["Quarter end", "ZEC held", "Net assets (USD)", "Share of supply"], E.map(r => { const s = sup(r[0]); return [ZFMT.date(r[0]), ZFMT.int(r[1]), ZFMT.compact(r[2], "$"), s ? (r[1] / s * 100).toFixed(2) + "%" : "—"]; }));
+});
+</script>
