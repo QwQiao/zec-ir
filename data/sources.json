@@ -993,5 +993,9 @@
  "ozfpf": {
   "t": "OpenZcash — Financial Privacy Foundation: $58,000 program-administration grant, completed; total paid across coinholder grants",
   "u": "https://openzcash.org/zcg/fpf"
+ },
+ "freezedraft": {
+  "t": "zcash/zips — draft ZIP: Emergency Freeze of Shielded Pools (merged as a draft 20 Dec 2026, PR #1540)",
+  "u": "https://github.com/zcash/zips/blob/main/zips/draft-alchemydc-emergency-shielded-pool-freeze.md"
  }
 }
