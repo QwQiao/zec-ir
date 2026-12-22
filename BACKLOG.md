@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) governance#howtovote: 3-step guide for the Q4 vote (Zodl/Vizor/Zkool, snapshot eligibility, Accept/Reject/Lower/Abstain, two polls 23+32), scam warning; fixed the 'step-by-step guides' overclaim on the forum link
 - [x] (22 Dec) Energy/ESG: network#energy + FAQ — MiCA disclosure 322,297,411.65 kWh/yr (Crypto Risk Metrics, 25 Dec 2025, via CheckSig) and hashrate now ≈4.9× that period's average
 - [x] (22 Dec) OKX MiCA report (5 Aug 2026, read in browser): same 322.3 GWh figure; added with Bitcoin comparison (≈480×). Corrected the unconfirmed '24 Dec 2025 period' wording (now vs calendar-2025 hashrate)
 - [x] (22 Dec) invest#etfWeeks: last 8 weeks of net change in ZEC held by ZCSH (from the daily series; fits at 390px)

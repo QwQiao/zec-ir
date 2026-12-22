@@ -1009,5 +1009,9 @@
  "okxmica": {
   "t": "OKCoin Europe (OKX) — Sustainability indicators for crypto-assets, MiCA Art. 66(5), 5 Aug 2026: overview table (Zcash 322,297,396.80 kWh per calendar year; Bitcoin 155,252,788,435.15)",
   "u": "https://www.okx.com/cdn/assets/plugins/contentful/4nqoo8goeymu/46NGiqFmobitNV7O2NATG2/0f8a1156b773cdf72596cd230f9ef971/sustainability-indicators-2026-08-05.pdf"
+ },
+ "zecblockgov": {
+  "t": "ZecBlock (independent Zcash explorer) — Governance: how to vote in the Q4 2026 CDRGP polls (supported wallets, steps; checked 22 Dec 2026)",
+  "u": "https://zecblock.com/governance"
  }
 }
