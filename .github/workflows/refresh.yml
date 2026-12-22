@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the About page changelog is built from git history
 
       - name: Tools
         run: sudo apt-get install -y -qq poppler-utils >/dev/null

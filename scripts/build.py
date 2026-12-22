@@ -162,7 +162,7 @@ def changelog_html(limit=120):
         log = subprocess.run(["git", "log", "--pretty=%h|%ad|%s", "--date=short"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     except Exception:
         return '<p class="small muted">Changelog unavailable.</p>'
-    skip = re.compile(r"^(data refresh|hourly|refresh data|backlog|fact-check notes)", re.I)
+    skip = re.compile(r"^(data refresh|data: archive refresh|hourly|refresh data|backlog|fact-check notes)", re.I)
     rows, days = [], {}
     for line in log.splitlines():
         h, d, msg = line.split("|", 2)
