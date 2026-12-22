@@ -37,6 +37,8 @@ SRC, OUT, DATA = ROOT / "src", ROOT / "site", ROOT / "data"
 facts = json.loads((DATA / "facts.json").read_text())
 sources = json.loads((DATA / "sources.json").read_text())
 GUARD = json.loads((DATA / "guard.json").read_text()) if (DATA / "guard.json").exists() else []
+FACTCHECKS = json.loads((DATA / "factchecks.json").read_text()) if (DATA / "factchecks.json").exists() else {}
+CORRECTIONS = json.loads((DATA / "corrections.json").read_text()) if (DATA / "corrections.json").exists() else []
 updates = json.loads((DATA / "updates.json").read_text()) if (DATA / "updates.json").exists() else []
 
 
@@ -264,6 +266,7 @@ def write_csv():
 
 now = dt.datetime.now(dt.timezone.utc)
 errors = []
+warnings = []
 
 
 def partial(name):
@@ -379,6 +382,17 @@ def build():
             "build_iso": now.isoformat(timespec="minutes"),
             "feedcount": str(len(json.loads((DATA / "feeds.json").read_text()))),
         }
+        # per-page independent fact-check date and how many logged corrections concern this page
+        fc = FACTCHECKS.get(page.stem)
+        ncx = sum(1 for c in CORRECTIONS if c["page"].split("#")[0] == page.name)
+        if fc:
+            d = dt.date.fromisoformat(fc)
+            if (now.date() - d).days > 30:
+                warnings.append(f"{page.name}: last independent fact-check {fc} is over 30 days old")
+            ctx["factcheck"] = (f'<br>This page was fact-checked claim by claim against primary sources on <span class="num">{d.day} {d.strftime("%B %Y")}</span>'
+                                + (f'; <a href="about.html#corrections">{ncx} correction{"s" if ncx != 1 else ""} logged</a>.' if ncx else ".") )
+        else:
+            ctx["factcheck"] = ""
         cited = []
         body = render(raw, ctx, cited)
         body = body.replace("{{sources}}", source_list(cited))
@@ -477,6 +491,8 @@ def build():
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
     stale = [k for k, f in facts.items() if f.get("as_of") and (now.date() - dt.date.fromisoformat(f["as_of"])).days > 120]
     print(f"built {len(sitemap)} pages -> {OUT}")
+    if warnings:
+        print("note: " + "\n  ".join(warnings))
     if stale:
         print(f"note: {len(stale)} facts older than 120 days: {', '.join(stale[:12])}")
     if errors:
