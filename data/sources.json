@@ -997,5 +997,9 @@
  "freezedraft": {
   "t": "zcash/zips — draft ZIP: Emergency Freeze of Shielded Pools (merged as a draft 20 Dec 2026, PR #1540)",
   "u": "https://github.com/zcash/zips/blob/main/zips/draft-alchemydc-emergency-shielded-pool-freeze.md"
+ },
+ "zcshxls": {
+  "t": "Grayscale — The Zcash ETF daily performance spreadsheet (shares outstanding, NAV, ZEC per share), linked from the fund page; data to 21 Dec 2026",
+  "u": "https://etfs.grayscale.com/zcsh"
  }
 }

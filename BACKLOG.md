@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) invest ETF tracker: daily ZEC held by ZCSH since listing (Grayscale spreadsheet, user-approved download; shares × ZEC/share with fee add-back; validated vs 10-Q 30 Sep and 2 Nov cover)
+- [ ] Refresh assets/data/zcsh-daily.json weekly (needs a fresh Grayscale download — ask user each time unless a standing OK is given)
 - [x] (22 Dec) risks: emergency-freeze draft ZIP merged 20 Dec — scope (quantum only), no date, adopt-by-config, recoverability (freezedraft)
 - [ ] Watch the freeze draft: ZIP number assigned / any restriction announcement → update risks + calendar
 - [x] (22 Dec) calendar: 'By 25 Aug 2027 Grayscale's ZCSH fee-reinvestment pledge runs out' (zcsh424, gsadblitz); RSS feed validated (60 items)
