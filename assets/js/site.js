@@ -274,7 +274,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       if (bc.status === "fulfilled") {
         const d = bc.value.data;
         Object.assign(L, { blocks24: d.blocks_24h, tx24: d.transactions_24h, hashrate: +d.hashrate_24h, nodes: d.nodes,
-          fee_med_usd: d.median_transaction_fee_usd_24h, fee_avg_usd: d.average_transaction_fee_usd_24h, chain_size: d.blockchain_size,
+          fee_med_usd: d.median_transaction_fee_24h / 1e8 * d.market_price_usd, fee_avg_usd: d.average_transaction_fee_24h / 1e8 * d.market_price_usd, chain_size: d.blockchain_size,
           addresses: d.hodling_addresses });
       }
       if (info.status === "fulfilled") { L.difficulty = info.value.difficulty; L.build = info.value.build; }
@@ -311,7 +311,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     fdldf: (L) => fmt.zec(L.pools?.fdldf), removed: (L) => fmt.zec(L.removed, 2),
     height: (L) => fmt.int(L.height), blocks24: (L) => fmt.int(L.blocks24), tx24: (L) => fmt.int(L.tx24),
     hashrate: (L) => (L.hashrate ? (L.hashrate / 1e9).toFixed(1) + " GSol/s" : "—"),
-    nodes: (L) => fmt.int(L.nodes), fee_med_usd: (L) => (L.fee_med_usd != null ? "$" + L.fee_med_usd.toFixed(4) : "—"),
+    nodes: (L) => fmt.int(L.nodes), fee_med_usd: (L) => (L.fee_med_usd != null ? "$" + L.fee_med_usd.toFixed(3) : "—"),
     chain_size: (L) => (L.chain_size ? (L.chain_size / 1e9).toFixed(0) + " GB" : "—"),
     blocktime: (L) => (L.blocks24 ? (86400 / L.blocks24).toFixed(1) + " s" : "—"),
     market_time: (L) => (L.market_time ? new Date(L.market_time).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "—"),

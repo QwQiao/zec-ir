@@ -170,5 +170,13 @@
  {
   "re": "99\\.8% of ≈1\\.63M|50,000 private payments",
   "why": "Unsourced figures (fact-check 22 Dec)"
+ },
+ {
+  "re": "half a cent|≈\\$0\\.005",
+  "why": "Median fee is ≈$0.02 (3,000 zat × price), not Blockchair's USD field"
+ },
+ {
+  "re": "from handling [“\"]?anonymity-enhancing|lockboxes that coinholders control",
+  "why": "AMLR Art. 79 wording; lockboxes cannot currently pay out"
  }
 ]

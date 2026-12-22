@@ -15,7 +15,7 @@ nav: glossary
   <div class="wrap">
     <table class="facts">
       <tr id="shielded"><th>Shielded</th><td>ZEC held or sent with sender, receiver and amount encrypted. Proven valid with zero-knowledge proofs.</td></tr>
-      <tr id="transparent"><th>Transparent</th><td>ZEC in public, Bitcoin-style addresses (starting with “t”). Balances and transfers are visible on-chain.</td></tr>
+      <tr id="transparent"><th>Transparent</th><td>ZEC in public addresses: legacy Bitcoin-style addresses start with “t”; since NU8, post-quantum (Bonsai) transparent receivers sit inside unified addresses. Balances and transfers are visible on-chain.</td></tr>
       <tr><th>Value pool</th><td>A bucket of ZEC under one set of rules: Transparent, Sprout, Sapling, Orchard, Ironwood, plus non-circulating lockboxes. Pool totals are always public.</td></tr>
       <tr><th>Sprout · Sapling · Orchard</th><td>The shielded pools of 2016, 2018 and 2022. Sprout became unspendable at NU7, Orchard is spend-only since NU6.3, and Sapling is closed to deposits since NU8.{{src:upsap,upnu5,sproutfreeze,nu63z,zip280}}</td></tr>
       <tr><th>Ironwood</th><td>The current shielded pool, live since NU6.3 (July 2026). Formally verified, quantum-recoverable, and the only pool whose ZEC can vote.{{src:nu63z,zip2005,nu7vote}}</td></tr>

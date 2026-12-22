@@ -1,6 +1,38 @@
 [
  {
   "d": "2026-12-22",
+  "page": "risks.html#regulatory",
+  "was": "The EU's AMLR bars service providers from handling “anonymity-enhancing coins” (also FAQ, bull vs bear, calendar, ES/PT/TR).",
+  "now": "It bars them from keeping accounts that allow “anonymisation or increased obfuscation of transactions, including through anonymity-enhancing coins” (Art. 79).",
+  "why": "Quoted from the regulation's text; “handling” overstated the rule (independent fact-check).",
+  "src": "amlr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "valuation.html#zcash",
+  "was": "One fifth of new ZEC goes to lockboxes that coinholders control.",
+  "now": "It goes to on-chain lockboxes that cannot currently pay out.",
+  "why": "ZIP 271/1018: no withdrawal mechanism for accrued lockbox funds (independent fact-check).",
+  "src": "zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html",
+  "was": "Exchange-traded products: ZCSH, ZECX, ZCASH (and the bull case's issuer list) omitted Valour.",
+  "now": "Adds Valour's Zcash ETP in Sweden (1.9% fee, launched 29 Sep 2026).",
+  "why": "Incomplete list (independent fact-check).",
+  "src": "valourpr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "tokenomics.html#nsm",
+  "was": "Median fee about half a cent (≈$0.005), also on the factsheet and the bear case.",
+  "now": "About 2 cents: Blockchair's median of 3,000 zatoshi at ≈$615. The live figure is now computed from the ZEC fee times price.",
+  "why": "Blockchair's own USD fee field disagreed with its ZEC fee times its price (independent fact-check).",
+  "src": "blockchair"
+ },
+ {
+  "d": "2026-12-22",
   "page": "roadmap.html#pq",
   "was": "NU8 backed by more than 99.8% of ≈1.63M ZEC; Tachyon aims for more than 50,000 private payments per second.",
   "now": "More than 99.5% on each question (99.95% for post-quantum signatures); Tachyon aims for thousands of shielded transactions per second.",

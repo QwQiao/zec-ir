@@ -86,7 +86,10 @@ def live():
     if bc:
         d = bc["data"]
         L.update(blocks24=d.get("blocks_24h"), tx24=d.get("transactions_24h"), hashrate=float(d.get("hashrate_24h") or 0), nodes=d.get("nodes"),
-                 fee_med_usd=d.get("median_transaction_fee_usd_24h"), fee_avg_usd=d.get("average_transaction_fee_usd_24h"),
+                 # Blockchair's *_usd fee fields disagree with its own ZEC fees x price (seen 22 Dec 2026), so convert ourselves
+                 fee_med_zec=(d.get("median_transaction_fee_24h") or 0) / 1e8, fee_avg_zec=(d.get("average_transaction_fee_24h") or 0) / 1e8,
+                 fee_med_usd=(d.get("median_transaction_fee_24h") or 0) / 1e8 * (d.get("market_price_usd") or 0) or None,
+                 fee_avg_usd=(d.get("average_transaction_fee_24h") or 0) / 1e8 * (d.get("market_price_usd") or 0) or None,
                  chain_size=d.get("blockchain_size"), addresses=d.get("hodling_addresses"))
     prev = OUT / "live.json"
     if prev.exists():  # never regress to emptier data

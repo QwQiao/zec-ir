@@ -37,7 +37,7 @@ nav: risks
         <p>The 21M cap and four-year halvings are unchanged. Since NU8, no organization receives new coins directly, and 60% of every fee is removed from circulation. The next halving is in November 2028.{{src:zip1018,zip235,zip237}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>Inflation is still about 3.8% a year, well above Bitcoin’s (<a href="tokenomics.html#compare">see comparables</a>). 20% of new issuance goes into lockboxes: coinholders vote on spending the 12% share, and the 8% share has no spending mechanism yet. Fees are tiny (a median of about half a cent), so fee removal barely affects supply yet.{{src:zip1018,zip237}}</p>
+        <p>Inflation is still about 3.8% a year, well above Bitcoin’s (<a href="tokenomics.html#compare">see comparables</a>). 20% of new issuance goes into lockboxes: coinholders vote on spending the 12% share, and the 8% share has no spending mechanism yet. Fees are tiny (a median of about 2 cents in Dec 2026), so fee removal barely affects supply yet.{{src:zip1018,zip237}}</p>
       </div>
       <footer><b>Signal to watch:</b> how lockbox funds get spent, and whether fee removal grows with usage. <a href="tokenomics.html#nsm">Fee removal chart →</a></footer>
     </article>
@@ -45,7 +45,7 @@ nav: risks
     <article class="dcase" id="institutions">
       <header><span class="index-n">03</span><h2>Are institutions a tailwind or a crowd?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>ZEC now has regulated access on both sides of the Atlantic: Grayscale's ZCSH on NYSE Arca holds about 567,000 ZEC (≈3.3% of supply, 21 Dec 2026){{src:zcshfund}}, and products have launched or been filed by Grayscale, 21Shares, Winklevoss and Bitwise. A Nasdaq-listed company, Cypherpunk, holds about 2% of supply and wants 5%.{{src:zcsh10q,21shares,winks1,bitwises1,cyphq3}}</p>
+        <p>ZEC now has regulated access on both sides of the Atlantic: Grayscale's ZCSH on NYSE Arca holds about 567,000 ZEC (≈3.3% of supply, 21 Dec 2026){{src:zcshfund}}, and products have launched or been filed by Grayscale, 21Shares, Valour, Winklevoss and Bitwise. A Nasdaq-listed company, Cypherpunk, holds about 2% of supply and wants 5%.{{src:zcsh10q,21shares,valourpr,winks1,bitwises1,cyphq3}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>Two holders control about 5.4% of supply between them, and both can become sellers: ETF redemptions in a downturn, or a treasury company under pressure. ZCSH charges 2.5% a year. Flows that drove the 2026 rally can reverse, and did: ZCSH saw about $46M of net outflows in October 2026.{{src:zcshfund,cyphnov,zcsh424,gsadblitz}}</p>
@@ -59,7 +59,7 @@ nav: risks
         <p>The US has gone the other way: the SEC closed its probe of the Zcash Foundation with no action, and US regulators let ZEC exchange-traded products list. Zcash's privacy is optional, and viewing keys let holders show their history to an auditor.{{src:secclosed,zcsh8k}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>From 10 July 2027, the EU's AMLR bars crypto service providers from handling "anonymity-enhancing" coins. Exchanges have already delisted ZEC in India and other Kraken markets, and Dubai's mainland regulator bars licensed firms from privacy tokens.{{src:vara2023}} If the EU rule is applied strictly, European liquidity could shrink.{{src:amlr,india,dubai,krakenindia}}</p>
+        <p>From 10 July 2027, the EU's AMLR bars crypto service providers from keeping accounts that allow anonymisation of transactions, "including through anonymity-enhancing coins". Exchanges have already delisted ZEC in India and other Kraken markets, and Dubai's mainland regulator bars licensed firms from privacy tokens.{{src:vara2023}} If the EU rule is applied strictly, European liquidity could shrink.{{src:amlr,india,dubai,krakenindia}}</p>
       </div>
       <footer><b>Signal to watch:</b> how EU regulators apply AMLR to optional-privacy coins before July 2027. <a href="risks.html">Risk factors →</a></footer>
     </article>
@@ -70,7 +70,7 @@ nav: risks
         <p>Zcash ships fast. In 2026 it cut block times 3×, launched a formally verified shielded pool (Ironwood), and added post-quantum transparent addresses. Post-quantum protection for the Ironwood shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. It was fixed with no known exploitation, but the next bug may not be. Post-quantum protection also only applies to coins that holders move, and only <span id="pqNowB">a few thousand</span> ZEC has moved so far.{{src:orchardblockhead,pqblock}}</p>
+        <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. It was fixed with no known exploitation, but the next bug may not be. Post-quantum protection for transparent, Sapling and Orchard funds applies only once holders move them, and only <span id="pqNowB">a few thousand</span> ZEC has moved to post-quantum addresses so far; the planned Ironwood upgrade is not expected to require a move.{{src:orchardblockhead,pqblock}}</p>
       </div>
       <footer><b>Signal to watch:</b> how many coins migrate to post-quantum addresses, and whether the 2027 shielded upgrade ships on time. <a href="network.html#pq">Migration tracker →</a></footer>
     </article>
@@ -89,7 +89,7 @@ nav: risks
     <article class="dcase" id="mining">
       <header><span class="index-n">07</span><h2>Is the network secure?</h2></header>
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>Hashrate roughly quadrupled from December 2025 to record highs of roughly <b data-live="hashrate">40 GSol/s</b>, as large miners such as Foundry and Cypherpunk entered. More hashrate makes attacks more expensive.{{src:zechubdata,foundrypr}}</p>
+        <p>Hashrate roughly quadrupled from early December 2025 to record highs of roughly <b data-live="hashrate">40 GSol/s</b>, as large miners such as Foundry and Cypherpunk entered. More hashrate makes attacks more expensive.{{src:zechubdata,foundrypr}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>Mining is concentrated. One pool, ViaBTC, has at times produced more than half of all blocks (68% on 27 February 2026), and Foundry launched with about 30%. Proof-of-stake finality (Crosslink) is still in testing.{{src:viabtc2023,foundryct,foundrypr,crosslinkforum}}</p>
@@ -122,7 +122,7 @@ nav: risks
         <tr><td>More US products launch (Winklevoss, Bitwise) and ETF holdings grow</td><td>Filed Oct–Nov 2026</td><td>Bull</td><td>Both filed; no launch reported as of 21 Dec. ZCSH holdings down 8% since 30 Sep{{src:winks1,bitwises1,zcshfund}}</td></tr>
         <tr><td>Crosslink proof-of-stake finality reaches mainnet</td><td>In testing</td><td>Bull</td><td>Incentivized test network since April 2026; draft ZIP only; no activation height{{src:crosslinkszn,crosslinkforum}}</td></tr>
         <tr><td>EU supervisors confirm a strict reading of AMLR for optional-privacy coins</td><td>Before 10 Jul 2027</td><td>Bear</td><td>Open; no EU supervisor has ruled on optional-privacy coins yet{{src:amlrct}}</td></tr>
-        <tr><td>Another critical protocol bug, or one that is exploited</td><td>Unpredictable</td><td>Bear</td><td>Last critical protocol bug: Orchard, found 29 May 2026, fixed within days, no known exploitation.{{src:orchardblockhead}} Separately, an October review reported critical findings in the Zakura node and the voting system; fix status not yet public.{{src:quorint}} <a href="risks.html#technical">Details</a></td></tr>
+        <tr><td>Another critical protocol bug, or one that is exploited</td><td>Unpredictable</td><td>Bear</td><td>Last critical protocol bug: Orchard, reported 29 May 2026, fixed within days, no known exploitation.{{src:orchardblockhead}} Separately, an October review reported critical findings in the Zakura node and the voting system; fix status not yet public.{{src:quorint}} <a href="risks.html#technical">Details</a></td></tr>
         <tr><td>Sustained ETF outflows or treasury-company selling</td><td>Quarterly filings</td><td>Bear</td><td>ZCSH: 617,643 → 566,995 ZEC (30 Sep → 21 Dec). Cypherpunk still adding: 349,261 ZEC on 30 Nov{{src:zcsh10q,zcshfund,cyphnov}}</td></tr>
         <tr><td>A single mining pool holding over 50% of blocks for a long period</td><td>Ongoing</td><td>Bear</td><td id="topPool">Largest named pool in recent blocks: see <a href="network.html#minersCard">network</a></td></tr>
       </tbody>

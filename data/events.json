@@ -44,7 +44,7 @@
  {
   "date": "2027-01-31",
   "when": "Jan 2027",
-  "title": "Shielded Labs “Epoch” proof-system decision",
+  "title": "Shielded Labs “Epoch” proof-system decision (target)",
   "text": "Choice of proof system for a post-quantum private pool.{{src:cddec}}"
  },
  {
@@ -63,7 +63,7 @@
   "date": "2027-07-10",
   "when": "10 Jul 2027",
   "title": "EU AMLR takes effect",
-  "text": "EU service providers barred from handling anonymity-enhancing coins.{{src:amlr}}"
+  "text": "EU service providers barred from keeping accounts that allow anonymising transactions, including through anonymity-enhancing coins.{{src:amlr}}"
  },
  {
   "height": 6132390,
