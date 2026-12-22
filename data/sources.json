@@ -728,5 +728,13 @@
  "zechubzcg": {
   "t": "ZecHub wiki — Zcash Community Grants (committee, selection, administration)",
   "u": "https://zechub.wiki/zcash-organizations/zcash-community-grants"
+ },
+ "zechubzingo": {
+  "t": "ZecHub wiki — Zingo Labs (Zingo wallet, Zaino indexer)",
+  "u": "https://zechub.wiki/zcash-organizations/zingolabs"
+ },
+ "zodlraisefo": {
+  "t": "Forum — Zcash Open Development Lab raises $25M+ in seed funding (9 Mar 2026)",
+  "u": "https://forum.zcashcommunity.com/t/zcash-open-development-lab-raises-25m-in-seed-funding/54916"
  }
 }
