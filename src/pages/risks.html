@@ -19,14 +19,14 @@ nav: risks
       <div class="risk" id="regulatory">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Regulatory</span></div>
         <h3>Delistings and privacy-coin rules</h3>
-        <p class="small">From 10 July 2027, the EU's AMLR bars exchanges and other crypto service providers from handling “anonymity-enhancing coins”.{{src:amlr}} Japan, South Korea and India already restrict ZEC on regulated exchanges{{src:japanfsa2018,coincheck2018,upbit2019,korea2021,india}}, and Dubai's mainland regulator bars licensed firms from privacy tokens. Dubai's DIFC financial centre is replacing its explicit ban with traceability tests from 1 January 2027.{{src:india,dubai,dubaicd,dfsacp174}} Exchanges have delisted privacy coins before to lower their own compliance risk.</p>
+        <p class="small">From 10 July 2027, the EU's AMLR bars exchanges and other crypto service providers from handling “anonymity-enhancing coins”.{{src:amlr}} Japan, South Korea and India already restrict ZEC on regulated exchanges{{src:japanfsa2018,coincheck2018,upbit2019,korea2021,india}}, and Dubai's mainland regulator (VARA) has barred licensed firms from privacy tokens since 2023.{{src:vara2023}} Dubai's DIFC financial centre is replacing its explicit ban with traceability tests from 1 January 2027.{{src:india,dubai,dubaicd,dfsacp174}} Exchanges have delisted privacy coins before to lower their own compliance risk.</p>
         <div class="mit"><b>Mitigation</b>Privacy is optional on Zcash, and viewing keys allow selective disclosure to auditors. Self-custody and peer-to-peer use are outside AMLR's scope. US access widened in 2026: two exchange-traded products are live and three more are filed, and the SEC closed its Zcash Foundation probe with no action.{{src:secclosed}}</div>
       </div>
       <div class="risk" id="technical">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Technical</span></div>
         <h3>Protocol bugs</h3>
-        <p class="small">Zcash is complex cryptography. In May 2026 Taylor Hornby, an independent security researcher auditing the protocol for Shielded Labs, found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardblockhead,orchardzf,sproutbug}} Newer software carries its own risk: security reviews commissioned by Valar Group in October 2026 reported 35 findings in the Zakura node (1 critical, 1 high) and 35 in the shielded voting system that Valar Group built for coinholder votes (4 critical, 5 high). Quorint says the full reports, including each finding's fix status, will be published after coordinated disclosure with the teams; as of 22 Dec 2026 they were not out.{{src:quorint,quorintblog,nu7vote}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
-        <div class="mit"><b>Mitigation</b>Turnstile accounting caps how much can leave any shielded pool, so a bug cannot inflate total supply. The Orchard fix shipped within five days. Ironwood, the replacement pool, is formally verified. Funded audits are ongoing.{{src:nu63}}</div>
+        <p class="small">Zcash is complex cryptography. In May 2026 Taylor Hornby, an independent security researcher auditing the protocol for Shielded Labs, found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardblockhead,orchardzf,sproutbug}} Newer software carries its own risk: security reviews commissioned by Valar Group in October 2026 reported 35 findings in the Zakura node (1 critical, 1 high) and 35 in the shielded voting system that Valar Group built for coinholder votes (4 critical, 5 high). Quorint says the full reports, including each finding's remediation status at the time of review, will be published after coordinated disclosure with the teams; as of 22 Dec 2026 they were not out.{{src:quorint,quorintblog,nu7vote}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
+        <div class="mit"><b>Mitigation</b>Turnstile accounting caps how much can leave any shielded pool, so a bug cannot inflate total supply; but a counterfeiting bug could still let an attacker withdraw real ZEC up to that pool's balance, at honest holders' expense.{{src:sproutbug,orchardblockhead}} The Orchard fix shipped within five days. Ironwood, the replacement pool, is formally verified. Funded audits are ongoing.{{src:nu63}}</div>
       </div>
       <div class="risk" id="quantum">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Technology</span></div>
@@ -43,8 +43,8 @@ nav: risks
       <div class="risk" id="mining">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Security</span></div>
         <h3>Mining concentration</h3>
-        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry launched its pool in April 2026 with about 30% of hashrate, and ViaBTC has at times exceeded 50% (≈54% in 2023, 68% in February 2026).{{src:foundrypr,viabtc2023,foundryct}} Large corporate miners (Foundry, a DCG subsidiary, and Nasdaq-listed Cypherpunk, ≈13% of hashrate in November) add concentration.{{src:cyphq3pr}} <a href="network.html#minersCard">See who produced the latest 3,000 blocks</a>, refreshed every 6 hours.</p>
-        <div class="mit"><b>Mitigation</b>Hashrate is at an all-time high, which raises the cost of attack. Crosslink would add proof-of-stake finality to prevent deep reorganizations, but it is not scheduled.{{src:crosslinkforum}}</div>
+        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry launched its pool in April 2026 with about 30% of hashrate, and ViaBTC has at times exceeded 50% (≈54% in 2023, 68% in February 2026).{{src:foundrypr,viabtc2023,foundryct}} Large corporate miners add concentration: DCG's Fortitude Mining mined about 19% of November's block rewards, and Nasdaq-listed Cypherpunk reported about 13% of hashrate in mid-November.{{src:fortnov,fortdcg,cyphq3pr}} <a href="network.html#minersCard">See who produced the latest 3,000 blocks</a>, refreshed every 6 hours.</p>
+        <div class="mit"><b>Mitigation</b>Weekly hashrate set a record of about 42 GSol/s in the week of 12 Dec 2026, which raises the cost of attack.{{src:zechubdata}} Crosslink would add proof-of-stake finality to prevent deep reorganizations, but it is not scheduled.{{src:crosslinkforum}}</div>
       </div>
       <div class="risk" id="concentration">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Market structure</span></div>
@@ -68,13 +68,13 @@ nav: risks
         <div class="row"><span class="tag dot">Low</span><span class="tag">Operational</span></div>
         <h3>Upgrade cadence</h3>
         <p class="small">Four upgrades and an emergency soft fork in one year means frequent node releases with built-in end-of-support heights. Exchanges have paused deposits and withdrawals around upgrades. The next deadline is ≈12 Jan 2027 for Zebra 8.0.x.{{src:zebra800}}</p>
-        <div class="mit"><b>Mitigation</b>No chain splits so far. Upgrade timelines are announced weeks ahead.</div>
+        <div class="mit"><b>Mitigation</b>No chain splits so far. Scheduled upgrades are announced weeks ahead, but emergency fixes are not: the June 2026 soft fork paused Orchard within days of the bug's disclosure.{{src:orchardblockhead}}</div>
       </div>
       <div class="risk" id="sprout">
         <div class="row"><span class="tag dot">Low</span><span class="tag">Precedent</span></div>
         <h3>Funds can be frozen by upgrade</h3>
         <p class="small">NU7 made the old Sprout pool unspendable, stranding about 12,224 ZEC. NU8 closed Sapling to deposits, and a draft ZIP would allow emergency freezes. Coinholders backed these steps, but they set a precedent.{{src:cdresnov,freezezip}}</p>
-        <div class="mit"><b>Mitigation</b>Each change was announced weeks to months ahead and backed by a coinholder poll. Keep funds in current wallets and pools.</div>
+        <div class="mit"><b>Mitigation</b>Planned changes were announced in advance and polled, though the Sapling closure activated nine days after its poll closed and ZODL disputed that poll's authority. Emergency fixes can pause a pool without notice, as Orchard was paused in June 2026. Keep funds in current wallets and pools.{{src:pqpoll,zodlpos,orchardblockhead}}</div>
       </div>
     </div>
     <div class="callout warn" style="margin-top:40px"><p><b>Not advice.</b> This list is not exhaustive. You can lose all the money you put into any crypto-asset. Do your own research and consider professional advice.</p></div>

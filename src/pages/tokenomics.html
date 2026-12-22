@@ -94,7 +94,7 @@ nav: tokenomics
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Where new ZEC goes</p><h2>80% to miners, 20% locked</h2></div>
-      <p>Since NU8 (17 Dec 2026), the 20% that once paid development organizations goes into two on-chain lockboxes. Neither has a spending key. Coinholder votes release grants from a fund seeded from the 12% lockbox; the 8% fund has no spending mechanism until a future network upgrade adds one.{{src:zip1018,zip1016}}</p>
+      <p>Since NU8 (17 Dec 2026), the 20% that once paid development organizations goes into two on-chain lockboxes. Neither has a spending key. Coinholder votes release grants from a fund seeded by a one-time payout from the 12% lockbox; neither lockbox has a mechanism for spending what has accrued since, until a future network upgrade adds one.{{src:zip1018,zip1016}}</p>
     </div>
     <div class="chart-card" id="splitCard">
       <h3>Each block's reward, today</h3>
@@ -102,11 +102,11 @@ nav: tokenomics
       <div id="splitBar"></div>
     </div>
     <div class="grid g3" style="margin-top:24px">
-      <div class="card"><span class="k">80% · ≈1,440 ZEC/day</span><h3>Miners</h3><p class="small">Paid to whoever mines the block, along with the 40% of transaction fees that is not burned.{{src:zip1018,zip235}}</p></div>
-      <div class="card"><span class="k">12% · ≈216 ZEC/day</span><h3>Coinholder-Controlled Fund lockbox</h3><p class="small">Accumulates on-chain. Since NU6.1 it has funded the <b>Coinholder-Controlled Fund</b>: grants that ZEC holders vote on each quarter.{{src:zip1016,zip271}}</p></div>
+      <div class="card"><span class="k">80% · ≈1,440 ZEC/day</span><h3>Miners</h3><p class="small">Paid to whoever mines the block, along with the 40% of transaction fees that is not removed from circulation.{{src:zip1018,zip235}}</p></div>
+      <div class="card"><span class="k">12% · ≈216 ZEC/day</span><h3>Coinholder-Controlled Fund lockbox</h3><p class="small">Accumulates on-chain. At NU6.1 its balance (78,750 ZEC) was paid out once to a 2-of-3 multisig that funds the <b>Coinholder-Controlled Fund</b>, whose grants ZEC holders vote on each quarter. What has accrued since has no withdrawal mechanism yet; a future ZIP must define one.{{src:zip1016,zip271}}</p></div>
       <div class="card"><span class="k">8% · ≈144 ZEC/day</span><h3>Future Dev &amp; Legal Defense Fund</h3><p class="small">New at NU8; it replaced the Zcash Community Grants stream. There is no disbursement mechanism yet, so a future ZIP has to define one.{{src:zip1018}}</p></div>
     </div>
-    <div class="callout"><p><b>Why this matters for investors.</b> Before Nov 2024, 20% of new supply went straight to organizations, which could sell it to fund operations. Today that 20% is held on-chain, and spending it needs coinholder approval. Both lockbox streams end at the third halving (block 6,132,390, about Nov 2028) unless a new upgrade renews them.{{src:zip214}}</p></div>
+    <div class="callout"><p><b>Why this matters for investors.</b> Before Nov 2024, 20% of new supply went straight to organizations, which could sell it to fund operations. Today that 20% accrues in on-chain lockboxes that cannot be spent until a future ZIP defines how.{{src:zip271,zip1018}} Both lockbox streams end at the third halving (block 6,132,390, about Nov 2028) unless a new upgrade renews them.{{src:zip214}}</p></div>
   </div>
 </section>
 
@@ -160,11 +160,11 @@ nav: tokenomics
       </div>
       <div>
         <h3>How coinholder grants work</h3>
-        <p>Teams apply publicly at least 30 days before a vote. In recent votes, voting power has come from shielded ZEC held at a snapshot. A grant passes if {{f:ccf_quorum}}. The key-holder organisations named in ZIP 271 (Zcash Foundation, Electric Coin Company and Shielded Labs) can veto a grant only on legal grounds, or when two or more raise a principled objection.{{src:zip1016,zip271}}</p>
+        <p>Teams apply publicly at least 30 days before a vote. In recent votes, voting power has come from shielded ZEC held at a snapshot. A grant passes if {{f:ccf_quorum}}. The key-holder organisations named in ZIP 271 (Zcash Foundation, Electric Coin Company and Shielded Labs; ECC's key is now held by ZODL) can veto a grant only on legal grounds, or when two or more raise a principled objection.{{src:zip1016,zip271}}</p>
         <table class="facts">
           <tr><th>Q3 2026 round</th><td>{{f:ccf_q3}}</td></tr>
           <tr><th>Largest Q3 grants</th><td>ZODL $1.95M · Taylor Hornby (security research) $1.5M · Valar Group $1.2M{{src:ccfq3}}</td></tr>
-          <tr><th>Q4 2026 round</th><td>55 retroactive proposals; voting closes 29 Dec 2026, 20:00 UTC{{src:ccfq4}}</td></tr>
+          <tr><th>Q4 2026 round</th><td>55 proposals (54 retroactive grants plus the administrator's renewal); voting closes 29 Dec 2026, 20:00 UTC{{src:ccfq4}}</td></tr>
         </table>
       </div>
     </div>
@@ -258,7 +258,7 @@ document.addEventListener("zlive", (e) => {
     ["The Zcash ETF (ZCSH)", 566995, "fund page, 21 Dec 2026", "#d39500"],
     ["Cypherpunk Technologies (CYPH)", 349261, "company update, 30 Nov 2026", "#d39500"],
     ["Zcash Community Grants treasury", 91453, "Oct 2026; 50,000 ZEC due to the NSM", "#257de0"],
-    ["Coinholder-Controlled Fund lockbox (formerly Deferred Dev Fund)", L.pools.lockbox || 0, "live, on-chain", "#257de0"],
+    ["Deferred Dev Fund lockbox (12% stream for the Coinholder-Controlled Fund)", L.pools.lockbox || 0, "live, on-chain", "#257de0"],
     ["Coinholder-Controlled Fund (multisig)", 70863, "ZecHub dataset, 17 Dec 2026", "#257de0"],
     ["Future Dev & Legal Defense Fund", L.pools.fdldf || 0, "live, on-chain", "#257de0"],
   ];

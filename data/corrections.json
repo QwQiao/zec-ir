@@ -1,6 +1,46 @@
 [
  {
   "d": "2026-12-22",
+  "page": "tokenomics.html#funding",
+  "was": "Since NU6.1 the 12% lockbox has funded the Coinholder-Controlled Fund; spending the 20% needs coinholder approval.",
+  "now": "NU6.1 paid the lockbox out once (78,750 ZEC) to the fund's multisig; what has accrued since in either lockbox cannot be spent until a future ZIP defines how (also glossary).",
+  "why": "ZIP 271 specifies a one-time disbursement; ZIP 1018 says no withdrawal mechanism is defined (independent fact-check).",
+  "src": "zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#mining",
+  "was": "Large corporate miners (Foundry, a DCG subsidiary, and Cypherpunk, ≈13%) add concentration.",
+  "now": "DCG's Fortitude Mining mined about 19% of November's block rewards; Cypherpunk reported about 13% of hashrate. Foundry is a pool, already counted above.",
+  "why": "Foundry runs a pool, not a fleet; DCG's miner is Fortitude (independent fact-check).",
+  "src": "fortnov,cyphq3pr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#ops",
+  "was": "Upgrade timelines are announced weeks ahead; each change was announced weeks to months ahead and backed by a coinholder poll.",
+  "now": "Scheduled upgrades are announced ahead, but emergency fixes are not (Orchard was paused within days in June 2026); the Sapling closure activated nine days after its poll.",
+  "why": "Overgeneralised (independent fact-check).",
+  "src": "orchardblockhead,pqpoll"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#orgs",
+  "was": "Project Tachyon: independently funded.",
+  "now": "Funding includes a $738,942 coinholder grant (Q3 2026) for Ironwood formal verification.",
+  "why": "Q3 coinholder results list the grant (independent fact-check).",
+  "src": "ccfq3res"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "faq.html",
+  "was": "Regulated ETFs trade in the US and EU.",
+  "now": "ETFs in the US and exchange-traded products (ETPs) in Europe.",
+  "why": "The European products are ETPs, not ETFs (independent fact-check).",
+  "src": "21shares"
+ },
+ {
+  "d": "2026-12-22",
   "page": "invest.html#where",
   "was": "Japan: we found no official rule published since [2018].",
   "now": "Adds that Japan's exchange self-regulatory body (JVCEA) announced guidelines in 2018 barring members from listing high-anonymity coins such as Zcash.",
@@ -161,7 +201,7 @@
  },
  {
   "d": "2026-12-21",
-  "page": "risks.html",
+  "page": "risks.html#ops",
   "was": "Lower-fee ETFs from Winklevoss and Bitwise.",
   "now": "Only Winklevoss's 0.25% fee is known; Bitwise's filing leaves the fee blank.",
   "why": "The Bitwise S-1 does not state a fee.",

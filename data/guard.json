@@ -150,5 +150,21 @@
  {
   "re": "ban since Jan 2026",
   "why": "DIFC privacy-token ban dates to Nov 2022; Jan 2026 widened it"
+ },
+ {
+  "re": "spending it needs coinholder approval|Since NU6\\.1 it has funded",
+  "why": "ZIP 271 one-time payout; accrued lockbox funds have no withdrawal mechanism"
+ },
+ {
+  "re": "Foundry, a DCG subsidiary, and",
+  "why": "Foundry is a pool; DCG's miner is Fortitude"
+ },
+ {
+  "re": "Upgrade timelines are announced weeks ahead|announced weeks to months ahead",
+  "why": "Emergency fixes were not announced ahead"
+ },
+ {
+  "re": "ETFs trade in the US and EU",
+  "why": "EU products are ETPs"
  }
 ]

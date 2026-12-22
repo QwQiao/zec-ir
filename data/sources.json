@@ -768,5 +768,17 @@
  "jvcea2018": {
   "t": "Finance Magnates — Japan's exchange self-regulatory body (JVCEA) bars 'anonymous' coins such as Zcash and Monero (19 Jun 2018)",
   "u": "https://www.financemagnates.com/cryptocurrency/news/self-regulating-body-prohibits-anonymous-cryptocurrencies-japanese-exchanges"
+ },
+ "vara2023": {
+  "t": "Elliptic — Dubai's VARA rolls out virtual-asset regulations, including a ban on anonymity-enhanced cryptocurrencies (Feb 2023)",
+  "u": "https://www.elliptic.co/blog/analysis/crypto-regulatory-affairs-dubai-s-vara-rolls-out-digital-asset-regs-includes-privacy-coin-ban"
+ },
+ "ccfq3res": {
+  "t": "Zcash Community Forum — Q3 Coinholder-Directed Retroactive Grants Program results (funded list)",
+  "u": "https://forum.zcashcommunity.com/t/57909"
+ },
+ "ccfq3vote": {
+  "t": "Zcash Community Forum — What Q3's coinholder retroactive grants vote tells us (per-proposal ZEC tallies)",
+  "u": "https://forum.zcashcommunity.com/t/57910"
  }
 }
