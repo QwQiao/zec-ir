@@ -75,7 +75,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Overview: "This week in Zcash" auto-summary strip (top 3 non-forum items from the last 7 days)
 - [x] Signal: tag feed items by topic (upgrade, governance, market, security) using keyword rules
-- [x] NSM balance chart (Tokenomics). [ ] transparent vs shielded tx share still open
+- [x] NSM balance chart (Tokenomics). [x] transparent vs shielded tx share (network #usage)
 - [x] Tokenomics: ZCSH + Cypherpunk + lockboxes as "known large holders" visual (share of supply)
 - [x] Third fact-check pass (21 Dec): Sovright, 12% early-2025, Dubai wording, Trezor source. Open: DFSA 1 Jan 2027 rule change (needs primary source)
 
@@ -86,7 +86,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Turkish overview page (tr.html)
 - [x] Translate guide.html (custody) into ES/PT/TR (guide-es/pt/tr.html)
 - [x] Coinholder-vote tracker: covered by governance.html#votes (countdown, table, turnout chart)
-- [ ] Mining page: pool distribution (when a reliable source exists), Cypherpunk/Fortitude share
+- [x] Network: live block-producer breakdown from coinbase tags of the last 3,000 blocks (replaces unsourced pool list). [ ] Cypherpunk/Fortitude share (self-mined, untagged)
 
 ## Done
 - [x] Design system matching z.cash tokens (Inter / DM Serif Display, #F3B724, #F3F1EF, square buttons)

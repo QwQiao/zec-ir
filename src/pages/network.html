@@ -40,7 +40,13 @@ nav: network
       <div class="chart" id="hashChart"></div>
       <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
     </div>
-    <div class="callout warn"><p><b>Concentration.</b> A few pools produce most blocks: ViaBTC, Foundry, F2Pool and Luxor, plus large self-mining operations. Concentrated mining is a common proof-of-work risk. Crosslink, a proposed hybrid proof-of-stake finality layer, is meant partly to address it. See <a href="risks.html#mining">risks</a>.</p></div>
+    <div class="chart-card" id="minersCard" style="margin-top:24px">
+      <h3 style="margin:0 0 4px">Who produced recent blocks</h3>
+      <p class="small muted" id="minersMeta" style="margin:0 0 12px">Loading…</p>
+      <div id="minersBars"></div>
+      <div class="chart-foot"><span>Counted from the name each miner writes into its blocks (the coinbase tag), via Blockchair.{{src:blockchair}} A pool is named only when its tag names it, and tags can be copied. “Mined by &lt;account&gt;” tags carry an account name but no pool name. Untagged blocks may come from pools, private miners or large self-mining companies. Refreshed every 6 hours.</span></div>
+    </div>
+    <div class="callout warn"><p><b>Concentration.</b> <span id="minersSum">A few large pools produce most blocks.</span> Concentrated mining is a common proof-of-work risk. Crosslink, a proposed hybrid proof-of-stake finality layer, is meant partly to address it. See <a href="risks.html#mining">risks</a>.</p></div>
   </div>
 </section>
 
@@ -233,4 +239,16 @@ document.addEventListener("zlive", (e) => {
   const U = e.detail.upgrades; if (!U) return;
   document.querySelector("#upTable tbody").innerHTML = U.slice().reverse().map(u => `<tr><td><b>${u.name}</b></td><td class="n">${u.height.toLocaleString("en-US")}</td><td>${u.time ? new Date(u.time * 1000).toISOString().slice(0, 16).replace("T", " ") : (u.estimated_time ? "est. " + new Date(u.estimated_time * 1000).toISOString().slice(0, 10) : "—")}</td><td>${UPG[u.name] || ""}</td></tr>`).join("");
 });
+
+/* Block producers from coinbase tags (data/miners.json) */
+document.addEventListener("DOMContentLoaded", () => ZGET("data/miners.json").then((M) => {
+  const box = document.getElementById("minersBars"); if (!box || !M) return;
+  const fmtD = (t) => new Date(t.replace(" ", "T") + "Z").toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+  document.getElementById("minersMeta").textContent = `Last ${M.n.toLocaleString("en-US")} blocks (${M.from.toLocaleString("en-US")}–${M.to.toLocaleString("en-US")}), ${fmtD(M.first)} to ${fmtD(M.last)} UTC.`;
+  const max = M.pools[0][1];
+  const named = (k) => !/^(No readable tag|Other tag|Unnamed pool)/.test(k);
+  const top = M.pools.filter(([k]) => named(k)).slice(0, 2), untag = (M.pools.find(([k]) => k === "No readable tag") || [0, 0])[1];
+  if (top.length === 2) document.getElementById("minersSum").textContent = `The two largest identified pools, ${top[0][0]} and ${top[1][0]}, made ${Math.round((top[0][1] + top[1][1]) / M.n * 100)}% of recent blocks, and ${Math.round(untag / M.n * 100)}% carry no readable tag.`;
+  box.innerHTML = M.pools.map(([k, v]) => `<div class="hbar"><div class="hb-l"><b>${k.replace(/</g, "&lt;")}</b></div><div class="hb-t"><div style="width:${v / max * 100}%;background:${named(k) ? "#d39500" : "#c9c1bb"}"></div></div><div class="hb-v num">${(v / M.n * 100).toFixed(1)}% · ${v.toLocaleString("en-US")} blocks</div></div>`).join("");
+}).catch(() => { const c = document.getElementById("minersCard"); if (c) c.hidden = true; }));
 </script>

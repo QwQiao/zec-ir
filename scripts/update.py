@@ -366,6 +366,36 @@ def dev():
                        "repos": sorted(repos, key=lambda r: -r["c90"])})
 
 
+# ---------- block producers (coinbase tags of recent blocks, Blockchair) ----------
+POOL_TAGS = [("Foundry", r"Foundry Zcash Pool"), ("Luxor", r"Mined by Luxor"), ("ViaBTC", r"ViaBTC"), ("2Miners", r"2miners"),
+             ("F2Pool", r"f2pool"), ("Sluicey", r"sluicey"), ("zecminingpool.com", r"zecminingpool"), ("Kryptex", r"kryptex"), ("NiceHash", r"nicehash"),
+             ("Binance Pool", r"binance"), ("AntPool", r"antpool"), ("Fortitude", r"fortitude")]
+
+
+def miners(n=3000):
+    """Share of the last n blocks by the pool name written in each block's coinbase. Re-fetched at most every 6 h."""
+    import re as _re
+    prev = OUT / "miners.json"
+    if prev.exists() and NOW.timestamp() - json.loads(prev.read_text()).get("t", 0) < 6 * 3600:
+        return
+    rows = []
+    for off in range(0, n, 100):
+        d = get(f"https://api.blockchair.com/zcash/blocks?limit=100&offset={off}&fields=id,time,coinbase_data_hex")["data"]
+        rows += d
+        time.sleep(2.5)
+    c = {}
+    for b in rows:
+        t = _re.sub(r"[^ -~]", " ", bytes.fromhex(b["coinbase_data_hex"] or "").decode("latin1"))
+        name = next((nm for nm, rx in POOL_TAGS if _re.search(rx, t, _re.I)), None)
+        if not name:
+            name = "Unnamed pool (tags \u201cMined by <account>\u201d)" if _re.search(r"Mined by \w", t) else ("No readable tag" if not _re.sub(r"\s", "", t).strip(":|\"'") or len(_re.sub(r"[^A-Za-z]", "", t)) < 4 else "Other tag")
+        c[name] = c.get(name, 0) + 1
+    hs = [b["id"] for b in rows]
+    write("miners.json", {"t": int(NOW.timestamp()), "from": min(hs), "to": max(hs), "n": len(rows),
+                          "first": rows[-1]["time"], "last": rows[0]["time"],
+                          "pools": sorted(c.items(), key=lambda kv: -kv[1])})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -379,6 +409,8 @@ if __name__ == "__main__":
         step("news", news)
     if not only or "dev" in only:
         step("dev", dev)
+    if not only or "miners" in only:
+        step("miners", miners)
     status["seconds"] = round(time.time() - t0, 1)
     write("status.json", status)
     print(f"ok={len(status['ok'])} fail={len(status['fail'])} in {status['seconds']}s")
