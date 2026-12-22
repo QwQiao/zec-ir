@@ -250,5 +250,17 @@
  {
   "re": "over the year to 24 December 2025",
   "why": "reporting period not confirmed in source text"
+ },
+ {
+  "re": "Paused funds are not lost",
+  "why": "recovery conditional on standard keys"
+ },
+ {
+  "re": "Sapling and Orchard were not designed for recovery",
+  "why": "NU9 recovery planned"
+ },
+ {
+  "re": "both non-binding",
+  "why": "only the coinholder poll is called non-binding"
  }
 ]

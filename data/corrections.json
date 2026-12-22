@@ -1,6 +1,30 @@
 [
  {
   "d": "2026-12-22",
+  "page": "guide.html#nu8",
+  "was": "Paused funds are not lost; Sapling and Orchard were not designed for recovery",
+  "now": "Paused funds could not move; standard seed-phrase wallets are expected to be recoverable; NU9 plans recovery for Sapling and Orchard, non-standard keys may not be covered",
+  "why": "The proposal conditions recovery on standard keys and plans recovery circuits for Sapling and Orchard (also fixed in FAQ, glossary, holder update, es/pt/tr guides, debate)",
+  "src": "saplingpause"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#sapling-poll",
+  "was": "A coinholder poll and a ZCAP poll, both non-binding",
+  "now": "A non-binding coinholder poll and a ZCAP poll",
+  "why": "The proposal calls only the coinholder poll non-binding (also fixed in risks, guide, FAQ, holder update)",
+  "src": "saplingpause"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "debate.html#tech",
+  "was": "post-quantum proofs run 60 to 286 kB against 6 to 18 kB for Tachyon's",
+  "now": "final proofs run 60 to 84 kB against 17.7 kB, though shared across many payments each costs under 1 kB",
+  "why": "The earlier range mixed merging and final proof sizes and left out per-payment cost",
+  "src": "anthpqz"
+ },
+ {
+  "d": "2026-12-22",
   "page": "invest.html#exchanges",
   "was": "Kraken: check current policy; Binance: varies by region; OKX: varies",
   "now": "Kraken, Binance and OKX: transparent only (Binance deposits via a TEX address)",

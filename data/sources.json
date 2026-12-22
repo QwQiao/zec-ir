@@ -1019,7 +1019,7 @@
   "u": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
  },
  "sharedpqzip": {
-  "t": "zcash/zips PR #1586 — Draft ZIP: Shared Authorization for Post-Quantum Transparent Inputs (Valar Group; merged as a draft 22 Dec 2026)",
+  "t": "zcash/zips PR #1586 — Draft ZIP: Shared Authorization for Post-Quantum Transparent Inputs (merged as a draft 22 Dec 2026)",
   "u": "https://github.com/zcash/zips/pull/1586"
  },
  "krakenaddr": {
@@ -1043,11 +1043,11 @@
   "u": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
  },
  "argos": {
-  "t": "Sovright — Argos Rescue Wallet (recovers ZecWallet Lite seeds, zcashd wallet.dat files and standalone Sapling keys; migration to Ironwood)",
+  "t": "Sovright — Argos Rescue Wallet (recovers ZecWallet Lite seeds, zcashd wallet.dat files and standalone Sapling keys; sweeps to a modern Zcash address)",
   "u": "https://argos.sovright.com"
  },
  "zkoolsapvid": {
-  "t": "YouTube — How to Move Zcash from Sapling to Ironwood via Zkool (linked in forum t/60414, 22 Dec 2026)",
+  "t": "YouTube (Shielded Labs) — How to Move Zcash from Sapling to Ironwood via Zkool (linked in forum t/60414, 22 Dec 2026)",
   "u": "https://www.youtube.com/watch?v=1VNInLaUKyg"
  }
 }
