@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) FAQ#why-down: 'Why is ZEC so far below its 2026 peak?': ZEC −64% vs BTC −47% since 27 Sep (same feed), ZCSH 617,643→566,995 ZEC, Nov −41% on closes; coverage (KuCoin/BitcoinWorld, AI-assisted) only for the cited causes
 - [x] (22 Dec) valuation#evmoves: 7-day ZEC vs BTC moves after 7 dated events (ECC exit, SEC close, Orchard disclosure 4 Jun, Ironwood, ZCSH, NU7, NU8), live from daily closes; NU8 row completes 24 Dec; 'timing, not cause' caveat
 - [ ] Add new rows to valuation#evmoves when a major dated event happens (e.g. Q4 vote result 29 Dec)
 - [x] (22 Dec) Price-claim audit vs CoinGecko closes/ZecHub history: ECC-exit drop now 'nearly 14% within 24 hours' (CoinDesk's window; The Block's 8% was undated, dropped from the cite); shielded ≈12% at start of 2025 confirmed (12.4%); tenfold and $1,650 already guarded
