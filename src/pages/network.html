@@ -324,5 +324,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const pts = H.sapling.filter((p) => p[0] >= Date.UTC(2026, 0, 1)).map((p) => [p[0], p[1]]);
   if (now) pts.push([Date.now(), now]);
   ZCHART.lineChart(document.getElementById("sxChart"), [{ name: "Sapling", color: "#d39500", points: pts }], { area: true, height: 200, yMin: 0, yFmt: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => ZFMT.compact(v), label: "ZEC in the Sapling pool, 2026", marks: [{ x: Date.UTC(2026, 6, 28), label: "Ironwood launches" }, { x: nu8, label: "NU8: Sapling closed to deposits" }] });
+  ZCHART.addTable(document.getElementById("sapling-exit"), ["Date", "ZEC in Sapling"], pts.slice().reverse().map((p) => [ZFMT.date(p[0]), ZFMT.int(p[1])]));
 });
 </script>
