@@ -64,7 +64,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Transparent vs shielded tx share (needs a total-tx daily source; ZecHub transaction_summary is shielded-only)
 
 - [ ] Glossary tooltips inline across pages
-- [ ] Turkish overview page; translate guide.html (custody) next
+- [x] Turkish overview page (tr.html)
+- [ ] Translate guide.html (custody) into ES/PT/TR
 - [ ] Coinholder-vote tracker page (all votes, turnout, results)
 - [ ] Mining page: pool distribution (when a reliable source exists), Cypherpunk/Fortitude share
 

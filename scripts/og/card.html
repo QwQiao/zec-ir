@@ -6,8 +6,12 @@
 .c .foot{position:absolute;left:80px;bottom:56px;font:500 16px Inter;letter-spacing:.2em;text-transform:uppercase;color:#6b6667}
 .c .burst{position:absolute;right:-290px;top:-80px;width:800px;height:800px}
 </style></head><body><div class="c"><div class="burst" data-lines="150"></div>
-<div style="display:flex;align-items:center;gap:16px"><span class="brand-mark" style="width:58px;height:58px;font-size:1.05rem">ZEC</span><span style="font:600 22px Inter;color:#271219">Investor Relations <span style="color:#6b6667;font-weight:400">· unofficial</span></span></div>
+<div style="display:flex;align-items:center;gap:16px"><span class="brand-mark" style="width:58px;height:58px;font-size:1.05rem">ZEC</span><span lang="en" style="font:600 22px Inter;color:#271219">Investor Relations <span style="color:#6b6667;font-weight:400">· unofficial</span></span></div>
 <h1>Encrypted money, explained for investors.</h1>
 <p>Supply, roadmap, governance, access and risks for Zcash. Sourced and kept current.</p>
-<div class="foot">qwqiao.github.io/zec-ir</div></div>
+<div class="foot" lang="en">qwqiao.github.io/zec-ir</div></div>
+<script>/* shrink the title until the text block clears the footer */
+document.fonts.ready.then(function fit(){const h=document.querySelector(".c h1"),p=document.querySelector(".c > p:last-of-type"),f=document.querySelector(".foot");
+let s=parseFloat(getComputedStyle(h).fontSize);
+while(p.getBoundingClientRect().bottom>f.getBoundingClientRect().top-24&&s>44){s-=2;h.style.fontSize=s+"px";}});</script>
 <script src="../../assets/js/site.js"></script></body></html>

@@ -33,6 +33,8 @@ for p in pages:
     card = tpl.replace("Encrypted money, explained for investors.", html.escape(title))
     card = card.replace("Supply, roadmap, governance, access and risks for Zcash. Sourced and kept current.", html.escape(desc))
     card = card.replace("font-size:84px", f"font-size:{size}px")
+    lang = re.search(r"^lang:\s*(\S+)", raw, re.M)
+    card = card.replace("<html>", f'<html lang="{lang.group(1) if lang else "en"}">', 1)
     if eyebrow and p.stem != "index":
         card = card.replace("<h1>", f'<p class="eyebrow" style="margin:44px 0 0;font-size:15px">{html.escape(eyebrow)}</p><h1 style="margin-top:14px">', 1)
     tmp = ROOT / "scripts" / "og" / f"_tmp_{p.stem}.html"
