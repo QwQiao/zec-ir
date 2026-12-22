@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) valuation#yearly: calendar-year returns 2017–YTD, ZEC vs Bitcoin and ZEC priced in BTC, computed live from daily closes
 - [x] (22 Dec) governance#howtovote: 3-step guide for the Q4 vote (Zodl/Vizor/Zkool, snapshot eligibility, Accept/Reject/Lower/Abstain, two polls 23+32), scam warning; fixed the 'step-by-step guides' overclaim on the forum link
 - [x] (22 Dec) Energy/ESG: network#energy + FAQ — MiCA disclosure 322,297,411.65 kWh/yr (Crypto Risk Metrics, 25 Dec 2025, via CheckSig) and hashrate now ≈4.9× that period's average
 - [x] (22 Dec) OKX MiCA report (5 Aug 2026, read in browser): same 322.3 GWh figure; added with Bitcoin comparison (≈480×). Corrected the unconfirmed '24 Dec 2025 period' wording (now vs calendar-2025 hashrate)
@@ -200,7 +201,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Dilution calculator on tokenomics#dilution (22 Dec): pick a date → projected supply, new ZEC, growth, issuance rate then; optional holding → share now vs then (stays in the browser)
 - [x] Invest#exchanges: NU8 withdrawal guidance (no Sapling; Ironwood or transparent then shield), ZecHub NU8 cited (22 Dec)
-- [ ] Exchange Ironwood status per exchange (Coinbase, Kraken, Gemini, Binance, OKX): no primary source yet as of 22 Dec; check each exchange's status/support pages weekly and fill the table's 'Shielded support' column
+- [ ] Exchange Ironwood status per exchange (Coinbase, Kraken, Gemini, Binance, OKX): no primary source yet as of 22 Dec 21:15 UTC (rechecked: only news of NU8 activation, no exchange notices); check each exchange's status/support pages weekly and fill the table's 'Shielded support' column
 - [x] Guide#nu8: 'What should I do since NU8?' picker by where your ZEC is (exchange, fund, transparent, Sapling, Orchard, Ironwood, not sure), all cited; linked from home (22 Dec)
 - [x] Translate the NU8 picker into guide-es/pt/tr (22 Dec)
 - [x] Roadmap#open: open-commitments table (8 promises: who, due, status), sourced (22 Dec)
