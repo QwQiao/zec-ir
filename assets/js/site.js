@@ -59,7 +59,7 @@
   }
 
   /* ---------- glossary tooltips: first mention of each term per page ---------- */
-  if (!/glossary\.html$/.test(location.pathname) && $("main")) {
+  if (!/glossary\.html$/.test(location.pathname) && $("main") && /^en/.test(document.documentElement.lang)) {
     fetch("data/glossary.json").then((r) => r.ok ? r.json() : []).then((G) => {
       const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const entries = G.flatMap((g) => g.terms.map((t) => ({ t, d: g.d, rx: new RegExp("(^|[^\\w-])(" + esc(t) + ")(?![\\w-])", /^[A-Z0-9-]+$/.test(t) || /[A-Z].*[A-Z]/.test(t) ? "" : "i") })));

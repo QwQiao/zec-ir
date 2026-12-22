@@ -16,7 +16,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Guided "How to hold ZEC safely" (buy, withdraw to shielded, back up, viewing keys) with wallet comparison
 - [x] Narrative charts: annotate key events on price and shielded-supply charts (NU launches, ETF launches, ECC exit)
 - [~] Design polish pass vs z.cash (slices 1–2 done: bold burst, statement band, scroll reveal; next: type scale, spacing rhythm, card variety): type scale, spacing rhythm, card styles, illustration/burst art variety, motion on scroll (no libraries)
-- [ ] Translations (ES, PT-BR, TR)
+- [x] Translations (ES, PT-BR, TR) — shipped ES + PT-BR overview pages (es.html, pt.html); TR and deeper pages later
 
 - [x] Grouped dropdown navigation (The asset / Project / Invest / News), price ticker back on desktop
 
@@ -64,7 +64,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Transparent vs shielded tx share (needs a total-tx daily source; ZecHub transaction_summary is shielded-only)
 
 - [ ] Glossary tooltips inline across pages
-- [ ] Translations (ES, PT-BR, TR: big Zcash communities)
+- [ ] Turkish overview page; translate guide.html (custody) next
 - [ ] Coinholder-vote tracker page (all votes, turnout, results)
 - [ ] Mining page: pool distribution (when a reliable source exists), Cypherpunk/Fortitude share
 

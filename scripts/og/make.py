@@ -24,7 +24,7 @@ for p in pages:
     title = text(h1.group(1)) if h1 else p.stem
     eyebrow = text(eb.group(1)) if eb else ""
     desc = text(lede.group(1)) if lede else ""
-    first = re.split(r"(?<=[.!?])\s", desc, 1)[0]
+    first = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]
     if 40 <= len(first) <= 150:
         desc = first
     if len(desc) > 150:
