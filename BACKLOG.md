@@ -96,7 +96,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Turkish overview page (tr.html)
 - [x] Translate guide.html (custody) into ES/PT/TR (guide-es/pt/tr.html)
 - [x] Coinholder-vote tracker: covered by governance.html#votes (countdown, table, turnout chart)
-- [x] Network: live block-producer breakdown from coinbase tags of the last 3,000 blocks (replaces unsourced pool list). [ ] Cypherpunk/Fortitude share (self-mined, untagged)
+- [x] Network: live block-producer breakdown from coinbase tags of the last 3,000 blocks (replaces unsourced pool list). [x] Cypherpunk/Fortitude self-reported November output added
 
 ## Done
 - [x] Design system matching z.cash tokens (Inter / DM Serif Display, #F3B724, #F3F1EF, square buttons)

@@ -612,5 +612,13 @@
  "zip226": {
   "t": "ZIP 226: Transfer and Burn of Zcash Shielded Assets (not scheduled for a network upgrade)",
   "u": "https://zips.z.cash/zip-0226"
+ },
+ "fortnov": {
+  "t": "Phemex News \u2014 Fortitude Mining mined 8,269 ZEC in November 2026, 19.2% of Zcash block rewards",
+  "u": "https://phemex.com/news/article/fortitude-mining-mined-8269-zec-in-november-capturing-19-of-network-rewards-106104"
+ },
+ "fortdcg": {
+  "t": "The Block \u2014 DCG's Fortitude acquires Nebraska facility for Zcash mining (2026)",
+  "u": "https://theblock.co/post/410565/dcgs-fortitude-acquires-nebraska-facility-zcash-mining"
  }
 }
