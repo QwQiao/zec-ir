@@ -86,6 +86,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Valuation: leverage panel (perp open interest and funding: OKX, Hyperliquid live; Binance OI via CoinGecko), hourly, daily archive
 
+- [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [ ] tokenomics+governance · [ ] risks+faq · [ ] network+roadmap+report · [ ] index+debate+valuation+glossary · [ ] guide+translations
+
 ## Dated follow-ups
 - [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table, report Q4 highlights, holder update
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
