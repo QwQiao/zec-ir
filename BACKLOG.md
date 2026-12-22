@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Events: optional end date (home shows 'open now' while a window runs; ICS spans the window); day labels by UTC calendar day (was 'today' for tomorrow); es/pt/tr Sapling notice
 - [x] (22 Dec) Sapling proposal carried into deck (Next 90 days), factsheet (Post-quantum row) and report Q4 timeline
 - [x] (22 Dec) network#sapling-exit: live Sapling balance, change since NU8, days to proposed 12 Jan pause, 2026 chart; FAQ/roadmap/governance notes on the proposal
 - [x] (22 Dec) Sapling withdrawal-pause proposal (forum t/60414, 21:02 UTC): home alert, guide#nu8 en/es/pt/tr, risks#sprout, calendar (polls 23 Dec–5 Jan, 12 Jan), holder update + RSS

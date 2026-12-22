@@ -143,6 +143,8 @@ def events_html():
     out = []
     for e in ev:
         attr = f'data-height="{e["height"]}"' if e.get("height") else f'data-date="{e["date"]}"'
+        if e.get("end"):
+            attr += f' data-end="{e["end"]}"'
         out.append(f'<li class="next" {attr}><span class="when">{e["when"]}</span><div><h4>{e["title"]}</h4><p>{e["text"]}</p></div></li>')
     return "\n      ".join(out)
 
@@ -280,6 +282,8 @@ def write_ics():
         if t < now - dt.timedelta(days=30):
             continue
         d0, d1 = t.strftime("%Y%m%d"), (t + dt.timedelta(days=1)).strftime("%Y%m%d")
+        if e.get("end"):
+            d1 = (dt.datetime.fromisoformat(e["end"].replace("Z", "+00:00")) + dt.timedelta(days=1)).strftime("%Y%m%d")
         text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"\{\{[^}]+\}\}", "", e["text"]))).strip()
         uid = hashlib.sha1(e["title"].encode()).hexdigest()[:16]
         ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
