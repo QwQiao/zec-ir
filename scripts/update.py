@@ -423,8 +423,13 @@ def markets():
 def richlist():
     D = get("https://api.blockchair.com/zcash/addresses?s=balance(desc)&limit=100")["data"]
     b = [x["balance"] / 1e8 for x in D]
-    write("richlist.json", {"t": NOW.isoformat(timespec="seconds"), "n": len(b), "top1": round(b[0]), "top10": round(sum(b[:10])),
-                            "top100": round(sum(b)), "t_addr": sum(1 for x in D if x["address"].startswith("t3"))})
+    top1, top10, top100 = round(b[0]), round(sum(b[:10])), round(sum(b))
+    arch = ARCH / "richlist.json"  # one reading per day, so the trend builds up over time
+    hist = json.loads(arch.read_text()) if arch.exists() else {}
+    hist[NOW.strftime("%Y-%m-%d")] = [top1, top10, top100]
+    arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
+    write("richlist.json", {"t": NOW.isoformat(timespec="seconds"), "n": len(b), "top1": top1, "top10": top10, "top100": top100,
+                            "hist": [[k] + v for k, v in sorted(hist.items())]})
 
 
 if __name__ == "__main__":

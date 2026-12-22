@@ -82,6 +82,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Staleness: sitewide notice if the hourly refresh hasn't run for 6+ hours; snapshot badge shows its age
 
+- [x] Concentration panel: daily archive of top-address balances; weekly change appears from 29 Dec
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
