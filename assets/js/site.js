@@ -134,6 +134,12 @@
       else if (e.key === "Enter") { const a = $$("li[role=option] a", R)[sel]; if (a) location.href = a.href; }
     });
     sd.addEventListener("click", (e) => { if (e.target === sd) close(); });
+    sd.addEventListener("keydown", (e) => { // keep Tab inside the dialog
+      if (e.key !== "Tab") return;
+      const f = [q, ...R.querySelectorAll("a")], i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
     R.addEventListener("click", (e) => { if (e.target.closest("a")) { sd.hidden = true; document.body.style.overflow = ""; } });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !sd.hidden) close();

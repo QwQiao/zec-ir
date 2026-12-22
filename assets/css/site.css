@@ -525,7 +525,7 @@ section[id], [id].card { scroll-margin-top: 140px; }
 
 /* Glossary tooltips */
 .gl { text-decoration: underline dotted rgba(39,18,25,.55); text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: help; }
-.gl:hover, .gl:focus { text-decoration-color: var(--gold); outline: none; }
+.gl:hover, .gl:focus { text-decoration-color: var(--gold); }
 .dark .gl { text-decoration-color: rgba(255,255,255,.5); }
 .gl-tip { position: absolute; z-index: 80; background: var(--ink); color: #f3ece5; font: 400 .84rem/1.5 var(--sans); padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .12s; }
 .gl-tip.on { opacity: 1; pointer-events: auto; }
@@ -569,3 +569,6 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .clog ul { margin: 0; padding-left: 18px; columns: 1; } .clog li { margin: 0 0 8px; font-size: .9rem; }
 .clog .textlink { text-transform: none; letter-spacing: 0; font-size: .75rem; color: var(--muted); margin-left: 4px; font-family: ui-monospace, Menlo, monospace; }
 @media (max-width: 700px) { .clog { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Focus on dark surfaces */
+.banner :focus-visible, .codebg :focus-visible, .statement :focus-visible, .since :focus-visible, .site-foot :focus-visible, .srch :focus-visible { outline-color: var(--gold); }
