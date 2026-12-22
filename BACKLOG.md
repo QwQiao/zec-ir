@@ -68,6 +68,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Performance: shared in-flight JSON requests (network page no longer downloads history.json twice, −133 KB)
 
+- [x] Valuation: risk statistics (annualized volatility vs BTC, correlation, max drawdown, ±10% days), computed live from daily closes
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

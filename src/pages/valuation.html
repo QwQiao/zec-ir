@@ -71,6 +71,19 @@ nav: tokenomics
   </div>
 </section>
 
+<section class="white" id="risk-stats">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Risk statistics</p><h2>How much ZEC moves</h2></div><p>Computed from daily closing prices (CoinGecko) for the past year, updated hourly.{{src:cg}} Bitcoin's price is derived from the same feed, so both use identical days. Past volatility says nothing certain about the future.</p></div>
+    <div class="grid g3 migr-k rstats" id="rstats">
+      <div class="card"><span class="k">Volatility, annualized</span><b id="rsVol">—</b><span class="small muted" id="rsVolS"></span></div>
+      <div class="card"><span class="k">Moves with Bitcoin?</span><b id="rsCor">—</b><span class="small muted" id="rsCorS"></span></div>
+      <div class="card"><span class="k">Worst fall from a high</span><b id="rsDD">—</b><span class="small muted" id="rsDDS"></span></div>
+    </div>
+    <p class="note" style="margin-top:14px" id="rsDays"></p>
+    <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Caveats</p><h2>What these numbers can't tell you</h2></div><p>Read these before leaning on any ratio above.</p></div>
@@ -139,5 +152,31 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("rbRangeS").textContent = "low " + ZFMT.date(lo[0]) + " · high " + ZFMT.date(hi[0]);
   ZCHART.lineChart(document.getElementById("rbChart"), [{ name: "ZEC/BTC", color: "#d39500", points: P }], { area: true, height: 280, yMin: 0, yFmt: (v) => f(v) + " BTC", axisFmt: (v) => v.toFixed(3), label: "ZEC price in BTC" });
   ZCHART.addTable(document.getElementById("rbCard"), ["Date", "BTC per ZEC"], P.filter((p, i) => i % 7 === 0 || i === P.length - 1).map((p) => [ZFMT.date(p[0]), f(p[1])]));
+});
+
+/* Risk statistics from daily closes: ZEC/USD and ZEC/BTC give BTC/USD on the same days */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  if (!Z || !R) { document.getElementById("risk-stats").hidden = true; return; }
+  const day = (t) => Math.floor(t / 864e5), zm = new Map(Z.map(([t, v]) => [day(t), v])), rows = R.filter(([t]) => zm.has(day(t))).map(([t, r]) => [t, zm.get(day(t)), zm.get(day(t)) / r]).sort((a, b) => a[0] - b[0]);
+  if (rows.length < 100) return;
+  const ret = (i) => rows.slice(1).map((x, k) => Math.log(x[i] / rows[k][i]));
+  const zr = ret(1), br = ret(2);
+  const sd = (x) => { const m = x.reduce((a, v) => a + v, 0) / x.length; return Math.sqrt(x.reduce((a, v) => a + (v - m) ** 2, 0) / (x.length - 1)); };
+  const vol = (x, n) => sd(x.slice(-n)) * Math.sqrt(365) * 100;
+  const cor = (a, b, n) => { a = a.slice(-n); b = b.slice(-n); const ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n; let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++) { c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) ** 2; vb += (b[i] - mb) ** 2; } return c / Math.sqrt(va * vb); };
+  const N = zr.length;
+  document.getElementById("rsVol").textContent = vol(zr, N).toFixed(0) + "%";
+  document.getElementById("rsVolS").textContent = `past year · Bitcoin ${vol(br, N).toFixed(0)}% · ZEC last 30 days ${vol(zr, 30).toFixed(0)}%`;
+  const c1 = cor(zr, br, N), c90 = cor(zr, br, 90);
+  document.getElementById("rsCor").textContent = c1.toFixed(2);
+  document.getElementById("rsCorS").textContent = `correlation with Bitcoin, past year · last 90 days ${c90.toFixed(2)}`;
+  let pk = rows[0][1], pkT = rows[0][0], dd = 0, ddPk = 0, ddLow = 0;
+  for (const [t, v] of rows) { if (v > pk) { pk = v; pkT = t; } const x = v / pk - 1; if (x < dd) { dd = x; ddPk = pkT; ddLow = t; } }
+  const f = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  document.getElementById("rsDD").textContent = "−" + Math.abs(dd * 100).toFixed(0) + "%";
+  document.getElementById("rsDDS").textContent = `daily closes, ${f(ddPk)} to ${f(ddLow)}`;
+  const dn = zr.filter((x) => x < Math.log(0.9)).length, up = zr.filter((x) => x > Math.log(1.1)).length;
+  document.getElementById("rsDays").innerHTML = `In the past year ZEC closed <b>up more than 10%</b> in a day ${up} times and <b>down more than 10%</b> ${dn} times. Bitcoin did so ${br.filter((x) => Math.abs(x) > Math.log(1.1)).length} times in total.`;
 });
 </script>

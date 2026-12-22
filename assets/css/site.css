@@ -649,3 +649,6 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .dark .chart-card a:not(.btn), .dark .chart-card .src { color: var(--gold-ink); }
 .dark .chart-card .src:hover { color: var(--ink); }
 .dark .chart-card .muted, .dark .chart-card .k, .dark .chart-card .small.muted { color: var(--muted); }
+
+.rstats .card { display: flex; flex-direction: column; gap: 4px; background: var(--bg); }
+.rstats .card .k { margin-bottom: 4px; }
