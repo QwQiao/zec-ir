@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) report Q2: '4–14 Jun' aftermath of the Orchard disclosure (≈42% drop, ≈790K ZEC out of Orchard)
 - [x] (22 Dec) report Q4 events: 16 Oct Q3 grants paid (≈7,321 ZEC at $1,146.09, matches $8.39M; ≈70,863 left)
 - [x] (22 Dec) deck slide 06: 'Now: fund holds ≈70,863 ZEC on-chain vs ≈$5.87M requested in Q4' (fact ccf_fund; deck gates pass)
 - [ ] After Q4 results (29 Dec): update facts ccf_q3→latest round and ccf_fund

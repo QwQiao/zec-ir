@@ -40,7 +40,7 @@ search: quarterly report, annual report, year in review, results, kpi
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Event sources</h3>{{sources}}</div></section>
 
-<template id="evSrc">{{src:cg,zakuragh,zakura,gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424,ccfexp,fpfvalar}}</template>
+<template id="evSrc">{{src:cg,zakuragh,zakura,gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424,ccfexp,fpfvalar,orchardpost,zechubdata}}</template>
 
 <script>
 const Q = {
@@ -55,6 +55,7 @@ const Q = {
     ["10 Apr", "Kraken halted ZEC trading for users in India (withdrawals closed 15 May).", "krakenindia"],
     ["13 Apr", "Foundry launched its Zcash mining pool with about 30% of hashrate.", "foundrypr"],
     ["29 May – 3 Jun", "A critical soundness bug in the Orchard pool was found by Taylor Hornby during an independent protocol audit for Shielded Labs. The pool was paused and fixed in NU6.2 within days, with no known exploitation.", "orchardblockhead"],
+    ["4 – 14 Jun", "The bug was made public on 4 June. ZEC fell about 42% over the next three days, and holders moved about 790,000 ZEC out of Orchard, mostly into transparent addresses, by 14 June.", "orchardpost,cg,zechubdata"],
   ], watch: ["Ironwood, a new formally verified shielded pool", "zcashd end of life", "US spot ETF decision"] },
   "2026-Q3": { end: Date.UTC(2026, 9, 1), events: [
     ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol,zakura"],
