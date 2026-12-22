@@ -78,6 +78,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Citations: glossary got a source list, sources page markers resolve, report events link all sources; build now fails on dangling citations
 
+- [x] Search: results in the page's language only; first section of every page now indexed (dialog-markup bug); no source lists, placeholders or commit log in results
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

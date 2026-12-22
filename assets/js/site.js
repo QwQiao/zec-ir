@@ -115,7 +115,9 @@
     const run = () => {
       const words = q.value.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
       if (!words.length || !IDX) { R.innerHTML = ""; return; }
+      const lang = document.documentElement.lang || "en";
       const res = IDX.map((d) => {
+        if ((d.l || "en") !== lang) return null; // results in the page's language only
         const h = d.h.toLowerCase(), t = d.t.toLowerCase(); let sc = 0;
         for (const w of words) { const ih = h.indexOf(w), it = t.indexOf(w); if (ih < 0 && it < 0) return null; sc += (ih >= 0 ? 10 + (ih === 0 ? 5 : 0) : 0) + (it >= 0 ? 2 + Math.min(4, t.split(w).length - 1) : 0); }
         if (!d.u.includes("#") && !/faq|glossary/.test(d.u)) sc += 1;
