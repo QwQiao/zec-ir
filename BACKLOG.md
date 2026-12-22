@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Coinbase row: shielded deposits accepted, withdrawals transparent-only (Coinbase ZEC page text via search index; page redirects to Advanced Trade from here). Kraken: still no Kraken statement on shielded support (support search + web, 22 Dec)
 - [x] (22 Dec) Gemini post-quantum steps: exchange table + FAQ 'after recent upgrades' (Gemini blog 11 Dec: fresh change addresses for Zcash/bitcoin; EconoTimes 20 Dec: withdrawals to NU8 post-quantum addresses, marked 'reported' — confirm on a Gemini page when one appears)
 - [x] (22 Dec) Deploy gate scripts/deckcheck.py: fails if any deck slide clips its last bullet (tested: catches 7/10 at 30pt); linkcheck 231 links, 0 dead; factsheet PDF reviewed, no changes
 - [x] (22 Dec) Deck PDF readability: slide bullets 16→19pt with more spacing (slides no longer half empty); on-screen 'Pool details' link hidden in print
