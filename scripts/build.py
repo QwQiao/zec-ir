@@ -42,6 +42,28 @@ CORRECTIONS = json.loads((DATA / "corrections.json").read_text()) if (DATA / "co
 updates = json.loads((DATA / "updates.json").read_text()) if (DATA / "updates.json").exists() else []
 
 
+MONTHS = {
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+    "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(),
+    "tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(),
+}
+
+
+def page_updated(page, lang="en"):
+    """Date of the last commit that changed this page's source (not the hourly build), in the page's language."""
+    import subprocess
+    try:
+        iso = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=short", "--", str(page)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        d = dt.date.fromisoformat(iso) if iso else now.date()
+    except Exception:
+        d = now.date()
+    if lang in ("es", "pt"):
+        return f"{d.day} de {MONTHS[lang][d.month - 1]} de {d.year}"
+    if lang == "tr":
+        return f"{d.day} {MONTHS['tr'][d.month - 1]} {d.year}"
+    return d.strftime("%-d %B %Y")
+
+
 def fmt_date(iso):
     return dt.date.fromisoformat(iso).strftime("%-d %B %Y")
 
@@ -532,6 +554,7 @@ def build():
             "ogimg": f"og/{page.stem}.png" if (ROOT / "assets" / "img" / "og" / f"{page.stem}.png").exists() else "og.png",
             "build_date": now.strftime("%-d %B %Y"),
             "build_iso": now.isoformat(timespec="minutes"),
+            "page_updated": page_updated(page, meta.get("lang", "en").split("-")[0]),
             "feedcount": str(len(json.loads((DATA / "feeds.json").read_text()))),
         }
         # per-page independent fact-check date and how many logged corrections concern this page

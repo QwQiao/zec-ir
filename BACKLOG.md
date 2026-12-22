@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Translations: pt-BR now matched (number formats were still US on pt pages); 'last reviewed' = hourly build date replaced by the page's last content change, localized; data-status label translated
 - [x] (22 Dec) fact-check of 22 Dec diff: 6 fixes (ZCSH Dec dip wording ×2, Ironwood recovery conditional, fee pledge date/scope, es/pt/tr payout wording + local number formatting site-wide on those pages, data.html wording); logged + guarded
 - [ ] Check Actions run history each iteration (`gh run list --workflow refresh.yml`); fix repeated failures
 - [x] (22 Dec) data page: zcsh-zec-daily.csv (82 trading days, derived estimate, method linked)

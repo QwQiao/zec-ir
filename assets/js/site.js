@@ -6,7 +6,7 @@
   const ZAT = 1e8;
 
   /* ---------- formatting ---------- */
-  const LOC = { es: "es-ES", pt: "pt-BR", tr: "tr-TR" }[document.documentElement.lang] || "en-US";
+  const LOC = { es: "es-ES", pt: "pt-BR", tr: "tr-TR" }[document.documentElement.lang.slice(0, 2)] || "en-US";
   const dec = (t) => (LOC === "en-US" ? t : t.replace(".", ","));
   const fmt = {
     usd(v, d) {
@@ -375,7 +375,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       $$("[data-live]").forEach((el) => {
         const f = RENDER[el.dataset.live]; if (!f) return;
         el.textContent = f(L); el.classList.remove("skeleton");
-        if (el.dataset.live === "sources") { const live = el.textContent === "live"; el.classList.add("fresh", live ? "is-live" : "is-snap"); el.title = live ? "Fetched from public APIs just now" : "A live source was unreachable; showing the last saved snapshot"; }
+        if (el.dataset.live === "sources") { const live = el.textContent === "live"; el.classList.add("fresh", live ? "is-live" : "is-snap"); el.title = live ? "Fetched from public APIs just now" : "A live source was unreachable; showing the last saved snapshot"; const T = { es: ["en vivo", "copia guardada"], pt: ["ao vivo", "cópia salva"], tr: ["canlı", "kayıtlı kopya"] }[document.documentElement.lang.slice(0, 2)]; if (T) { el.textContent = T[live ? 0 : 1]; el.title = ""; } }
         if (/^chg|^ath_chg$/.test(el.dataset.live)) {
           const v = L[el.dataset.live]; el.classList.toggle("up", v >= 0); el.classList.toggle("down", v < 0);
         }
