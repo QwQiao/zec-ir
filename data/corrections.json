@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "faq.html",
+  "was": "Lockboxes spent only by coinholder vote or upgrade (FAQ); coinholders vote on spending the 12% share (bull vs bear); spendable only by vote or upgrade (ecosystem map).",
+  "now": "Lockboxes can pay out only once a future network upgrade adds a mechanism; coinholder votes direct a separate fund seeded by a one-time payout.",
+  "why": "Leftovers of the lockbox error corrected earlier today, found in a follow-up scan.",
+  "src": "zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
   "page": "updates.html",
   "was": "21 Dec letter: after the funding change, “Coinholders backed it: ≈1.63M ZEC voted in the 5–8 Dec poll.”",
   "now": "The funding change was backed in the NU7.1 polls (≈2.3M ZEC, 99.2% for the lockbox); the 5–8 Dec poll covered NU8's security measures.",

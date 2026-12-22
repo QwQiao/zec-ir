@@ -183,7 +183,7 @@ def latest_update_html():
         return ""
     u = updates[0]
     return (f'<a class="card link" href="updates.html#u-{u["id"]}"><span class="arrow">→</span><span class="k">Holder update · {fmt_date(u["date"])}</span>'
-            f'<h3>{u["title"]}</h3><p class="small muted">{u["summary"]}</p></a>')
+            f'<h3>{u["title"]}</h3><p class="small muted">{re.sub(r"\{\{src:[^}]*\}\}", "", u["summary"])}</p></a>')  # no <a> inside the card link; sources are on the update itself
 
 
 def write_rss():
@@ -438,6 +438,16 @@ def build():
             m = re.search(g["re"], re.sub(r"<[^>]+>", " ", re.sub(r'<div class="clog">.*?</ul></div>|<span class="cx-was">.*?</span>', "", doc, flags=re.S)))
             if m:
                 errors.append(f"{page.name}: corrected claim reappeared: '{m.group(0)}' ({g['why']})")
+        # a link inside a link is invalid HTML: browsers close the outer one early and the layout breaks
+        depth = nested = 0
+        for m in re.finditer(r"<(/?)a[\s>]", re.sub(r"<(script|template)\b.*?</\1>", "", doc, flags=re.S)):
+            if m.group(1):
+                depth = max(0, depth - 1)
+            else:
+                nested += bool(depth)
+                depth += 1
+        if nested:
+            errors.append(f"{page.name}: {nested} link(s) nested inside another link (e.g. a citation inside a card link)")
         dangling = set(re.findall(r'href="#src-([\w-]+)"', doc)) - set(re.findall(r'id="src-([\w-]+)"', doc))
         if dangling:
             errors.append(f"{page.name}: citations with no entry in the page's source list (add {{{{sources}}}}?): {sorted(dangling)[:6]}")

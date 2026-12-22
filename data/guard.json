@@ -182,5 +182,9 @@
  {
   "re": "subió con fuerza en 2025 y 2026|subiu forte em 2025 e 2026|2025 ve 2026'da güçlü yükseldi",
   "why": "Translations must include the 2026 drawdown"
+ },
+ {
+  "re": "(?i:spendable only by vote|spent only by coinholder vote|coinholders vote on spending the 12%)",
+  "why": "Lockboxes pay out only via a future upgrade (ZIP 271/1018)"
  }
 ]
