@@ -1021,5 +1021,17 @@
  "sharedpqzip": {
   "t": "zcash/zips PR #1586 — Draft ZIP: Shared Authorization for Post-Quantum Transparent Inputs (Valar Group; merged as a draft 22 Dec 2026)",
   "u": "https://github.com/zcash/zips/pull/1586"
+ },
+ "krakenaddr": {
+  "t": "Kraken Support — Supported crypto withdrawal address formats (Zcash: t supported; zs or zc not supported; updated 15 Dec 2026)",
+  "u": "https://support.kraken.com/articles/360001425626--Invalid-Address-error-for-cryptocurrency-withdrawal"
+ },
+ "zechubcex": {
+  "t": "ZecHub wiki — Custodial exchanges (per-exchange Zcash address support and Ironwood status; checked 22 Dec 2026)",
+  "u": "https://zechub.wiki/using-zcash/custodial-exchanges"
+ },
+ "zip320": {
+  "t": "ZIP 320 — Defining an Address Type to which funds can only be sent from Transparent Addresses (TEX)",
+  "u": "https://zips.z.cash/zip-0320"
  }
 }

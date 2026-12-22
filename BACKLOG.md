@@ -210,7 +210,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Dilution calculator on tokenomics#dilution (22 Dec): pick a date → projected supply, new ZEC, growth, issuance rate then; optional holding → share now vs then (stays in the browser)
 - [x] Invest#exchanges: NU8 withdrawal guidance (no Sapling; Ironwood or transparent then shield), ZecHub NU8 cited (22 Dec)
-- [ ] Exchange Ironwood status per exchange (Coinbase, Kraken, Gemini, Binance, OKX): no primary source yet as of 22 Dec 21:15 UTC (rechecked: only news of NU8 activation, no exchange notices); check each exchange's status/support pages weekly and fill the table's 'Shielded support' column
+- [x] (22 Dec) Exchange shielded column filled: Kraken (own support page), Binance/OKX (ZecHub: transparent only). Recheck weekly. Was: Exchange Ironwood status per exchange (Coinbase, Kraken, Gemini, Binance, OKX): no primary source yet as of 22 Dec 21:15 UTC (rechecked: only news of NU8 activation, no exchange notices); check each exchange's status/support pages weekly and fill the table's 'Shielded support' column
 - [x] Guide#nu8: 'What should I do since NU8?' picker by where your ZEC is (exchange, fund, transparent, Sapling, Orchard, Ironwood, not sure), all cited; linked from home (22 Dec)
 - [x] Translate the NU8 picker into guide-es/pt/tr (22 Dec)
 - [x] Roadmap#open: open-commitments table (8 promises: who, due, status), sourced (22 Dec)

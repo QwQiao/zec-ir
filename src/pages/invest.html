@@ -110,10 +110,10 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <thead><tr><th>Exchange</th><th>Status</th><th>Shielded support</th></tr></thead>
       <tbody>
         <tr><td>Coinbase</td><td>Listed (US)</td><td>Deposits from transparent or shielded addresses; withdrawals to transparent addresses only{{src:cbzec}}</td></tr>
-        <tr><td>Kraken</td><td>Listed; delisted in India (trading halted Apr, closed May 2026) and the UAE (trading halted Jun, closed Sep 2026){{src:krakenindia,krakenuae}}</td><td>Check current policy</td></tr>
+        <tr><td>Kraken</td><td>Listed; delisted in India (trading halted Apr, closed May 2026) and the UAE (trading halted Jun, closed Sep 2026){{src:krakenindia,krakenuae}}</td><td>Transparent only: withdrawals to t-addresses; shielded (zs, zc) addresses not supported{{src:krakenaddr,zechubcex}}</td></tr>
         <tr><td>Gemini</td><td>Listed (US)</td><td>Shielded withdrawals; shielded deposits since 24 Nov 2026, now the default (an older help-centre page still says transparent only){{src:gemini,geminihelp}}; withdrawals to post-quantum (NU8) transparent addresses reported from Dec 2026{{src:geminipq}}</td></tr>
-        <tr><td>Binance</td><td>Listed. Monitoring tag removed Jul 2025</td><td>Varies by region{{src:binanceann,binancetag}}</td></tr>
-        <tr><td>OKX</td><td>Re-listed Nov 2025 after a 2024 delisting{{src:okxrelist}}</td><td>Varies</td></tr>
+        <tr><td>Binance</td><td>Listed. Monitoring tag removed Jul 2025</td><td>Transparent only; deposits go to a TEX address, which accepts funds only from transparent addresses (per ZecHub){{src:zechubcex,zip320,binanceann,binancetag}}</td></tr>
+        <tr><td>OKX</td><td>Re-listed Nov 2025 after a 2024 delisting{{src:okxrelist}}</td><td>Transparent only (per ZecHub){{src:zechubcex}}</td></tr>
       </tbody>
     </table></div>
     <p class="note" style="margin-top:12px"><b>Since NU8 (17 Dec 2026), nothing new can enter the Sapling pool.</b> Exchanges have to pay out to Ironwood or transparent addresses, so withdraw to one of those, never to a Sapling address. If your exchange only sends to transparent addresses, shield the ZEC in an Ironwood wallet afterwards.{{src:zechubnu8,zip280}} Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>

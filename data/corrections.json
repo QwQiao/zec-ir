@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "invest.html#exchanges",
+  "was": "Kraken: check current policy; Binance: varies by region; OKX: varies",
+  "now": "Kraken, Binance and OKX: transparent only (Binance deposits via a TEX address)",
+  "why": "Kraken's address-format page (updated 15 Dec 2026) and ZecHub's exchange list give specifics",
+  "src": "krakenaddr,zechubcex,zip320"
+ },
+ {
+  "d": "2026-12-22",
   "page": "valuation.html#yearly",
   "was": "2025: ZEC +843% (year measured to CoinGecko's 31 Dec 00:00 UTC price, in effect the 30 Dec close)",
   "now": "Years measured from 1 Jan 00:00 UTC (the 31 Dec close) to the next 1 Jan; 2025 +779%",
