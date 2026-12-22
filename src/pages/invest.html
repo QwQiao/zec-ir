@@ -14,7 +14,7 @@ nav: invest
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#etp">Exchange-traded products</a><a href="#etf-tracker">ETF tracker</a><a href="#costs">Cost of holding</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
+  <a href="#etp">Exchange-traded products</a><a href="#etf-tracker">ETF tracker</a><a href="#costs">Cost of holding</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
 </div></nav>
 
 <section id="etp">
@@ -104,6 +104,14 @@ nav: invest
       </tbody>
     </table></div>
     <p class="note" style="margin-top:12px">Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>
+    <div class="chart-card" id="mktCard" style="margin-top:28px">
+      <h3 style="margin:0 0 4px">Where ZEC trades, last 24 hours</h3>
+      <p class="small muted" id="mktMeta" style="margin:0 0 12px">Loading…</p>
+      <div id="mktBars"></div>
+      <div class="up-h" style="margin:16px 0 6px"><span class="up-k">Traded against</span></div>
+      <div id="mktQuote" class="small"></div>
+      <div class="chart-foot"><span>Reported spot volume for the 100 most active ZEC markets, from CoinGecko, refreshed hourly.{{src:cg}} Exchanges self-report volume and some inflate it; treat smaller venues' figures with caution. Derivatives are not included.</span></div>
+    </div>
   </div>
 </section>
 
@@ -166,4 +174,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
   amt.addEventListener("input", draw); yrs.addEventListener("input", draw); draw();
 })();
+
+/* Where ZEC trades (data/markets.json) */
+document.addEventListener("DOMContentLoaded", () => ZGET("data/markets.json").then((M) => {
+  const box = document.getElementById("mktBars"); if (!box || !M || !M.total) return;
+  const top = M.exchanges.slice(0, 8), rest = M.total - top.reduce((a, x) => a + x[1], 0);
+  const rows = [...top, [`${M.exchanges.length - 8} other exchanges`, rest]];
+  const usd = (v) => "$" + (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : (v / 1e6).toFixed(1) + "M");
+  document.getElementById("mktMeta").textContent = `${usd(M.total)} across ${M.markets} markets on ${M.exchanges.length} exchanges · ${new Date(M.t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })} UTC`;
+  const max = Math.max(...rows.map((x) => x[1]));
+  box.innerHTML = rows.map(([k, v], i) => `<div class="hbar"><div class="hb-l"><b>${k}</b></div><div class="hb-t"><div style="width:${v / max * 100}%;background:${i < top.length ? "#d39500" : "#c9c1bb"}"></div></div><div class="hb-v num">${(v / M.total * 100).toFixed(1)}% · ${usd(v)}</div></div>`).join("");
+  document.getElementById("mktQuote").innerHTML = M.quote.map(([k, v]) => `<span class="tag" style="margin:0 6px 6px 0">${k} ${(v / M.total * 100) < 0.1 ? "<0.1" : (v / M.total * 100) < 1 ? (v / M.total * 100).toFixed(1) : (v / M.total * 100).toFixed(0)}%</span>`).join("");
+}).catch(() => { const c = document.getElementById("mktCard"); if (c) c.hidden = true; }));
 </script>

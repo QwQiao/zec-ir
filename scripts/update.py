@@ -396,6 +396,29 @@ def miners(n=3000):
                           "pools": sorted(c.items(), key=lambda kv: -kv[1])})
 
 
+# ---------- where ZEC trades (CoinGecko tickers, top 100 markets by volume) ----------
+def markets():
+    d = get("https://api.coingecko.com/api/v3/coins/zcash/tickers?order=volume_desc")
+    ex, quote, n = {}, {}, 0
+    STABLE = {"USDT", "USDC", "FDUSD", "USD1", "DAI", "TUSD", "USDE", "RLUSD", "PYUSD"}
+    FIAT = {"USD", "EUR", "GBP", "KRW", "JPY", "TRY", "BRL", "AUD", "CAD", "INR", "IDR", "UAH", "PLN", "CHF"}
+    for t in d["tickers"]:
+        if t.get("is_anomaly") or t.get("is_stale") or t.get("base") != "ZEC":
+            continue
+        v = float(t["converted_volume"]["usd"] or 0)
+        if not v:
+            continue
+        n += 1
+        name = t["market"]["name"]
+        ex[name] = ex.get(name, 0) + v
+        q = t.get("target", "")
+        kind = "Stablecoins" if q in STABLE else "Fiat currency" if q in FIAT else "Bitcoin" if q == "BTC" else "Other crypto"
+        quote[kind] = quote.get(kind, 0) + v
+    write("markets.json", {"t": NOW.isoformat(timespec="seconds"), "markets": n, "total": round(sum(ex.values())),
+                           "exchanges": sorted(([k, round(v)] for k, v in ex.items()), key=lambda kv: -kv[1]),
+                           "quote": sorted(([k, round(v)] for k, v in quote.items()), key=lambda kv: -kv[1])})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -409,6 +432,8 @@ if __name__ == "__main__":
         step("news", news)
     if not only or "dev" in only:
         step("dev", dev)
+    if not only or "markets" in only:
+        step("markets", markets)
     if not only or "miners" in only:
         step("miners", miners)
     status["seconds"] = round(time.time() - t0, 1)
