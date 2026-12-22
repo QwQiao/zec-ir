@@ -16,6 +16,9 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Sapling withdrawal-pause proposal (forum t/60414, 21:02 UTC): home alert, guide#nu8 en/es/pt/tr, risks#sprout, calendar (polls 23 Dec–5 Jan, 12 Jan), holder update + RSS
+- [x] (22 Dec) Independent check of today's additions: 2025 return 843→779% (year-end convention), energy vendor overlap, quorum wording, es/pt/tr wording
+- [ ] Sapling pause: track poll results (5 Jan), ZIP number, node releases, miner signalling; update alert/guide/risks/calendar; remove home alert after 12 Jan or if dropped
 - [x] (22 Dec) factsheet: Performance (USD) row, last 3 calendar years ZEC vs BTC, live; full-site overflow sweep at 1024/820/600/390 (31 pages): clean
 - [x] (22 Dec) es/pt/tr: open-vote notice (deadline, wallets, never send ZEC) linking to governance#howtovote
 - [x] (22 Dec) Header overflowed 4–47px at 1141–1280px viewports with classic scrollbars (search button squashed): tighter gaps 1181–1360px, menu breakpoint 1140→1180px

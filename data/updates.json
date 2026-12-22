@@ -1,5 +1,24 @@
 [
  {
+  "id": "2026-12-22",
+  "date": "2026-12-22",
+  "title": "Proposal: pause Sapling withdrawals from 12 January",
+  "summary": "Ten Zcash groups proposed a soft fork on 12 January 2027 that would stop all Sapling withdrawals until a post-quantum recovery method goes live. It is not decided: polls run 23 December to 5 January and miners must agree. If you hold ZEC in Sapling, the proposers advise moving it before 12 January.{{src:saplingpause}}",
+  "points": [
+   "<b>Who proposed it.</b> Posted on the community forum on 22 Dec and co-written by Valar Group, the Zcash Foundation, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block and Vizor.{{src:saplingpause}}",
+   "<b>What it would do.</b> A soft fork on 12 January would pause all Sapling transactions. Paused funds are not lost; withdrawals would resume once holders can withdraw without relying on pre-quantum cryptography, through a recovery method planned for NU9 or a later upgrade. Orchard and Ironwood are unchanged by the proposal.{{src:saplingpause}}",
+   "<b>Why.</b> The authors cite improving attacks on the BLS12 pairing-based curves that Sapling uses. They say they know of no active attack on Sapling. Sapling holds under 1.5% of circulating ZEC.{{src:saplingpause}}",
+   "<b>How it gets decided.</b> A coinholder poll and a Zcash Foundation community (ZCAP) poll, both non-binding, run 23 December to 5 January; miners must also agree to the soft fork.{{src:saplingpause}}",
+   "<b>What to do.</b> If you hold ZEC in Sapling, the proposers advise moving it to Ironwood or a post-quantum transparent address before 12 January. Funds from non-standard setups, such as keys exported from zcashd, may not be recoverable. Never follow a “migration” link someone sends you. <a href=\"guide.html#nu8\">Steps by where your ZEC is</a>.{{src:saplingpause}}",
+   "<b>Also this week.</b> The Q4 coinholder grants vote closes 29 December at 20:00 UTC. <a href=\"governance.html#howtovote\">How to vote</a>.{{src:ccfq4,zecblockgov}}"
+  ],
+  "tags": [
+   "Upgrade",
+   "Governance",
+   "Security"
+  ]
+ },
+ {
   "id": "2026-12-21",
   "date": "2026-12-21",
   "title": "NU8 is live: post-quantum addresses, Sapling closed, a new funding model",
