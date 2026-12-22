@@ -45,7 +45,17 @@
     btn && btn.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open);
+      const cur = $(".nav-g.current"); if (open && cur) { cur.classList.add("open"); cur.querySelector(".nav-b").setAttribute("aria-expanded", "true"); }
     });
+    const groups = $$(".nav-g");
+    const closeAll = (except) => groups.forEach((g) => { if (g !== except) { g.classList.remove("open"); g.querySelector(".nav-b").setAttribute("aria-expanded", "false"); } });
+    groups.forEach((g) => {
+      const b = g.querySelector(".nav-b");
+      if (g.querySelector("a[aria-current]")) g.classList.add("current");
+      b.addEventListener("click", (e) => { e.stopPropagation(); const o = !g.classList.contains("open"); closeAll(g); g.classList.toggle("open", o); b.setAttribute("aria-expanded", o); });
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".nav-g")) closeAll(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
   }
 
   /* ---------- decorative burst (echoes z.cash hero line art) ---------- */

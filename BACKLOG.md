@@ -18,6 +18,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Design polish pass vs z.cash: type scale, spacing rhythm, card styles, illustration/burst art variety, motion on scroll (no libraries)
 - [ ] Translations (ES, PT-BR, TR)
 
+- [x] Grouped dropdown navigation (The asset / Project / Invest / News), price ticker back on desktop
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)

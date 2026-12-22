@@ -188,7 +188,7 @@ def build():
             doc = doc.replace(f'"{asset}"', f'"{asset}?v={h}"')
         # mark current nav item
         doc = re.sub(
-            r'(<a [^>]*data-nav="' + re.escape(ctx["nav"]) + r'")',
+            r'(<a [^>]*data-nav="' + re.escape(page.stem) + r'")',
             r'\1 aria-current="page"',
             doc,
         )
