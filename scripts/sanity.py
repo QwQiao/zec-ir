@@ -67,6 +67,12 @@ for p, d in cache.items():
             fails.append(f"{p}: heading skips h{x} -> h{y}")
             break
 
+# Every chart with a data table has its show/hide button (tables are the accessible view of each chart)
+for p, d in cache.items():
+    t, b = d.count('class="chart-table'), d.count('class="tt"')
+    if t != b:
+        fails.append(f"{p}: {t} chart tables but {b} table buttons")
+
 # Valuation: past-year statistics
 v = cache.get("valuation.html", "")
 within_year("valuation.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))

@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) ETF tracker: per-period change in ZEC held; fixed charts whose data tables never rendered (ETF + up to 5 network/valuation charts), sanity check added
+- [ ] Weekly ZCSH holdings series (data/zcsh.json, appended from etfs.grayscale.com via browser each week from 28 Dec) → weekly flows chart on invest#etf
 - [x] (22 Dec) 2026 annual review: full-year view in report.html#2026 (1 Jan vs today, year high/low, 12 sourced highlights, what to watch in 2027). Finalize after 1 Jan.
 - [x] (22 Dec) Accessibility: proper heading outline on every page (build pass + lvN look classes), checked in sanity.py; visual diff unchanged
 - [x] (22 Dec) Pool split localized (ES/PT/TR) and added to the translated overview pages

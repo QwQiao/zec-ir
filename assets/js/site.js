@@ -425,7 +425,8 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     return t;
   }
   function addTable(card, headers, rows) {
-    const foot = card.querySelector(".chart-foot"); if (!foot) return;
+    let foot = card.querySelector(".chart-foot");
+    if (!foot) { foot = document.createElement("div"); foot.className = "chart-foot"; card.appendChild(foot); }  // never drop a table silently
     let btn = foot.querySelector("button.tt");
     const wrap = document.createElement("div"); wrap.className = "chart-table tbl-wrap";
     wrap.innerHTML = `<table class="data"><thead><tr>${headers.map((h, i) => `<th class="${i ? "n" : ""}">${h}</th>`).join("")}</tr></thead><tbody>${rows

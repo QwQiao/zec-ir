@@ -41,6 +41,7 @@ nav: invest
         <h3>ZCSH: ZEC held at each quarter end, and latest</h3>
         <p class="sub">Quarter ends from SEC filings, plus the latest daily figure from Grayscale's fund page (21 Dec 2026).{{src:zcshfund}} Share of issued supply in the tooltip.</p>
         <div class="chart" id="etfChart"></div>
+        <div class="chart-foot"><span>In the data table, change in ZEC held is creations minus redemptions (plus any in-kind contributions) between two dates, and the sponsor's fee, which the trust pays in ZEC.{{src:zcsh10q}}</span></div>
       </div>
       <div class="etf-side">
         <div class="card"><span class="k">Q3 2026 flows</span><p class="small"><b>+269,102 ZEC</b> created ($318M), <b>−37,338 ZEC</b> redeemed ($50M), including an 85,705 ZEC in-kind contribution from DCG on 8 Sep.{{src:zcsh10q,zcshdcg8k}}</p></div>
@@ -157,7 +158,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     tipY: v => { const r = E.find(x => x[1] === v), s = r && sup(r[0]); return ZFMT.int(v) + " ZEC" + (s ? ` · ${(v / s * 100).toFixed(2)}% of supply` : ""); },
     marks: [{ x: Date.UTC(2026,7,25), label: "Lists on NYSE Arca" }],
   });
-  ZCHART.addTable(document.getElementById("etfCard"), ["Quarter end", "ZEC held", "Net assets (USD)", "Share of supply"], E.map(r => { const s = sup(r[0]); return [ZFMT.date(r[0]), ZFMT.int(r[1]), ZFMT.compact(r[2], "$"), s ? (r[1] / s * 100).toFixed(2) + "%" : "—"]; }));
+  ZCHART.addTable(document.getElementById("etfCard"), ["Date", "ZEC held", "Change in ZEC held", "Net assets (USD)", "Share of supply"], E.map((r, i) => { const s = sup(r[0]), d = i ? r[1] - E[i - 1][1] : null; return [ZFMT.date(r[0]), ZFMT.int(r[1]), d == null ? "—" : (d >= 0 ? "+" : "−") + ZFMT.int(Math.abs(d)), ZFMT.compact(r[2], "$"), s ? (r[1] / s * 100).toFixed(2) + "%" : "—"]; }));
 });
 
 /* Cost-of-holding calculator: value after n years = amount × (1 − fee)^n at a flat price */
