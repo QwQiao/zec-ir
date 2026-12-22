@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) governance#votes: Q4 ballot breakdown, about $5.87M requested across 55 proposals by category (FPF review post), largest asks from FPF GitHub (ZODL $950K, Token Holder Voting $840K, mining lab $550K); half of 54 grants ≤ $25K
 - [x] (22 Dec) Gemini row re-verified on gemini.com: shielded deposits since 24 Nov 2026 are the default; noted that Gemini's undated help article still says transparent only
 - [x] (22 Dec) invest#custody: institutional custody table (Coinbase Custody, Anchorage = ZCSH custodians; BitGo and Fireblocks transparent-only per their own docs; Fireblocks' source-of-funds note on shielded inflows)
 - [x] (22 Dec) Coinbase row: shielded deposits accepted, withdrawals transparent-only (Coinbase ZEC page text via search index; page redirects to Advanced Trade from here). Kraken: still no Kraken statement on shielded support (support search + web, 22 Dec)
@@ -147,7 +148,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) · [x] factsheet+about+signal+sources (22 Dec: 4 precision fixes; ZCSH 566,994.98 ZEC confirmed in browser) — full pass done; repeat weekly
 
 ## Dated follow-ups
-- [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table, report Q4 highlights, holder update
+- [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
 - [ ] When Quorint publishes the Zakura and shielded-voting reports (quorint.xyz audits page; forum t/60369): add the links and the fix status to risks#technical and the holder update

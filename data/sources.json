@@ -936,5 +936,17 @@
  "geminihelp": {
   "t": "Gemini Help Center — What type of Zcash deposit address does Gemini issue? (undated; still says transparent t-addresses)",
   "u": "https://support.gemini.com/hc/en-us/articles/31670107364891-What-type-of-Zcash-deposit-address-does-Gemini-issue"
+ },
+ "q4zodl": {
+  "t": "FPF grants repo — ZODL Q3 2026 core protocol development ($950,000 requested, Q4 2026 round)",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/126"
+ },
+ "q4thv": {
+  "t": "FPF grants repo — Token Holder Voting ($840,000 requested, Q4 2026 round)",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/124"
+ },
+ "q4mine": {
+  "t": "FPF grants repo — Zcash Community Mining Lab ($550,000 requested, Q4 2026 round)",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/72"
  }
 }

@@ -924,3 +924,11 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
 @media print { .cut { display: revert !important; } .more-all { display: none !important; } }
 .clog:not(:has(li:not(.cut))) { display: none; }
 @media print { .ps-h a.textlink { display: none !important; } }
+
+/* ballot breakdown bars */
+.barlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.barlist li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 4.2em; gap: 10px; align-items: center; font-size: .84rem; }
+.barlist .bl-b { height: 8px; background: var(--bg-2); border-radius: 4px; overflow: hidden; }
+.barlist .bl-b i { display: block; height: 100%; background: var(--s1); border-radius: 4px; }
+.barlist .bl-v { text-align: right; font-family: var(--mono); font-size: .8rem; }
+@media (max-width: 560px) { .barlist li { grid-template-columns: 1fr 3.8em; } .barlist .bl-b { grid-column: 1 / -1; grid-row: 2; } }
