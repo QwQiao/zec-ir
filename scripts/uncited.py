@@ -38,3 +38,14 @@ for f in sorted((ROOT / "src" / "pages").glob("*.html")):
             k += 1
             print(f"{f.name:<18} {tail[:200]}")
 print(f"{k} trailing passages")
+
+# Third pass: holder updates (data/updates.json), whose text never appears in src/pages.
+import json
+u_hits = 0
+for u in json.loads((ROOT / "data" / "updates.json").read_text()):
+    for t in [u["summary"]] + u.get("points", []):
+        tail = html.unescape(re.sub(r"<[^>]+>", "", t[t.rfind("}}") + 2:] if "}}" in t else t)).strip()
+        if len(tail) > 40 and re.search(r"\d", tail):
+            u_hits += 1
+            print(f"updates {u['id']}  {tail[:200]}")
+print(f"{u_hits} uncited holder-update passages")

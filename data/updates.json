@@ -25,7 +25,7 @@
   "id": "2026-11-30",
   "date": "2026-11-30",
   "title": "November: 25-second blocks, a 2x ETF, and a fight over grants",
-  "summary": "NU7 tripled block speed without changing issuance and started removing 60% of fees from circulation. Grayscale launched a leveraged ZCSH fund and Bitwise filed for a spot ETF. Coinholders voted to wind down the grants committee's funding stream.",
+  "summary": "NU7 tripled block speed without changing issuance and started removing 60% of fees from circulation. Grayscale launched a leveraged ZCSH fund and Bitwise filed for a spot ETF. Coinholders voted to wind down the grants committee's funding stream.{{src:zip259,zip235,zecx,bitwises1,nu71}}",
   "points": [
    "<b>NU7 activated</b> on 6 Nov (block 3,543,405): 25-second blocks, the Network Sustainability Mechanism, and Sprout retired (≈12,224 ZEC stranded). {{src:zip259,nu7block}}",
    "<b>Products</b>: Grayscale's 2x ZCSH ETF (ZECX) began trading 23 Nov. Bitwise filed an S-1 for a spot Zcash ETF on 17 Nov. {{src:zecx,bitwises1}}",
@@ -42,7 +42,7 @@
   "id": "2026-10-31",
   "date": "2026-10-31",
   "title": "October: Zcon7, leadership change at the Zcash Foundation, Winklevoss files",
-  "summary": "Zcash turned ten at Zcon7 in Cancún. The Zcash Foundation named a new executive director, and the Winklevoss twins filed for a 0.25%-fee Zcash ETF that would undercut Grayscale's 2.5%.",
+  "summary": "Zcash turned ten at Zcon7 in Cancún. The Zcash Foundation named a new executive director, and the Winklevoss twins filed for a 0.25%-fee Zcash ETF that would undercut Grayscale's 2.5%.{{src:zcon7,zfed,winks1,zcsh424}}",
   "points": [
    "<b>Zcash Foundation</b>: Alex Bornstein is stepping down. David Campbell was named Executive Director, with the handover through January 2027. {{src:zfed}}",
    "<b>Winklevoss Zcash ETF</b> (WINK, Nasdaq) S-1 filed 6 Oct, with a 0.25% fee proposed. {{src:winks1}}",
