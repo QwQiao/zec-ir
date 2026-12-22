@@ -87,10 +87,10 @@ nav: network
     </div>
     <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
 
-    <div class="sec-head" style="margin-top:56px"><div><p class="eyebrow">Node software</p><h2>Who runs the network</h2></div><p>Publicly reachable full nodes by software, as counted each week. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet.{{src:zechubweekly}}</p></div>
+    <div class="sec-head" style="margin-top:56px"><div><p class="eyebrow">Node software</p><h2>Who runs the network</h2></div><p>Which software full nodes run, from ZecHub's weekly count. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet. Crawlers see different subsets of the network, so totals differ between sources (Blockchair's count is shown at the top of this page); the split between clients is the useful part.{{src:zechubweekly}}</p></div>
     <div class="chart-card" id="ndCard" style="background:var(--bg)">
-      <h3>Reachable nodes by software, latest week</h3>
-      <p class="sub" id="ndSub">Count of nodes seen by a crawler. Nodes behind firewalls are not counted.</p>
+      <h3>Nodes by software, latest week (ZecHub count)</h3>
+      <p class="sub" id="ndSub">Nodes identified by ZecHub's weekly crawl. Nodes behind firewalls are not counted.</p>
       <div id="ndBars"></div>
     </div>
   </div>
@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ZCHART.addTable(document.getElementById("usCard"), ["Week of", "All transactions", "Shielded", "Share"], H.weekly.slice().reverse().map((r) => [ZFMT.date(r[0]), ZFMT.int(r[1]), ZFMT.int(r[2]), (r[2] / r[1] * 100).toFixed(1) + "%"]));
     const n = H.weekly.at(-1), items = [["Zebra", n[4], "#d39500", "Zcash Foundation"], ["Zakura", n[6], "#257de0", "built on Zebra"], ["zcashd", n[5], "#c9c1bb", "retired original client"]];
     const max = Math.max(...items.map((r) => r[1]), 1);
-    document.getElementById("ndSub").textContent = "Week of " + ZFMT.date(n[0]) + ". Count of nodes seen by a crawler; nodes behind firewalls are not counted.";
+    document.getElementById("ndSub").textContent = "Week of " + ZFMT.date(n[0]) + ". Nodes identified by ZecHub's weekly crawl; nodes behind firewalls are not counted.";
     document.getElementById("ndBars").innerHTML = items.map((r) => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b><span class="small muted" style="display:block">${r[3]}</span></div><div class="hb-t"><div style="width:${Math.max(r[1] / max * 100, r[1] ? 1 : 0)}%;background:${r[2]}"></div></div><div class="hb-v num">${ZFMT.int(r[1])} nodes</div></div>`).join("");
     ZCHART.addTable(document.getElementById("ndCard"), ["Week of", "Zebra", "Zakura", "zcashd"], H.weekly.slice(-26).reverse().map((r) => [ZFMT.date(r[0]), r[4], r[6], r[5]]));
   } else document.getElementById("usage").remove();
