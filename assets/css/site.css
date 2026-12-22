@@ -833,7 +833,7 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
   .slide .sl-big { font-size: 54pt !important; }
   .sl-sub { font-size: 17pt; }
   .sl-k { font-size: 10pt; }
-  .sl-list { font-size: 16pt; gap: 12pt; }
+  .sl-list { font-size: 19pt; gap: 17pt; line-height: 1.38; }
   .sl-kpis b { font-size: 38pt; } .sl-kpis span { font-size: 12pt; } .sl-kpis > div { padding: 16pt 0; }
   .sl-note, .sl-foot { font-size: 11pt; }
   .sl-stat { font-size: 16pt; } .sl-stat b { font-size: 40pt; }
@@ -923,3 +923,4 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
 .more-all[hidden] { display: none !important; }
 @media print { .cut { display: revert !important; } .more-all { display: none !important; } }
 .clog:not(:has(li:not(.cut))) { display: none; }
+@media print { .ps-h a.textlink { display: none !important; } }
