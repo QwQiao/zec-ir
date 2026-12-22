@@ -740,5 +740,9 @@
  "quorintblog": {
   "t": "Quorint — Security reviews of Zakura and Zcash shielded voting (21 Dec 2026)",
   "u": "https://www.quorint.xyz/research/zakura-zcash-shielded-voting-security-reviews/"
+ },
+ "zcgresults": {
+  "t": "Zcash Foundation — ZCG committee election results, December 2026 (forum)",
+  "u": "https://forum.zcashcommunity.com/t/zcap-poll-now-open-zcg-election-december-2026/59894/16"
  }
 }
