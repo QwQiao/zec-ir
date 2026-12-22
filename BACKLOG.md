@@ -51,7 +51,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Uncited-claims scan (41 numeric paragraphs without a citation): fixed multisig/lockbox wording, named Orchard finder per Blockhead, sourced Zcon7, ZF stewardship, Sprout freeze; live transparent share; removed unsourced ZCAP size and miner signalling
 
 ## Upkeep
-- [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead)
+- [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
