@@ -3,12 +3,12 @@
   "id": "2026-12-21",
   "date": "2026-12-21",
   "title": "NU8 is live: post-quantum addresses, Sapling closed, a new funding model",
-  "summary": "Zcash's eighth network upgrade activated on 17 December. Transparent ZEC can now move to post-quantum addresses, the Sapling pool no longer accepts deposits, and the 8% grants stream moved into a coinholder-governed lockbox. ZEC fell about 22% over the month along with the wider market.",
+  "summary": "Zcash's eighth network upgrade activated on 17 December. Transparent ZEC can now move to post-quantum addresses, the Sapling pool no longer accepts deposits, and the 8% grants stream moved into a new lockbox with no spending mechanism yet. ZEC fell about 22% over the month along with the wider market.",
   "points": [
    "<b>NU8 activated</b> at block 3,685,000 on 17 Dec. It adds Bonsai hash-based signatures for transparent addresses (opt-in: holders must move coins), closes Sapling to new deposits (withdrawals still work), and brings v7 transactions with explicit fees. {{src:zip280,pqblock}}",
    "<b>Funding change (ZIP 1018).</b> The 8% that went to Zcash Community Grants now goes to a Future Dev &amp; Legal Defense Fund lockbox with no spending mechanism yet. ZCG must send 50,000 ZEC to the NSM by about mid-January. {{src:zip1018}}",
-   "<b>Coinholders backed it</b>: \u22481.63M ZEC voted in the 5\u20138 Dec poll, with more than 99.8% in favour of every measure. ZODL publicly disputed the poll's authority over security decisions. {{src:pqpoll,zodlpos}}",
-   "<b>Next quantum step</b>: a post-quantum shielded pool, targeted for January to end of Q1 2027. A draft ZIP for emergency freezes of the shielded pools was merged. {{src:pqgrigg,freezezip}}",
+   "<b>Coinholders backed it</b>: \u22481.63M ZEC voted in the 5\u20138 Dec poll, with more than 99.5% in favour of each measure, with none opposed. ZODL publicly disputed the poll's authority over security decisions. {{src:pqpoll,zodlpos}}",
+   "<b>Next quantum step</b>: a post-quantum protection for the Ironwood shielded pool, targeted for January to end of Q1 2027. A draft ZIP for emergency freezes of the shielded pools was merged. {{src:pqgrigg,freezezip}}",
    "<b>Open now</b>: the Q4 coinholder grant vote (55 proposals) closes 29 Dec. {{src:ccfq4}}",
    "<b>Action for node operators</b>: Zebra 8.0.x stops at \u224812 Jan 2027, so upgrade before then. {{src:zebra800}}"
   ],

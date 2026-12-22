@@ -1,7 +1,7 @@
 {
  "max_supply": {
   "v": "21,000,000 ZEC",
-  "src": "zip218",
+  "src": "zip237",
   "as_of": "2026-12-21"
  },
  "block_time": {
@@ -21,12 +21,12 @@
  },
  "inflation_now": {
   "v": "≈3.8% a year",
-  "src": "zip237",
+  "src": "zip218",
   "as_of": "2026-12-21"
  },
  "inflation_2028": {
   "v": "≈1.8% a year",
-  "src": "zip237",
+  "src": "zip218",
   "as_of": "2026-12-21"
  },
  "next_halving": {
@@ -45,7 +45,7 @@
   "as_of": "2026-12-21"
  },
  "split_now": {
-  "v": "80% miners · 12% Deferred Dev Fund lockbox · 8% Future Dev & Legal Defense Fund lockbox",
+  "v": "80% miners · 12% Coinholder-Controlled Fund lockbox · 8% Future Dev & Legal Defense Fund lockbox",
   "src": "zip1018",
   "as_of": "2026-12-21"
  },
@@ -60,8 +60,8 @@
   "as_of": "2026-12-21"
  },
  "fee_min": {
-  "v": "≈0.00002–0.0001 ZEC per transaction under ZIP 317 wallet conventions; ≈$0.005 median in practice",
-  "src": "zip317",
+  "v": "set by transaction size under ZIP 317; ≈$0.005 median in practice (Blockchair, Dec 2026)",
+  "src": "zip317,blockchair",
   "as_of": "2026-12-21"
  },
  "ccf_quorum": {
@@ -105,13 +105,13 @@
   "as_of": "2026-12-21"
  },
  "pq_poll": {
-  "v": "Dec 2026 coinholder poll: ≈1.63M ZEC voted, >99.8% in favour of all three PQ measures",
-  "src": "pqpoll",
+  "v": "≈1.63M ZEC voted; each of three measures passed with more than 99.5% and none opposed",
+  "src": "pqpollblock,pqpoll",
   "as_of": "2026-12-21"
  },
  "nu7_vote": {
   "v": "Sep 2026 coinholder vote: ≈2.4M ZEC voted; 25-second blocks 99.9% in favour",
-  "src": "nu7vote",
+  "src": "nu7results",
   "as_of": "2026-12-21"
  },
  "ath": {
@@ -120,8 +120,8 @@
   "as_of": "2026-12-21"
  },
  "high_2026": {
-  "v": "≈$1,650–1,700 in late September 2026 (sources differ)",
-  "src": "cyphdip",
+  "v": "≈$1,650 (daily close, late September 2026)",
+  "src": "cyphdip,cg",
   "as_of": "2026-12-21"
  },
  "zcsh": {
@@ -136,7 +136,7 @@
  },
  "zecx": {
   "v": "Grayscale 2x ZCSH ETF (ZECX), since 23 Nov 2026 — leveraged, holds no ZEC",
-  "src": "zecx",
+  "src": "zecx_pr",
   "as_of": "2026-12-21"
  },
  "zcash_etp_eu": {
@@ -191,7 +191,7 @@
  },
  "zcashd_eol": {
   "v": "zcashd halted at block 3,417,100 on 18 Jul 2026; Zebra (and Zakura) now run the network",
-  "src": "zcashdeol",
+  "src": "zcashdeol,zakura",
   "as_of": "2026-12-21"
  },
  "hashrate_trend": {

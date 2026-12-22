@@ -43,29 +43,29 @@ nav: updates
 
 <script>
 const Q = {
-  "2026-Q1": { end: Date.UTC(2026, 2, 31), events: [
+  "2026-Q1": { end: Date.UTC(2026, 3, 1), events: [
     ["7 Jan", "The Electric Coin Company team resigned after a governance dispute with the Bootstrap board, and re-formed as an independent company.", "eccquit"],
     ["14 Jan", "The Zcash Foundation said the SEC had closed its multi-year inquiry without action.", "secclosed"],
     ["30 Jan", "Indian exchanges began delisting privacy coins, ZEC included.", "india"],
     ["Feb", "A coinholder sentiment poll rejected Zcash Shielded Assets for NU7 (98.6% against).", "zsapoll"],
     ["9 Mar", "ZODL, the former ECC team, raised a $25M seed round from Paradigm, a16z crypto, Winklevoss Capital, Coinbase Ventures and others.", "zodlraise"],
   ], watch: ["Foundry's Zcash mining pool launch", "Orchard and Ironwood work", "Exchange listings outside India"] },
-  "2026-Q2": { end: Date.UTC(2026, 5, 30), events: [
+  "2026-Q2": { end: Date.UTC(2026, 6, 1), events: [
     ["13 Apr", "Foundry launched its Zcash mining pool with about 30% of hashrate.", "foundrypr"],
-    ["May", "Kraken delisted ZEC for users in India.", "krakenindia"],
+    ["10 Apr", "Kraken halted ZEC trading for users in India (withdrawals closed 15 May).", "krakenindia"],
     ["29 May – 3 Jun", "A critical soundness bug in the Orchard pool was found by an auditor. The pool was paused and fixed in NU6.2 within days, with no known exploitation.", "orchardblockhead"],
   ], watch: ["Ironwood, a new formally verified shielded pool", "zcashd end of life", "US spot ETF decision"] },
-  "2026-Q3": { end: Date.UTC(2026, 8, 30), events: [
+  "2026-Q3": { end: Date.UTC(2026, 9, 1), events: [
     ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol"],
     ["28 Jul", "NU6.3 launched Ironwood, a new formally verified shielded pool.", "nu63"],
     ["12 Aug", "Zcash Labs launched as a go-to-market company.", "zcashlabs"],
     ["25 Aug", "Grayscale's Zcash ETF (ZCSH) began trading on NYSE Arca.", "zcsh8k"],
-    ["Sep", "ZEC peaked near $1,650 and passed a $20B market cap.", "high1249"],
-    ["14 Sep", "Kraken delisted ZEC for users in the UAE.", "krakenuae"],
+    ["Sep", "ZEC passed a $20B market cap and peaked at about $1,650 (daily close, 27 Sep).", "high1249,fortunepeak"],
+    ["14 Sep", "Kraken closed ZEC withdrawals for users in the UAE (trading had halted 16 Jun).", "krakenuae"],
     ["22 Sep", "21Shares launched Europe's first physically backed Zcash ETP.", "21shares"],
     ["Q3", "Coinholders approved $8.4M in grants: 17 of 37 proposals.", "ccfq3"],
   ], watch: ["NU7 (25-second blocks, fee removal)", "More US ETF filings", "Post-quantum transparent addresses"] },
-  "2026-Q4": { end: Date.UTC(2026, 11, 31), events: [
+  "2026-Q4": { end: Date.UTC(2027, 0, 1), events: [
     ["6 Oct", "Winklevoss filed an S-1 for a Zcash ETF on Nasdaq.", "winks1"],
     ["20 Oct", "The Zcash Foundation named David Campbell executive director.", "zfcampbell"],
     ["Oct – Nov", "ZCSH saw about $46M of net outflows in October. On 10 Nov Grayscale launched an ad campaign and committed $1M in grants to Zcash teams.", "gsadblitz"],
@@ -74,7 +74,7 @@ const Q = {
     ["23 Nov", "Grayscale launched ZECX, a 2× leveraged Zcash ETF.", "zecx_pr"],
     ["24 Nov", "Gemini added shielded ZEC deposits.", "gemini"],
     ["Nov – Dec", "NU7.1 polls: coinholders backed a legal-defense lockbox and ending ZCG's block-reward stream.", "nu71"],
-    ["8 Dec", "An independent coinholder poll backed post-quantum signatures with 99.95% support.", "pqpollblock"],
+    ["8 Dec", "An independent coinholder poll backed post-quantum signatures with 99.95% support.", "pqpollblock,pqpoll"],
     ["17 Dec", "NU8 activated: post-quantum transparent addresses, Sapling closed to deposits, and the 8% grants stream moved into a lockbox.", "zip280"],
   ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Zebra 8.0 end-of-support height (about 12 Jan)", "Post-quantum shielded pool (targeted early 2027)", "EU AMLR guidance ahead of July 2027"] },
 };
@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
   const render = (k) => {
     pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === k));
-    const q = Q[k], i = keys.indexOf(k), prevEnd = i ? Q[keys[i - 1]].end : Date.UTC(2025, 11, 31);
+    const q = Q[k], i = keys.indexOf(k), prevEnd = i ? Q[keys[i - 1]].end : Date.UTC(2026, 0, 1);
     const open = q.end > now, t = open ? (PX && PX.length ? PX.at(-1)[0] : now) : q.end;
     document.getElementById("rpEyebrow").textContent = open ? "Quarter to date" : "Quarter ended " + ZFMT.date(q.end);
     document.getElementById("rpTitle").textContent = k.replace("-", " ") + (open ? " (in progress)" : "");

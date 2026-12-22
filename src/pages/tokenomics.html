@@ -103,7 +103,7 @@ nav: tokenomics
     </div>
     <div class="grid g3" style="margin-top:24px">
       <div class="card"><span class="k">80% · ≈1,440 ZEC/day</span><h3>Miners</h3><p class="small">Paid to whoever mines the block, along with 40% of transaction fees.</p></div>
-      <div class="card"><span class="k">12% · ≈216 ZEC/day</span><h3>Deferred Dev Fund lockbox</h3><p class="small">Accumulates on-chain. Since NU6.1 it has funded the <b>Coinholder-Controlled Fund</b>: grants that ZEC holders vote on each quarter.{{src:zip1016,zip271}}</p></div>
+      <div class="card"><span class="k">12% · ≈216 ZEC/day</span><h3>Coinholder-Controlled Fund lockbox</h3><p class="small">Accumulates on-chain. Since NU6.1 it has funded the <b>Coinholder-Controlled Fund</b>: grants that ZEC holders vote on each quarter.{{src:zip1016,zip271}}</p></div>
       <div class="card"><span class="k">8% · ≈144 ZEC/day</span><h3>Future Dev &amp; Legal Defense Fund</h3><p class="small">New at NU8; it replaced the Zcash Community Grants stream. There is no disbursement mechanism yet, so a future ZIP has to define one.{{src:zip1018}}</p></div>
     </div>
     <div class="callout"><p><b>Why this matters for investors.</b> Before Nov 2024, 20% of new supply went straight to organizations, which could sell it to fund operations. Today that 20% is held on-chain, and spending it needs coinholder approval. Both lockbox streams end at the third halving (block 6,132,390, about Nov 2028) unless a new upgrade renews them.{{src:zip214}}</p></div>
@@ -154,7 +154,7 @@ nav: tokenomics
       <div class="chart-card" id="lockCard">
         <h3>Lockbox balances</h3>
         <p class="sub">ZEC held in each fund, daily. Source: ZecHub dataset.</p>
-        <div class="legend"><span><i style="background:#d39500"></i>Deferred Dev Fund lockbox</span><span><i style="background:#257de0"></i>Coinholder-Controlled Fund (multisig)</span><span><i style="background:#e0558f"></i>Future Dev &amp; Legal Defense</span></div>
+        <div class="legend"><span><i style="background:#d39500"></i>Coinholder-Controlled Fund lockbox</span><span><i style="background:#257de0"></i>Coinholder-Controlled Fund (multisig)</span><span><i style="background:#e0558f"></i>Future Dev &amp; Legal Defense</span></div>
         <div class="chart" id="lockChart"></div>
         <div class="chart-foot"><span>Lockbox now: <b data-live="lockbox_c">—</b> ZEC (≈<span data-live="lockbox_usd">—</span>)</span></div>
       </div>
@@ -239,7 +239,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   ZCHART.segBar(document.getElementById("splitBar"), [
     { name: "Miners 80%", value: 80, color: "#d39500" },
-    { name: "Deferred Dev Fund lockbox 12%", value: 12, color: "#257de0" },
+    { name: "Coinholder-Controlled Fund lockbox 12%", value: 12, color: "#257de0" },
     { name: "Future Dev & Legal Defense Fund 8%", value: 8, color: "#e0558f" },
   ], { fmt: v => v + "% of each block reward" });
 });
@@ -249,7 +249,7 @@ document.addEventListener("zlive", (e) => {
     ["The Zcash ETF (ZCSH)", 617643, "10-Q, 30 Sep 2026", "#d39500"],
     ["Cypherpunk Technologies (CYPH)", 341859, "Q3 results, mid-Nov 2026", "#d39500"],
     ["Zcash Community Grants treasury", 91453, "Oct 2026; 50,000 ZEC due to the NSM", "#257de0"],
-    ["Deferred Dev Fund lockbox", L.pools.lockbox || 0, "live, on-chain", "#257de0"],
+    ["Coinholder-Controlled Fund lockbox (formerly Deferred Dev Fund)", L.pools.lockbox || 0, "live, on-chain", "#257de0"],
     ["Coinholder-Controlled Fund (multisig)", 70863, "ZecHub dataset, 17 Dec 2026", "#257de0"],
     ["Future Dev & Legal Defense Fund", L.pools.fdldf || 0, "live, on-chain", "#257de0"],
   ];

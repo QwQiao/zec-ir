@@ -556,5 +556,25 @@
  "nu63z": {
   "t": "z.cash \u2014 NU6.3 Ironwood upgrade",
   "u": "https://z.cash/upgrade/nu6-3/"
+ },
+ "coincheck2018": {
+  "t": "Cointelegraph \u2014 Coincheck confirms removal of four anonymity-focused altcoins incl. ZEC (May 2018)",
+  "u": "https://cointelegraph.com/news/hacked-crypto-exchange-coincheck-confirms-removal-of-four-anonymity-focused-altcoins"
+ },
+ "sproutbug": {
+  "t": "Zcash Community Forum \u2014 Security disclosure: remediated a vulnerability in Sprout (2026)",
+  "u": "https://forum.zcashcommunity.com/t/security-disclosure-we-remediated-a-vulnerability-in-sprout/55180"
+ },
+ "cyphq3pr": {
+  "t": "Chainwire \u2014 Cypherpunk Technologies Q3 2026 results (16 Nov 2026)",
+  "u": "https://chainwire.org/2026/11/16/cypherpunk-technologies-reports-third-quarter-2026-financial-results/"
+ },
+ "orchardct": {
+  "t": "Cointelegraph \u2014 Why ZEC fell after the Zcash Orchard bug fix (Jun 2026)",
+  "u": "https://cointelegraph.com/news/why-zec-fell-after-zcash-orchard-bug-fix"
+ },
+ "ironwoodmove": {
+  "t": "Zodl support \u2014 Moving your funds to Ironwood",
+  "u": "https://support.zodl.com/article/42-moving-your-funds-to-ironwood"
  }
 }

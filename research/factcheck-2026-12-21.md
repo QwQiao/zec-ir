@@ -22,3 +22,19 @@ Open: DFSA CP174 feedback (15 Dec 2026) reportedly replaces the explicit ban wit
 ## Full audit, batch 1 (tokenomics, valuation, governance, ecosystem, glossary, about) — 2026-12-21
 Tokenomics/valuation: ~75 claims, all arithmetic correct. Fixed: NSM growth "about 100×" → more than 100-fold; dead z.cash dev-fund link → ZIP 214; quorum sentence (ZIP 1016 wording); halving/daily-issuance attribution ZIP 237 → ZIP 218; ZIP 233 cited for voluntary burns; ZIP 234 rejection cited (98.9% keep halvings); key-holders attributed to ZIP 271, veto = two or more key-holders.
 Governance/ecosystem: ~75 claims OK. Fixed: NU7.1 ZCG outcome (coinholders 92.3% full wind-down; ZCAP 73.8% against, 54.1% for lockbox); "two new node implementations" → one (Zakura, built on Zebra); Valar voting chain since Aug 2026 (not all of 2026); Feb poll turnout 7.25% of circulating; Bonsai co-built via Zakura (Valar + Tachyon); Tachyon "independently funded", "works with Valar" on formal verification; PQ poll run by nine groups; CCF votes binding subject to key-holder veto; removed unconfirmed Shielded Labs leader; CCF multisig threshold not stated (was "2-of-3").
+
+## Full audit, batches 2–3 (all remaining pages, facts.json, updates.json) — 2026-12-21
+~520 claims checked across all pages in batches 1–3. Corrections applied (≈60 total), notably:
+- 2026 peak standardised to ≈$1,650 (daily close 27 Sep; cited source + CoinGecko). "$1,700" removed everywhere. Rally = "more than tenfold" everywhere.
+- 8% FDLDF lockbox has NO spending mechanism (ZIP 1018); fixed "coinholder-governed" (updates), debate bear case, translations.
+- Post-quantum shielded work = upgrade protecting Ironwood, not a new pool (all pages + translations).
+- Orchard bug found 29 May (translations said June); reported by Taylor Hornby, not "an auditor".
+- Trusted-setup myth: Sapling (Groth16) was used until NU8 closed it; reworded.
+- Kraken India/UAE dates; Korea 2019 delistings (FATF); Japan Coincheck 2018 sourced; Dubai firm-level ban.
+- ZCSH custodians (Coinbase + Anchorage from Sep 2026); ZECX net/gross fee; Grayscale $1M pledged ($400K awarded), fee pledge reiterated.
+- Tachyon: no testnet yet (May 2026 RC was Valar); ZSA testnet month removed; Crosslink "frequent releases"; NU8 PQ protection is opt-in.
+- Calendar: Campbell ED since 20 Oct 2026; Bornstein transition ends Jan.
+- Citations moved to the ZIPs that actually state the numbers (ZIP 218 for subsidy/daily issuance, ZIP 237 for 21M cap, ZIP 271 for key-holders, ZIP 233 for burns).
+- Fee fact: removed self-contradictory ZEC range; kept measured median (Blockchair).
+- Report quarter ends now use first day of next quarter (CoinGecko close convention).
+Not changed (unverified, flagged for later): Valour SEK ZEC ETP (secondary sources only); CYPH 349,261 ZEC at 30 Nov (source 403); Bonsai audit status; DFSA 1 Jan 2027 change.

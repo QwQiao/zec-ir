@@ -19,20 +19,20 @@ nav: risks
       <div class="risk" id="regulatory">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Regulatory</span></div>
         <h3>Delistings and privacy-coin rules</h3>
-        <p class="small">From 10 July 2027, the EU's AMLR bars exchanges and other crypto service providers from handling “anonymity-enhancing coins”.{{src:amlr}} Japan, South Korea and India already restrict ZEC on regulated exchanges, and Dubai bars licensed firms from dealing in privacy tokens.{{src:india,dubai,dubaicd}} Exchanges have delisted privacy coins before to lower their own compliance risk.</p>
+        <p class="small">From 10 July 2027, the EU's AMLR bars exchanges and other crypto service providers from handling “anonymity-enhancing coins”.{{src:amlr}} Japan, South Korea and India already restrict ZEC on regulated exchanges{{src:coincheck2018,upbit2019}}, and Dubai bars licensed firms from dealing in privacy tokens.{{src:india,dubai,dubaicd}} Exchanges have delisted privacy coins before to lower their own compliance risk.</p>
         <div class="mit"><b>Mitigation</b>Privacy is optional on Zcash, and viewing keys allow selective disclosure to auditors. Self-custody and peer-to-peer use are outside AMLR's scope. US access widened in 2026: two exchange-traded products are live and two more are filed, and the SEC closed its Zcash Foundation probe with no action.{{src:secclosed}}</div>
       </div>
       <div class="risk" id="technical">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Technical</span></div>
         <h3>Protocol bugs</h3>
-        <p class="small">Zcash is complex cryptography. In May 2026 an auditor found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardzf}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
+        <p class="small">Zcash is complex cryptography. In May 2026 an auditor found a soundness bug in the Orchard circuit, live since 2022, that could have allowed counterfeit notes inside Orchard. A 2026 Sprout verification bug was also patched.{{src:orchardzf,sproutbug}} Because shielded transactions are private, exploitation can never be ruled out with certainty.</p>
         <div class="mit"><b>Mitigation</b>Turnstile accounting caps how much can leave any shielded pool, so a bug cannot inflate total supply. The Orchard fix shipped within five days. Ironwood, the replacement pool, is formally verified. Funded audits are ongoing.{{src:nu63}}</div>
       </div>
       <div class="risk" id="quantum">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Technology</span></div>
         <h3>Quantum computing</h3>
         <p class="small">A large quantum computer could break the elliptic-curve cryptography Zcash uses, like most blockchains. About 12M ZEC is transparent, and it is protected only once holders move it to the new post-quantum addresses. Migration starts from near zero: on launch day only 2.64 ZEC sat in post-quantum addresses.{{src:pqblock}} <a href="network.html#pq">Track the migration live</a>. Shielded ZEC is not yet post-quantum secure.{{src:nu8ci}}</p>
-        <div class="mit"><b>Mitigation</b>Further along than most chains. Since NU8, transparent ZEC can move to hash-based post-quantum addresses. Ironwood notes are quantum-recoverable. A post-quantum shielded pool is targeted for Q1 2027, and a draft ZIP would allow an emergency freeze.{{src:pqgrigg,freezezip}} The new Bonsai code has not been audited yet.</div>
+        <div class="mit"><b>Mitigation</b>Further along than most chains. Since NU8, transparent ZEC can move to hash-based post-quantum addresses. Ironwood notes are quantum-recoverable. Post-quantum protection for the Ironwood shielded pool is targeted for Q1 2027, and a draft ZIP would allow an emergency freeze.{{src:pqgrigg,freezezip}} Bonsai's audit status has not been published.</div>
       </div>
       <div class="risk" id="governance">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Governance</span></div>
@@ -43,7 +43,7 @@ nav: risks
       <div class="risk" id="mining">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Security</span></div>
         <h3>Mining concentration</h3>
-        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry launched its pool in April 2026 with about 30% of hashrate, and ViaBTC has at times exceeded 50% (≈54% in 2023, 68% in February 2026).{{src:foundrypr,viabtc2023,foundryct}} Large public-company miners (Cypherpunk, a DCG affiliate) add concentration.</p>
+        <p class="small">Zcash uses Equihash ASICs, and a handful of pools produce most blocks. Foundry launched its pool in April 2026 with about 30% of hashrate, and ViaBTC has at times exceeded 50% (≈54% in 2023, 68% in February 2026).{{src:foundrypr,viabtc2023,foundryct}} Large corporate miners (Foundry, a DCG subsidiary, and Nasdaq-listed Cypherpunk, ≈13% of hashrate in November) add concentration.{{src:cyphq3pr}}</p>
         <div class="mit"><b>Mitigation</b>Hashrate is at an all-time high, which raises the cost of attack. Crosslink would add proof-of-stake finality to prevent deep reorganizations, but it is not scheduled.{{src:crosslinkforum}}</div>
       </div>
       <div class="risk" id="concentration">
@@ -55,7 +55,7 @@ nav: risks
       <div class="risk" id="volatility">
         <div class="row"><span class="tag risk-h dot">High</span><span class="tag">Market</span></div>
         <h3>Extreme volatility</h3>
-        <p class="small">ZEC rose about tenfold in late 2025, fell 31% in a day on the Orchard news, peaked around $1,650–1,700 in September 2026, and now trades roughly 60% below that. It is still about 80% below its 2016 high.{{src:rally2025,cyphdip}} Derivatives volume often exceeds spot.</p>
+        <p class="small">ZEC rose more than tenfold in late 2025, fell more than 30% within days of the Orchard disclosure, peaked around $1,650 in September 2026, and now trades roughly 60% below that. It is still about 80% below its 2016 high.{{src:rally2025,cyphdip}} Derivatives volume often exceeds spot.</p>
         <div class="mit"><b>Mitigation</b>None at the protocol level. Size positions accordingly.</div>
       </div>
       <div class="risk" id="adoption">
@@ -74,7 +74,7 @@ nav: risks
         <div class="row"><span class="tag dot">Low</span><span class="tag">Precedent</span></div>
         <h3>Funds can be frozen by upgrade</h3>
         <p class="small">NU7 made the old Sprout pool unspendable, stranding about 12,224 ZEC. NU8 closed Sapling to deposits, and a draft ZIP would allow emergency freezes. Coinholders backed these steps, but they set a precedent.{{src:cdresnov,freezezip}}</p>
-        <div class="mit"><b>Mitigation</b>Each change was announced months ahead and approved by coinholder vote. Keep funds in current wallets and pools.</div>
+        <div class="mit"><b>Mitigation</b>Each change was announced weeks to months ahead and backed by a coinholder poll. Keep funds in current wallets and pools.</div>
       </div>
     </div>
     <div class="callout warn" style="margin-top:40px"><p><b>Not advice.</b> This list is not exhaustive. You can lose all the money you put into any crypto-asset. Do your own research and consider professional advice.</p></div>

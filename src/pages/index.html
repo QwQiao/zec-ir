@@ -50,11 +50,11 @@ nav: overview
       <p>The short version of why people own ZEC, kept factual. For the other side, read the <a href="debate.html">bull vs bear case</a> and the <a href="risks.html">risk factors</a>.</p>
     </div>
     <div class="thesis">
-      <div><span class="index-n">01</span><h3>Bitcoin's monetary policy</h3><p>Hard cap of {{f:max_supply}}, halvings about every four years, and no premine left in circulation. About {{fv:daily_issuance}} is issued today; the next halving is at {{f:next_halving}}.</p></div>
+      <div><span class="index-n">01</span><h3>Bitcoin's monetary policy</h3><p>Hard cap of {{f:max_supply}}, halvings about every four years, and no premine. About {{fv:daily_issuance}} is issued today; the next halving is at {{f:next_halving}}.</p></div>
       <div><span class="index-n">02</span><h3>Privacy that is actually used</h3><p>Shielded transactions hide sender, receiver and amount with zero-knowledge proofs, a technique Zcash brought to production in 2016. Roughly <b data-live="pct_shielded">—</b> of all ZEC now sits in shielded pools, up from about 12% at the start of 2025.{{src:zeczpools,zhsupply}}</p></div>
       <div><span class="index-n">03</span><h3>Regulated wrappers exist</h3><p>US and EU investors can hold ZEC through exchange-traded products: {{f:zcsh}}, and the {{f:zcash_etp_eu}}. More are filed.</p></div>
       <div><span class="index-n">04</span><h3>A network that ships</h3><p>Four network upgrades activated in 2026 (plus an emergency soft fork), including 3× faster blocks and post-quantum transparent addresses. {{f:nu8}}</p></div>
-      <div><span class="index-n">05</span><h3>Quantum readiness, ahead of peers</h3><p>The newest shielded pool (Ironwood) is quantum-recoverable by design, and transparent ZEC can already move to hash-based signatures. A post-quantum shielded pool is targeted for early 2027.{{fs:pq_shielded}}</p></div>
+      <div><span class="index-n">05</span><h3>Quantum readiness, already under way</h3><p>The newest shielded pool (Ironwood) is quantum-recoverable by design, and transparent ZEC can already move to hash-based signatures. Post-quantum protection for the Ironwood shielded pool is targeted for early 2027.{{fs:pq_shielded}}</p></div>
       <div><span class="index-n">06</span><h3>No company takes a cut</h3><p>Since NU8, no organization receives new issuance directly. {{f:split_now}}. Lockbox funds can only be spent through coinholder votes or future consensus changes.</p></div>
     </div>
     <p class="note" style="margin-top:22px">This is a summary of facts, not a recommendation. Read the <a href="risks.html">risk factors</a>, and see <a href="faq.html#myths">common misconceptions</a>.</p>
@@ -65,7 +65,7 @@ nav: overview
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Market</p><h2>Price and performance</h2></div>
-      <p>ZEC is volatile: up about tenfold in late 2025, then a 2026 peak near $1,700 followed by a deep pullback. Here are the numbers without spin.{{src:rally2025,cyphdip}}</p>
+      <p>ZEC is volatile: up more than tenfold in late 2025, then a 2026 peak of about $1,650 followed by a deep pullback. Here are the numbers without spin.{{src:rally2025,cyphdip}}</p>
     </div>
     <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px" id="mktGrid">
       <div class="chart-card" id="priceCard" style="padding-left:0;padding-right:0;padding-top:0">
@@ -99,7 +99,7 @@ nav: overview
     <p class="lede" style="margin-top:28px;color:#d9d0c8">Its original company dissolved, a critical bug was found and fixed, and the network then shipped faster blocks, a new shielded pool and post-quantum addresses. Meanwhile the first ETFs launched. If you last looked at Zcash in 2024, most of what you knew is out of date.</p>
     <div class="grid g4" style="margin-top:48px">
       <div class="card line"><span class="k">Jan</span><h4>ECC team departs</h4><p class="small muted">The full team resigned after a board dispute and re-formed as ZODL, which raised a $25M seed round from Paradigm, a16z and others.{{fs:zodlraise}}</p></div>
-      <div class="card line"><span class="k">Jun–Jul</span><h4>Orchard bug → Ironwood</h4><p class="small muted">A soundness bug was found by an auditor and fixed within days. A new, formally verified shielded pool followed in July.{{fs:orchardzf}}</p></div>
+      <div class="card line"><span class="k">Jun–Jul</span><h4>Orchard bug → Ironwood</h4><p class="small muted">A soundness bug was reported by security researcher Taylor Hornby and fixed within days. A new, formally verified shielded pool followed in July.{{fs:orchardzf}}</p></div>
       <div class="card line"><span class="k">Aug–Nov</span><h4>ETFs go live</h4><p class="small muted">Grayscale's ZCSH listed on NYSE Arca, 21Shares launched in Europe, and Winklevoss and Bitwise filed.{{fs:zcsh8k}}</p></div>
       <div class="card line"><span class="k">Nov–Dec</span><h4>NU7 and NU8</h4><p class="small muted">25-second blocks, fee removal, Sprout retired; then post-quantum transparent addresses and Sapling closed to deposits.{{fs:zip259}}</p></div>
     </div>
@@ -139,7 +139,7 @@ nav: overview
       <tr><th>Next halving</th><td>{{f:next_halving}}</td></tr>
       <tr><th>Who gets new ZEC</th><td>{{f:split_now}}</td></tr>
       <tr><th>Consensus</th><td>Proof of work (Equihash). Proof-of-stake finality (Crosslink) is in testing.{{src:crosslinkforum}}</td></tr>
-      <tr><th>Privacy tech</th><td>zk-SNARKs (Halo 2, no trusted setup) · optional, with viewing keys for selective disclosure</td></tr>
+      <tr><th>Privacy tech</th><td>zk-SNARKs (Halo 2 for current pools, no trusted setup) · optional, with viewing keys for selective disclosure</td></tr>
       <tr><th>Exchange-traded products</th><td>ZCSH (US) · ZECX 2x (US) · ZCASH (EU); WINK and Bitwise filed{{fs:zcsh}}{{fs:21shares}}</td></tr>
       <tr><th>Quantum readiness</th><td>Post-quantum transparent addresses live since NU8 (<a href="network.html#pq"><span id="pqKey">see tracker</span></a>); post-quantum shielded pool targeted for early 2027{{src:pqblock,pqgrigg}}</td></tr>
       <tr><th>Latest upgrade</th><td>{{f:nu8}}</td></tr>

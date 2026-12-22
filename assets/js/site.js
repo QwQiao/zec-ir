@@ -269,7 +269,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     chg24: (L) => fmt.signed(L.chg24), chg7: (L) => fmt.signed(L.chg7), chg30: (L) => fmt.signed(L.chg30), chg1y: (L) => fmt.signed(L.chg1y),
     mcap: (L) => fmt.compact(L.mcap, "$"), fdv: (L) => fmt.compact(L.fdv, "$"), vol24: (L) => fmt.compact(L.vol24, "$"),
     rank: (L) => (L.rank ? "#" + L.rank : "—"),
-    ath: (L) => fmt.usd(L.ath), ath_chg: (L) => fmt.signed(L.ath_chg, 0),
+    ath: (L) => fmt.usd(L.ath), ath_chg: (L) => fmt.signed(L.ath_chg, 0), ath_chg_abs: (L) => (L.ath_chg != null ? Math.abs(L.ath_chg).toFixed(0) + "%" : "—"),
     supply: (L) => fmt.compact(L.supply), supply_full: (L) => fmt.zec(L.supply), circ: (L) => fmt.compact(L.circ),
     pct_mined: (L) => fmt.pct(L.pct_mined), remaining: (L) => fmt.compact(21e6 - L.supply),
     shielded: (L) => fmt.compact(L.shielded), shielded_full: (L) => fmt.zec(L.shielded), pct_shielded: (L) => fmt.pct(L.pct_shielded),
