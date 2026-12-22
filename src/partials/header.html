@@ -33,7 +33,14 @@
       <a href="faq.html" data-nav="faq">FAQ</a>
     </nav>
     <div class="ticker" aria-live="polite"><span>ZEC</span><b data-live="price">—</b><span class="chg" data-live="chg24">&nbsp;</span></div>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 <main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>

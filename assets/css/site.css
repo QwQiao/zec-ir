@@ -524,3 +524,23 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .gl-tip.on { opacity: 1; pointer-events: auto; }
 .gl-tip a { display: block; margin-top: 6px; color: var(--gold); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
 @media print { .gl { text-decoration: none; } .gl-tip { display: none; } }
+
+/* Search */
+.search-btn { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 8px; margin-left: 14px; display: inline-flex; align-items: center; }
+.search-btn:hover { color: #8a6100; }
+.srch { position: fixed; inset: 0; z-index: 200; background: rgba(18,13,15,.45); display: flex; justify-content: center; align-items: flex-start; padding: 10vh 16px 16px; }
+.srch[hidden] { display: none; }
+.srch-box { width: 100%; max-width: 680px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.25); border-top: 3px solid var(--gold); max-height: 78vh; display: flex; flex-direction: column; }
+.srch-in { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.srch-in input { flex: 1; border: 0; outline: 0; font: 400 1.1rem var(--sans); color: var(--ink); background: transparent; min-width: 0; }
+.srch-in kbd { font: 500 .66rem var(--sans); border: 1px solid var(--line); padding: 3px 6px; color: var(--muted); }
+.srch-r { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.srch-r a { display: flex; flex-direction: column; gap: 3px; padding: 11px 14px; text-decoration: none; color: var(--text); }
+.srch-r li[aria-selected="true"] a, .srch-r a:hover { background: #FBF7EC; }
+.srch-r b { color: var(--ink); font-weight: 600; font-size: .98rem; }
+.srch-p { font: 500 .64rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.srch-t { font-size: .84rem; color: var(--muted); line-height: 1.5; }
+.srch-r mark { background: rgba(243,183,36,.35); color: inherit; padding: 0 1px; }
+.srch-hint { padding: 16px 14px; color: var(--muted); font-size: .9rem; }
+@media (max-width: 1140px) { .search-btn { margin-left: 0; margin-right: 6px; } }
+@media print { .search-btn, .srch { display: none !important; } }

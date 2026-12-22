@@ -101,6 +101,46 @@
     }).catch(() => {});
   }
 
+  /* ---------- site search ---------- */
+  const sb = $(".search-btn"), sd = $("#srch");
+  if (sb && sd) {
+    let IDX = null, sel = 0;
+    const q = $("#srchQ"), R = $("#srchR");
+    const escH = (x) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const open = async () => {
+      sd.hidden = false; document.body.style.overflow = "hidden"; q.value = ""; R.innerHTML = '<li class="srch-hint">Type to search every page, FAQ answer and glossary term.</li>'; q.focus();
+      if (!IDX) IDX = await fetch("data/search.json").then((r) => r.json()).catch(() => []);
+    };
+    const close = () => { sd.hidden = true; document.body.style.overflow = ""; sb.focus(); };
+    const run = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+      if (!words.length || !IDX) { R.innerHTML = ""; return; }
+      const res = IDX.map((d) => {
+        const h = d.h.toLowerCase(), t = d.t.toLowerCase(); let sc = 0;
+        for (const w of words) { const ih = h.indexOf(w), it = t.indexOf(w); if (ih < 0 && it < 0) return null; sc += (ih >= 0 ? 10 + (ih === 0 ? 5 : 0) : 0) + (it >= 0 ? 2 + Math.min(4, t.split(w).length - 1) : 0); }
+        if (!d.u.includes("#") && !/faq|glossary/.test(d.u)) sc += 1;
+        return { d, sc };
+      }).filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 12);
+      const rx = new RegExp("(" + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+      const snip = (t) => { const i = Math.max(0, t.toLowerCase().indexOf(words[0]) - 60); return (i ? "…" : "") + t.slice(i, i + 170) + (t.length > i + 170 ? "…" : ""); };
+      sel = 0;
+      R.innerHTML = res.length ? res.map((r, i) => `<li role="option" aria-selected="${i === 0}"><a href="${r.d.u}"><span class="srch-p">${escH(r.d.p)}</span><b>${escH(r.d.h).replace(rx, "<mark>$1</mark>")}</b><span class="srch-t">${escH(snip(r.d.t)).replace(rx, "<mark>$1</mark>")}</span></a></li>`).join("") : '<li class="srch-hint">No matches. Try a simpler word, or browse the <a href="glossary.html">glossary</a>.</li>';
+    };
+    const move = (d) => { const items = $$("li[role=option]", R); if (!items.length) return; items[sel].setAttribute("aria-selected", "false"); sel = (sel + d + items.length) % items.length; items[sel].setAttribute("aria-selected", "true"); items[sel].scrollIntoView({ block: "nearest" }); };
+    sb.addEventListener("click", open);
+    q.addEventListener("input", run);
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); move(1); } else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
+      else if (e.key === "Enter") { const a = $$("li[role=option] a", R)[sel]; if (a) location.href = a.href; }
+    });
+    sd.addEventListener("click", (e) => { if (e.target === sd) close(); });
+    R.addEventListener("click", (e) => { if (e.target.closest("a")) { sd.hidden = true; document.body.style.overflow = ""; } });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !sd.hidden) close();
+      else if (e.key === "/" && sd.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); open(); }
+    });
+  }
+
   /* ---------- scroll reveal (progressive: content is visible without JS) ---------- */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const els = $$(".sec-head, .card, .chart-card, .dcase, .eco-g, .gsteps > li, .thesis > div, .statstrip, .start, .report, .tbl-wrap, .feed li").filter((e) => e.getBoundingClientRect().top > innerHeight * 0.9);

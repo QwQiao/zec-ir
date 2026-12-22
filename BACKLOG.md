@@ -24,6 +24,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Calendar: one-click .ics export (block-height events projected live)
 
+- [x] Site search (header icon or '/'), section-level index incl. FAQ and glossary, generated at build
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)

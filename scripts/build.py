@@ -214,6 +214,33 @@ def build():
     base = "https://qwqiao.github.io/zec-ir/"
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{base}{'' if p == 'index.html' else p}</loc><lastmod>{now.date()}</lastmod></url>" for p in sitemap if p != "404.html") + "</urlset>")
+    # site search index: one entry per section with an id, plus the page itself
+    idx = []
+    for f in sorted(OUT.glob("*.html")):
+        if f.name == "404.html":
+            continue
+        d = f.read_text()
+        main = d[d.find("<main"):d.find("</main>")] if "<main" in d else d
+        main = re.sub(r"<(script|style|template)[^>]*>.*?</\1>", " ", main, flags=re.S)
+        main = re.sub(r'<a class="src"[^>]*>.*?</a>', "", main)
+        title = re.search(r"<title>(.*?)</title>", d, re.S).group(1).split(" · ")[0]
+        clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", main, re.S)
+        lede = re.search(r'<p class="lede">(.*?)</p>', main, re.S)
+        idx.append({"u": f.name, "p": title, "h": clean(h1.group(1)) if h1 else title, "t": clean(lede.group(1))[:220] if lede else ""})
+        for m in re.finditer(r'<(section|article|div|li|tr)[^>]*\sid="([\w-]+)"[^>]*>(.*?)(?=<(?:section|article)[^>]*\sid="|</main>|$)', main, re.S):
+            body = m.group(3)
+            hh = re.search(r"<h[2-4][^>]*>(.*?)</h[2-4]>", body, re.S) or re.search(r"<th>(.*?)</th>", body, re.S)
+            if not hh:
+                continue
+            txt = clean(body)
+            idx.append({"u": f.name + "#" + m.group(2), "p": title, "h": clean(hh.group(1)), "t": txt[:600]})
+        for q, ans in re.findall(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", main, re.S):
+            idx.append({"u": f.name, "p": title, "h": clean(q), "t": clean(ans)[:600]})
+        if f.name == "glossary.html":
+            for th, td in re.findall(r"<tr[^>]*><th>(.*?)</th><td>(.*?)</td></tr>", main, re.S):
+                idx.append({"u": f.name, "p": title, "h": clean(th), "t": clean(td)[:400]})
+    (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
     # glossary terms for inline tooltips
     gl = []
     gsrc = (SRC / "pages" / "glossary.html").read_text()
