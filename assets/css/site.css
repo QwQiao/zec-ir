@@ -652,3 +652,6 @@ section[id], [id].card { scroll-margin-top: 140px; }
 
 .rstats .card { display: flex; flex-direction: column; gap: 4px; background: var(--bg); }
 .rstats .card .k { margin-bottom: 4px; }
+
+.stale-note { background: #fff4d6; border-bottom: 1px solid #e9d28f; color: var(--ink); font-size: .84rem; padding: 10px 24px; text-align: center; }
+.stale-note a { color: var(--gold-ink); }

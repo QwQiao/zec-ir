@@ -80,6 +80,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Search: results in the page's language only; first section of every page now indexed (dialog-markup bug); no source lists, placeholders or commit log in results
 
+- [x] Staleness: sitewide notice if the hourly refresh hasn't run for 6+ hours; snapshot badge shows its age
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

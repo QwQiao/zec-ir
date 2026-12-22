@@ -218,6 +218,20 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     return inflight.get(url);
   };
 
+  /* "3 h ago" style age of a timestamp */
+  function ageText(t) {
+    const h = (Date.now() - Date.parse(t)) / 36e5;
+    return h < 1 ? Math.max(1, Math.round(h * 60)) + " min ago" : h < 48 ? Math.round(h) + " h ago" : Math.round(h / 24) + " days ago";
+  }
+  /* If the hourly refresh has stopped, say so on every page rather than show old archives silently */
+  function staleNotice(t) {
+    if (!t || Date.now() - Date.parse(t) < 6 * 36e5 || document.getElementById("staleNote")) return;
+    const n = document.createElement("div");
+    n.id = "staleNote"; n.className = "stale-note"; n.setAttribute("role", "status");
+    n.innerHTML = `This site's hourly data refresh last ran ${ageText(t)}. Live prices still load directly, but charts and archives may be out of date. <a href="about.html#method">How data is updated</a>`;
+    const main = document.querySelector("main"); if (main) main.prepend(n);
+  }
+
   let livePromise;
   function loadLive() {
     if (livePromise) return livePromise;
@@ -294,7 +308,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     chain_size: (L) => (L.chain_size ? (L.chain_size / 1e9).toFixed(0) + " GB" : "—"),
     blocktime: (L) => (L.blocks24 ? (86400 / L.blocks24).toFixed(1) + " s" : "—"),
     market_time: (L) => (L.market_time ? new Date(L.market_time).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "—"),
-    sources: (L) => (L.sources.market === "live" && L.sources.chain === "live" ? "live" : "snapshot" + (L.snapshot_time ? " of " + fmt.date(L.snapshot_time) : "")),
+    sources: (L) => (L.sources.market === "live" && L.sources.chain === "live" ? "live" : "snapshot" + (L.snapshot_time ? " from " + ageText(L.snapshot_time) : "")),
   };
   window.ZRENDER = RENDER;
 
@@ -310,6 +324,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
         }
       });
       window.ZLAST = L; document.dispatchEvent(new CustomEvent("zlive", { detail: L }));
+      staleNotice(L.snapshot_time);
     });
   }
 
