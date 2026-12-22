@@ -967,7 +967,7 @@
   "u": "https://www.theblock.co/news/ecosystems/2026-06-04-zcash-vulnerability-zec-drops-403698"
  },
  "nov42": {
-  "t": "KuCoin News — Zcash falls 42% in November 2026 (broad crypto sell-off, lost moving averages, ETF outflows)",
+  "t": "KuCoin News — Zcash falls 42% in November 2026 (broad crypto sell-off from October, lost 50- and 200-day moving averages)",
   "u": "https://www.kucoin.com/news/flash/zcash-falls-42-in-november-2026-after-4-277-rally"
  },
  "zodlsapiw": {
@@ -977,5 +977,9 @@
  "zebraaddrbal": {
   "t": "Zebra source — getaddressbalance RPC (returns balance and received in zatoshis)",
   "u": "https://github.com/ZcashFoundation/zebra/blob/main/zebra-rpc/src/methods.rs"
+ },
+ "fpfq4list": {
+  "t": "FPF grants repo — Q4 2026 retroactive grant applications (54 on the ballot; requested amounts per issue)",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues?q=is%3Aissue+label%3A%22Ready+For+Vote+-+All+Steps+Completed%22"
  }
 }

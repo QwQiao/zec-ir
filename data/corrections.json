@@ -2,6 +2,14 @@
  {
   "d": "2026-12-22",
   "page": "risks.html#volatility",
+  "was": "daily closes, $621 on 4 June to $362 on 7 June",
+  "now": "$621 just before the disclosure to $362 three days later (CoinGecko prices at 00:00 UTC on 4 and 7 June)",
+  "why": "Precision: CoinGecko's daily points are 00:00 UTC prices, i.e. the previous day's close, so 'close on 4 June' mislabelled the day. Figures unchanged.",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#volatility",
   "was": "ZEC fell more than 30% within days of the Orchard disclosure",
   "now": "ZEC fell about 42% in three days (daily closes $621 on 4 June to $362 on 7 June 2026); intraday estimates run higher",
   "why": "Understated. CoinGecko daily closes show a 42% fall, and Bitwise's S-1 puts the two-day decline at about 60%.",
