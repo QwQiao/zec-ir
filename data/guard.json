@@ -90,5 +90,9 @@
  {
   "re": "ZCAP panel \\(about 200 members\\)|miner signalling",
   "why": "unsourced"
+ },
+ {
+  "re": "original company dissolved",
+  "why": "ECC's team quit (CoinDesk); ECC was not reported dissolved"
  }
 ]
