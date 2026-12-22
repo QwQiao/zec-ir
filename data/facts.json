@@ -101,7 +101,7 @@
  },
  "pq_shielded": {
   "v": "Post-quantum counterfeiting protection for Ironwood: January 2027 earliest, end of Q1 2027 latest (ZODL estimate)",
-  "src": "gspq,pqgrigg",
+  "src": "gspq",
   "as_of": "2026-12-21"
  },
  "pq_poll": {

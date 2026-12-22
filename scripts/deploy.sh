@@ -22,7 +22,7 @@ fi
 [ -s site/factsheet.pdf ] || echo "note: factsheet.pdf not generated"
 if [ -s site/factsheet.pdf ]; then
   PAGES=$(python3 -c "import re,sys;print(len(re.findall(rb'/Type\s*/Page[^s]',open('site/factsheet.pdf','rb').read())))")
-  [ "$PAGES" = "1" ] || echo "WARNING: factsheet.pdf is $PAGES pages (should be 1): tighten print CSS or content"
+  [ "$PAGES" = "1" ] || { echo "factsheet.pdf is $PAGES pages (must be 1), not deploying: tighten print CSS or content"; exit 1; }
 fi
 REMOTE=$(git remote get-url origin)
 TMP=$(mktemp -d)
