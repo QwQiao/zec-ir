@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Translation drift audit: ES/PT/TR overview pages synced with today's English fixes (Borsa Italiana; 'findings' not 'flaws'); guides already in sync; guards added
 - [x] (22 Dec) ETF tracker: per-period change in ZEC held; fixed charts whose data tables never rendered (ETF + up to 5 network/valuation charts), sanity check added
 - [ ] Weekly ZCSH holdings series (data/zcsh.json, appended from etfs.grayscale.com via browser each week from 28 Dec) → weekly flows chart on invest#etf
 - [x] (22 Dec) 2026 annual review: full-year view in report.html#2026 (1 Jan vs today, year high/low, 12 sourced highlights, what to watch in 2027). Finalize after 1 Jan.
@@ -129,6 +130,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Upkeep
 - [ ] After each page's independent re-check, update its date in data/factchecks.json (shown in the page footer; build warns after 30 days)
+- [ ] Every substantive correction to an English page: apply the same fix to es/pt/tr (overview) and guide-es/pt/tr if they carry the claim, plus a guard for the old wording in each language
 - [ ] Every substantive correction (a claim changed, not just a citation added): add an entry to data/corrections.json (date, page#anchor, was, now, why, src)
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py

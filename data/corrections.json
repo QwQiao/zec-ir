@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "es.html, pt.html, tr.html",
+  "was": "21Shares ZCASH listed on Euronext Paris and Amsterdam; (ES/PT) the October security reviews 'found critical flaws'.",
+  "now": "Also listed on Borsa Italiana; the reviews 'reported critical findings', matching the English pages.",
+  "why": "Translations had not picked up two fixes made to the English pages earlier on 22 Dec.",
+  "src": "21sharesfs,quorint,quorintblog"
+ },
+ {
+  "d": "2026-12-22",
   "page": "documents.html",
   "was": "ZIP 271 'Deferred dev fund lockbox disbursement'; ZIP 2005 'Quantum recoverability'; other ZIP titles paraphrased.",
   "now": "Official titles: 'Dev Fund Extension and One-Time Disbursement', 'Ironwood Quantum Recoverability', '25-second Block Target Spacing', etc.",
