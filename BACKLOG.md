@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) governance CCF ledger reconciles: FPF paid Valar 1,049.6558 ZEC at $1,146.09 (issue #64; txids 419462ac/d1c811a2 = ledger's 16 Oct txs); $8.39M ÷ 1,146.09 ≈ 7,320.5 ZEC = 7,320.54 net outflow
 - [x] (22 Dec) Homepage/calendar Q4 vote card: ≈$5.87M requested, fund holds ≈70,863 ZEC, link to the ballot breakdown (ics strips the link)
 - [x] (22 Dec) Independent fact-check of today's claims: 0 wrong; applied: risks June-drop day labels (00:00 UTC = prior close; correction logged), ECC 14% attributed to CoinDesk's 24h window, Winklevoss passage is bracketed in the draft S-1 ('draft'), '27 of 54 grants ≤ $25K' now cited, nov42 title no longer claims ETF outflows
 - [x] (22 Dec) verify.html: step 3 'Check the coinholder fund's balance' (Zebra getaddressbalance on t3ev37…, confirmed in Zebra source) + live comparison row; data.html documents ccf_bal/ccf_height
