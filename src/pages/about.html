@@ -54,7 +54,7 @@ nav: about
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Changelog</p><h2>What changed on this site</h2></div><p>Every change to the site, newest first, generated from its public commit history. Hourly data refreshes are left out.</p></div>
     <div class="range" role="group" aria-label="Filter changes" id="clogFilter" style="margin-bottom:18px"><button aria-pressed="true" data-f="all">All changes</button><button aria-pressed="false" data-f="fix">Corrections only <span id="fixN"></span></button></div>
-    <div id="clogList">{{changelog}}</div>
+    <div id="clogList" data-more="15" data-more-item=".clog li" data-more-unit="changes" data-more-off="#clogFilter">{{changelog}}</div>
   </div>
 </section>
 <script>

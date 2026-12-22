@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) About page: corrections log shows latest 10, changelog latest 15, each with 'Show all'; filters and ?page= links show everything (phones 32k→11k px). Fixed: corrections page filter never hid rows on phones
 - [x] (22 Dec) Source lists on phones: first 8 shown + 'Show all N sources'; any citation or #src- link to a hidden one opens the list and lands on it; print shows all
 - [x] (22 Dec) Homepage on phones: 'Latest results' and 'Coming up' cards swipe sideways with the next card peeking (≈900px shorter page); desktop unchanged
 - [x] (22 Dec) FAQ: 'What happens to my ZEC if an exchange delists it?' with Kraken India/UAE timelines from Kraken's own notices, self-custody, OKX re-listing

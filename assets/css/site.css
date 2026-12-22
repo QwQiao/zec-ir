@@ -668,6 +668,7 @@ table.cx td.n { white-space: nowrap; }
 @media (max-width: 640px) {
   table.cx thead { display: none; }
   table.cx, table.cx tbody, table.cx tr { display: block; width: 100%; }
+  table.cx tr[hidden] { display: none; }
   table.cx tr { padding: 12px 0; border-bottom: 1px solid var(--line, #e4dfda); }
   table.cx td { display: inline; border: 0; padding: 0; }
   table.cx td.n { font-size: .84rem; color: var(--muted); margin-right: 8px; }
@@ -917,3 +918,8 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   .src-more { display: inline-block; margin-top: 10px; font: inherit; font-size: .84rem; font-weight: 600; color: var(--ink); background: none; border: 0; border-bottom: 2px solid var(--gold); padding: 6px 0 2px; cursor: pointer; }
 }
 @media print { ol.sources.clip > li { display: list-item !important; } .src-more { display: none !important; } }
+.cut { display: none !important; }
+.more-all { display: inline-block !important; margin: 14px 0 28px; font-size: .9rem !important; }
+.more-all[hidden] { display: none !important; }
+@media print { .cut { display: revert !important; } .more-all { display: none !important; } }
+.clog:not(:has(li:not(.cut))) { display: none; }

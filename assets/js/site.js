@@ -72,6 +72,20 @@
     if (location.hash.startsWith("#src-")) { reveal(location.hash.slice(1)); const li = document.getElementById(location.hash.slice(1)); li && li.scrollIntoView(); }
   });
 
+  /* ---------- long lists: [data-more=N] shows the first N items; using the list's filter, or a ?page= link, shows all ---------- */
+  $$("[data-more]").forEach((box) => {
+    const n = +box.dataset.more, items = [...box.querySelectorAll(box.dataset.moreItem)];
+    if (items.length <= n + 2) return;
+    const more = Object.assign(document.createElement("button"), { type: "button", className: "src-more more-all" });
+    const set = (open) => { items.forEach((x, i) => x.classList.toggle("cut", !open && i >= n)); more.hidden = open; };
+    more.textContent = `Show all ${items.length} ${box.dataset.moreUnit || "items"}`;
+    more.onclick = () => { set(true); items[n] && items[n].scrollIntoView({ block: "nearest" }); };
+    (box.closest(".tbl-wrap") || box).after(more);
+    const off = box.dataset.moreOff && document.querySelector(box.dataset.moreOff);
+    if (off) ["change", "click"].forEach((ev) => off.addEventListener(ev, () => set(true)));
+    set(new URLSearchParams(location.search).has("page") || (location.hash && box.querySelector(location.hash.replace(/[^#\w-]/g, ""))));
+  });
+
   /* ---------- glossary tooltips: first mention of each term per page ---------- */
   if (!/glossary\.html$/.test(location.pathname) && $("main") && /^en/.test(document.documentElement.lang)) {
     fetch("data/glossary.json").then((r) => r.ok ? r.json() : []).then((G) => {

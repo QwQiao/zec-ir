@@ -141,7 +141,7 @@ def corrections_html(limit=None):
         rows.append(f'<tr data-page="{stem}"><td class="n">{fmt_date(c["d"])}</td><td><a href="{c["page"]}">{html.escape(page)}</a></td>'
                     f'<td><span class="cx-was"><b>Was:</b> <s>{html.escape(c["was"])}</s></span><span class="cx-now"><b>Now:</b> {html.escape(c["now"])}</span>'
                     f'<span class="cx-why">{html.escape(c["why"])}{{{{src:{c["src"]}}}}}</span></td></tr>')
-    table = ('<div class="tbl-wrap"><table class="data cx"><thead><tr><th>Date</th><th>Page</th><th>Correction</th></tr></thead><tbody>'
+    table = ('<div class="tbl-wrap"><table class="data cx"' + ('' if limit is not None else ' data-more="10" data-more-item="tbody tr" data-more-unit="corrections" data-more-off="#cxPage"') + '><thead><tr><th>Date</th><th>Page</th><th>Correction</th></tr></thead><tbody>'
              + "".join(rows) + "</tbody></table></div>")
     if limit is not None:
         return table
