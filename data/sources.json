@@ -981,5 +981,17 @@
  "fpfq4list": {
   "t": "FPF grants repo — Q4 2026 retroactive grant applications (54 on the ballot; requested amounts per issue)",
   "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues?q=is%3Aissue+label%3A%22Ready+For+Vote+-+All+Steps+Completed%22"
+ },
+ "fpfpayfeb": {
+  "t": "FPF grants repo — first-round payouts, 3 Feb 2026 (e.g. issue #7: 171.93 ZEC at $279.19 for $48,000; also #1 and #3)",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/7"
+ },
+ "fpfmaya": {
+  "t": "FPF grants repo — Maya Protocol grant paid 14 Apr 2026: 129.82 ZEC at $346.64 for $45,000 (issue #19)",
+  "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/19"
+ },
+ "ozfpf": {
+  "t": "OpenZcash — Financial Privacy Foundation: $58,000 program-administration grant, completed; total paid across coinholder grants",
+  "u": "https://openzcash.org/zcg/fpf"
  }
 }
