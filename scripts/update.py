@@ -299,6 +299,8 @@ def news():
         try:
             xml = get(f["url"], raw=True, timeout=20)
             items = parse_feed(xml)
+            if f.get("match"):  # personal accounts: keep only on-topic posts
+                items = [x for x in items if re.search(f["match"], x.get("t", ""), re.I)]
             items = sorted(items, key=lambda x: -x["ts"])[: f["max"]]
             out = []
             for it in items:

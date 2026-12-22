@@ -137,7 +137,8 @@
   "name": "Zooko (Bluesky)",
   "url": "https://bsky.app/profile/zooko2.bsky.social/rss",
   "cat": "voices",
-  "max": 10
+  "max": 10,
+  "match": "\\b(zcash|zec|zodl|zebra|zakura|shield|ironwood|orchard|sapling|nu\\d|zip ?\\d|halving|coinholder|crosslink|tachyon|privacy|quantum|bonsai)"
  },
  {
   "id": "zf-bsky",

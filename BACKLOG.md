@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Signal feed relevance: optional per-feed `match` filter in data/feeds.json; personal accounts keep only Zcash posts (dropped 10 off-topic posts); disclosed on the page
+- [x] (22 Dec) Cross-page consistency checks: halving block/date (arithmetic verified), mining concentration, 21Shares venues (2 pages fixed)
 - [x] (22 Dec) Translation drift audit: ES/PT/TR overview pages synced with today's English fixes (Borsa Italiana; 'findings' not 'flaws'); guides already in sync; guards added
 - [x] (22 Dec) ETF tracker: per-period change in ZEC held; fixed charts whose data tables never rendered (ETF + up to 5 network/valuation charts), sanity check added
 - [ ] Weekly ZCSH holdings series (data/zcsh.json, appended from etfs.grayscale.com via browser each week from 28 Dec) → weekly flows chart on invest#etf
