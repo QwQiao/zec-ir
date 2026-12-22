@@ -17,7 +17,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Big improvements (ranked by investor value)
 - [x] (22 Dec) Energy/ESG: network#energy + FAQ — MiCA disclosure 322,297,411.65 kWh/yr (Crypto Risk Metrics, 25 Dec 2025, via CheckSig) and hashrate now ≈4.9× that period's average
-- [ ] Find a 2026-period MiCA sustainability figure for ZEC (Kraken/OKX PDFs; read in browser) to replace the 2025 estimate
+- [x] (22 Dec) OKX MiCA report (5 Aug 2026, read in browser): same 322.3 GWh figure; added with Bitcoin comparison (≈480×). Corrected the unconfirmed '24 Dec 2025 period' wording (now vs calendar-2025 hashrate)
 - [x] (22 Dec) invest#etfWeeks: last 8 weeks of net change in ZEC held by ZCSH (from the daily series; fits at 390px)
 - [x] (22 Dec) Holder guides EN/ES/PT/TR: conditional Ironwood recovery, dated freeze draft, why leaving Sapling/Orchard first is safer (not designed for recovery)
 - [x] (22 Dec) Quantum recovery wording made conditional everywhere it read as a guarantee (roadmap#pq, risks mitigation, glossary); freeze draft dated; correction logged + guard

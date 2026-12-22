@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "network.html#energy",
+  "was": "estimate covers the year to 24 December 2025; hashrate 4.9× its average over that year",
+  "now": "reports dated 25 Dec 2025 (CheckSig) and 5 Aug 2026 (OKX) give the same figure; hashrate 4.9× its 2025 average",
+  "why": "The reporting period was not confirmed in the source text; we now compare with calendar-2025 hashrate and cite a second disclosure",
+  "src": "checksigenv,okxmica"
+ },
+ {
+  "d": "2026-12-22",
   "page": "guide.html (and guide-es/pt/tr)",
   "was": "Ironwood notes are quantum-recoverable",
   "now": "designed to be recoverable after a quantum attack, once a future upgrade deploys a recovery protocol; freeze draft dated 20 Dec 2026",

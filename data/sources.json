@@ -1005,5 +1005,9 @@
  "checksigenv": {
   "t": "CheckSig — Environmental notice (MiCA sustainability indicators; report by Crypto Risk Metrics, 25 Dec 2025): Zcash 322,297,411.65 kWh per calendar year",
   "u": "https://www.checksig.com/eu/en/environmental-notice/"
+ },
+ "okxmica": {
+  "t": "OKCoin Europe (OKX) — Sustainability indicators for crypto-assets, MiCA Art. 66(5), 5 Aug 2026: overview table (Zcash 322,297,396.80 kWh per calendar year; Bitcoin 155,252,788,435.15)",
+  "u": "https://www.okx.com/cdn/assets/plugins/contentful/4nqoo8goeymu/46NGiqFmobitNV7O2NATG2/0f8a1156b773cdf72596cd230f9ef971/sustainability-indicators-2026-08-05.pdf"
  }
 }

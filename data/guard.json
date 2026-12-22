@@ -246,5 +246,9 @@
  {
   "re": "owners could still prove ownership and recover funds",
   "why": "recovery needs a future upgrade"
+ },
+ {
+  "re": "over the year to 24 December 2025",
+  "why": "reporting period not confirmed in source text"
  }
 ]
