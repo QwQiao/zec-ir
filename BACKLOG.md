@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) deck slide 06: 'Now: fund holds ≈70,863 ZEC on-chain vs ≈$5.87M requested in Q4' (fact ccf_fund; deck gates pass)
+- [ ] After Q4 results (29 Dec): update facts ccf_q3→latest round and ccf_fund
 - [x] (22 Dec) es/pt/tr overviews: live coinholder-fund balance + 'pays only voted grants; every payout checkable on-chain'
 - [x] (22 Dec) FAQ: 'Link to this answer' on every answer (copies the deep link)
 - [x] (22 Dec) Search: fixed glossary indexing bug (used stale `page` var → only 1 entry; now 49 terms with #anchors); FAQ questions get stable ids at build (qa_ids) and open on deep link; h3[id] subsections indexed (e.g. #devmoney); 132 → 186 entries
