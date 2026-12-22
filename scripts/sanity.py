@@ -50,7 +50,7 @@ for p in pages:
     d = dom(p)
     cache[p] = d
     # the changelog and corrections log quote commit messages and old text verbatim: not rendered figures
-    t = text(re.sub(r'<div id="clogList">.*?</div>\s*</div>', " ", d, flags=re.S))
+    t = text(re.sub(r'<div id="clogList"[^>]*>.*?</section>', " ", d, flags=re.S))
     for bad in ("NaN", "undefined", "Infinity", "[object Object]"):
         for m in re.finditer(r"(?<![\w.])" + re.escape(bad) + r"(?![\w])", t):
             fails.append(f"{p}: '{bad}' rendered: …{t[max(0, m.start() - 60):m.end() + 40]}…")
