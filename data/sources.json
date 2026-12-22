@@ -628,5 +628,9 @@
  "nu8bankless": {
   "t": "Bankless: Zcash ships its first quantum defenses on mainnet with NU8 (17 Dec 2026)",
   "u": "https://www.bankless.com/read/news/zcash-ships-its-first-quantum-defenses-on-mainnet-with-nu8"
+ },
+ "cnsapling": {
+  "t": "crypto.news: Zcash holders move $110M out of Sapling (Sapling 418,000 → 247,000 ZEC in 30 days)",
+  "u": "https://crypto.news/zcash-sapling-pool-shrinks-ironwood-migration/"
  }
 }

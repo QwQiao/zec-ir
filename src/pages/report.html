@@ -39,7 +39,7 @@ nav: updates
 
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Event sources</h4>{{sources}}</div></section>
 
-<template id="evSrc">{{src:gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum}}</template>
+<template id="evSrc">{{src:gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41}}</template>
 
 <script>
 const Q = {
@@ -74,9 +74,12 @@ const Q = {
     ["17 Nov", "Bitwise filed an S-1 for a Zcash ETF on the Texas Stock Exchange.", "bitwises1"],
     ["23 Nov", "Grayscale launched ZECX, a 2× leveraged Zcash ETF.", "zecx_pr"],
     ["24 Nov", "Gemini added shielded ZEC deposits.", "gemini"],
+    ["30 Nov", "Cypherpunk, the Nasdaq-listed treasury company, reported holding 349,261 ZEC.", "cyphnov"],
     ["Nov – Dec", "NU7.1 polls: coinholders backed a legal-defense lockbox and ending ZCG's block-reward stream.", "nu71"],
     ["8 Dec", "An independent coinholder poll backed post-quantum signatures with 99.95% support.", "pqpollblock,pqpoll"],
+    ["15 Dec", "Dubai's DIFC regulator (DFSA) published rules replacing its privacy-token ban with anti-money-laundering and suitability tests, in force 1 Jan 2027. Mainland Dubai (VARA) is unchanged.", "dfsacp174"],
     ["17 Dec", "NU8 activated: post-quantum transparent addresses, Sapling closed to deposits, and the 8% grants stream moved into a lockbox.", "zip280"],
+    ["Nov – Dec", "The Sapling pool shrank 41% in 30 days (about 418,000 to 247,000 ZEC) as holders moved to Ironwood, mostly before NU8.", "cnsapling,sapling41"],
   ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Zebra 8.0 end-of-support height (about 12 Jan)", "Post-quantum shielded pool (targeted early 2027)", "EU AMLR guidance ahead of July 2027"] },
 };
 const SRC = {};
@@ -122,7 +125,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       metric("Development lockboxes", lb(t), lb(prevEnd), v => ZFMT.compact(v) + " ZEC", "", "neutral"),
       metric("Issued supply", s1, s0, v => ZFMT.compact(v) + " ZEC", "", "neutral"),
     ].join("");
-    document.getElementById("rpEvents").innerHTML = q.events.map(e => `<li><span class="rp-d">${e[0]}</span><span>${e[1]}${SRC[e[2]] || ""}</span></li>`).join("");
+    document.getElementById("rpEvents").innerHTML = q.events.map(e => `<li><span class="rp-d">${e[0]}</span><span>${e[1]}${e[2].split(",").map(k => SRC[k] || "").join("")}</span></li>`).join("");
     document.getElementById("rpWatch").innerHTML = q.watch.map(w => `<li><span>${w}</span></li>`).join("");
     history.replaceState(null, "", "#" + k);
   };
