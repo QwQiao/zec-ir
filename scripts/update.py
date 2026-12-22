@@ -41,10 +41,13 @@ def get(url, timeout=25, raw=False, ua=UA):
                 b = r.read()
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 2:  # 503: YouTube feeds throttle bursts intermittently
-                raise
+            if e.code not in (429, 503) or attempt == 2 or (e.code == 503 and attempt == 1):
+                raise  # 503 (YouTube throttling): one quick retry only; longer waits rarely help
+            if e.code == 503:
+                time.sleep(5)
+                continue
             ra = e.headers.get("Retry-After")
-            time.sleep(min(int(ra) if ra and ra.isdigit() else (20 if e.code == 429 else 6) * (attempt + 1), 65))
+            time.sleep(min(int(ra) if ra and ra.isdigit() else 20 * (attempt + 1), 65))
     return b if raw else json.loads(b)
 
 
