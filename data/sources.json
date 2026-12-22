@@ -576,5 +576,13 @@
  "ironwoodmove": {
   "t": "Zodl support \u2014 Moving your funds to Ironwood",
   "u": "https://support.zodl.com/article/42-moving-your-funds-to-ironwood"
+ },
+ "valourpr": {
+  "t": "DeFi Technologies \u2014 Subsidiary Valour launches Zcash (ZEC) ETP (press release, Sep 2026)",
+  "u": "https://futures.tradingcharts.com/news/futures/DeFi_Technologies__Subsidiary_Valour_Launches_Zcash__ZEC__ETP_493495878.html"
+ },
+ "valourcb": {
+  "t": "Crypto Briefing \u2014 Valour launches Zcash ETP in Sweden, undercutting 21Shares on fees",
+  "u": "https://cryptobriefing.com/valour-zcash-etp-europe-sweden-launch/"
  }
 }
