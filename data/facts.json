@@ -111,7 +111,7 @@
  },
  "nu7_vote": {
   "v": "Sep 2026 coinholder vote: ≈2.4M ZEC voted; 25-second blocks 99.9% in favour",
-  "src": "nu7results",
+  "src": "nu7results,nu7cn",
   "as_of": "2026-12-21"
  },
  "ath": {
@@ -176,7 +176,7 @@
  },
  "ecc_exit": {
   "v": "The full ECC team resigned on 7 Jan 2026 after a dispute with the Bootstrap board",
-  "src": "eccquit",
+  "src": "eccquit,eccform",
   "as_of": "2026-12-21"
  },
  "zf_ed": {
@@ -195,13 +195,13 @@
   "as_of": "2026-12-21"
  },
  "hashrate_trend": {
-  "v": "≈10 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026, an all-time high",
+  "v": "weekly readings of ≈8.5–17 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026, an all-time high",
   "src": "zechubdata",
   "as_of": "2026-12-21"
  },
  "foundry": {
   "v": "Foundry launched its Zcash pool in April 2026 with ≈30% of hashrate",
-  "src": "foundrypr",
+  "src": "foundryct",
   "as_of": "2026-12-21"
  },
  "pq_adoption": {

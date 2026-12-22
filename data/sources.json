@@ -842,7 +842,7 @@
   "u": "https://www.allium.so/reports/zcash-zec-june-2026"
  },
  "gsprivacyai": {
-  "t": "Grayscale Research — Zach Pandl, \"Zcash: Financial Privacy in the Age of AI\"",
+  "t": "Grayscale Research — \"Zcash: Financial Privacy in the Age of AI\"",
   "u": "https://research.grayscale.com/reports/zcash-financial-privacy-in-the-age-of-ai"
  },
  "cfigsai": {
@@ -856,5 +856,9 @@
  "zcshedgar": {
   "t": "SEC EDGAR — Grayscale Zcash Trust / The Zcash ETF (CIK 1720265), all filings",
   "u": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001720265&type=&dateb=&owner=include&count=40"
+ },
+ "nu7cn": {
+  "t": "crypto.news — Zcash holders back 25-second blocks in NU7 vote (16 Sep 2026): nearly 2.4M ZEC participated",
+  "u": "https://crypto.news/zcash-holders-back-25-second-blocks-in-nu7-vote/"
  }
 }

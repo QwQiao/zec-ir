@@ -1,6 +1,54 @@
 [
  {
   "d": "2026-12-22",
+  "page": "deck.html",
+  "was": "≈10 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026",
+  "now": "Weekly readings of ≈8.5–17 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026",
+  "why": "Dec 2025 weekly readings ranged 8.5–16.7 GSol/s; '≈10' understated the month.",
+  "src": "zechubdata"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "research.html",
+  "was": "Galaxy reports: disclosed interest 'None stated on the page'.",
+  "now": "Galaxy's standard disclosure: it may hold or trade assets discussed; no specific ZEC position stated.",
+  "why": "Both Galaxy pages carry a generic holdings disclosure.",
+  "src": "galaxyironwood,galaxysoared"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "research.html",
+  "was": "Grayscale report: ≈1 Apr 2026, by Zach Pandl; dated from coverage 'the day it came out'.",
+  "now": "By 1 Apr 2026; no author named.",
+  "why": "Coverage appeared by 31 Mar; the byline could not be confirmed from the report page (bot-blocked), and coverage attributes it inconsistently.",
+  "src": "cfigsai"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "verify.html",
+  "was": "Zebra is the reference implementation since zcashd's end of life.",
+  "now": "Zebra is the recommended replacement for zcashd.",
+  "why": "The end-of-life notice says 'recommended replacement'; Zakura (a Zebra fork) also runs much of the network.",
+  "src": "zcashdeol"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html#thesis",
+  "was": "The EU's AMLR bars exchanges from keeping accounts that allow anonymity-enhancing coins.",
+  "now": "…keeping crypto accounts that allow anonymisation of transactions, including through anonymity-enhancing coins.",
+  "why": "Closer to Art. 79's wording.",
+  "src": "amlr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html#thesis",
+  "was": "2026 brought … fights over grant funding.",
+  "now": "2026 brought … a coinholder vote to cut off Zcash Community Grants' funding.",
+  "why": "Specific, and sourced.",
+  "src": "bankless"
+ },
+ {
+  "d": "2026-12-22",
   "page": "guide.html#nu8",
   "was": "“Full post-quantum protection for shielded ZEC” planned Jan–Q1 2027; “your ZEC can vote” / fund holders “cannot vote” stated as if a vote were open; Orchard move advice without its privacy trade-off; dilution notes said 20% goes to lockboxes without an end date and ignored the NSM.",
   "now": "The Jan–Q1 2027 target is protection against quantum counterfeiting in Ironwood; full post-quantum privacy comes later. Votes are framed as future votes with snapshot eligibility. Orchard advice recommends Zodl's private migration option. Lockbox streams end at the 2028 halving; the 50,000 ZEC NSM removal and later re-issuance are noted as not modelled.",

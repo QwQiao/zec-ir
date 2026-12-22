@@ -41,6 +41,7 @@ nav: deck
 <section class="slide">
   <div class="sl-k">02 · Monetary policy</div>
   <h2>Hard cap, halvings, no premine</h2>
+  <p class="sl-note" style="margin:-10px 0 16px">No coins existed before launch, but 20% of issuance went to a Founders' Reward for the first four years (to Nov 2020).{{src:zip1014}}</p>
   <ul class="sl-list">
     <li><b>Cap:</b> {{fv:max_supply}}.{{fs:max_supply}}</li>
     <li><b>Issuance:</b> {{fv:block_subsidy}}, {{fv:daily_issuance}}; inflation {{fv:inflation_now}} now, {{fv:inflation_2028}} after the next halving.{{fs:inflation_now}}</li>
@@ -62,11 +63,11 @@ nav: deck
   <div class="sl-k">04 · Delivery</div>
   <h2>2026: a network that ships</h2>
   <ul class="sl-list sl-tl">
-    <li><b>Jun</b> {{fv:nu62}}.{{fs:nu62}}</li>
+    <li><b>Jun</b> {{fv:nu62}}.{{fs:nu62}}{{src:orchardblockhead}}</li>
     <li><b>Jul</b> {{fv:zcashd_eol}}.{{fs:zcashd_eol}}</li>
-    <li><b>Jul</b> {{fv:nu63}}.{{fs:nu63}}</li>
-    <li><b>Nov</b> {{fv:nu7}}.{{fs:nu7}}</li>
-    <li><b>Dec</b> {{fv:nu8}}.{{fs:nu8}}</li>
+    <li><b>Jul</b> {{fv:nu63}}.{{fs:nu63}}{{src:nu63z}}</li>
+    <li><b>Nov</b> {{fv:nu7}}.{{fs:nu7}}{{src:nu7block}}</li>
+    <li><b>Dec</b> {{fv:nu8}}.{{fs:nu8}}{{src:pqblock}}</li>
   </ul>
   <p class="sl-note">Also in 2026: {{fv:orchard_bug}}.{{fs:orchard_bug}}</p>
 </section>
@@ -88,7 +89,7 @@ nav: deck
   <h2>Coinholders vote; lockboxes hold dev funds</h2>
   <ul class="sl-list">
     <li><b>Funding:</b> {{fv:split_now}}. Lockbox funds move only when a network upgrade releases them.{{fs:split_now}}</li>
-    <li><b>Coinholder fund grants:</b> pass if {{fv:ccf_quorum}}. Last round: {{fv:ccf_q3}}.{{fs:ccf_q3}}</li>
+    <li><b>Coinholder fund grants:</b> pass if {{fv:ccf_quorum}}.{{src:zip1016}} Last round: {{fv:ccf_q3}}.{{fs:ccf_q3}}</li>
     <li><b>Protocol polls:</b> {{fv:nu7_vote}}.{{fs:nu7_vote}} Post-quantum poll: {{fv:pq_poll}}.{{fs:pq_poll}}</li>
     <li><b>Builders:</b> {{fv:zodl}}.{{fs:zodl}} {{fv:zf_ed}}.{{fs:zf_ed}}</li>
   </ul>
@@ -110,7 +111,7 @@ nav: deck
   <h2>What could go wrong</h2>
   <ul class="sl-list sl-2c">
     <li><b>Privacy-coin rules.</b> {{fv:amlr}}.{{fs:amlr}}</li>
-    <li><b>Protocol bugs.</b> The Orchard soundness bug was live from 2022 to May 2026.{{src:orchardblockhead}}</li>
+    <li><b>Protocol bugs.</b> The Orchard soundness bug was live from 2022 until it was found in May 2026 and fixed in June.{{src:orchardblockhead}}</li>
     <li><b>Volatility.</b> About <span data-live="below_peak26">—</span> below the Sept 2026 high and <span data-live="ath_chg_abs">—</span> below the 2016 high.{{src:cg}}</li>
     <li><b>Mining concentration.</b> A few pools produce most blocks.{{src:foundryct}}</li>
     <li><b>Holder concentration.</b> ZCSH and Cypherpunk hold about 5.4% of supply.{{src:zcshfund,cyphnov}}</li>

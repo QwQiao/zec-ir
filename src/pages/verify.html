@@ -18,7 +18,7 @@ nav: verify
     <ol class="vsteps">
       <li><div class="vs-n">1</div><div>
         <h3>Run a Zebra node with RPC on</h3>
-        <p class="small">Zebra is the Zcash Foundation's node, and since zcashd's end of life it is the reference implementation.{{src:zcashdeol}} Add this to <span class="mono">zebrad.toml</span> and let it sync:</p>
+        <p class="small">Zebra is the Zcash Foundation's node, and since zcashd's end of life it is the recommended replacement for it.{{src:zcashdeol}} Add this to <span class="mono">zebrad.toml</span> and let it sync:</p>
         <pre class="term"><code>[rpc]
 listen_addr = "127.0.0.1:8232"</code></pre>
         <p class="small muted">RPC calls need a cookie, which Zebra writes to its cache directory while running (on Linux, <span class="mono">~/.cache/zebra/.cookie</span>).{{src:zebramining}}</p>

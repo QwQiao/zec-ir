@@ -202,5 +202,21 @@
  {
   "re": "(?i:post-quantum protection for the Ironwood)",
   "why": "Scope is counterfeiting protection (pqgrigg, pqblock); say so"
+ },
+ {
+  "re": "≈10 GSol/s in Dec 2025",
+  "why": "Dec 2025 weekly readings were 8.5–16.7 GSol/s"
+ },
+ {
+  "re": "(?i:it is the reference implementation)",
+  "why": "zcashd EOL notice: Zebra is the recommended replacement"
+ },
+ {
+  "re": "Zach Pandl</b>",
+  "why": "Byline of the Mar 2026 Grayscale ZEC report not confirmed"
+ },
+ {
+  "re": "(?i:fights over grant funding)",
+  "why": "unsourced; use the sourced ZCG cut-off vote"
  }
 ]
