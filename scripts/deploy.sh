@@ -28,6 +28,7 @@ if [ -s site/deck.pdf ]; then
   DP=$(python3 -c "import re;print(len(re.findall(rb'/Type\s*/Page[^s]',open('site/deck.pdf','rb').read())))")
   DS=$(grep -o '<section class="slide' site/deck.html | wc -l | tr -d ' ')
   [ "$DP" = "$DS" ] || { echo "deck.pdf is $DP pages for $DS slides (a slide overflows), not deploying"; exit 1; }
+  python3 scripts/deckcheck.py || { echo "deck slide text is cut off, not deploying"; exit 1; }
 fi
 REMOTE=$(git remote get-url origin)
 TMP=$(mktemp -d)

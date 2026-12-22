@@ -390,6 +390,24 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/33",
+  "where": "source:fpfzodl",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/53",
+  "where": "source:fpfhornby",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/64",
+  "where": "source:fpfvalar",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/3.0.2",
   "where": "source:keystone302",
   "code": 200,
@@ -446,6 +464,12 @@
  {
   "url": "https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash",
   "where": "source:zhsupply",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zakura-core/zakura",
+  "where": "source:zakuragh",
   "code": 200,
   "status": "ok"
  },
@@ -538,6 +562,12 @@
   "where": "source:zsahub",
   "code": 200,
   "status": "ok"
+ },
+ {
+  "url": "https://research.grayscale.com/reports/2027-digital-asset-outlook-the-future-will-be-tokenized",
+  "where": "source:gs2027",
+  "code": 429,
+  "status": "blocked"
  },
  {
   "url": "https://research.grayscale.com/reports/zcash-financial-privacy-in-the-age-of-ai",
@@ -654,6 +684,12 @@
   "status": "ok"
  },
  {
+  "url": "https://www.binance.com/en/support/announcement/detail/c2536e8b6ed44c7ba4f62c249dbde9bb",
+  "where": "source:binanceann",
+  "code": 202,
+  "status": "ok"
+ },
+ {
   "url": "https://www.blockhead.co/2026/06/05/zcash-founder-discloses-critical-orchard-forgery-flaw-fixed-by-emergency-hard-fork/",
   "where": "source:orchardblockhead",
   "code": 200,
@@ -691,7 +727,7 @@
  },
  {
   "url": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-december-2026-edition",
-  "where": "source:cdresdec",
+  "where": "source:cddec",
   "code": 429,
   "status": "blocked"
  },
@@ -808,6 +844,54 @@
   "where": "source:zecx_pr",
   "code": 403,
   "status": "blocked"
+ },
+ {
+  "url": "https://www.grayscale.com/the-stack/how-zcash-keeps-innovating",
+  "where": "source:gsinnov",
+  "code": 429,
+  "status": "blocked"
+ },
+ {
+  "url": "https://www.grayscale.com/the-stack/zcash-fast-tracks-its-post-quantum-upgrade",
+  "where": "source:gspq",
+  "code": 429,
+  "status": "blocked"
+ },
+ {
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/exchange-traded-fund-etf",
+  "where": "source:igetf",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-k",
+  "where": "source:ig10k",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-q",
+  "where": "source:ig10q",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k",
+  "where": "source:ig8k",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-s-1",
+  "where": "source:igs1",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/prospectus",
+  "where": "source:igpro",
+  "code": 200,
+  "status": "ok"
  },
  {
   "url": "https://www.kucoin.com/blog/zcash-nu7-25-second-blocks-nsm-2031",

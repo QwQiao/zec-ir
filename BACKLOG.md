@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Deploy gate scripts/deckcheck.py: fails if any deck slide clips its last bullet (tested: catches 7/10 at 30pt); linkcheck 231 links, 0 dead; factsheet PDF reviewed, no changes
 - [x] (22 Dec) Deck PDF readability: slide bullets 16→19pt with more spacing (slides no longer half empty); on-screen 'Pool details' link hidden in print
 - [x] (22 Dec) Investor deck PDF: sources slide no longer spills onto a 12th page (3 columns in print); deploy now stops if deck pages ≠ slides or the fact sheet is over 1 page
 - [x] (22 Dec) Primary sources beside news-only citations: Binance's own 9 Jul 2025 tag-removal notice (invest), Zakura's GitHub README 'forked from Zebra' (governance, roadmap, report…): 10 citations
