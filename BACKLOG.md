@@ -60,7 +60,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Signal: tag feed items by topic (upgrade, governance, market, security) using keyword rules
 - [x] NSM balance chart (Tokenomics). [ ] transparent vs shielded tx share still open
 - [x] Tokenomics: ZCSH + Cypherpunk + lockboxes as "known large holders" visual (share of supply)
-- [ ] Third fact-check pass ~22 Dec (SEC probe closure, Sovright, ZCAP, DFSA, Trezor, '11% early 2025')
+- [x] Third fact-check pass (21 Dec): Sovright, 12% early-2025, Dubai wording, Trezor source. Open: DFSA 1 Jan 2027 rule change (needs primary source)
 
 - [x] Post-quantum migration tracker (Network #pq, from ZecHub transparent_split_series)
 - [x] Fix: dates rendered in local time (now UTC); cache-busting ?v=hash on site.css/js

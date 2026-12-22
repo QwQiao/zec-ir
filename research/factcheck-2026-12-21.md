@@ -13,3 +13,8 @@ DCG in-kind purchase into ZCSH: 85,705 ZEC.
 Fixed: THORChain not integrated into Zodl; Maya removed from Zodl swaps; ZCSH OTC "three years" → about two; 2025 rally "tenfold" → more than tenfold; peak ≈$1,700 (late Sep) with Fortune source; hashrate base dated (Dec 2025); poll turnout 1.6–2.4M ZEC; "one of the first" PQ claim dropped; ViaBTC 68% dated 27 Feb; shielded % made live; Kraken UAE dates; OKX relist sourced; Keystone day-one support sourced and softened; Vizor not "the" voting client; Zakura described as built on Zebra; Ledger mobile caveat in guide.
 Kept: "a few thousand ZEC" PQ-migrated — the span is live from the ZecHub tracker (5,224 ZEC on 20 Dec).
 Not re-verified: SEC probe closure, Sovright, ZCAP, DFSA item, Trezor, "11% in early 2025".
+
+## Pass 3 (six open items) — 2026-12-21
+Verified: SEC closure (ZF only, Jan 2026), ZCAP ≈200 members (nu71), Trezor transparent-only (now cites trezor.io).
+Fixed: Sovright — dropped unsourced "block-relay network"; now Argos recovery tool + testnet mining pool. Shielded share in early 2025 was ≈12% (11% was late 2024), all languages, cites ZecHub supply data. Dubai — restriction applies to licensed firms (VARA 2023; DFSA GEN 3A.2.2 from 12 Jan 2026), not a general trading ban; added CoinDesk source.
+Open: DFSA CP174 feedback (15 Dec 2026) reportedly replaces the explicit ban with AML/suitability rules from 1 Jan 2027 with similar effect — confirmed only by a secondary summary; check dfsa.ae before adding.

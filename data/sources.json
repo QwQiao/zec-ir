@@ -496,5 +496,17 @@
  "zechubweekly": {
   "t": "ZecHub \u2014 weekly Zcash metrics (transactions by pool, node counts), CSV",
   "u": "https://github.com/ZecHub/zechub-wiki/blob/main/public/data/zcash/ZecHubWeeklyZECmetrics.csv"
+ },
+ "trezorzec": {
+  "t": "Trezor \u2014 Zcash (ZEC) support: transparent addresses only",
+  "u": "https://trezor.io/coins/wallet/zcash"
+ },
+ "dubaicd": {
+  "t": "CoinDesk \u2014 Dubai bans privacy tokens for DIFC firms, tightens stablecoin rules (12 Jan 2026)",
+  "u": "https://www.coindesk.com/policy/2026/01/12/dubai-bans-privacy-tokens-tightens-stablecoin-rules-in-crypto-reset"
+ },
+ "zhsupply": {
+  "t": "ZecHub dataset \u2014 shielded and total ZEC supply, weekly",
+  "u": "https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash"
  }
 }
