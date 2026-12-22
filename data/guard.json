@@ -134,5 +134,9 @@
  {
   "re": "a measure of leverage, which",
   "why": "open interest is notional; some is hedging"
+ },
+ {
+  "re": "Lower-fee ETFs now filed|Lower-fee products from Winklevoss and Bitwise",
+  "why": "Bitwise S-1 leaves its fee blank; only WINK (0.25%) is known to be lower"
  }
 ]
