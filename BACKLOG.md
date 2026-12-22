@@ -7,7 +7,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Big improvements (ranked by investor value)
 - [x] Bull vs bear case page: the strongest honest argument on each side, each point sourced, with "what would change our mind" signals
-- [ ] Homepage first-impression rework: clearer 5-second story, stronger hero visual, "Start here" path for new investors (3 steps)
+- [x] Homepage first-impression rework: sharper lede, audience buttons, "Start here" 4-step path (hero visual still to revisit in design polish)
 - [ ] Valuation page: market cap vs peers, mcap per shielded ZEC, fees and security budget (miner revenue per day), honest caveats; no price targets
 - [ ] Quarterly report (Q4 2026), IR-style: KPIs vs last quarter, key events, outlook; printable
 - [ ] Ecosystem map: teams, wallets, exchanges, bridges and integrations, with logos replaced by clean text tiles
