@@ -54,6 +54,64 @@ def updates_html(limit=None):
     return "".join(out)
 
 
+def bibliography_html():
+    """Every source in data/sources.json, grouped by kind, with the pages that cite it."""
+    from urllib.parse import urlparse
+    cites = {}
+    for f in sorted((ROOT / "src" / "pages").glob("*.html")):
+        t = f.read_text()
+        title = re.search(r"^title:\s*(.+)$", t, re.M)
+        name = title.group(1).strip() if title else f.stem
+        ids = set(i.strip() for grp in re.findall(r"\{\{src:([^}]*)\}\}", t) for i in grp.split(","))
+        for key in re.findall(r"\{\{f[vs]?:([\w]+)\}\}", t):
+            if key in facts:
+                ids.update(i.strip() for i in str(facts[key].get("src", "")).split(",") if i.strip())
+        for i in ids:
+            cites.setdefault(i, []).append((f.name, name))
+    # holder updates (data/updates.json) are rendered on updates.html
+    ut = (DATA / "updates.json").read_text()
+    for grp in re.findall(r"\{\{src:([^}]*)\}\}", ut):
+        for i in grp.split(","):
+            if ("updates.html", "Holder updates") not in cites.get(i.strip(), []):
+                cites.setdefault(i.strip(), []).append(("updates.html", "Holder updates"))
+    KIND = [
+        ("Protocol specifications", ("zips.z.cash", "zcash.github.io", "github.com/zcash")),
+        ("Regulatory filings and law", ("sec.gov", "eur-lex.europa.eu", "dfsa.ae", "vara.ae")),
+        ("Live and historical data", ("mainnet.zcashexplorer.app", "coingecko.com", "blockchair.com", "raw.githubusercontent.com", "github.com/ZecHub", "zechub.wiki")),
+        ("Official announcements", ("z.cash", "zfnd.org", "zodl.com", "support.zodl.com", "electriccoin.co", "shieldedlabs.net", "qed-it.com", "ledger.com", "trezor.io", "coinbase.com", "kraken.com", "okx.com", "blog.thorchain.org", "21shares.com", "grayscale.com", "prnewswire.com", "chainwire.org", "zcashcommunitygrants.org")),
+        ("Community forum", ("forum.zcashcommunity.com",)),
+    ]
+    def kind(u):
+        host = urlparse(u).netloc.replace("www.", "")
+        full = host + urlparse(u).path
+        for k, pats in KIND:
+            if any(full.startswith(pt) or host == pt or host.endswith("." + pt) for pt in pats):
+                return k
+        return "News and analysis"
+    groups = {}
+    for sid, v in sources.items():
+        if sid in cites:  # list only sources that back something on the site
+            groups.setdefault(kind(v["u"]), []).append((sid, v))
+    order = [k for k, _ in KIND] + ["News and analysis"]
+    total = sum(len(v) for v in groups.values())
+    primary = sum(len(groups.get(k, [])) for k in order[:4])
+    out = [f'<p class="lede" style="font-size:1.05rem">{total} sources, of which {primary} are primary (specifications, filings, data and official announcements). Each entry lists the pages that cite it.</p>']
+    out.append('<div class="subnav-inline">' + " · ".join(f'<a href="#k{i}">{k} ({len(groups.get(k, []))})</a>' for i, k in enumerate(order) if groups.get(k)) + "</div>")
+    for i, k in enumerate(order):
+        items = groups.get(k)
+        if not items:
+            continue
+        items.sort(key=lambda x: x[1]["t"].lower())
+        lis = []
+        for sid, v in items:
+            pages = cites.get(sid, [])
+            used = ", ".join(f'<a href="{fn}#src-{sid}">{html.escape(nm)}</a>' for fn, nm in sorted(set(pages), key=lambda x: x[1])) or '<span class="muted">not cited on a page</span>'
+            host = urlparse(v["u"]).netloc.replace("www.", "")
+            lis.append(f'<li id="s-{sid}"><a href="{html.escape(v["u"])}" rel="noopener">{html.escape(v["t"])}</a> <span class="bib-host">{host}</span><span class="bib-used">Cited on: {used}</span></li>')
+        out.append(f'<h3 id="k{i}" class="bib-h">{k}</h3><ol class="bib">{"".join(lis)}</ol>')
+    return "".join(out)
+
+
 def changelog_html(limit=60):
     import subprocess
     try:
@@ -113,6 +171,8 @@ def render(text, ctx, cited):
         text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: partial(m.group(1)), text)
     if "{{updates}}" in text:
         text = text.replace("{{updates}}", updates_html())
+    if "{{bibliography}}" in text:
+        text = text.replace("{{bibliography}}", bibliography_html())
     if "{{changelog}}" in text:
         text = text.replace("{{changelog}}", changelog_html())
     if "{{latest_update}}" in text:

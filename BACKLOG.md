@@ -30,6 +30,9 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Valuation: ZEC/BTC relative-performance chart (hourly CoinGecko, archived)
 
+- [x] Sources page: every cited source grouped by kind (primary vs reporting) with the pages citing it
+- [ ] Prune 11 uncited entries from data/sources.json after the full accuracy audit
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)

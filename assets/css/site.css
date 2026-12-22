@@ -572,3 +572,13 @@ section[id], [id].card { scroll-margin-top: 140px; }
 
 /* Focus on dark surfaces */
 .banner :focus-visible, .codebg :focus-visible, .statement :focus-visible, .since :focus-visible, .site-foot :focus-visible, .srch :focus-visible { outline-color: var(--gold); }
+
+/* Bibliography */
+.subnav-inline { font-size: .84rem; margin: 18px 0 8px; line-height: 2; }
+.bib-h { margin: 48px 0 10px; padding-top: 18px; border-top: 2px solid var(--ink); font-size: 1.35rem; }
+.bib { margin: 0; padding-left: 22px; }
+.bib li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.bib li > a:first-child { color: var(--ink); font-weight: 500; }
+.bib-host { color: var(--muted); font-size: .75rem; margin-left: 6px; }
+.bib-used { display: block; color: var(--muted); font-size: .84rem; margin-top: 3px; }
+.bib li:target { background: #FBF7EC; }
