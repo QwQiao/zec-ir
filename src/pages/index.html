@@ -73,6 +73,8 @@ nav: overview
           <div class="range" role="group" aria-label="Time range" id="pxRange"><button aria-pressed="false" data-d="30">30D</button><button aria-pressed="false" data-d="90">90D</button><button aria-pressed="true" data-d="365">1Y</button><button aria-pressed="false" data-d="9999">All</button></div>
         </div>
         <div class="chart" id="priceChart"></div>
+        <ol class="marks" id="pxMarks" aria-label="Events marked on the chart"></ol>
+        <p class="small muted" style="margin:6px 0 0">Event dates: {{src:zip1014,eccquit,secclosed,orchardblockhead,nu63,zcsh8k,zip259,zip280}}</p>
         <div class="chart-foot"><span>Daily close, CoinGecko. “All” grows as this site archives history.</span></div>
       </div>
       <table class="facts" style="align-self:start">
@@ -112,8 +114,9 @@ nav: overview
     </div>
     <div class="chart-card" id="shieldCard">
       <h3>Shielded ZEC, all pools</h3>
-      <p class="sub">Weekly, 2017 to today. <span id="shDelta"></span> Source: ZecHub public dataset, from chain data.</p>
+      <p class="sub">Weekly, 2017 to today. Numbered markers are network upgrades. <span id="shDelta"></span> Source: ZecHub public dataset, from chain data.</p>
       <div class="chart" id="shieldChart" style="height:320px"></div>
+      <ol class="marks" id="shMarks" aria-label="Events marked on the chart"></ol>
       <div class="chart-foot"><span>Shielded = Sprout + Sapling + Orchard + Ironwood. The lockbox is excluded.</span></div>
     </div>
   </div>
@@ -181,7 +184,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     const pts = H.shielded.filter(p => p[0] >= Date.UTC(2017,0,1));
     ZCHART.lineChart(document.getElementById("shieldChart"), [{ name: "Shielded ZEC", color: "#d39500", points: pts }], {
       area: true, height: 320, label: "Shielded ZEC over time", tipY: v => ZFMT.zec(v),
-      marks: [{ x: Date.UTC(2022,4,31), label: "Orchard" }, { x: Date.UTC(2026,6,28), label: "Ironwood" }],
+      marksList: document.getElementById("shMarks"),
+      marks: [
+        { x: Date.UTC(2018,9,28), label: "Sapling: fast shielded transactions" },
+        { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
+        { x: Date.UTC(2022,4,31), label: "NU5: Orchard pool, no trusted setup" },
+        { x: Date.UTC(2024,10,23), label: "NU6: dev-fund lockbox" },
+        { x: Date.UTC(2026,6,28), label: "Ironwood shielded pool launches" },
+        { x: Date.UTC(2026,11,17), label: "NU8: Sapling closed to deposits" },
+      ],
     });
     const near = (t) => pts.reduce((a, p) => Math.abs(p[0] - t) < Math.abs(a[0] - t) ? p : a, pts[0]);
     const last = pts.at(-1), m1 = near(last[0] - 30 * 864e5), y1 = near(last[0] - 365 * 864e5);
@@ -190,12 +201,24 @@ document.addEventListener("DOMContentLoaded", async () => {
     const yearly = {}; pts.forEach(p => yearly[new Date(p[0]).getUTCFullYear()] = p);
     ZCHART.addTable(document.getElementById("shieldCard"), ["Year end", "Shielded ZEC"], Object.entries(yearly).map(([y, p]) => [y, ZFMT.int(p[1])]));
   }
+  const EVENTS = [
+    { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
+    { x: Date.UTC(2022,4,31), label: "NU5: Halo 2, no trusted setup" },
+    { x: Date.UTC(2024,10,23), label: "NU6: dev-fund lockbox" },
+    { x: Date.UTC(2026,0,7), label: "ECC team resigns" },
+    { x: Date.UTC(2026,0,14), label: "SEC closes Zcash Foundation probe" },
+    { x: Date.UTC(2026,5,2), label: "Orchard bug: pool paused" },
+    { x: Date.UTC(2026,6,28), label: "Ironwood launches" },
+    { x: Date.UTC(2026,7,25), label: "Grayscale ZCSH lists on NYSE Arca" },
+    { x: Date.UTC(2026,10,6), label: "NU7: 25-second blocks" },
+    { x: Date.UTC(2026,11,17), label: "NU8: post-quantum addresses" },
+  ];
   const PX = await ZGET("data/price.json").catch(() => null);
   if (PX && PX.length) {
     const box = document.getElementById("priceChart");
     const draw = (d) => {
       const pts = PX.filter(p => p[0] >= Date.now() - d * 864e5);
-      ZCHART.lineChart(box, [{ name: "ZEC", color: "#d39500", points: pts }], { area: true, height: 300, yMin: 0, yFmt: v => ZFMT.usd(v), axisFmt: v => "$" + v.toLocaleString("en-US"), label: "ZEC price in USD" });
+      ZCHART.lineChart(box, [{ name: "ZEC", color: "#d39500", points: pts }], { area: true, height: 300, yMin: 0, yFmt: v => ZFMT.usd(v), axisFmt: v => "$" + v.toLocaleString("en-US"), label: "ZEC price in USD", marks: EVENTS, marksList: document.getElementById("pxMarks") });
     };
     draw(365);
     document.querySelectorAll("#pxRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#pxRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });

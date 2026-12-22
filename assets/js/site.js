@@ -263,11 +263,19 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       el("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: "#6b6667", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg);
       const t = el("text", { x: m.l + 6, y: Y(r.y) - 6, class: "lbl-m" }, svg); t.textContent = r.label;
     });
-    (opts.marks || []).forEach((mk) => {
-      if (mk.x < x0 || mk.x > x1) return;
-      el("line", { x1: X(mk.x), x2: X(mk.x), y1: m.t, y2: H - m.b, stroke: "#d9d2cb", "stroke-width": 1 }, svg);
-      const t = el("text", { x: X(mk.x) + 4, y: m.t + 10, class: "lbl-m" }, svg); t.textContent = mk.label;
+    const vis = (opts.marks || []).filter((mk) => mk.x >= x0 && mk.x <= x1).sort((a, b) => a.x - b.x);
+    let lastBx = -99, row = 0;
+    vis.forEach((mk, i) => {
+      const bx = X(mk.x); row = bx - lastBx < 22 ? (row + 1) % 2 : 0; lastBx = bx;
+      const by = m.t + 8 + row * 20;
+      el("line", { x1: bx, x2: bx, y1: by + 8, y2: H - m.b, stroke: "#b8afa8", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
+      el("circle", { cx: bx, cy: by, r: 8.5, fill: "#271219", stroke: "#fff", "stroke-width": 1.5 }, svg);
+      const t = el("text", { x: bx, y: by + 3.5, "text-anchor": "middle", fill: "#fff", "font-size": "10", "font-weight": "600", style: "font-family:var(--sans)" }, svg); t.textContent = i + 1;
+      mk._n = i + 1;
     });
+    if (opts.marksList) {
+      opts.marksList.innerHTML = vis.length ? vis.map((mk) => `<li><span class="mk-n">${mk._n}</span><span class="mk-d">${fmt.date(mk.x)}</span><span class="mk-t">${mk.label}</span></li>`).join("") : "";
+    }
     series.forEach((s) => {
       const d = s.points.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
       if (opts.area) el("path", { d: d + `L${X(s.points.at(-1)[0])},${Y(y0)}L${X(s.points[0][0])},${Y(y0)}Z`, fill: s.color, "fill-opacity": 0.1 }, svg);
@@ -292,6 +300,8 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
         if (!i) html += `<b>${(opts.tipX || fmt.date)(best[0])}</b><br>`;
         html += `${series.length > 1 ? `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:6px"></span>${s.name}: ` : ""}${(opts.tipY || opts.yFmt || fmt.compact)(best[1])}<br>`;
       });
+      const near = vis.find((mk) => Math.abs(X(mk.x) - px) < 10);
+      if (near) html += `<span style="display:block;margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.25)">${near._n}. ${near.label}</span>`;
       cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("opacity", 0.35);
       tip.innerHTML = html.replace(/<br>$/, ""); tip.style.left = Math.min(Math.max(cx, 80), W - 80) + "px"; tip.style.top = cyMin + "px"; tip.classList.add("on");
     };

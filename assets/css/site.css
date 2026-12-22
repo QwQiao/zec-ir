@@ -392,3 +392,12 @@ section[id], [id].card { scroll-margin-top: 140px; }
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(3) { border-left: 0; } .steps li:nth-child(n+3) { border-top: 1px solid var(--line); } }
 @media (max-width: 560px) { .start { padding: 26px 20px 20px; } .steps { grid-template-columns: 1fr; } .steps li + li { border-left: 0; border-top: 1px solid var(--line); } }
 @media (max-width: 560px) { .steps a { display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 16px 16px 18px; } .steps .index-n { grid-row: span 2; font-size: 1.5rem; } }
+
+/* Chart event legend */
+.marks { list-style: none; margin: 14px 0 4px; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 24px; font-size: .84rem; }
+.marks:empty { display: none; }
+.marks li { display: grid; grid-template-columns: 22px 98px 1fr; gap: 8px; align-items: baseline; }
+.marks .mk-n { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font-size: .66rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
+.marks .mk-d { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.marks .mk-t { color: var(--text); }
+@media (max-width: 560px) { .marks { font-size: .78rem; gap: 6px; } .marks li { grid-template-columns: 20px 84px 1fr; gap: 6px; } }
