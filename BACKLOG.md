@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [ ] Check Actions run history each iteration (`gh run list --workflow refresh.yml`); fix repeated failures
 - [x] (22 Dec) data page: zcsh-zec-daily.csv (82 trading days, derived estimate, method linked)
 - [x] (22 Dec) ETF rebound since 20 Nov low (≈526,800 → 566,995) added to FAQ why-down, debate bear row, invest outflows card
 - [x] (22 Dec) invest ETF tracker: daily ZEC held by ZCSH since listing (Grayscale spreadsheet, user-approved download; shares × ZEC/share with fee add-back; validated vs 10-Q 30 Sep and 2 Nov cover)
@@ -203,7 +204,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Every substantive correction (a claim changed, not just a citation added): add an entry to data/corrections.json (date, page#anchor, was, now, why, src)
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
-- [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
+- [x] Hourly auto-refresh via GitHub Actions (.github/workflows/refresh.yml, :23 each hour; first run 22 Dec green; ZecHub feed 403s from GitHub IPs — not bypassed)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
 - [x] Transparent vs shielded tx share: weekly chart on network.html#usage (ZecHub weekly CSV), plus node software counts
