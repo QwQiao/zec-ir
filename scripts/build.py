@@ -311,6 +311,32 @@ def partial(name):
     return p.read_text()
 
 
+def mono_onchain(doc):
+    """Typeset block heights in monospace (crypto-native, and tabular for scanning). Text nodes in <body> only;
+    skips script/style/title/textarea/pre and anything already inside a .mono element."""
+    head, sep, body = doc.partition("<body")
+    if not sep:
+        return doc
+    parts = re.split(r"(<[^>]+>)", body)
+    skip, mono_depth, out = 0, 0, []
+    num = re.compile(r"(\b[Bb]locks? (?:height )?)(\d{1,3}(?:,\d{3})+|\d{6,8})\b")
+    for part in parts:
+        if part.startswith("<"):
+            t = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if t:
+                name, closing = t.group(2).lower(), bool(t.group(1))
+                if name in ("script", "style", "title", "textarea", "pre", "code"):
+                    skip += -1 if closing else 1
+                elif 'class="mono' in part or "class='mono" in part:
+                    mono_depth += 1
+                elif closing and mono_depth and name in ("span", "td", "b", "code"):
+                    mono_depth -= 1
+            out.append(part)
+        else:
+            out.append(part if skip or mono_depth else num.sub(r'\1<span class="mono">\2</span>', part))
+    return head + sep + "".join(out)
+
+
 def render(text, ctx, cited):
     # includes first (allow nesting a few levels)
     for _ in range(4):
@@ -478,6 +504,7 @@ def build():
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
+        doc = mono_onchain(doc)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/zec-ir/">', 1)
         (OUT / page.name).write_text(doc)

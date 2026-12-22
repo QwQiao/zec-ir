@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 document.addEventListener("zlive", (e) => {
   const U = e.detail.upgrades; if (!U) return;
-  document.querySelector("#upTable tbody").innerHTML = U.slice().reverse().map(u => `<tr><td><b>${u.name}</b></td><td class="n">${u.height.toLocaleString("en-US")}</td><td>${u.time ? new Date(u.time * 1000).toISOString().slice(0, 16).replace("T", " ") : (u.estimated_time ? "est. " + new Date(u.estimated_time * 1000).toISOString().slice(0, 10) : "—")}</td><td>${UPG[u.name] || ""}</td></tr>`).join("");
+  document.querySelector("#upTable tbody").innerHTML = U.slice().reverse().map(u => `<tr><td><b>${u.name}</b></td><td class="n mono">${u.height.toLocaleString("en-US")}</td><td>${u.time ? new Date(u.time * 1000).toISOString().slice(0, 16).replace("T", " ") : (u.estimated_time ? "est. " + new Date(u.estimated_time * 1000).toISOString().slice(0, 10) : "—")}</td><td>${UPG[u.name] || ""}</td></tr>`).join("");
 });
 
 /* Block producers from coinbase tags (data/miners.json) */

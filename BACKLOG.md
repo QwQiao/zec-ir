@@ -10,7 +10,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 - [x] history.html (22 Dec): any date since 29 Oct 2016 vs today, 7 presets, ?d= deep link, CSV. Historical data lookup (Etsy "Historical Data"): pick a date → close price, market cap, supply, shielded share; CSV
 - [x] (22 Dec) home hub: quarter report, holder update, factsheet PDF, data/history + research link. Latest results hub on home (Unilever/Etsy): current quarter's report, fact sheet PDF, holder update, data download in one card
 - [x] (22 Dec, home "Six reasons for caution") "Reasons to own / reasons to worry" equity-story block on home (Unilever "Five reasons to invest", balanced with risks)
-- [ ] Monospace treatment for on-chain values (heights, addresses, tx ids) site-wide
+- [x] (22 Dec) build-time: every 'block/height N' in body text, live heights and the upgrade table set in mono, tabular figures. Monospace treatment for on-chain values (heights, addresses, tx ids) site-wide
 
 ## Priorities (user, 21 Dec): improve the site, not just refresh data
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
