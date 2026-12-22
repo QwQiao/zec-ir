@@ -690,3 +690,28 @@ table.cx td.n { white-space: nowrap; }
 .nu8-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .nu8-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .nu8 [role="tabpanel"] p { margin: 0; max-width: 72ch; }
+/* chain strip: live node-style status line in the top banner */
+.banner { text-align: left; padding: 0 var(--pad); }
+.bn-in { max-width: calc(var(--wrap) - 2 * var(--pad)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 34px; }
+.banner .chain { font: 400 .74rem/1.3 var(--mono); letter-spacing: .02em; color: #f3e9dc; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 7px; overflow: hidden; }
+.banner .chain:hover { color: #fff; }
+.chain .ck { color: var(--gold); text-transform: uppercase; letter-spacing: .08em; font-size: .92em; }
+.chain .cs { color: rgba(243,233,220,.35); margin: 0 2px; }
+.chain [data-live] { font-variant-numeric: tabular-nums; }
+.chain .skeleton { min-width: 4ch; display: inline-block; }
+.cdot { width: 7px; height: 7px; border-radius: 50%; background: #3ecf8e; box-shadow: 0 0 0 0 rgba(62,207,142,.6); animation: cpulse 2.4s infinite; flex: none; }
+@keyframes cpulse { 0% { box-shadow: 0 0 0 0 rgba(62,207,142,.55); } 70% { box-shadow: 0 0 0 7px rgba(62,207,142,0); } 100% { box-shadow: 0 0 0 0 rgba(62,207,142,0); } }
+@media (prefers-reduced-motion: reduce) { .cdot { animation: none; } }
+.bn-t { font: 400 .78rem/1.35 var(--sans); text-align: right; }
+@media (max-width: 1100px) { .chain .cx { display: none; } }
+@media (max-width: 760px) { .bn-in { flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0; } .bn-t { text-align: left; } }
+.bn-in > * { min-width: 0; max-width: 100%; }
+.bn-t { flex: none; }
+.chain .cx { display: inline; }
+@media (max-width: 1360px) { .chain .cx { display: none; } }
+@media (max-width: 1180px) { .bn-l { display: none; } }
+.banner { overflow: hidden; }
+@media (max-width: 1440px) { .chain .cx { display: none; } }
+.chain .cm { display: inline-flex; gap: 7px; align-items: center; }
+@media (max-width: 520px) { .banner .chain .cm { display: none; } }
+@media (max-width: 900px) { .bn-in { flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0; } .bn-t { text-align: left; } }
