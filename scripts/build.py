@@ -112,6 +112,16 @@ def bibliography_html():
     return "".join(out)
 
 
+def events_html():
+    """Upcoming dated or block-height events (data/events.json), as timeline items."""
+    ev = json.loads((DATA / "events.json").read_text())
+    out = []
+    for e in ev:
+        attr = f'data-height="{e["height"]}"' if e.get("height") else f'data-date="{e["date"]}"'
+        out.append(f'<li class="next" {attr}><span class="when">{e["when"]}</span><div><h4>{e["title"]}</h4><p>{e["text"]}</p></div></li>')
+    return "\n      ".join(out)
+
+
 def changelog_html(limit=60):
     import subprocess
     try:
@@ -173,6 +183,8 @@ def render(text, ctx, cited):
         text = text.replace("{{updates}}", updates_html())
     if "{{bibliography}}" in text:
         text = text.replace("{{bibliography}}", bibliography_html())
+    if "{{events}}" in text:
+        text = text.replace("{{events}}", events_html())
     if "{{changelog}}" in text:
         text = text.replace("{{changelog}}", changelog_html())
     if "{{latest_update}}" in text:

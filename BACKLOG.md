@@ -38,6 +38,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Link checker (scripts/linkcheck.py): 0 dead of 148; fixed 2 dead sources
 
+- [x] Home 'Coming up' strip: next 3 events with live countdowns; calendar and home share data/events.json (vote close exact to 20:00 UTC; UTC dates)
+
 ## Upkeep
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead)
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)

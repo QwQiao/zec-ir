@@ -25,6 +25,11 @@ nav: overview
   </div>
   <div class="since" id="since" hidden style="margin:28px 0 0"></div>
   <div style="margin-top:28px">{{latest_update}}</div>
+  <div class="upnext" id="upnext" hidden>
+    <div class="up-h"><span class="up-k">Coming up</span><a class="textlink" href="calendar.html">Full calendar · add to your calendar</a></div>
+    <div class="up-cards" id="upCards"></div>
+    <ol id="upSrc" hidden>{{events}}</ol>
+  </div>
   <p class="asof">Data: <b data-live="sources">loading</b> · market data from CoinGecko, chain data from a public Zebra node. <a href="network.html">All network data →</a></p>
 </div>
 
@@ -259,5 +264,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   box.hidden = false;
   box.querySelector("button").addEventListener("click", () => { box.hidden = true; });
   save();
+})();
+
+/* Coming up: next three events from the shared calendar (data/events.json), block heights projected live */
+(async () => {
+  const box = document.getElementById("upnext"); if (!box) return;
+  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
+  const now = Date.now(), h = L && L.height;
+  const items = [...document.querySelectorAll("#upSrc li")].map((li) => {
+    let t = null, blocks = null;
+    if (li.dataset.height) { if (!h) return null; blocks = +li.dataset.height - h; t = now + blocks * 25e3; }
+    else t = Date.parse(li.dataset.date);
+    return t && t > now ? { t, blocks, exact: !!li.dataset.date, when: li.querySelector(".when").textContent, h: li.querySelector("h4").innerHTML, p: li.querySelector("p").innerHTML } : null;
+  }).filter(Boolean).sort((a, b) => a.t - b.t).slice(0, 3);
+  if (!items.length) return;
+  const rel = (t) => { const d = Math.round((t - now) / 864e5); return d <= 0 ? "today" : d === 1 ? "tomorrow" : d < 60 ? `in ${d} days` : `in ${Math.round(d / 30)} months`; };
+  const dfmt = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  document.getElementById("upCards").innerHTML = items.map((e) => `<div class="up-c"><div class="up-when"><b>${rel(e.t)}</b><span>${e.blocks != null ? "≈" + dfmt(e.t) + " · " + e.blocks.toLocaleString("en-US") + " blocks" : e.when}</span></div><h4>${e.h}</h4><p class="small">${e.p}</p></div>`).join("");
+  box.hidden = false;
 })();
 </script>
