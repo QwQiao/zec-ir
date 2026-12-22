@@ -708,5 +708,13 @@
  "quorint": {
   "t": "Forum — Quorint's security reviews of Zakura and Zcash shielded voting (21 Dec 2026)",
   "u": "https://forum.zcashcommunity.com/t/quorint-s-security-reviews-of-zakura-and-zcash-shielded-voting/60369"
+ },
+ "zip274": {
+  "t": "ZIP 274: Bonsai, a post-quantum transparent signature scheme",
+  "u": "https://zips.z.cash/zip-0274"
+ },
+ "pqsize": {
+  "t": "Forum — NU8 PQ transparent spends: block space cost, measured on mainnet (19 Dec 2026)",
+  "u": "https://forum.zcashcommunity.com/t/nu8-pq-transparent-spends-block-space-cost-measured-on-mainnet/60332"
  }
 }

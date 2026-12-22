@@ -126,6 +126,7 @@ nav: network
       <p class="sub">Daily, from NU8 activation (17 Dec 2026). Source: ZecHub dataset, from chain data.{{src:zechubdata}}</p>
       <div id="pqChart" class="chart"></div>
     </div>
+    <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.{{src:zip274}} A community member's measurement of mainnet transactions found each post-quantum input adds 7,903 bytes, against about 245 bytes for a whole one-input legacy transparent transaction. Through block 3,691,238, 121 transactions had spent post-quantum inputs, and blocks averaged about 0.5% of the 2 MB limit, so the extra size has not strained capacity.{{src:pqsize}} Fees reflect the size: since NU8 the fee rule counts one action per 800 bytes of post-quantum input, so each such input is charged as about 10 actions.{{src:zip317}}</p>
   </div>
 </section>
 
