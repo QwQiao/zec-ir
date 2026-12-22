@@ -23,6 +23,7 @@ nav: overview
     <div class="stat"><div class="v" data-live="supply">—</div><div class="l">Supply of 21M</div><div class="d"><span data-live="pct_mined">—</span> issued</div></div>
     <div class="stat"><div class="v" data-live="shielded">—</div><div class="l">Shielded ZEC</div><div class="d"><span data-live="pct_shielded">—</span> of supply</div></div>
   </div>
+  <div class="since" id="since" hidden style="margin:28px 0 0"></div>
   <div style="margin-top:28px">{{latest_update}}</div>
   <p class="asof">Data: <b data-live="sources">loading</b> · market data from CoinGecko, chain data from a public Zebra node. <a href="network.html">All network data →</a></p>
 </div>
@@ -235,4 +236,28 @@ document.addEventListener("DOMContentLoaded", async () => {
     ul.innerHTML = pick.map(i => `<li><span class="d">${ZFMT.date(i.ts)}</span><div><a href="${i.u}" rel="noopener" target="_blank">${i.t.replace(/</g,"&lt;")}</a><div class="meta">${i.src}</div></div></li>`).join("");
   } else ul.innerHTML = "<li>Feed unavailable.</li>";
 });
+
+/* "Since your last visit": one record kept in this browser only (localStorage), never sent anywhere */
+(async () => {
+  const K = "zir.visit", box = document.getElementById("since");
+  let prev = null; try { prev = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
+  const now = Date.now();
+  const save = () => { try { localStorage.setItem(K, JSON.stringify({ t: now, price: L.price, shielded: L.shielded })); } catch (e) {} };
+  if (!prev || !prev.t) { save(); return; }
+  if (now - prev.t < 6 * 3600e3) return; // same sitting: keep the older reference
+  const [U, N] = await Promise.all([ZGET("data/updates.json").catch(() => []), ZGET("data/news.json").catch(() => ({ items: [] }))]);
+  const newU = U.filter((u) => Date.parse(u.date + "T23:59:59Z") > prev.t);
+  const newN = (N.items || []).filter((n) => n.ts > prev.t).length;
+  const bits = [];
+  if (prev.price && L.price) { const c = (L.price / prev.price - 1) * 100; bits.push(`ZEC <b class="${c >= 0 ? "up" : "down"}">${c >= 0 ? "+" : ""}${c.toFixed(1)}%</b>`); }
+  if (prev.shielded && L.shielded) { const d = L.shielded - prev.shielded; if (Math.abs(d) >= 1) bits.push(`shielded <b>${d >= 0 ? "+" : "−"}${Math.round(Math.abs(d)).toLocaleString("en-US")} ZEC</b>`); }
+  if (newU.length) bits.push(`<a href="updates.html#u-${newU[0].id}">${newU.length} holder update${newU.length > 1 ? "s" : ""}</a>`);
+  if (newN) bits.push(`<a href="signal.html">${newN} news item${newN > 1 ? "s" : ""}</a>`);
+  if (!bits.length) { save(); return; }
+  box.innerHTML = `<span class="since-k">Since your last visit · ${ZFMT.date(prev.t)}</span><span class="since-b">${bits.join('<i aria-hidden="true">·</i>')}</span><button type="button" aria-label="Dismiss">×</button>`;
+  box.hidden = false;
+  box.querySelector("button").addEventListener("click", () => { box.hidden = true; });
+  save();
+})();
 </script>

@@ -26,6 +26,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Site search (header icon or '/'), section-level index incl. FAQ and glossary, generated at build
 
+- [x] Home: "Since your last visit" strip (price, shielded, holder updates, news) from a local-only record
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)
