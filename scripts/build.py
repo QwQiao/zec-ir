@@ -321,6 +321,22 @@ def gl_slug(th):
     return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
 
 
+def qa_ids(doc):
+    """Give every FAQ question without an id a stable anchor from its wording, so answers can be linked and searched."""
+    seen = set(re.findall(r'\sid="([\w-]+)"', doc))
+    def add(m):
+        if re.search(r'\sid="', m.group(1)):
+            return m.group(0)
+        q = re.sub(r"<[^>]+>", "", m.group(2)).lower().replace("'", "").replace("\u2019", "")
+        slug = "q-" + "-".join(re.sub(r"[^a-z0-9]+", " ", q).split()[:7])
+        base, n = slug, 2
+        while slug in seen:
+            slug, n = f"{base}-{n}", n + 1
+        seen.add(slug)
+        return f'<details{m.group(1)} id="{slug}"><summary>{m.group(2)}</summary>'
+    return re.sub(r'<details([^>]*class="qa"[^>]*)><summary>(.*?)</summary>', add, doc, flags=re.S)
+
+
 def glossary_az(doc):
     """Glossary page: give every row an anchor (slug of its first term) and sort rows A-Z."""
     m = re.search(r'(<table class="facts"[^>]*>\s*)(.*?)(\s*</table>)', doc, re.S)
@@ -576,6 +592,8 @@ def build():
         doc = heading_outline(mono_onchain(doc))
         if page.name == "glossary.html":
             doc = glossary_az(doc)
+        if 'class="qa"' in doc:
+            doc = qa_ids(doc)
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         if page.name == "404.html":
@@ -620,11 +638,15 @@ def build():
             if m.group(2) in ("srch", "changelog"):  # search dialog; commit log is noise
                 continue
             idx.append({"u": f.name + "#" + m.group(2), "p": title, "h": clean(hh.group(1)), "t": txt[:1400], "l": lang})
-        for q, ans in re.findall(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", main, re.S):
-            idx.append({"u": f.name, "p": title, "h": clean(q), "t": clean(ans)[:600], "l": lang})
-        if page.name == "glossary.html":
-            for th, td in re.findall(r"<tr[^>]*><th>(.*?)</th><td>(.*?)</td></tr>", main, re.S):
-                idx.append({"u": f.name, "p": title, "h": clean(th), "t": clean(td)[:400], "l": lang})
+        for attrs, q, ans in re.findall(r"<details([^>]*)><summary>(.*?)</summary>(.*?)</details>", main, re.S):
+            did = re.search(r'\sid="([\w-]+)"', attrs)
+            idx.append({"u": f.name + ("#" + did.group(1) if did else ""), "p": title, "h": clean(q), "t": clean(ans)[:600], "l": lang})
+        for hid, hh, rest in re.findall(r'<h3[^>]*\sid="([\w-]+)"[^>]*>(.*?)</h3>(.*?)(?=<h[23][\s>]|</section>)', main, re.S):
+            idx.append({"u": f.name + "#" + hid, "p": title, "h": clean(hh), "t": clean(rest)[:1400], "l": lang})
+        if f.name == "glossary.html":
+            for attrs, th, td in re.findall(r"<tr([^>]*)><th>(.*?)</th><td>(.*?)</td></tr>", main, re.S):
+                tid = re.search(r'\sid="([\w-]+)"', attrs)
+                idx.append({"u": f.name + ("#" + tid.group(1) if tid else ""), "p": title, "h": clean(th), "t": clean(td)[:400], "l": lang})
     (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
     # glossary terms for inline tooltips
     gl = []

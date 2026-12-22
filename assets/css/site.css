@@ -952,3 +952,4 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   table.devm td:first-child { font-weight: 600; }
   table.devm td:nth-child(4) { grid-column: 1 / -1; font-size: .82rem; color: var(--muted, #6b625d); margin-top: 4px; }
 }
+details.qa, #glT tr { scroll-margin-top: 110px; }

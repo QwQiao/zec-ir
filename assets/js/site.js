@@ -69,6 +69,8 @@
     const reveal = (id) => { const li = id && document.getElementById(id); if (li && ol.contains(li) && ol.classList.contains("clip")) { ol.classList.remove("clip"); b.setAttribute("aria-expanded", "true"); b.textContent = "Show fewer"; } };
     document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#src-"]'); if (a) reveal(a.getAttribute("href").slice(1)); }, true);
     window.addEventListener("hashchange", () => reveal(location.hash.slice(1)));
+    const openQA = () => { const h = location.hash.slice(1); const el = h && document.getElementById(h); if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "start" }); } };
+    window.addEventListener("hashchange", openQA); openQA();
     if (location.hash.startsWith("#src-")) { reveal(location.hash.slice(1)); const li = document.getElementById(location.hash.slice(1)); li && li.scrollIntoView(); }
   });
 
