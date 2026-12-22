@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) guide#nu8 Sapling: tools to move out now (Zkool video, Argos rescue wallet), zcashd-export warning; FAQ#dec22; debate#tech Anthropic note both sides
 - [x] (22 Dec) Events: optional end date (home shows 'open now' while a window runs; ICS spans the window); day labels by UTC calendar day (was 'today' for tomorrow); es/pt/tr Sapling notice
 - [x] (22 Dec) Sapling proposal carried into deck (Next 90 days), factsheet (Post-quantum row) and report Q4 timeline
 - [x] (22 Dec) network#sapling-exit: live Sapling balance, change since NU8, days to proposed 12 Jan pause, 2026 chart; FAQ/roadmap/governance notes on the proposal
@@ -218,6 +219,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) · [x] factsheet+about+signal+sources (22 Dec: 4 precision fixes; ZCSH 566,994.98 ZEC confirmed in browser) — full pass done; repeat weekly
 
 ## Dated follow-ups
+- [ ] 23 Dec: Sapling-pause coinholder poll and ZCAP poll open → add how-to-vote (wallets, snapshot) to governance#sapling-poll and the home alert
 - [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers

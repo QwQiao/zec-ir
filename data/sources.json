@@ -1041,5 +1041,13 @@
  "theblockanth": {
   "t": "The Block — Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes (22 Dec 2026)",
   "u": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
+ },
+ "argos": {
+  "t": "Sovright — Argos Rescue Wallet (recovers ZecWallet Lite seeds, zcashd wallet.dat files and standalone Sapling keys; migration to Ironwood)",
+  "u": "https://argos.sovright.com"
+ },
+ "zkoolsapvid": {
+  "t": "YouTube — How to Move Zcash from Sapling to Ironwood via Zkool (linked in forum t/60414, 22 Dec 2026)",
+  "u": "https://www.youtube.com/watch?v=1VNInLaUKyg"
  }
 }
