@@ -916,5 +916,13 @@
  "fpfvalar": {
   "t": "FPF grants repo — Valargroup Ironwood work: $1,203,000 requested; $1,203,000 paid in ZEC on 16 Oct 2026",
   "u": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/64"
+ },
+ "geminipq": {
+  "t": "EconoTimes — Gemini adds Zcash withdrawals to post-quantum address format (20 Dec 2026)",
+  "u": "https://econotimes.com/Gemini-Adds-Zcash-Withdrawals-to-Post-Quantum-Address-Format-1788196"
+ },
+ "geminimanif": {
+  "t": "Gemini — A Security Manifesto for the Post-Quantum Era (11 Dec 2026)",
+  "u": "https://www.gemini.com/blog/a-security-manifesto-for-the-post-quantum-era"
  }
 }
