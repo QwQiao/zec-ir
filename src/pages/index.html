@@ -53,7 +53,7 @@ nav: overview
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">The investment case</p><h2>ZEC in 60 seconds</h2></div>
-      <p>The short version of why people own ZEC, kept factual. For the other side, read the <a href="debate.html">bull vs bear case</a> and the <a href="risks.html">risk factors</a>.</p>
+      <p>Why people own ZEC and what could go wrong, side by side and kept factual. Each point links to the detail and its sources.</p>
     </div>
     <div class="thesis">
       <div><span class="index-n">01</span><h3>Bitcoin's monetary policy</h3><p>Hard cap of {{f:max_supply}}, halvings about every four years, and no premine. About {{fv:daily_issuance}} is issued today; the next halving is at {{f:next_halving}}.</p></div>
@@ -63,7 +63,11 @@ nav: overview
       <div><span class="index-n">05</span><h3>Quantum readiness, already under way</h3><p>The newest shielded pool (Ironwood) is quantum-recoverable by design, and transparent ZEC can already move to hash-based signatures. Post-quantum protection against counterfeiting in the Ironwood shielded pool is targeted for early 2027.{{fs:pq_shielded}}</p></div>
       <div><span class="index-n">06</span><h3>No company takes a cut</h3><p>Since NU8, no organization receives new issuance directly. {{f:split_now}}. Lockbox funds cannot move until a network upgrade releases them; money released to the coinholder fund is then granted only by coinholder vote.{{src:zip1016,zip271,zip1018}}</p></div>
     </div>
-    <p class="note" style="margin-top:22px">This is a summary of facts, not a recommendation. Read the <a href="risks.html">risk factors</a>, and see <a href="faq.html#myths">common misconceptions</a>.</p>
+    <div class="ow">
+      <div class="ow-h"><p class="eyebrow">The other side</p><h3 class="ow-t">Six reasons for caution</h3><a class="textlink" href="risks.html">All ten risk factors, with mitigations</a></div>
+      <div class="ow-g"><div class="ow-c"><span class="tag dot risk-h">High</span><h3><a href="risks.html#regulatory">Privacy-coin rules</a></h3><p class="small">From 10 July 2027 the EU's AMLR bars exchanges from keeping accounts that allow anonymity-enhancing coins. Japan, South Korea and India already restrict ZEC on regulated exchanges.{{src:amlr,japanfsa2018,korea2021,india}}</p></div><div class="ow-c"><span class="tag dot risk-h">High</span><h3><a href="risks.html#technical">Protocol bugs</a></h3><p class="small">A soundness bug that could have allowed counterfeit notes sat in the Orchard circuit from 2022 until it was found in May 2026. Security reviews of the Zakura node and the shielded voting system, done in October 2026, reported critical findings.{{src:orchardblockhead,quorint,quorintblog}}</p></div><div class="ow-c"><span class="tag dot risk-h">High</span><h3><a href="risks.html#volatility">Extreme volatility</a></h3><p class="small">ZEC peaked around $1,650 in September 2026 and now trades about <span data-live="below_peak26">—</span> below that, and about <span data-live="ath_chg_abs">—</span> below its 2016 high.{{src:cyphdip,cg}}</p></div><div class="ow-c"><span class="tag dot">Medium</span><h3><a href="risks.html#mining">Mining concentration</a></h3><p class="small">A handful of pools produce most blocks; ViaBTC has at times exceeded 50% of hashrate.{{src:viabtc2023,foundryct}}</p></div><div class="ow-c"><span class="tag dot">Medium</span><h3><a href="risks.html#quantum">Quantum migration is early</a></h3><p class="small">About 12M ZEC is transparent and is protected only once holders move it to the new post-quantum addresses. Shielded ZEC is not yet post-quantum secure.{{src:pqblock,nu8ci}}</p></div><div class="ow-c"><span class="tag dot">Medium</span><h3><a href="risks.html#governance">Funding and coordination</a></h3><p class="small">2026 brought the ECC team's exit and fights over grant funding. Development funding after the 2028 halving is undecided.{{src:eccquit,zip1018}}</p></div></div>
+    </div>
+    <p class="note" style="margin-top:22px">This is a summary of facts, not a recommendation. Weigh both sides in the <a href="debate.html">bull vs bear case</a>, and see <a href="faq.html#myths">common misconceptions</a>.</p>
   </div>
 </section>
 

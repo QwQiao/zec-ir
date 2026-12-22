@@ -771,3 +771,15 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 @media (max-width: 1000px) { .lr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .lr-g { grid-template-columns: 1fr; } }
 .lr-c .k, .lr-c .lr-m { padding-right: 26px; }
+/* reasons for caution (home) */
+.ow { margin-top: 44px; border-top: 2px solid var(--ink); padding-top: 22px; }
+.ow-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-bottom: 18px; }
+.ow-h .eyebrow { margin: 0; flex-basis: 100%; }
+.ow-t { margin: 0; font-size: 1.5rem; }
+.ow-h .textlink { margin-left: auto; }
+.ow-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); background: #fff; }
+.ow-c { padding: 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ow-c:nth-child(3n) { border-right: 0; } .ow-c:nth-last-child(-n+3) { border-bottom: 0; }
+.ow-c h3 { font-size: 1.02rem; margin: 10px 0 6px; } .ow-c h3 a { color: var(--ink); text-decoration: none; } .ow-c h3 a:hover { text-decoration: underline; }
+.ow-c p { margin: 0; color: var(--muted); }
+@media (max-width: 900px) { .ow-g { grid-template-columns: 1fr; } .ow-c { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; } .ow-c:last-child { border-bottom: 0 !important; } .ow-h .textlink { margin-left: 0; } }
