@@ -58,6 +58,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] ZCSH holdings refreshed from Grayscale fund page (566,995 ZEC, 21 Dec; −8.2% since Q3) across access, debate, factsheet, tokenomics, translations
 
+- [x] Glossary: 7 terms added (halving, soft fork, coinbase tag, Arborist call, ZODL, Valar Group, Sovright), sourced; tooltips site-wide
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
