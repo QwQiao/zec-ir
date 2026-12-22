@@ -3,7 +3,7 @@
   "id": "2026-12-21",
   "date": "2026-12-21",
   "title": "NU8 is live: post-quantum addresses, Sapling closed, a new funding model",
-  "summary": "Zcash's eighth network upgrade activated on 17 December. Transparent ZEC can now move to post-quantum addresses, the Sapling pool no longer accepts deposits, and the 8% grants stream moved into a new lockbox with no spending mechanism yet. ZEC fell about 22% over the month along with the wider market.",
+  "summary": "Zcash's eighth network upgrade activated on 17 December. Transparent ZEC can now move to post-quantum addresses, the Sapling pool no longer accepts deposits, and the 8% grants stream moved into a new lockbox with no spending mechanism yet. In CoinGecko's daily prices, ZEC fell 12% between 21 Nov and 21 Dec, while Bitcoin fell 21%.{{src:cg}}",
   "points": [
    "<b>NU8 activated</b> at block 3,685,000 on 17 Dec. It adds Bonsai hash-based signatures for transparent addresses (opt-in: holders must move coins), closes Sapling to new deposits (withdrawals still work), and brings v7 transactions with explicit fees. {{src:zip280,pqblock}}",
    "<b>Funding change (ZIP 1018).</b> The 8% that went to Zcash Community Grants now goes to a Future Dev &amp; Legal Defense Fund lockbox with no spending mechanism yet. ZCG must send 50,000 ZEC to the NSM by about mid-January. {{src:zip1018}}",
@@ -12,7 +12,7 @@
    "<b>Dubai's financial centre changes its rules on 1 Jan 2027.</b> The DFSA drops its explicit privacy-token ban in the DIFC and relies on anti-money-laundering and suitability tests instead: a firm may not use a token it cannot trace. Mainland Dubai (VARA) still bars privacy tokens. {{src:dfsacp174,dubai}}",
    "<b>Open now</b>: the Q4 coinholder grant vote (55 proposals) closes 29 Dec. {{src:ccfq4}}",
    "<b>Action for node operators</b>: Zebra 8.0.x stops at ≈12 Jan 2027, so upgrade before then. {{src:zebra800}}",
-   "Corrections (22 Dec, independent fact-check): Valour's 1.9% fee is the lowest among spot products, not all ZEC products (ZECX nets 0.95%); wallets such as Zodl prompt users to move Orchard funds rather than doing it automatically; Crosslink has a draft ZIP; no Bonsai audit report had been published at NU8, and we no longer say it shipped mid-audit.{{src:valourpr,ironwoodmove,crosslinkforum,nu8bankless}}"
+   "Corrections (22 Dec, independent fact-check): the one-month price move is now given with dates (it was \"about 22%\", which depended on the day chosen); Valour's 1.9% fee is the lowest among spot products, not all ZEC products (ZECX nets 0.95%); wallets such as Zodl prompt users to move Orchard funds rather than doing it automatically; Crosslink has a draft ZIP; no Bonsai audit report had been published at NU8, and we no longer say it shipped mid-audit.{{src:valourpr,ironwoodmove,crosslinkforum,nu8bankless}}"
   ],
   "tags": [
    "Upgrade",

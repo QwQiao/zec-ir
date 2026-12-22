@@ -118,5 +118,9 @@
  {
   "re": "grants from the 12% lockbox",
   "why": "grants come from a multisig fund seeded from the lockbox (ZIP 1016/271)"
+ },
+ {
+  "re": "fell about 22% over the month",
+  "why": "window-dependent; use dated figures (21 Nov–21 Dec: ZEC −12%, BTC −21%)"
  }
 ]
