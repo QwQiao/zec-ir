@@ -27,7 +27,8 @@ nav: calendar
       <li class="next" data-height="6132390"><span class="when">≈Nov 2028</span><div><h4>Third halving · lockbox streams end</h4><p>Block 6,132,390: reward to 0.2604 ZEC. Both dev-fund lockbox streams expire unless renewed.{{src:zip237,zip214}}</p></div></li>
       <li class="next" data-height="8939664"><span class="when">≈Feb 2031</span><div><h4>NSM re-issuance begins</h4><p>Block 8,939,664. Removed fees start flowing back to miners slowly.{{src:zip237}}</p></div></li>
     </ol>
-    <p class="note">Recurring: Arborist calls (fortnightly), ZecHub digest (weekly), ZCG minutes (fortnightly). See <a href="signal.html#rhythm">Signal</a>.</p>
+    <div class="btns" style="margin:8px 0 24px"><button class="btn" id="icsBtn" type="button">Add all dates to your calendar (.ics)</button></div>
+    <p class="note">Block-height dates are projected from the current height at 25 seconds per block and can drift by a day or two; re-download nearer the time. Recurring: Arborist calls (fortnightly), ZecHub digest (weekly), ZCG minutes (fortnightly). See <a href="signal.html#rhythm">Signal</a>.</p>
   </div>
 </section>
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
@@ -40,7 +41,24 @@ document.addEventListener("zlive", (e) => {
     if (li.dataset.height) { const left = +li.dataset.height - h; t = now + left * 25e3;
       li.querySelector(".when").innerHTML = `≈${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}<br><span style="text-transform:none;letter-spacing:0">${left > 0 ? left.toLocaleString("en-US") + " blocks" : "passed"}</span>`; }
     else t = Date.parse(li.dataset.date);
+    li.dataset.t = t || "";
     if (t && t < now) { li.classList.remove("next"); li.classList.add("done"); li.style.opacity = .55; }
   });
+});
+
+document.getElementById("icsBtn").addEventListener("click", () => {
+  const pad = (n) => String(n).padStart(2, "0");
+  const day = (t) => { const d = new Date(t); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); };
+  const esc = (x) => x.replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, " ");
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const ev = [...document.querySelectorAll("#cal li")].map((li, i) => {
+    const t = +li.dataset.t || Date.parse(li.dataset.date || ""); if (!t || t < Date.now() - 864e5) return "";
+    const title = li.querySelector("h4").textContent.trim(), desc = li.querySelector("p").textContent.trim();
+    return ["BEGIN:VEVENT", `UID:zec-ir-${i}-${day(t)}@qwqiao.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day(t + 864e5)}`,
+      `SUMMARY:${esc("Zcash: " + title)}`, `DESCRIPTION:${esc(desc + " (" + li.querySelector(".when").textContent.trim() + ") https://qwqiao.github.io/zec-ir/calendar.html")}`, "END:VEVENT"].join("\r\n");
+  }).filter(Boolean);
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (unofficial)//Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Zcash dates (unofficial)", ...ev, "END:VCALENDAR"].join("\r\n");
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: "zcash-dates.ics" });
+  document.body.appendChild(a); a.click(); a.remove();
 });
 </script>

@@ -22,6 +22,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Per-page social share cards (scripts/og/make.py → assets/img/og/<page>.png; rerun when a page title changes)
 
+- [x] Calendar: one-click .ics export (block-height events projected live)
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)
