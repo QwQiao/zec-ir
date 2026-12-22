@@ -146,5 +146,9 @@
  {
   "re": "(?i:wallets do this automatically|migrate(s|d)? automatically)",
   "why": "Migration to Ironwood is user-confirmed, and Zodl's Sapling tool is still in development"
+ },
+ {
+  "re": "ban since Jan 2026",
+  "why": "DIFC privacy-token ban dates to Nov 2022; Jan 2026 widened it"
  }
 ]

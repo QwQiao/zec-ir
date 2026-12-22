@@ -1,6 +1,22 @@
 [
  {
   "d": "2026-12-22",
+  "page": "invest.html#where",
+  "was": "Japan: we found no official rule published since [2018].",
+  "now": "Adds that Japan's exchange self-regulatory body (JVCEA) announced guidelines in 2018 barring members from listing high-anonymity coins such as Zcash.",
+  "why": "The old wording could be read as no formal restriction; the industry rule exists (independent fact-check).",
+  "src": "jvcea2018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html#where",
+  "was": "DIFC (DFSA): explicit ban since Jan 2026",
+  "now": "Privacy tokens prohibited in the DIFC since Nov 2022, widened to funds and derivatives in Jan 2026",
+  "why": "The ban dates to the DFSA's Crypto Tokens regime of 1 Nov 2022; the January 2026 rules widened it (independent fact-check).",
+  "src": "dfsa2022,dubaicd"
+ },
+ {
+  "d": "2026-12-22",
   "page": "guide.html#migrate",
   "was": "Current wallets let you move Sapling funds to Ironwood; up-to-date wallets prompt you to move funds to Ironwood. Invest: “most current wallets do this automatically.”",
   "now": "Zodl's Orchard-to-Ironwood tool is live; its Sapling-to-Ironwood tool is still in development (guide in all four languages, FAQ, invest and network pages).",
