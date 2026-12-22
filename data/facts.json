@@ -60,7 +60,7 @@
   "as_of": "2026-12-21"
  },
  "fee_min": {
-  "v": "set by transaction size under ZIP 317; ≈$0.005 median in practice (Blockchair, Dec 2026)",
+  "v": "set by the number of inputs and outputs under ZIP 317; ≈$0.005 median in practice (Blockchair, Dec 2026)",
   "src": "zip317,blockchair",
   "as_of": "2026-12-21"
  },
