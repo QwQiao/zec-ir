@@ -36,7 +36,10 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Full-site accuracy audit (6 reviewers, ~520 claims, ~60 corrections; research/factcheck-2026-12-21.md)
 - [x] Valour Zcash SEK ETP added (issuer release). [ ] Still to verify: DFSA 1 Jan 2027 rule change
 
+- [x] Link checker (scripts/linkcheck.py): 0 dead of 148; fixed 2 dead sources
+
 ## Upkeep
+- [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead)
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
