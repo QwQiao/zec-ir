@@ -17,7 +17,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Big improvements (ranked by investor value)
 - [x] (22 Dec) Independent investor-eye review: 5 cross-page contradictions fixed (hashrate baseline, premine/Founders' Reward on home, ZODL raise month, review dates, FAQ shielded share)
-- [ ] Glossary auto-linking at build time: first use of each glossary term per page links to glossary anchor (+ title tooltip); add ids to all glossary rows; add missing terms (Zakura, Epoch, ZODL, NU8/NU9)
+- [x] (22 Dec: client-side tooltips already existed; added NU8, Epoch, TEX entries) Glossary auto-linking at build time: first use of each glossary term per page links to glossary anchor (+ title tooltip); add ids to all glossary rows; add missing terms (Zakura, Epoch, ZODL, NU8/NU9)
 - [x] (22 Dec, partial: alert moved under the pool split; coming-up already capped at 3) Home order: slim Sapling banner at top; 'Start here' + 'ZEC in 60 seconds' right after KPIs; 'Coming up' trimmed to next 4–5 dates (full list on calendar)
 - [x] (22 Dec) Static fallbacks: build-time snapshot of live values (from site/data/live.json at build) into data-live spans with 'as of' so crawls/prints/link previews aren't dashes
 - [ ] Navigation: group results pages under one Reports hub; rename 'Signal' → 'News & voices'; move the git-hash changelog off About into a plain 'Changelog' page
