@@ -1013,5 +1013,9 @@
  "zecblockgov": {
   "t": "ZecBlock (independent Zcash explorer) — Governance: how to vote in the Q4 2026 CDRGP polls (supported wallets, steps; checked 22 Dec 2026)",
   "u": "https://zecblock.com/governance"
+ },
+ "saplingpause": {
+  "t": "Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)",
+  "u": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414"
  }
 }

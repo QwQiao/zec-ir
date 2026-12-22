@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-23",
+  "when": "23 Dec 2026 – 5 Jan 2027",
+  "title": "Polls on pausing Sapling withdrawals",
+  "text": "Non-binding coinholder poll and a Zcash Foundation community (ZCAP) poll on the proposal to pause Sapling withdrawals from 12 January.{{src:saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>"
+ },
+ {
   "date": "2026-12-29T20:00:00Z",
   "when": "29 Dec 2026",
   "title": "Coinholder fund Q4 vote closes",
@@ -28,6 +34,12 @@
   "when": "≈12 Jan 2027",
   "title": "Zebra 8.0.x stops",
   "text": "Block 3,777,123. Watch for exchange deposit pauses.{{src:zebra800}}"
+ },
+ {
+  "date": "2027-01-12",
+  "when": "12 Jan 2027 (proposed)",
+  "title": "Proposed pause of Sapling withdrawals",
+  "text": "If polls and miners agree, a soft fork would stop all Sapling withdrawals until a post-quantum recovery method goes live (planned for NU9 or later). Move Sapling ZEC before this date.{{src:saplingpause}}"
  },
  {
   "date": "2027-01-16",
