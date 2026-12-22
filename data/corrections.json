@@ -1,6 +1,30 @@
 [
  {
   "d": "2026-12-22",
+  "page": "index.html#thesis",
+  "was": "Bitcoin's monetary policy … and no premine",
+  "now": "Fixed cap and halvings … no premine, but 20% of 2016–2020 issuance went to a Founders' Reward and 20% of new issuance goes to development lockboxes",
+  "why": "The headline omitted insider allocation that other pages disclose (independent review); also in es/pt/tr",
+  "src": "eccfr,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html#timeline",
+  "was": "Jan: … re-formed as ZODL, which raised a $25M seed",
+  "now": "… which in March raised a $25M seed",
+  "why": "The raise was in March (governance page); the January card implied otherwise",
+  "src": "zodlraise"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#hashrate",
+  "was": "about fourfold in a year, from ≈10 GSol/s in early December 2025",
+  "now": "roughly 2.5 to 5 times: weekly readings of ≈8.5–17 GSol/s in December 2025 against ≈38–42 GSol/s in December 2026",
+  "why": "December 2025 weekly readings varied; the deck had been corrected but network and debate pages still used one low baseline (independent review)",
+  "src": "zechubdata"
+ },
+ {
+  "d": "2026-12-22",
   "page": "guide.html#nu8",
   "was": "Paused funds are not lost; Sapling and Orchard were not designed for recovery",
   "now": "Paused funds could not move; standard seed-phrase wallets are expected to be recoverable; NU9 plans recovery for Sapling and Orchard, non-standard keys may not be covered",

@@ -262,5 +262,13 @@
  {
   "re": "both non-binding",
   "why": "only the coinholder poll is called non-binding"
+ },
+ {
+  "re": "quadrupled from early December 2025",
+  "why": "baseline varies 8.5–17"
+ },
+ {
+  "re": "fourfold in a year, from ≈10 GSol/s",
+  "why": "baseline varies 8.5–17"
  }
 ]
