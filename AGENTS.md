@@ -11,6 +11,7 @@ python3 scripts/build.py           # render src/ -> site/ ; must print "built N 
 cd site && python3 -m http.server 8765   # open http://localhost:8765
 ```
 `./scripts/smoke.sh` (needs Google Chrome + the server above) loads every page and fails on JS errors.
+`python3 scripts/sanity.py` checks the rendered numbers (no NaN/undefined, 'past year' stats dated within a year, pool shares add up, price inside its 52-week range). Add a check there whenever you add a computed figure.
 
 ## Layout
 - `src/pages/*.html` pages (front-matter `<!--meta title/description/nav-->`); `src/partials/` header, footer, head

@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) scripts/sanity.py: rendered-number checks gate every deploy (caught the backfill regression in test)
 - [x] (22 Dec) 'On this page' subnav on Network and Valuation; ZEC/BTC chart 1Y/5Y/since-2017 + 1-year range bug fixed
 - [x] (22 Dec) Nav: 'Reports & news' two-column menu (Results and reports | News and updates)
 - [x] (22 Dec) data.html 'Follow and open data': RSS, webcal, changelog, JSON/CSV endpoint table, jq example (IR 'email alerts' analogue)

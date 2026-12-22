@@ -7,6 +7,7 @@ git pull -q --ff-only origin main 2>/dev/null || echo "note: could not fast-forw
 python3 scripts/build.py
 if curl -s -o /dev/null http://localhost:8765/; then
   ./scripts/smoke.sh > /tmp/zec-ir-smoke.log 2>&1 || { echo "smoke test failed, not deploying:"; grep FAIL /tmp/zec-ir-smoke.log; exit 1; }
+  python3 scripts/sanity.py > /tmp/zec-ir-sanity.log 2>&1 || { echo "number sanity check failed, not deploying:"; grep FAIL /tmp/zec-ir-sanity.log; exit 1; }
 else
   echo "note: local server not running; skipped smoke test"
 fi

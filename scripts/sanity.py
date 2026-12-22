@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Rendered-number sanity checks. Loads pages in headless Chrome (local server on :8765), then checks the text
+users actually see: no NaN/undefined/Infinity, 'past year' figures dated within the past year, pool shares that add
+up, and values inside their own stated ranges. Exit 1 on any failure. Run by deploy.sh after smoke.sh."""
+import datetime as dt, html, pathlib, re, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765"
+TODAY = dt.datetime.now(dt.timezone.utc).date()
+fails = []
+
+
+def dom(page):
+    out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--virtual-time-budget=12000", "--dump-dom", f"{BASE}/{page}"],
+                         capture_output=True, text=True, timeout=90).stdout
+    return out
+
+
+def text(d):
+    d = re.sub(r"<(script|style|template|noscript)\b.*?</\1>", " ", d, flags=re.S | re.I)
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", d)))
+
+
+def by_id(d, i):
+    m = re.search(r'id="' + re.escape(i) + r'"[^>]*>(.*?)</', d, flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else None
+
+
+def dates(s):
+    out = []
+    for m in re.finditer(r"(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{4})", s or ""):
+        out.append(dt.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%d %b %Y").date())
+    return out
+
+
+def money(s):
+    return [float(x.replace(",", "")) for x in re.findall(r"\$([\d,]+(?:\.\d+)?)", s or "")]
+
+
+def within_year(page, label, s):
+    for d in dates(s):
+        if (TODAY - d).days > 370:
+            fails.append(f"{page}: {label} is labelled past year but shows {d} ({s!r})")
+
+
+pages = sorted(p.name for p in (ROOT / "site").glob("*.html") if p.name not in ("404.html",))
+cache = {}
+for p in pages:
+    d = dom(p)
+    cache[p] = d
+    t = text(d)
+    for bad in ("NaN", "undefined", "Infinity", "[object Object]"):
+        for m in re.finditer(r"(?<![\w.])" + re.escape(bad) + r"(?![\w])", t):
+            fails.append(f"{p}: '{bad}' rendered: …{t[max(0, m.start() - 60):m.end() + 40]}…")
+            break
+
+# Valuation: past-year statistics
+v = cache.get("valuation.html", "")
+within_year("valuation.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))
+within_year("valuation.html", "1-year ZEC/BTC range (rbRangeS)", by_id(v, "rbRangeS"))
+dd = by_id(v, "rsDD")
+if dd and re.search(r"\d", dd) and float(re.sub(r"[^\d.]", "", dd)) >= 99:
+    fails.append(f"valuation.html: worst fall {dd} is implausible for one year")
+
+# Homepage: price inside its 52-week range; pool shares add up
+i = cache.get("index.html", "")
+r52, px = money(by_id(i, "range52")), money(re.search(r'data-live="price0"[^>]*>(.*?)<', i).group(1) if re.search(r'data-live="price0"[^>]*>(.*?)<', i) else "")
+if len(r52) == 2 and px and not (r52[0] * 0.97 <= px[0] <= r52[1] * 1.03):
+    fails.append(f"index.html: price {px[0]} outside its 52-week range {r52}")
+m = re.search(r'class="ps-meta">Transparent <b>([\d.]+)%</b> · Shielded <b>([\d.]+)%</b> · Lockboxes <b>([\d.]+)%</b>', i)
+if m:
+    tot = sum(float(x) for x in m.groups())
+    if abs(tot - 100) > 0.6:
+        fails.append(f"index.html: pool shares add to {tot:.1f}%")
+else:
+    fails.append("index.html: pool split did not render")
+
+for f in fails:
+    print("FAIL", f)
+print(f"sanity: {len(pages)} pages, {len(fails)} failures")
+sys.exit(1 if fails else 0)
