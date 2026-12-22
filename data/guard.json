@@ -1,20 +1,78 @@
 [
- {"re": "\\$1,700|1,650–1,700|1,650-1,700", "why": "2026 peak is ≈$1,650 (daily close 27 Sep); no source for $1,700"},
- {"re": "about tenfold", "why": "late-2025 rally was ≈16× (+1,486%); say 'more than tenfold'"},
- {"re": "coinholder-governed lockbox", "why": "the 8% FDLDF lockbox has no spending mechanism (ZIP 1018)"},
- {"re": "lockboxes that coinholders can vote to spend", "why": "only the 12% CCF share is spent by vote; the 8% has no mechanism"},
- {"re": "(?i)post-quantum shielded pool is targeted|fully post-quantum shielded pool|fondo blindado poscuántico a principios|pool blindado pós-quântico está previsto|Kuantum sonrası korumalı havuz 2027", "why": "the PQ work upgrades Ironwood; it is not a new pool"},
- {"re": "(?i)two (new )?node implementations", "why": "one new client (Zakura), built on Zebra"},
- {"re": "found by an auditor", "why": "reported by researcher Taylor Hornby"},
- {"re": "En junio de 2026 se encontró|Em junho de 2026 foi encontrada|Haziran 2026'da Orchard", "why": "Orchard bug was found 29 May 2026"},
- {"re": "no premine left", "why": "Zcash never had a premine"},
- {"re": "NU8 protected transparent ZEC", "why": "NU8 protection is opt-in; coins must be moved"},
- {"re": "about 11% in early 2025|≈11% in early 2025", "why": "shielded share was ≈12% at the start of 2025"},
- {"re": "Led by Jason McGee", "why": "unconfirmed for 2026"},
- {"re": "2-of-3 multisig paying grants", "why": "CCF multisig threshold is not documented"},
- {"re": "DCG affiliate", "why": "Cypherpunk is Winklevoss-backed; Foundry is the DCG subsidiary"},
- {"re": "block-relay network", "why": "no source for Sovright building a block-relay network"},
- {"re": "integrated into Zodl", "why": "THORChain is only proposed as a second Zodl swap route"},
- {"re": "NEAR Intents and Maya", "why": "NEAR Intents is Zodl's only swap provider"},
- {"re": "Bonsai code has not been audited yet", "why": "use the sourced wording about the unfinished external audit"}
+ {
+  "re": "\\$1,700|1,650–1,700|1,650-1,700",
+  "why": "2026 peak is ≈$1,650 (daily close 27 Sep); no source for $1,700"
+ },
+ {
+  "re": "about tenfold",
+  "why": "late-2025 rally was ≈16× (+1,486%); say 'more than tenfold'"
+ },
+ {
+  "re": "coinholder-governed lockbox",
+  "why": "the 8% FDLDF lockbox has no spending mechanism (ZIP 1018)"
+ },
+ {
+  "re": "lockboxes that coinholders can vote to spend",
+  "why": "only the 12% CCF share is spent by vote; the 8% has no mechanism"
+ },
+ {
+  "re": "(?i)post-quantum shielded pool is targeted|fully post-quantum shielded pool|fondo blindado poscuántico a principios|pool blindado pós-quântico está previsto|Kuantum sonrası korumalı havuz 2027",
+  "why": "the PQ work upgrades Ironwood; it is not a new pool"
+ },
+ {
+  "re": "(?i)two (new )?node implementations",
+  "why": "one new client (Zakura), built on Zebra"
+ },
+ {
+  "re": "found by an auditor",
+  "why": "reported by researcher Taylor Hornby"
+ },
+ {
+  "re": "En junio de 2026 se encontró|Em junho de 2026 foi encontrada|Haziran 2026'da Orchard",
+  "why": "Orchard bug was found 29 May 2026"
+ },
+ {
+  "re": "no premine left",
+  "why": "Zcash never had a premine"
+ },
+ {
+  "re": "NU8 protected transparent ZEC",
+  "why": "NU8 protection is opt-in; coins must be moved"
+ },
+ {
+  "re": "about 11% in early 2025|≈11% in early 2025",
+  "why": "shielded share was ≈12% at the start of 2025"
+ },
+ {
+  "re": "Led by Jason McGee",
+  "why": "unconfirmed for 2026"
+ },
+ {
+  "re": "2-of-3 multisig paying grants",
+  "why": "CCF multisig threshold is not documented"
+ },
+ {
+  "re": "DCG affiliate",
+  "why": "Cypherpunk is Winklevoss-backed; Foundry is the DCG subsidiary"
+ },
+ {
+  "re": "block-relay network",
+  "why": "no source for Sovright building a block-relay network"
+ },
+ {
+  "re": "integrated into Zodl",
+  "why": "THORChain is only proposed as a second Zodl swap route"
+ },
+ {
+  "re": "NEAR Intents and Maya",
+  "why": "NEAR Intents is Zodl's only swap provider"
+ },
+ {
+  "re": "Bonsai code has not been audited yet",
+  "why": "use the sourced wording about the unfinished external audit"
+ },
+ {
+  "re": "DFSA\\) (prohíbe|proíbe)|Dubai düzenleyicisi \\(DFSA\\)|\\(VARA 2023, DFSA Jan 2026\\)",
+  "why": "DIFC replaces its explicit privacy-token ban with traceability tests from 1 Jan 2027 (DFSA CP174 feedback)"
+ }
 ]

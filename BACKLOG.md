@@ -34,7 +34,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Pruned 12 uncited entries from data/sources.json (134 left, all cited)
 
 - [x] Full-site accuracy audit (6 reviewers, ~520 claims, ~60 corrections; research/factcheck-2026-12-21.md)
-- [x] Valour Zcash SEK ETP added (issuer release). [ ] Still to verify: DFSA 1 Jan 2027 rule change
+- [x] Valour Zcash SEK ETP added (issuer release). [x] DFSA verified from primary feedback statement: DIFC replaces explicit privacy-token ban with AML/suitability tests from 1 Jan 2027 (access, risks, debate, translations, calendar)
 
 - [x] Link checker (scripts/linkcheck.py): 0 dead of 148; fixed 2 dead sources
 
