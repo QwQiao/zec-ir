@@ -1,0 +1,104 @@
+<!--meta
+title: Historical data
+description: Look up ZEC on any day since launch (29 Oct 2016): closing price in dollars and bitcoin, issued supply, ZEC in each transparent and shielded pool, and hashrate, beside today's figures. CSV download.
+nav: history
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="90" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Historical data</p>
+    <h1>ZEC on any day since launch.</h1>
+    <p class="lede">Pick a date to see the price, the supply and where it sat (transparent or shielded) beside today's figures. Every number comes from the same public datasets as the charts, and you can download them whole.</p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="hl-ctl">
+      <label for="hlDate"><span class="up-k">Date</span><input type="date" id="hlDate" min="2016-10-29"></label>
+      <div class="hl-pre" role="group" aria-label="Jump to a date" id="hlPre"></div>
+    </div>
+    <div class="tbl-wrap"><table class="data hl-t" id="hlT" aria-live="polite">
+      <thead><tr><th>Metric</th><th id="hlH1">Then</th><th>Today</th><th>Change</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small muted" id="hlNote" style="margin-top:12px"></p>
+    <p style="margin-top:16px"><button class="btn ghost" id="hlCsv" type="button">Download this comparison (CSV)</button> <a class="textlink" href="sources.html#data" style="margin-left:14px">Full daily and weekly datasets</a></p>
+  </div>
+</section>
+
+<section class="tight white">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>Where each figure comes from</h2></div></div>
+    <ul class="small" style="line-height:1.9">
+      <li><b>Price:</b> daily close in US dollars and in bitcoin. CoinGecko for the last year, Coin Metrics' reference rate before that. The two can differ by a few percent on the same day.{{src:cg,coinmetrics}}</li>
+      <li><b>Supply and pools:</b> ZecHub's public dataset, built from chain data. It is weekly in earlier years and daily recently, so we show the nearest reading on or before your date, and say which day it is. Shielded is the sum of the four shielded pools, and pool shares are of issued supply (the dev-fund lockboxes make up the rest since Nov 2024). Where the dataset's pool readings add up to more than its supply figure, or fall short by over 2% (mostly in the first months after launch), shares are of the pool total instead.{{src:zechubdata}} Today's pool figures are live from a public Zebra node.{{src:node}}</li>
+      <li><b>Value of issued ZEC:</b> price × issued supply. Market-data sites quote a "market cap" that can use a slightly different supply figure.</li>
+      <li><b>Hashrate:</b> ZecHub dataset, solutions per second.{{src:zechubdata}}</li>
+      <li>Pools that did not exist yet on a date show "not launched": Sapling activated Oct 2018, Orchard May 2022, Ironwood Jul 2026.{{src:upsap,upnu5,nu63}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const F = ZFMT, D = 864e5;
+  const [PX, PB, H, L] = await Promise.all([ZGET("data/price.json"), ZGET("data/price_btc.json").catch(() => []), ZGET("data/history.json"), ZLIVE().catch(() => null)]);
+  const iso = (t) => new Date(t).toISOString().slice(0, 10);
+  const at = (ser, t, maxAge) => { if (!ser || !ser.length) return null; let lo = 0, hi = ser.length - 1, r = null;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (ser[m][0] <= t + D - 1) { r = ser[m]; lo = m + 1; } else hi = m - 1; }
+    return r && t - r[0] <= maxAge * D ? r : null; };
+  const POOLS = [["transparent", "Transparent"], ["ironwood", "Ironwood (shielded)"], ["sapling", "Sapling (shielded)"], ["orchard", "Orchard (shielded)"], ["sprout", "Sprout (shielded)"]];
+  const LAUNCH = { sapling: "2018-10-28", orchard: "2022-05-31", ironwood: "2026-07-28" };
+  const snap = (t) => {
+    const p = at(PX, t, 3), b = at(PB, t, 3), tot = at(H.total, t, 10), hr = at(H.hashrate, t, 21), sh = at(H.shielded, t, 10);
+    const o = { price: p && p[1], btc: b && b[1], supply: tot && tot[1], hash: hr && hr[1], shielded: sh && sh[1], poolDay: tot && tot[0] };
+    POOLS.forEach(([k]) => { const r = at(H[k], t, 10); o[k] = LAUNCH[k] && iso(t) < LAUNCH[k] ? "nl" : r ? r[1] : null; });
+    const num = (x) => typeof x === "number" ? x : 0, shp = ["ironwood", "sapling", "orchard", "sprout"];
+    if (typeof o.transparent === "number" && typeof o.sprout === "number") { o.shielded = shp.reduce((s, k) => s + num(o[k]), 0); o.pooled = o.shielded + o.transparent; if (o.supply && o.pooled <= o.supply && (o.supply - o.pooled) / o.supply < 0.02) o.pooled = o.supply; }
+    return o;
+  };
+  const now = L ? { price: L.price, btc: PB.length ? PB.at(-1)[1] : null, supply: L.supply, hash: L.hashrate || (H.hashrate.at(-1) || [])[1], shielded: L.shielded,
+    transparent: L.pools.transparent, ironwood: L.pools.ironwood, sapling: L.pools.sapling, orchard: L.pools.orchard, sprout: L.pools.sprout } : snap(Date.now());
+  const v = (x, f) => x === "nl" ? "not launched" : x == null ? "—" : f(x);
+  const chg = (a, b) => { if (!(typeof a === "number" && typeof b === "number" && a > 0)) return ""; const r = b / a;
+    return r >= 11 ? "×" + (r >= 100 ? Math.round(r).toLocaleString("en-US") : r.toFixed(1)) : F.signed((r - 1) * 100, 0); };
+  const pct = (x, s) => (typeof x === "number" && s) ? F.pct(x / s * 100, x / s < 0.001 ? 2 : 1) : (x === "nl" ? "—" : "—");
+  const hsh = (x) => x >= 1e9 ? (x / 1e9).toFixed(2) + " GSol/s" : (x / 1e6).toFixed(1) + " MSol/s";
+  let rows = [];
+  const render = (t) => {
+    const a = snap(t), b = now;
+    rows = [
+      ["Price (USD)", v(a.price, F.usd), v(b.price, F.usd), chg(a.price, b.price)],
+      ["Price (BTC)", v(a.btc, x => x.toFixed(5) + " BTC"), v(b.btc, x => x.toFixed(5) + " BTC"), chg(a.btc, b.btc)],
+      ["Issued supply", v(a.supply, F.zec), v(b.supply, F.zec), chg(a.supply, b.supply)],
+      ["Share of the 21M cap issued", v(a.supply, x => F.pct(x / 21e6 * 100)), v(b.supply, x => F.pct(x / 21e6 * 100)), ""],
+      ["Value of issued ZEC", (a.price && a.supply) ? F.compact(a.price * a.supply, "$") : "—", (b.price && b.supply) ? F.compact(b.price * b.supply, "$") : "—", chg(a.price * a.supply, b.price * b.supply)],
+      ["Shielded ZEC, all pools", v(a.shielded, F.zec) + (a.shielded ? " · " + pct(a.shielded, a.pooled || a.supply) : ""), v(b.shielded, F.zec) + (b.shielded ? " · " + pct(b.shielded, b.supply) : ""), chg(a.shielded, b.shielded)],
+      ...POOLS.map(([k, n]) => [n, v(a[k], F.zec) + (typeof a[k] === "number" ? " · " + pct(a[k], a.pooled || a.supply) : ""), v(b[k], F.zec) + (typeof b[k] === "number" ? " · " + pct(b[k], b.supply) : ""), chg(a[k], b[k])]),
+      ["Hashrate", v(a.hash, hsh), v(b.hash, hsh), chg(a.hash, b.hash)],
+    ];
+    document.getElementById("hlH1").textContent = F.date(t);
+    document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr${i === 5 ? ' class="hl-sec"' : ""}><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] ? "pos" : ""}">${r[3]}</td></tr>`).join("");
+    document.getElementById("hlNote").textContent = (a.poolDay && iso(a.poolDay) !== iso(t) ? `Supply and pool figures are the nearest reading on or before that date: ${F.date(a.poolDay)}. ` : "") + "Today = live price and pool balances" + (L ? ` at block ${F.int(L.height)}.` : ".");
+    history.replaceState(null, "", "?d=" + iso(t));
+  };
+  const inp = document.getElementById("hlDate"), today = iso(Date.now());
+  inp.max = today;
+  const ath = PX.reduce((m, p) => p[1] > m[1] && p[0] > Date.UTC(2017, 0, 1) ? p : m, [0, 0]);
+  const pre = [["1 year ago", iso(Date.now() - 365 * D)], ["5 years ago", iso(Date.now() - 1826 * D)], ["Canopy", "2020-11-18"], ["NU5", "2022-05-31"], ["NU6 lockbox", "2024-11-23"], ["Post-2017 high", iso(ath[0])], ["Ironwood", "2026-07-28"]];
+  document.getElementById("hlPre").innerHTML = pre.map(([n, d]) => `<button type="button" data-d="${d}">${n}</button>`).join("");
+  const go = (d) => { inp.value = d; render(Date.parse(d + "T00:00:00Z")); };
+  document.getElementById("hlPre").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.d); };
+  inp.onchange = () => { if (inp.value && inp.value >= inp.min && inp.value <= today) go(inp.value); };
+  const q = new URLSearchParams(location.search).get("d");
+  go(q && /^\d{4}-\d{2}-\d{2}$/.test(q) && q >= inp.min && q <= today ? q : iso(Date.now() - 365 * D));
+  document.getElementById("hlCsv").onclick = () => {
+    const esc = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+    const csv = [["metric", inp.value, "today", "change"], ...rows].map(r => r.map(esc).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `zec-${inp.value}-vs-today.csv`; a.click();
+  };
+});
+</script>

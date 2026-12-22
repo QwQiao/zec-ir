@@ -749,3 +749,15 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 .ps-n { display: block; font-size: .74rem; line-height: 1.35; color: var(--muted); }
 .ps-f { margin: 14px 0 0; font-size: .78rem; color: var(--muted); }
 @media (max-width: 900px) { .ps-grid { grid-template-columns: 1fr 1fr; } .ps-sh { grid-column: 1 / -1; order: -1; border: 0; padding: 0; } .ps-shg { grid-template-columns: 1fr 1fr; } .ps-h .textlink { margin-left: 0; } }
+/* historical lookup */
+.hl-ctl { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin-bottom: 18px; }
+.hl-ctl label { display: flex; flex-direction: column; gap: 6px; }
+.hl-ctl input[type=date] { font: 500 1rem/1.2 var(--mono); padding: 9px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.hl-pre { display: flex; flex-wrap: wrap; gap: 6px; }
+.hl-pre button { font: 500 .74rem/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; padding: 9px 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.hl-pre button:hover { border-color: var(--ink); }
+.hl-t th[scope], .hl-t tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.hl-t td.mono { font-variant-numeric: tabular-nums; }
+.hl-t td.pos { color: #1f7a3f; } .hl-t td.neg { color: #b3261e; }
+.hl-t tr.hl-sec th, .hl-t tr.hl-sec td { border-top: 2px solid var(--line); }
+@media (max-width: 600px) { .hl-t { font-size: .8rem; } .hl-t tbody th { white-space: normal; } }
