@@ -108,7 +108,7 @@ def bibliography_html():
             pages = cites.get(sid, [])
             used = ", ".join(f'<a href="{fn}#src-{sid}">{html.escape(nm)}</a>' for fn, nm in sorted(set(pages), key=lambda x: x[1])) or '<span class="muted">not cited on a page</span>'
             host = urlparse(v["u"]).netloc.replace("www.", "")
-            lis.append(f'<li id="s-{sid}"><a href="{html.escape(v["u"])}" rel="noopener">{html.escape(v["t"])}</a> <span class="bib-host">{host}</span><span class="bib-used">Cited on: {used}</span></li>')
+            lis.append(f'<li id="src-{sid}"><a href="{html.escape(v["u"])}" rel="noopener">{html.escape(v["t"])}</a> <span class="bib-host">{host}</span><span class="bib-used">Cited on: {used}</span></li>')
         out.append(f'<h3 id="k{i}" class="bib-h">{k}</h3><ol class="bib">{"".join(lis)}</ol>')
     return "".join(out)
 
@@ -382,6 +382,9 @@ def build():
             m = re.search(g["re"], re.sub(r"<[^>]+>", " ", re.sub(r'<div class="clog">.*?</ul></div>', "", doc, flags=re.S)))
             if m:
                 errors.append(f"{page.name}: corrected claim reappeared: '{m.group(0)}' ({g['why']})")
+        dangling = set(re.findall(r'href="#src-([\w-]+)"', doc)) - set(re.findall(r'id="src-([\w-]+)"', doc))
+        if dangling:
+            errors.append(f"{page.name}: citations with no entry in the page's source list (add {{{{sources}}}}?): {sorted(dangling)[:6]}")
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")

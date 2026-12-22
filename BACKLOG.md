@@ -76,6 +76,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Data downloads: CSV of daily price, pool balances, hashrate (sources.html#data), rebuilt hourly
 
+- [x] Citations: glossary got a source list, sources page markers resolve, report events link all sources; build now fails on dangling citations
+
 ## Upkeep
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
