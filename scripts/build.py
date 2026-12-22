@@ -426,6 +426,7 @@ def build():
         main = re.sub(r'<div class="srch" id="srch".*?<ol class="srch-r"[^>]*></ol>\s*</div>\s*</div>', " ", main, flags=re.S)  # search dialog markup
         lang = (re.search(r'<html lang="([a-z]+)"', d) or [None, "en"])[1]
         main = re.sub(r'<h4 class="eyebrow">[^<]*Sources</h4><ol class="sources".*?</ol>', " ", main, flags=re.S | re.I)  # source lists
+        main = re.sub(r'<span class="cx-was">.*?</span>', " ", main, flags=re.S)  # corrected (old) claims in the corrections log
         main = re.sub(r">\s*(Loading…|—)\s*<", "><", main)  # placeholders filled by JavaScript
         title = re.search(r"<title>(.*?)</title>", d, re.S).group(1).split(" · ")[0]
         clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
