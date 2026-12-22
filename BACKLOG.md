@@ -16,6 +16,8 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) tokenomics#devmoney: 'Development money today' table: CCF multisig, 12% lockbox, FDLDF (live ZEC + USD) and ZCG (91,453 Oct snapshot per CoinDesk/draft ZIP; ZCG funding address forwards everything, balance 0) with who can spend each
+- [ ] After ZCG's NSM transfer (≈16 Jan): update the ZCG row (−50,000 ZEC, txid) on tokenomics#devmoney and the holders chart
 - [x] (22 Dec) CCF ledger: every row labelled from FPF payout comments: 3 Feb = #1/#3/#7 ($63,941, 229.03 ZEC @ $279.19) + ≈207.7 ZEC = $58,000 FPF first-term fee (OpenZcash 'completed'); 14 Apr = Maya #19 ($45,000, 129.82 ZEC); total ≈$8.56M paid (OpenZcash $8.6M)
 - [x] (22 Dec) governance CCF ledger reconciles: FPF paid Valar 1,049.6558 ZEC at $1,146.09 (issue #64; txids 419462ac/d1c811a2 = ledger's 16 Oct txs); $8.39M ÷ 1,146.09 ≈ 7,320.5 ZEC = 7,320.54 net outflow
 - [x] (22 Dec) Homepage/calendar Q4 vote card: ≈$5.87M requested, fund holds ≈70,863 ZEC, link to the ballot breakdown (ics strips the link)

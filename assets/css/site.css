@@ -945,3 +945,10 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   #evTable tr { display: table-row !important; } #evTable td, #evTable th { display: table-cell; }
   #evTable td.ev-dt, #evTable th.ev-dt { display: none !important; }
 }
+@media (max-width: 560px) {
+  table.devm thead { display: none; }
+  table.devm tr { display: grid !important; grid-template-columns: 1fr auto auto; column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line, #e4ddd6); }
+  table.devm td { display: block !important; border: 0 !important; padding: 0 !important; }
+  table.devm td:first-child { font-weight: 600; }
+  table.devm td:nth-child(4) { grid-column: 1 / -1; font-size: .82rem; color: var(--muted, #6b625d); margin-top: 4px; }
+}
