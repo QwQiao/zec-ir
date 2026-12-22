@@ -1,6 +1,30 @@
 [
  {
   "d": "2026-12-22",
+  "page": "valuation.html#yearly",
+  "was": "2025: ZEC +843% (year measured to CoinGecko's 31 Dec 00:00 UTC price, in effect the 30 Dec close)",
+  "now": "Years measured from 1 Jan 00:00 UTC (the 31 Dec close) to the next 1 Jan; 2025 +779%",
+  "why": "Independent check: the 31 Dec 00:00 point is the start of 31 December, not the year's last close (also fixed on the factsheet)",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#energy",
+  "was": "Disclosures by CheckSig and OKX both put Zcash at about 322 million kWh (read as two independent estimates)",
+  "now": "Both disclosures were prepared by the same vendor, Crypto Risk Metrics; the Bitcoin ratio is ≈480× in OKX's table, ≈610× in CheckSig's",
+  "why": "Same vendor, so not independent confirmation; ratio depends on report",
+  "src": "checksigenv,okxmica"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#votes",
+  "was": "Each needs 420,000 ZEC participating",
+  "now": "Each needs a 420,000 ZEC quorum",
+  "why": "ZecBlock lists the 420,000 ZEC minimum per poll part; the forum post doesn't say per proposal",
+  "src": "ccfq4,zecblockgov"
+ },
+ {
+  "d": "2026-12-22",
   "page": "governance.html#howtovote",
   "was": "How to vote (official thread, with step-by-step guides and every proposal)",
   "now": "Official announcement (rules and links to every proposal) plus our own three-step guide and the independent ZecBlock guide",

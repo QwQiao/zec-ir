@@ -70,7 +70,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
   if (!Z || !R) return;
   const day = (t) => Math.floor(t / 864e5), rm = new Map(R.map(([t, r]) => [day(t), r])), ye = new Map();
-  for (const [t, v] of Z) { const r = rm.get(day(t)); if (r) ye.set(new Date(t).getUTCFullYear(), { z: v, b: v / r }); }
+  for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const dt = new Date(t), y = dt.getUTCFullYear() - 1; if (dt.getUTCMonth() === 0 && dt.getUTCDate() <= 2 && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
+  { const [t, v] = Z.at(-1), r = rm.get(day(t)); const y = new Date(t).getUTCFullYear(); if (r && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
   const ys = [...ye.keys()].sort((a, b) => b - a).filter((y) => ye.has(y - 1)).slice(0, 3);
   const f = (v) => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "−" : "") + ZFMT.int(Math.abs(r)) + "%"; };
   document.getElementById("fsRet").textContent = ys.map((y, i) => { const a = ye.get(y - 1), b = ye.get(y); return `${y}${i ? "" : " to date"} ${f((b.z / a.z - 1) * 100)} (BTC ${f((b.b / a.b - 1) * 100)})`; }).join(" · ");

@@ -51,7 +51,7 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
       </tbody>
     </table></div>
     <h3 style="margin:36px 0 6px" id="yearly">Year by year: ZEC and Bitcoin</h3>
-    <p class="small muted" style="margin:0 0 14px">Change in US-dollar price over each calendar year, from the last daily close of the previous year (CoinGecko, 00:00 UTC). The current year runs to the latest close. Our calculation; past returns do not predict future ones.{{src:cg}}</p>
+    <p class="small muted" style="margin:0 0 14px">Change in US-dollar price over each calendar year: from CoinGecko's 1 January 00:00 UTC price (the close of 31 December) to the same point a year later. The current year runs to the latest daily price. Our calculation; past returns do not predict future ones.{{src:cg}}</p>
     <div class="tbl-wrap"><table class="data wk" id="yrTable"><thead><tr><th>Year</th><th class="n">ZEC</th><th class="n">Bitcoin</th><th class="n">ZEC in BTC</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
     <div class="grid g2" style="margin-top:30px">
       <div class="card"><span class="k">How to read it</span><p class="small"><span id="peerRead">ZEC has the highest ratio of the four: new supply worth about 3.8% of its market cap each year, roughly twice Litecoin's and over four times Bitcoin's or Monero's.</span> That is a real headwind for price, and it also pays for more security per dollar of market cap. The ratio doesn't depend on price; it falls by about half at the November 2028 halving.{{src:zip237}}</p></div>
@@ -258,7 +258,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!Z || !R) { document.getElementById("yrTable").closest(".tbl-wrap").hidden = true; return; }
   const day = (t) => Math.floor(t / 864e5), rm = new Map(R.map(([t, r]) => [day(t), r]));
   const ye = new Map();
-  for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const y = new Date(t).getUTCFullYear(); ye.set(y, { t, z: v, b: v / r }); }
+  for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const dt = new Date(t), y = dt.getUTCFullYear() - 1; if (dt.getUTCMonth() === 0 && dt.getUTCDate() <= 2 && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
+  { const [t, v] = Z.at(-1), r = rm.get(day(t)); const y = new Date(t).getUTCFullYear(); if (r && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
   const ys = [...ye.keys()].sort((a, b) => b - a), lastY = ys[0];
   const cell = (v) => { const r = Math.round(v); return `<td class="n ${r < 0 ? "neg" : r > 0 ? "pos" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${ZFMT.int ? ZFMT.int(Math.abs(r)) : Math.abs(r).toLocaleString("en-US")}%</td>`; };
   tb.innerHTML = ys.filter((y) => ye.has(y - 1)).map((y) => {
