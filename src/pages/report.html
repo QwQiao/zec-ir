@@ -1,6 +1,6 @@
 <!--meta
 title: Quarterly report
-description: An investor-relations style quarterly report for Zcash (ZEC): key metrics versus the previous quarter, the quarter's main events, and what to watch next. Computed from public chain and market data.
+description: An investor-relations style quarterly report and 2026 annual review for Zcash (ZEC): key metrics versus the previous quarter or 1 January, the quarter's main events, and what to watch next. Computed from public chain and market data.
 nav: updates
 -->
 <section class="page-hero">
@@ -27,7 +27,7 @@ nav: updates
           <ul class="rp-list" id="rpEvents"></ul>
         </div>
         <div>
-          <h3>What to watch next quarter</h3>
+          <h3 id="rpWatchH">What to watch next quarter</h3>
           <ul class="rp-list" id="rpWatch"></ul>
         </div>
       </div>
@@ -83,6 +83,20 @@ const Q = {
     ["17 Dec", "NU8 activated: post-quantum transparent addresses, Sapling closed to deposits, and the 8% grants stream moved into a lockbox.", "zip280"],
     ["21 Dec", "Quorint summarized October security reviews commissioned by Valar Group: 35 findings in the Zakura node (1 critical) and 35 in the coinholder voting system (4 critical). Full reports, with remediation status at the time of review, are due after coordinated disclosure with the teams.", "quorint,quorintblog"],
   ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "Publication of Quorint's Zakura and voting-system reports, and which findings are fixed", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Zebra 8.0.x stops at its end-of-support height (about 12 Jan; warnings from about 5 Jan)", "Post-quantum counterfeiting protection for the Ironwood pool (targeted January to end of Q1 2027)", "EU AMLR guidance ahead of July 2027"] },
+  "2026": { year: true, start: Date.UTC(2026, 0, 1), end: Date.UTC(2027, 0, 1), events: [
+    ["7 Jan", "The Electric Coin Company team resigned after a governance dispute with the Bootstrap board, and re-formed as an independent company.", "eccquit"],
+    ["14 Jan", "The Zcash Foundation said the SEC had closed its multi-year inquiry without action.", "secclosed"],
+    ["13 Apr", "Foundry launched its Zcash mining pool with about 30% of hashrate.", "foundrypr"],
+    ["29 May – 3 Jun", "A critical soundness bug in the Orchard pool was found by Taylor Hornby during an independent protocol audit for Shielded Labs. The pool was paused and fixed in NU6.2 within days, with no known exploitation.", "orchardblockhead"],
+    ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol"],
+    ["28 Jul", "NU6.3 launched Ironwood, a new formally verified shielded pool.", "nu63"],
+    ["25 Aug", "Grayscale's Zcash ETF (ZCSH) began trading on NYSE Arca.", "zcsh8k,zcshdebut"],
+    ["Sep", "ZEC passed a $20B market cap and peaked at about $1,650 (daily close, 27 Sep).", "high1249,fortunepeak"],
+    ["22 Sep", "21Shares launched Europe's first physically backed Zcash ETP.", "21shares"],
+    ["Oct – Nov", "Winklevoss (6 Oct) and Bitwise (17 Nov) filed S-1s for US Zcash ETFs.", "winks1,bitwises1"],
+    ["6 Nov", "NU7 activated: 25-second blocks, and 60% of fees removed from circulation.", "zip259"],
+    ["17 Dec", "NU8 activated: post-quantum transparent addresses, Sapling closed to deposits, and the 8% grants stream moved into a lockbox.", "zip280"],
+  ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Dubai DIFC rules in force 1 Jan 2027", "EU AMLR privacy-coin rules from 10 July 2027", "Decisions on the Winklevoss and Bitwise ETF filings"] },
 };
 const SRC = {};
 document.addEventListener("DOMContentLoaded", async () => {
@@ -97,22 +111,26 @@ document.addEventListener("DOMContentLoaded", async () => {
   const now = Date.now();
   const keys = Object.keys(Q);
   const pick = document.getElementById("qPick");
-  pick.innerHTML = keys.map(k => `<button data-q="${k}" aria-pressed="false">${k.replace("-", " ")}</button>`).join("");
+  pick.innerHTML = keys.map(k => `<button data-q="${k}" aria-pressed="false">${Q[k].year ? k + " full year" : k.replace("-", " ")}</button>`).join("");
+  let VS = "vs prior quarter";
   const metric = (label, a, b, f, note, mode) => {
     let ch = "";
     if (a != null && b != null && b) {
       const d = mode === "pts" ? a - b : (a / b - 1) * 100, cls = mode === "neutral" ? "" : d >= 0 ? "up" : "down";
-      ch = `<span class="${cls}">${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(mode === "pts" || (d > -10 && d < 10) ? 1 : 0)}${mode === "pts" ? " pts" : "%"}</span> vs prior quarter`;
+      ch = `<span class="${cls}">${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(mode === "pts" || (d > -10 && d < 10) ? 1 : 0)}${mode === "pts" ? " pts" : "%"}</span> ${VS}`;
     }
     return `<div class="rp-k"><div class="l">${label}</div><div class="v num">${a == null ? "—" : f(a)}</div><div class="d">${ch || (note || "&nbsp;")}</div></div>`;
   };
   const render = (k) => {
     pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === k));
-    const q = Q[k], i = keys.indexOf(k), prevEnd = i ? Q[keys[i - 1]].end : Date.UTC(2026, 0, 1);
+    const q = Q[k], i = keys.indexOf(k), prevEnd = q.year ? q.start : i ? Q[keys[i - 1]].end : Date.UTC(2026, 0, 1);
+    VS = q.year ? "vs 1 Jan" : "vs prior quarter";
     const open = q.end > now, t = open ? (PX && PX.length ? PX.at(-1)[0] : now) : q.end;
-    document.getElementById("rpEyebrow").textContent = open ? "Quarter to date" : "Quarter ended " + ZFMT.date(q.end);
-    document.getElementById("rpTitle").textContent = k.replace("-", " ") + (open ? " (in progress)" : "");
-    document.getElementById("rpNote").textContent = open ? `Figures as of ${ZFMT.date(t)}; final figures after ${ZFMT.date(q.end)}.` : "";
+    document.getElementById("rpEyebrow").textContent = q.year ? (open ? "Annual review · year to date" : "Annual review") : open ? "Quarter to date" : "Quarter ended " + ZFMT.date(q.end);
+    document.getElementById("rpTitle").textContent = (q.year ? k + ", the year in review" : k.replace("-", " ")) + (open ? " (in progress)" : "");
+    let hl = "";
+    if (q.year && PX) { const yr = PX.filter(p => p[0] >= q.start && p[0] <= t); if (yr.length) { const hi = yr.reduce((a, p) => p[1] > a[1] ? p : a), lo = yr.reduce((a, p) => p[1] < a[1] ? p : a); hl = ` Daily-close high ${ZFMT.usd(hi[1])} (${ZFMT.date(hi[0])}), low ${ZFMT.usd(lo[1])} (${ZFMT.date(lo[0])}).`; } }
+    document.getElementById("rpNote").textContent = (open ? `Figures as of ${ZFMT.date(t)}; final figures after ${ZFMT.date(q.end)}.` : "") + hl;
     const p1 = px(t), p0 = px(prevEnd), s1 = val("total", t), s0 = val("total", prevEnd);
     const sh1 = val("shielded", t), sh0 = val("shielded", prevEnd);
     const tx = (tt) => { if (!H || !H.shielded_tx) return null; const w = H.shielded_tx.filter(p => p[0] <= tt && p[0] > tt - 91 * 864e5); return w.length ? w.reduce((a, p) => a + p[1], 0) / w.length : null; };
@@ -123,16 +141,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       metric("Shielded ZEC", sh1, sh0, v => ZFMT.compact(v)),
       metric("Shielded share", sh1 && s1 ? sh1 / s1 * 100 : null, sh0 && s0 ? sh0 / s0 * 100 : null, v => v.toFixed(1) + "%", "", "pts"),
       metric("Hashrate", val("hashrate", t), val("hashrate", prevEnd), v => (v / 1e9).toFixed(1) + " GSol/s"),
-      metric("Shielded transactions / day", tx(t), tx(prevEnd), v => ZFMT.int(v), "quarter average"),
+      metric("Shielded transactions / day", tx(t), tx(prevEnd), v => ZFMT.int(v), "3-month average"),
       metric("Development lockboxes", lb(t), lb(prevEnd), v => ZFMT.compact(v) + " ZEC", "", "neutral"),
       metric("Issued supply", s1, s0, v => ZFMT.compact(v) + " ZEC", "", "neutral"),
     ].join("");
     document.getElementById("rpEvents").innerHTML = q.events.map(e => `<li><span class="rp-d">${e[0]}</span><span>${e[1]}${e[2].split(",").map(k => SRC[k] || "").join("")}</span></li>`).join("");
+    document.getElementById("rpWatchH").textContent = q.year ? "What to watch in " + (+k + 1) : "What to watch next quarter";
     document.getElementById("rpWatch").innerHTML = q.watch.map(w => `<li><span>${w}</span></li>`).join("");
     history.replaceState(null, "", "#" + k);
   };
   pick.querySelectorAll("button").forEach(b => b.onclick = () => render(b.dataset.q));
   const want = location.hash.slice(1);
-  render(Q[want] ? want : keys.at(-1));
+  render(Q[want] ? want : keys.filter(x => !Q[x].year).at(-1));
 });
 </script>

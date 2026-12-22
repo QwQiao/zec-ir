@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) 2026 annual review: full-year view in report.html#2026 (1 Jan vs today, year high/low, 12 sourced highlights, what to watch in 2027). Finalize after 1 Jan.
 - [x] (22 Dec) Accessibility: proper heading outline on every page (build pass + lvN look classes), checked in sanity.py; visual diff unchanged
 - [x] (22 Dec) Pool split localized (ES/PT/TR) and added to the translated overview pages
 - [x] (22 Dec) Chart kit: end labels de-collide (pools chart Sapling/Orchard overlap)
@@ -122,7 +123,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
 - [ ] When Quorint publishes the Zakura and shielded-voting reports (quorint.xyz audits page; forum t/60369): add the links and the fix status to risks#technical and the holder update
-- [ ] 1 Jan: DIFC rules in force; close Q4 in report.html (quarter-end metrics), start Q1 2027
+- [ ] 1 Jan: DIFC rules in force; finalize the 2026 annual review (report.html#2026: drop the year-start watch items that resolved); close Q4 in report.html (quarter-end metrics), start Q1 2027
 
 ## Upkeep
 - [ ] After each page's independent re-check, update its date in data/factchecks.json (shown in the page footer; build warns after 30 days)
