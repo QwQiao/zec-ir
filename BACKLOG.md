@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Return calculator on history.html: $X on any date → ZEC bought, worth today, same money in BTC
 - [x] Bull vs bear case page: the strongest honest argument on each side, each point sourced, with "what would change our mind" signals
 - [x] Homepage first-impression rework: sharper lede, audience buttons, "Start here" 4-step path (hero visual still to revisit in design polish)
 - [x] Valuation page: market cap vs peers, mcap per shielded ZEC, fees and security budget (miner revenue per day), honest caveats; no price targets

@@ -18,6 +18,12 @@ nav: history
       <label for="hlDate"><span class="up-k">Date</span><input type="date" id="hlDate" min="2016-10-29"></label>
       <div class="hl-pre" role="group" aria-label="Jump to a date" id="hlPre"></div>
     </div>
+    <div class="hl-ret" id="hlRet" aria-live="polite">
+      <label for="hlAmt"><span class="up-k">If you had invested</span><span class="hl-amt">$<input type="number" id="hlAmt" value="1000" min="1" step="100" inputmode="decimal"></span></label>
+      <div class="hl-r"><span class="up-k">ZEC bought</span><b id="hlZ">—</b></div>
+      <div class="hl-r"><span class="up-k">Worth today</span><b id="hlV">—</b><span class="small" id="hlVp"></span></div>
+      <div class="hl-r"><span class="up-k">Same money in bitcoin</span><b id="hlB">—</b><span class="small" id="hlBp"></span></div>
+    </div>
     <div class="tbl-wrap"><table class="data hl-t" id="hlT" aria-live="polite">
       <thead><tr><th>Metric</th><th id="hlH1">Then</th><th>Today</th><th>Change</th></tr></thead>
       <tbody></tbody>
@@ -34,6 +40,7 @@ nav: history
       <li><b>Price:</b> daily close in US dollars and in bitcoin. CoinGecko for the last year, Coin Metrics' reference rate before that. The two can differ by a few percent on the same day.{{src:cg,coinmetrics}}</li>
       <li><b>Supply and pools:</b> ZecHub's public dataset, built from chain data. It is weekly in earlier years and daily recently, so we show the nearest reading on or before your date, and say which day it is. Shielded is the sum of the four shielded pools, and pool shares are of issued supply (the dev-fund lockboxes make up the rest since Nov 2024). Where the dataset's pool readings add up to more than its supply figure, or fall short by over 2% (mostly in the first months after launch), shares are of the pool total instead.{{src:zechubdata}} Today's pool figures are live from a public Zebra node.{{src:node}}</li>
       <li><b>Value of issued ZEC:</b> price × issued supply. Market-data sites quote a "market cap" that can use a slightly different supply figure.</li>
+      <li><b>Return calculator:</b> buys at that day's close and values at today's live price; ignores trading fees, spreads, custody costs and taxes. The bitcoin comparison uses the BTC price implied by the ZEC/USD and ZEC/BTC series on both days. Past returns do not predict future ones.</li>
       <li><b>Hashrate:</b> ZecHub dataset, solutions per second.{{src:zechubdata}}</li>
       <li>Pools that did not exist yet on a date show "not launched": Sapling activated Oct 2018, Orchard May 2022, Ironwood Jul 2026.{{src:upsap,upnu5,nu63}}</li>
     </ul>
@@ -84,7 +91,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr${i === 5 ? ' class="hl-sec"' : ""}><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] ? "pos" : ""}">${r[3]}</td></tr>`).join("");
     document.getElementById("hlNote").textContent = (a.poolDay && iso(a.poolDay) !== iso(t) ? `Supply and pool figures are the nearest reading on or before that date: ${F.date(a.poolDay)}. ` : "") + "Today = live price and pool balances" + (L ? ` at block ${F.int(L.height)}.` : ".");
     history.replaceState(null, "", "?d=" + iso(t));
+    cur = { a, b }; ret();
   };
+  let cur = null;
+  const ret = () => {
+    const amt = +document.getElementById("hlAmt").value, el = (id) => document.getElementById(id);
+    const { a, b } = cur || {}; const ok = a && a.price && b && b.price && amt > 0;
+    el("hlZ").textContent = ok ? (amt / a.price).toLocaleString("en-US", { maximumFractionDigits: 4 }) + " ZEC" : "—";
+    el("hlV").textContent = ok ? F.usd(amt / a.price * b.price, 0) : "—";
+    el("hlVp").textContent = ok ? F.signed((b.price / a.price - 1) * 100, 0) : "";
+    el("hlVp").className = "small " + (ok && b.price < a.price ? "neg" : "pos");
+    const btcThen = a && a.price && a.btc ? a.price / a.btc : null, btcNow = b && b.price && b.btc ? b.price / b.btc : null;
+    const okb = ok && btcThen && btcNow;
+    el("hlB").textContent = okb ? F.usd(amt / btcThen * btcNow, 0) : "—";
+    el("hlBp").textContent = okb ? F.signed((btcNow / btcThen - 1) * 100, 0) : "";
+    el("hlBp").className = "small " + (okb && btcNow < btcThen ? "neg" : "pos");
+  };
+  document.getElementById("hlAmt").oninput = ret;
   const inp = document.getElementById("hlDate"), today = iso(Date.now());
   inp.max = today;
   const ath = PX.reduce((m, p) => p[1] > m[1] && p[0] > Date.UTC(2017, 0, 1) ? p : m, [0, 0]);

@@ -786,3 +786,12 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 /* on-chain values in monospace */
 [data-live="height"], [data-live$="_height"] { font-family: var(--mono); font-size: .92em; font-variant-numeric: tabular-nums; }
 .mono { font-variant-numeric: tabular-nums; }
+/* return calculator */
+.hl-ret { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line); margin-bottom: 18px; }
+.hl-ret > * { padding: 16px 18px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.hl-ret > *:last-child { border-right: 0; }
+.hl-ret b { font: 500 1.35rem/1.15 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.hl-amt { font: 500 1.35rem/1.15 var(--mono); display: flex; align-items: center; gap: 2px; }
+.hl-amt input { font: inherit; width: 100%; max-width: 160px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 0 2px; color: var(--ink); }
+.hl-ret .pos { color: #1f7a3f; } .hl-ret .neg { color: #b3261e; }
+@media (max-width: 760px) { .hl-ret { grid-template-columns: 1fr 1fr; } .hl-ret > *:nth-child(2) { border-right: 0; } .hl-ret > *:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }

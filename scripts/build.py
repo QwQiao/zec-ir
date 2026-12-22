@@ -319,7 +319,7 @@ def mono_onchain(doc):
         return doc
     parts = re.split(r"(<[^>]+>)", body)
     skip, mono_depth, out = 0, 0, []
-    num = re.compile(r"(\b[Bb]locks? (?:height )?)(\d{1,3}(?:,\d{3})+|\d{6,8})\b")
+    num = re.compile(r"(\b(?:[Bb]locks?|[Hh]eight) (?:height )?)(\d{1,3}(?:,\d{3})+|\d{6,8})\b")
     for part in parts:
         if part.startswith("<"):
             t = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
