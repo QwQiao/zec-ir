@@ -48,7 +48,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] (22 Dec) invest ETF tracker: daily ZEC held by ZCSH since listing (Grayscale spreadsheet, user-approved download; shares × ZEC/share with fee add-back; validated vs 10-Q 30 Sep and 2 Nov cover)
 - [ ] Refresh assets/data/zcsh-daily.json weekly (needs a fresh Grayscale download — ask user each time unless a standing OK is given)
 - [x] (22 Dec) risks: emergency-freeze draft ZIP merged 20 Dec — scope (quantum only), no date, adopt-by-config, recoverability (freezedraft)
-- [ ] Watch the freeze draft: ZIP number assigned / any restriction announcement → update risks + calendar
+- [ ] Watch the freeze draft + Sapling pause (forum t/60414; no ZIP PR as of 22 Dec 22:12 UTC): ZIP number assigned / any restriction announcement → update risks + calendar
 - [x] (22 Dec) calendar: 'By 25 Aug 2027 Grayscale's ZCSH fee-reinvestment pledge runs out' (zcsh424, gsadblitz); RSS feed validated (60 items)
 - [x] (22 Dec) report Q3: Ironwood migration (≈3.99M ZEC by 27 Sep; Orchard 3.77M→0.38M; shielded 4.38M→4.89M, ZecHub)
 - [x] (22 Dec) report Q2: '4–14 Jun' aftermath of the Orchard disclosure (≈42% drop, ≈790K ZEC out of Orchard)
