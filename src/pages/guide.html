@@ -1,0 +1,70 @@
+<!--meta
+title: Holding ZEC safely
+description: A plain-English guide to holding Zcash (ZEC) safely: choosing between an ETF, an exchange and self-custody, picking a shielded wallet, backing up, withdrawing from exchanges, moving old funds, viewing keys and avoiding scams.
+nav: invest
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1>Holding ZEC safely.</h1>
+    <p class="lede">Seven steps from "I want exposure" to "my ZEC is private, backed up and mine". Skip what doesn't apply. This is general information, not financial or security advice for your situation.</p>
+    <p class="asof">Last reviewed <b>{{build_date}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>How you hold it</th><th>You control the keys</th><th>Privacy</th><th>Can vote</th><th>Main risk</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> in a brokerage account (ZCSH, ZCASH)</td><td>No</td><td>None</td><td>No</td><td>Fees (2.5% a year for ZCSH) and tracking error{{src:zcsh424}}</td></tr>
+        <tr><td><b>Exchange account</b></td><td>No</td><td>None while on the exchange</td><td>No</td><td>Exchange failure, freezes or delisting{{src:krakenindia}}</td></tr>
+        <tr><td><b>Shielded wallet</b> you control</td><td>Yes</td><td>Full, when shielded</td><td>Yes (Ironwood)</td><td>Losing your recovery phrase</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Decide how you want to hold it</h2>
+        <p>If you only want price exposure in a retirement or brokerage account, an exchange-traded product is simplest; you won't hold actual ZEC or use its privacy. If you want to use Zcash, or vote in coinholder polls, you need a wallet that you control. Many people do both.</p>
+        <p class="small"><a href="invest.html">All the ways to get exposure →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Pick a shielded wallet</h2>
+        <p>Use a current wallet that shields by default, such as <b>Zodl</b> (from the former ECC team), or Zingo, Edge, Unstoppable or Vizor. For larger amounts, a hardware wallet keeps your keys offline: <b>Ledger</b> and <b>Keystone</b> support shielded Ironwood ZEC; Trezor supports only transparent ZEC.{{src:zodlrename,ledger}}</p>
+        <div class="gs-tip"><b>Check:</b> download wallets only from the developer's own site or official app store listing. Fake wallet apps are a common scam.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Back up your recovery phrase, offline</h2>
+        <p>Your wallet shows a recovery phrase (usually 24 words) once. Write it on paper or metal, store it somewhere safe, and never type it into a website, a chat or a photo. Anyone with the phrase controls the funds; without it, a lost phone means lost ZEC. Note your wallet's <b>birthday height</b> too, so a restore is fast.</p>
+        <div class="gs-tip"><b>Test it:</b> before sending a large amount, restore the wallet from the phrase on a second device with a small balance.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Withdraw from the exchange, then shield</h2>
+        <p>Exchanges differ. Gemini supports shielded withdrawals and, since November 2026, shielded deposits. Coinbase can receive from shielded addresses but sends only to transparent ones, so withdraw to your wallet's transparent address and then use the wallet's <b>shield</b> option to move the funds into the shielded pool.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>Tip:</b> send a small test amount first, and wait for it to arrive before sending the rest.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Move old funds forward</h2>
+        <p>If you hold ZEC in an old wallet, update it. Since NU8 (December 2026), the Sapling pool no longer accepts deposits; existing Sapling funds stay spendable and current wallets move them to Ironwood. Only ZEC in Ironwood counts in coinholder votes.{{src:zip280,sapling41}}</p>
+        <p class="small">Holding transparent ZEC long-term? Since NU8 it can also move to post-quantum (Bonsai) transparent addresses as wallets add support. <a href="network.html#pq">Migration tracker →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Know how to show your history</h2>
+        <p>Shielded doesn't mean unaccountable. A <b>viewing key</b> lets you share read-only access to your transactions with an accountant, auditor or tax authority, without giving anyone the power to spend. Keep records of purchases and transfers for tax purposes, as you would for any asset.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Ignore anyone who contacts you first</h2>
+        <p>No Zcash organization will message you about your funds, ask for your recovery phrase, or offer an "airdrop" or "migration" you must connect a wallet for. Upgrades happen in the wallet software you already use. When in doubt, check the <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">community forum</a> or <a href="signal.html">recent news</a>.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">Wallet and exchange support changes often. Check each provider's current documentation before moving funds. See also: <a href="invest.html#where">where access is restricted</a> and <a href="risks.html">risk factors</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
