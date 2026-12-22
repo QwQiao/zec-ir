@@ -62,7 +62,7 @@
   if (!/glossary\.html$/.test(location.pathname) && $("main") && /^en/.test(document.documentElement.lang)) {
     fetch("data/glossary.json").then((r) => r.ok ? r.json() : []).then((G) => {
       const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const entries = G.flatMap((g) => g.terms.map((t) => ({ t, d: g.d, rx: new RegExp("(^|[^\\w-])(" + esc(t) + ")(?![\\w-])", /^[A-Z0-9-]+$/.test(t) || /[A-Z].*[A-Z]/.test(t) ? "" : "i") })));
+      const entries = G.flatMap((g) => g.terms.map((t) => ({ t, d: g.d, id: g.id, rx: new RegExp("(^|[^\\w-])(" + esc(t) + ")(?![\\w-])", /^[A-Z0-9-]+$/.test(t) || /[A-Z].*[A-Z]/.test(t) ? "" : "i") })));
       const used = new Set(); let count = 0;
       const walker = document.createTreeWalker($("main"), NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
         const p = n.parentElement; if (!p || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
@@ -75,7 +75,7 @@
           const m = e.rx.exec(n.nodeValue); if (!m) continue;
           const start = m.index + m[1].length, word = m[2];
           const after = n.splitText(start); after.splitText(word.length);
-          const span = document.createElement("span"); span.className = "gl"; span.tabIndex = 0; span.dataset.d = e.d; span.textContent = word;
+          const span = document.createElement("span"); span.className = "gl"; span.tabIndex = 0; span.dataset.d = e.d; if (e.id) span.dataset.g = e.id; span.textContent = word;
           span.setAttribute("aria-label", word + ": " + e.d);
           after.replaceWith(span); used.add(e.d); count++;
           break;
@@ -84,7 +84,7 @@
       let tipEl = null;
       const show = (el) => {
         tipEl = tipEl || Object.assign(document.createElement("div"), { className: "gl-tip", role: "tooltip" });
-        tipEl.innerHTML = `${el.dataset.d}<a href="glossary.html">Glossary →</a>`; document.body.appendChild(tipEl);
+        tipEl.innerHTML = `${el.dataset.d}<a href="glossary.html${el.dataset.g ? "#" + el.dataset.g : ""}">Glossary →</a>`; document.body.appendChild(tipEl);
         const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(320, vw - 24);
         tipEl.style.width = w + "px"; tipEl.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12)) + scrollX + "px";
         const above = r.top > tipEl.offsetHeight + 16; tipEl.style.top = (above ? r.top - tipEl.offsetHeight - 10 : r.bottom + 10) + scrollY + "px";

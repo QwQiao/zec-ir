@@ -315,6 +315,31 @@ def partial(name):
     return p.read_text()
 
 
+def gl_slug(th):
+    t = re.sub(r"<[^>]+>", "", th).split(" · ")[0]
+    t = re.sub(r"\s*\(.*\)$", "", t)
+    return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
+
+
+def glossary_az(doc):
+    """Glossary page: give every row an anchor (slug of its first term) and sort rows A-Z."""
+    m = re.search(r'(<table class="facts"[^>]*>\s*)(.*?)(\s*</table>)', doc, re.S)
+    if not m:
+        return doc
+    rows = re.findall(r"<tr[^>]*><th>.*?</th><td>.*?</td></tr>", m.group(2), re.S)
+    out, seen = [], set()
+    for r in rows:
+        th = re.search(r"<th>(.*?)</th>", r, re.S).group(1)
+        sid = gl_slug(th)
+        assert sid not in seen, f"duplicate glossary anchor {sid}"
+        seen.add(sid)
+        key = re.sub(r"[^a-z0-9]", "", re.sub(r"<[^>]+>", "", th).lower())
+        out.append((key, re.sub(r"^<tr[^>]*>", f'<tr id="{sid}">', r)))
+    out.sort()
+    body = "\n      ".join(r for _, r in out)
+    return doc[: m.start()] + m.group(1) + body + m.group(3) + doc[m.end():]
+
+
 def heading_outline(doc):
     """Renumber headings inside <main> so levels never skip (h2 -> h4 becomes h2 -> h3), for screen-reader outlines.
     A renumbered heading keeps its original look through class lvN (site.css styles .lvN like hN). <template> skipped."""
@@ -549,6 +574,8 @@ def build():
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
         doc = heading_outline(mono_onchain(doc))
+        if page.name == "glossary.html":
+            doc = glossary_az(doc)
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         if page.name == "404.html":
@@ -595,7 +622,7 @@ def build():
             idx.append({"u": f.name + "#" + m.group(2), "p": title, "h": clean(hh.group(1)), "t": txt[:1400], "l": lang})
         for q, ans in re.findall(r"<details[^>]*><summary>(.*?)</summary>(.*?)</details>", main, re.S):
             idx.append({"u": f.name, "p": title, "h": clean(q), "t": clean(ans)[:600], "l": lang})
-        if f.name == "glossary.html":
+        if page.name == "glossary.html":
             for th, td in re.findall(r"<tr[^>]*><th>(.*?)</th><td>(.*?)</td></tr>", main, re.S):
                 idx.append({"u": f.name, "p": title, "h": clean(th), "t": clean(td)[:400], "l": lang})
     (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
@@ -608,7 +635,7 @@ def build():
             m = re.match(r"(.+?)\s*\((.+)\)$", part.strip())
             terms += [m.group(1), m.group(2)] if m else [part.strip()]
         defn = re.sub(r"\{\{[^}]+\}\}", "", re.sub(r"<[^>]+>", "", td)).strip()
-        gl.append({"terms": [t for t in terms if t], "d": defn})
+        gl.append({"terms": [t for t in terms if t], "d": defn, "id": gl_slug(th)})
     (OUT / "data" / "glossary.json").write_text(json.dumps(gl, ensure_ascii=False))
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
     stale = [k for k, f in facts.items() if f.get("as_of") and (now.date() - dt.date.fromisoformat(f["as_of"])).days > 120]

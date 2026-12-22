@@ -13,7 +13,8 @@ nav: glossary
 </section>
 <section style="padding-top:0">
   <div class="wrap">
-    <table class="facts">
+    <div class="gl-find"><label for="glQ">Find a term</label><input id="glQ" type="search" placeholder="e.g. lockbox, ETF, halving" autocomplete="off"><span class="small muted" id="glN" aria-live="polite"></span></div>
+    <table class="facts" id="glT">
       <tr id="shielded"><th>Shielded</th><td>ZEC held or sent with sender, receiver and amount encrypted. Proven valid with zero-knowledge proofs.</td></tr>
       <tr id="transparent"><th>Transparent</th><td>ZEC in public addresses: legacy Bitcoin-style addresses start with “t”; since NU8, post-quantum (Bonsai) transparent receivers sit inside unified addresses. Balances and transfers are visible on-chain.</td></tr>
       <tr><th>Value pool</th><td>A bucket of ZEC under one set of rules: Transparent, Sprout, Sapling, Orchard, Ironwood, plus non-circulating lockboxes. Pool totals are always public.</td></tr>
@@ -66,3 +67,14 @@ nav: glossary
   </div>
 </section>
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const q = document.getElementById("glQ"), n = document.getElementById("glN"), rows = [...document.querySelectorAll("#glT tr")];
+  const run = () => {
+    const w = q.value.trim().toLowerCase(); let k = 0;
+    rows.forEach((r) => { const hit = !w || r.textContent.toLowerCase().includes(w); r.hidden = !hit; k += hit; });
+    n.textContent = w ? (k ? `${k} of ${rows.length} terms` : "No match. Try a shorter word, or the site search.") : `${rows.length} terms, A–Z`;
+  };
+  q.addEventListener("input", run); run();
+});
+</script>

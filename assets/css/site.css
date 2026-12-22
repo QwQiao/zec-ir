@@ -886,3 +886,21 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   .site-foot svg, .site-foot img { display: none !important; }
   .site-foot::before { content: "ZEC Investor Relations (qwqiao.github.io/zec-ir): community-run, unaffiliated with any Zcash organization. Not investment advice. Live figures are as of the time of printing."; display: block; font-weight: 600; margin-bottom: 4px; }
 }
+
+/* glossary: find box, linked term highlight */
+.gl-find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 18px; }
+.gl-find label { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.gl-find input { flex: 1 1 260px; max-width: 420px; font: inherit; font-size: 1rem; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); }
+.gl-find input:focus { outline: 2px solid var(--gold-ink); outline-offset: 1px; }
+#glT tr:target { background: #FBF7EC; }
+#glT tr:target th { box-shadow: inset 3px 0 0 var(--gold); }
+#glT tr { scroll-margin-top: 110px; }
+@media (max-width: 560px) {
+  #glT, #glT tbody, #glT tr, #glT th, #glT td { display: block; width: auto; }
+  #glT tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  #glT tr[hidden] { display: none; }
+  #glT th, #glT td { padding: 0; border: 0; }
+  #glT th { margin-bottom: 6px; }
+  #glT tr:target { padding-left: 12px; padding-right: 12px; margin: 0 -12px; box-shadow: inset 3px 0 0 var(--gold); }
+  #glT tr:target th { box-shadow: none; }
+}
