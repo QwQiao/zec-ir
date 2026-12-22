@@ -808,5 +808,13 @@
  "zodlandroid": {
   "t": "Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)",
   "u": "https://support.zodl.com/article/61-migrating-to-ironwood-android"
+ },
+ "pqprivzip": {
+  "t": "GitHub zcash/zips — PR #1499, draft ZIPs “Xiphos” and “Full Post-Quantum Privacy” (Jack Grigg; draft, opened 2 Dec 2026)",
+  "u": "https://github.com/zcash/zips/pull/1499"
+ },
+ "zip248": {
+  "t": "ZIP 248: Extensible Transaction Format (draft)",
+  "u": "https://zips.z.cash/zip-0248"
  }
 }
