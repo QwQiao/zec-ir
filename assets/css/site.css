@@ -910,3 +910,10 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   .swipe > * { scroll-snap-align: start; min-width: 0; }
   .swipe:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 4px; }
 }
+/* long source lists: collapsed after 8 on phones */
+.src-more { display: none; }
+@media (max-width: 700px) {
+  ol.sources.clip > li:nth-child(n+9) { display: none; }
+  .src-more { display: inline-block; margin-top: 10px; font: inherit; font-size: .84rem; font-weight: 600; color: var(--ink); background: none; border: 0; border-bottom: 2px solid var(--gold); padding: 6px 0 2px; cursor: pointer; }
+}
+@media print { ol.sources.clip > li { display: list-item !important; } .src-more { display: none !important; } }

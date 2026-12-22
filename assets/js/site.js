@@ -58,6 +58,20 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
   }
 
+  /* ---------- long source lists: first 8 shown on phones; any citation or link to a hidden one opens the list ---------- */
+  $$("ol.sources").forEach((ol, k) => {
+    const n = ol.children.length; if (n <= 10) return;
+    ol.classList.add("clip"); ol.id = ol.id || "srcList" + k;
+    const b = Object.assign(document.createElement("button"), { type: "button", className: "src-more", textContent: `Show all ${n} sources` });
+    b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", ol.id);
+    b.onclick = () => { const open = ol.classList.toggle("clip"); b.setAttribute("aria-expanded", String(!open)); b.textContent = open ? `Show all ${n} sources` : "Show fewer"; };
+    ol.after(b);
+    const reveal = (id) => { const li = id && document.getElementById(id); if (li && ol.contains(li) && ol.classList.contains("clip")) { ol.classList.remove("clip"); b.setAttribute("aria-expanded", "true"); b.textContent = "Show fewer"; } };
+    document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#src-"]'); if (a) reveal(a.getAttribute("href").slice(1)); }, true);
+    window.addEventListener("hashchange", () => reveal(location.hash.slice(1)));
+    if (location.hash.startsWith("#src-")) { reveal(location.hash.slice(1)); const li = document.getElementById(location.hash.slice(1)); li && li.scrollIntoView(); }
+  });
+
   /* ---------- glossary tooltips: first mention of each term per page ---------- */
   if (!/glossary\.html$/.test(location.pathname) && $("main") && /^en/.test(document.documentElement.lang)) {
     fetch("data/glossary.json").then((r) => r.ok ? r.json() : []).then((G) => {
