@@ -94,5 +94,29 @@
  {
   "re": "original company dissolved",
   "why": "ECC's team quit (CoinDesk); ECC was not reported dissolved"
+ },
+ {
+  "re": "Lowest fee of the ZEC products|lowest of the ZEC products",
+  "why": "ZECX (0.95% net) is cheaper; Valour is lowest among spot products only"
+ },
+ {
+  "re": "wallets move them automatically",
+  "why": "Zodl shows a prompt the user confirms; not automatic"
+ },
+ {
+  "re": "exchanges asked to review ZEC",
+  "why": "Cointelegraph AMLR article reports no such request"
+ },
+ {
+  "re": "shipped while its external audit",
+  "why": "no source that mainnet shipped mid-audit; say no report published by NU8"
+ },
+ {
+  "re": "no ZIP or activation height",
+  "why": "Crosslink has a draft ZIP placeholder"
+ },
+ {
+  "re": "grants from the 12% lockbox",
+  "why": "grants come from a multisig fund seeded from the lockbox (ZIP 1016/271)"
  }
 ]
