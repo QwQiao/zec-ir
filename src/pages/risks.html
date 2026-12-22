@@ -31,7 +31,7 @@ nav: risks
       <div class="risk" id="quantum">
         <div class="row"><span class="tag dot">Medium</span><span class="tag">Technology</span></div>
         <h3>Quantum computing</h3>
-        <p class="small">A large quantum computer could break the elliptic-curve cryptography Zcash uses, like most blockchains. About 12M ZEC is transparent, and it is protected only once holders move it to the new post-quantum addresses. Migration starts from near zero: on launch day only 2.64 ZEC sat in post-quantum addresses.{{src:pqblock}} <a href="network.html#pq">Track the migration live</a>. Shielded ZEC is not yet post-quantum secure.{{src:nu8ci}}</p>
+        <p class="small">A large quantum computer could break the elliptic-curve cryptography Zcash uses, like most blockchains. About 12M ZEC is transparent, and it is protected only once holders move it to the new post-quantum addresses. Migration started from near zero: on launch day only 2.64 ZEC sat in post-quantum addresses.{{src:pqblock}} <span id="pqRisk"></span> <a href="network.html#pq">Track the migration live</a>. Shielded ZEC is not yet post-quantum secure.{{src:nu8ci}}</p>
         <div class="mit"><b>Mitigation</b>Further along than most chains. Since NU8, transparent ZEC can move to hash-based post-quantum addresses. Ironwood notes are quantum-recoverable. Post-quantum protection for the Ironwood shielded pool is targeted for Q1 2027, and a draft ZIP would allow an emergency freeze.{{src:pqgrigg,freezezip}} No Bonsai audit report had been published when NU8 activated.{{src:bonsaiaudit,nu8bankless}}</div>
       </div>
       <div class="risk" id="governance">
@@ -82,3 +82,9 @@ nav: risks
 </section>
 
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+<script>
+document.addEventListener("DOMContentLoaded", () => ZGET("data/history.json").then((H) => {
+  const l = H && H.pq && H.pq.at(-1);
+  if (l) document.getElementById("pqRisk").textContent = "By " + ZFMT.date(l[0]) + " it was about " + ZFMT.int(l[1]) + " ZEC (" + (l[1] / l[2] * 100).toFixed(2) + "% of transparent ZEC). ";
+}).catch(() => {}));
+</script>
