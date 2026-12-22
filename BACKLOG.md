@@ -28,6 +28,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Home: "Since your last visit" strip (price, shielded, holder updates, news) from a local-only record
 
+- [x] Valuation: ZEC/BTC relative-performance chart (hourly CoinGecko, archived)
+
 ## Upkeep
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
 - [ ] Second fact-check pass (verify unverified items in research/factcheck-*.md)

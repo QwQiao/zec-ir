@@ -175,6 +175,16 @@ def price():
         hist[day] = round(v, 2)
     arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
     write("price.json", [[int(dt.datetime.strptime(k, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp() * 1000), v] for k, v in sorted(hist.items())])
+    # ZEC priced in BTC (relative performance); same archive approach
+    time.sleep(2)
+    arch = ARCH / "price_btc.json"
+    hb = json.loads(arch.read_text()) if arch.exists() else {}
+    d = get("https://api.coingecko.com/api/v3/coins/zcash/market_chart?vs_currency=btc&days=365&interval=daily")
+    for ts, v in d["prices"]:
+        day = dt.datetime.fromtimestamp(ts / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+        hb[day] = round(v, 8)
+    arch.write_text(json.dumps(dict(sorted(hb.items())), indent=0))
+    write("price_btc.json", [[int(dt.datetime.strptime(k, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp() * 1000), v] for k, v in sorted(hb.items())])
 
 
 # ---------- feeds ----------
