@@ -620,7 +620,7 @@ section[id], [id].card { scroll-margin-top: 140px; }
   body.pg-factsheet .statstrip .v { font-size: 15pt; }
   body.pg-factsheet table th, body.pg-factsheet table td { padding: 3px 6px; font-size: 8.4pt; line-height: 1.3; }
   body.pg-factsheet h3, body.pg-factsheet .lv3 { font-size: 11pt; margin: 6px 0 2px; }
-  body.pg-factsheet .src-list, body.pg-factsheet ol.sources { columns: 3; column-gap: 14px; font-size: 6.4pt; line-height: 1.2; }
+  body.pg-factsheet .src-list, body.pg-factsheet ol.sources { columns: 3; column-gap: 14px; font-size: 6.2pt; line-height: 1.15; }
   body.pg-factsheet ol.sources li, body.pg-factsheet .src-list li { margin: 0 0 1px; break-inside: avoid; }
   body.pg-factsheet .site-foot { display: none !important; }
   a { text-decoration: none !important; }
