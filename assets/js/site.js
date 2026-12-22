@@ -475,14 +475,20 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     if (opts.marksList) {
       opts.marksList.innerHTML = vis.length ? vis.map((mk) => `<li><span class="mk-n">${mk._n}</span><span class="mk-d">${fmt.date(mk.x)}</span><span class="mk-t">${mk.label}</span></li>`).join("") : "";
     }
+    const ends = [];
     series.forEach((s) => {
       const d = s.points.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("");
       if (opts.area) el("path", { d: d + `L${X(s.points.at(-1)[0])},${Y(y0)}L${X(s.points[0][0])},${Y(y0)}Z`, fill: s.color, "fill-opacity": 0.1 }, svg);
       el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
       const last = s.points.at(-1);
       el("circle", { cx: X(last[0]), cy: Y(last[1]), r: 4, fill: s.color, stroke: "#fff", "stroke-width": 2 }, svg);
-      if (opts.endLabels !== false && s.label !== false) { const t = el("text", { x: X(last[0]) + 9, y: Y(last[1]) + 4, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(last[1]); }
+      if (opts.endLabels !== false && s.label !== false) ends.push({ x: X(last[0]) + 9, y: Y(last[1]) + 4, v: last[1] });
     });
+    // end labels: push apart vertically so values never overlap (13px apart), keep inside the plot
+    ends.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+    for (let i = ends.length - 1; i >= 0; i--) { const lim = (i === ends.length - 1 ? H - m.b + 4 : ends[i + 1].y - 13); if (ends[i].y > lim) ends[i].y = lim; }
+    ends.forEach((e) => { const t = el("text", { x: e.x, y: e.y, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(e.v); });
     // hover crosshair
     const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "#271219", "stroke-width": 1, opacity: 0 }, svg);
     const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg));
