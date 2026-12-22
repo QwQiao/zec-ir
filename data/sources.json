@@ -656,5 +656,9 @@
  "zkoolvote": {
   "t": "Zkool documentation: how to vote (coin-weighted voting)",
   "u": "https://hhanh00.github.io/zkool2/vote/howto.html"
+ },
+ "ccfq4review": {
+  "t": "Forum — Q4 2026 coinholder-directed grants: review period, rules and key-holder roles (13 Nov 2026)",
+  "u": "https://forum.zcashcommunity.com/t/q4-2026-coinholder-directed-retroactive-grant-program-cdrgp-review-period/59298"
  }
 }

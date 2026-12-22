@@ -48,10 +48,6 @@
   "why": "unconfirmed for 2026"
  },
  {
-  "re": "2-of-3 multisig",
-  "why": "CCF multisig threshold is not documented"
- },
- {
   "re": "DCG affiliate",
   "why": "Cypherpunk is Winklevoss-backed; Foundry is the DCG subsidiary"
  },
