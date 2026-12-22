@@ -761,3 +761,13 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 .hl-t td.pos { color: #1f7a3f; } .hl-t td.neg { color: #b3261e; }
 .hl-t tr.hl-sec th, .hl-t tr.hl-sec td { border-top: 2px solid var(--line); }
 @media (max-width: 600px) { .hl-t { font-size: .8rem; } .hl-t tbody th { white-space: normal; } }
+/* latest results hub */
+.lr .up-h { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.lr-g { gap: 14px; }
+.lr-c { padding: 20px 20px 18px; background: #fff; border: 1px solid var(--line); }
+.lr-c .k { margin-bottom: 8px; color: var(--ink); }
+.lr-m { display: block; font: 500 .8rem/1.35 var(--mono); color: var(--muted); margin-bottom: 8px; }
+.lr-c p { margin: 0; }
+@media (max-width: 1000px) { .lr-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .lr-g { grid-template-columns: 1fr; } }
+.lr-c .k, .lr-c .lr-m { padding-right: 26px; }

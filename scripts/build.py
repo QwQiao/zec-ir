@@ -186,6 +186,22 @@ def latest_update_html():
             f'<h3>{u["title"]}</h3><p class="small muted">{re.sub(r"\{\{src:[^}]*\}\}", "", u["summary"])}</p></a>')  # no <a> inside the card link; sources are on the update itself
 
 
+def latest_results_html():
+    """Etsy/Unilever-style 'latest results' hub: this quarter's report, the holder letter, the one-page factsheet, the data."""
+    today = dt.date.today()
+    q = (today.month - 1) // 3 + 1
+    qend = dt.date(today.year, 3 * q, [31, 30, 30, 31][q - 1])
+    u = updates[0] if updates else None
+    tiles = [
+        ("report.html", f"Q{q} {today.year} report", f"Quarter to date · closes {qend.day} {qend.strftime('%b')}", "Supply, shielded share, price and network metrics against last quarter, with the quarter's events."),
+        (f"updates.html#u-{u['id']}" if u else "updates.html", "Holder update", fmt_date(u["date"]) if u else "", u["title"] if u else "Monthly letter"),
+        ("factsheet.pdf", "Factsheet (PDF)", "One page · updated with the site", "Key figures, supply schedule, access and risks on a single page to save or print."),
+        ("history.html", "Data and history", "CSV · any day since launch", "Look up any date against today, or download the daily price and pool datasets."),
+    ]
+    cells = "".join(f'<a class="card link lr-c" href="{h}"><span class="arrow">→</span><span class="k">{k}</span><b class="lr-m">{m}</b><p class="small muted">{d}</p></a>' for h, k, m, d in tiles)
+    return f'<div class="lr"><div class="up-h"><span class="up-k">Latest results and reports</span><a class="textlink" href="research.html">Third-party research</a></div><div class="grid g4 lr-g">{cells}</div></div>'
+
+
 def write_rss():
     import email.utils as eu
     items = []
@@ -310,6 +326,8 @@ def render(text, ctx, cited):
         text = text.replace("{{corrections}}", corrections_html())
     if "{{changelog}}" in text:
         text = text.replace("{{changelog}}", changelog_html())
+    if "{{latest_results}}" in text:
+        text = text.replace("{{latest_results}}", latest_results_html())
     if "{{latest_update}}" in text:
         text = text.replace("{{latest_update}}", latest_update_html())
 
