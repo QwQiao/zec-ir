@@ -924,5 +924,13 @@
  "geminimanif": {
   "t": "Gemini — A Security Manifesto for the Post-Quantum Era (11 Dec 2026)",
   "u": "https://www.gemini.com/blog/a-security-manifesto-for-the-post-quantum-era"
+ },
+ "bitgozec": {
+  "t": "BitGo developer docs — Zcash (transparent addresses only; receive from shielded, send to transparent)",
+  "u": "https://developers.bitgo.com/docs/zcash"
+ },
+ "fbzec": {
+  "t": "Fireblocks Help Center — Zcash (ZEC) transactions on Fireblocks",
+  "u": "https://support.fireblocks.io/hc/en-us/articles/26026114047900-Zcash-ZEC-transactions-on-Fireblocks"
  }
 }

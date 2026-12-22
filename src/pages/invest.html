@@ -2,7 +2,7 @@
 title: How to get exposure
 description: Ways to own ZEC: exchange-traded products (ZCSH, ZECX, 21Shares ZCASH, Valour ZEC SEK), pending ETF filings, public treasury companies, exchanges and self-custody wallets, with jurisdiction notes.
 nav: invest
-search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21shares, valour, custody
+search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21shares, valour, custody, custody, custodian, bitgo, fireblocks, anchorage
 -->
 <section class="page-hero">
   <div class="burst" data-lines="110" aria-hidden="true"></div>
@@ -107,6 +107,17 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       </tbody>
     </table></div>
     <p class="note" style="margin-top:12px"><b>Since NU8 (17 Dec 2026), nothing new can enter the Sapling pool.</b> Exchanges have to pay out to Ironwood or transparent addresses, so withdraw to one of those, never to a Sapling address. If your exchange only sends to transparent addresses, shield the ZEC in an Ironwood wallet afterwards.{{src:zechubnu8,zip280}} Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>
+    <h3 style="margin:36px 0 6px" id="custody">Institutional custody</h3>
+    <p class="small muted" style="margin:0 0 14px">Where funds, treasuries and ETFs hold ZEC. Custodians that handle transparent ZEC only hold it in public addresses, visible on-chain like bitcoin.</p>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Custodian</th><th>ZEC support</th></tr></thead>
+      <tbody>
+        <tr><td>Coinbase Custody</td><td>Primary custodian of the Zcash ETF (ZCSH){{src:zcsh424}}</td></tr>
+        <tr><td>Anchorage Digital</td><td>Added as a ZCSH custodian in September 2026{{src:zcshanchorage}}</td></tr>
+        <tr><td>BitGo</td><td>Transparent addresses only: wallets can receive from a shielded address but send only to transparent ones (its developer docs, which describe the network as of Sapling){{src:bitgozec}}</td></tr>
+        <tr><td>Fireblocks</td><td>Transparent addresses only, with “no current plans” for shielded support. ZEC received from a shielded address shows no traceable sender, which Fireblocks flags for travel-rule and source-of-funds checks.{{src:fbzec}}</td></tr>
+      </tbody>
+    </table></div>
     <div class="chart-card" id="mktCard" style="margin-top:28px">
       <h3 style="margin:0 0 4px">Where ZEC trades, last 24 hours</h3>
       <p class="small muted" id="mktMeta" style="margin:0 0 12px">Loading…</p>
