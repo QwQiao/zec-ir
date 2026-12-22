@@ -5,7 +5,7 @@ up, and values inside their own stated ranges. Exit 1 on any failure. Run by dep
 import datetime as dt, html, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = __import__("os").environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765"
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 fails = []

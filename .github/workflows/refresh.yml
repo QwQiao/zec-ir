@@ -1,0 +1,53 @@
+name: Hourly refresh
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+
+      - name: Restore last published data (history, prices)
+        run: |
+          git fetch -q --depth=1 origin gh-pages
+          mkdir -p site
+          git archive origin/gh-pages data | tar -x -C site
+
+      - name: Refresh live data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update.py
+
+      - name: Build, check and publish
+        env:
+          CHROME: /usr/bin/google-chrome
+          DEPLOY_REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/build.py
+          (cd site && python3 -m http.server 8765 >/dev/null 2>&1 &)
+          sleep 2
+          ./scripts/deploy.sh
+
+      - name: Save data archive
+        run: |
+          git add data/archive
+          git diff --cached --quiet && exit 0
+          git commit -q -m "data: archive refresh (hourly job)"
+          git pull -q --rebase origin main && git push -q origin HEAD:main

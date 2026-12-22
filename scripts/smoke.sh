@@ -1,6 +1,6 @@
 #!/bin/sh
 # Load every built page in headless Chrome and fail on uncaught JS errors. Needs the local server on :8765.
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 BASE=${1:-http://localhost:8765}
 fail=0
 for f in site/*.html; do
