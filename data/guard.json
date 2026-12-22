@@ -230,5 +230,9 @@
  {
   "re": "Euronext Paris (and|&amp;|&) Amsterdam(?!, Borsa)(?! — since)",
   "why": "21Shares ZCASH also lists on Borsa Italiana (factsheet 18 Dec 2026)"
+ },
+ {
+  "re": "more than 30% within days of the Orchard",
+  "why": "Orchard-disclosure drop was ≈42% on daily closes (4→7 Jun 2026); don't understate"
  }
 ]

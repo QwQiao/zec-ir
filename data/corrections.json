@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "risks.html#volatility",
+  "was": "ZEC fell more than 30% within days of the Orchard disclosure",
+  "now": "ZEC fell about 42% in three days (daily closes $621 on 4 June to $362 on 7 June 2026); intraday estimates run higher",
+  "why": "Understated. CoinGecko daily closes show a 42% fall, and Bitwise's S-1 puts the two-day decline at about 60%.",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-22",
   "page": "report.html",
   "was": "ZEC 'peaked at about $1,650 (daily close, 27 Sep)', cited to reports that gave $1,249 and 'above $1,600'; the zcashd line credited Zakura without a source.",
   "now": "'Reached about $1,650 on 27 Sep (CoinGecko daily price)', with CoinGecko cited; Zakura source added. Also merged two FAQ answers on staking into one.",

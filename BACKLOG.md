@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) risks: Orchard-disclosure drop corrected from 'more than 30%' to ≈42% on daily closes (4→7 Jun; correction + guard); holder concentration adds Bitwise S-1's 'cannot be fully observed' warning; mitigation narrowed to disclosed holders
 - [x] (22 Dec) invest#pending + governance#votes: from the S-1s read in browser: Bitwise trust won't use shielded transactions, screens incoming ZEC, fee still blank; Winklevoss trust doesn't expect to vote in coinholder polls (needs shielded self-custody)
 - [x] (22 Dec) ZCSH 424B3: silent on shielded use and coinholder voting; says shareholders "take no part in the management or control" → new FAQ 'If I hold ZEC through an ETF, do I get a say?'
 - [x] (22 Dec) governance Q4 card: vote-counting rules from FPF's voting post (Reject and Lower Amount = no; skipping ≠ abstain)
