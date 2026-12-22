@@ -36,6 +36,7 @@ SRC, OUT, DATA = ROOT / "src", ROOT / "site", ROOT / "data"
 
 facts = json.loads((DATA / "facts.json").read_text())
 sources = json.loads((DATA / "sources.json").read_text())
+GUARD = json.loads((DATA / "guard.json").read_text()) if (DATA / "guard.json").exists() else []
 updates = json.loads((DATA / "updates.json").read_text()) if (DATA / "updates.json").exists() else []
 
 
@@ -298,6 +299,11 @@ def build():
                 os.unlink(tf.name)
                 if r.returncode:
                     errors.append(f"{page.name}: inline script {i} syntax error: " + (r.stderr.strip().splitlines() or [""])[-1][:200])
+        # regression guard: phrases that were corrected in fact-checks must not come back
+        for g in GUARD:
+            m = re.search(g["re"], re.sub(r"<[^>]+>", " ", doc))
+            if m:
+                errors.append(f"{page.name}: corrected claim reappeared: '{m.group(0)}' ({g['why']})")
         leftover = re.findall(r"\{\{[^}]+\}\}", doc)
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
