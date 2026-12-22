@@ -623,6 +623,8 @@ section[id], [id].card { scroll-margin-top: 140px; }
   body.pg-factsheet .src-list, body.pg-factsheet ol.sources { columns: 3; column-gap: 14px; font-size: 6.2pt; line-height: 1.15; }
   body.pg-factsheet ol.sources li, body.pg-factsheet .src-list li { margin: 0 0 1px; break-inside: avoid; }
   body.pg-factsheet .site-foot { display: none !important; }
+  body.pg-factsheet .grid.g2 { margin-top: 10px !important; gap: 18px !important; }
+  body.pg-factsheet p.note { margin-top: 8px !important; }
   a { text-decoration: none !important; }
 }
 
