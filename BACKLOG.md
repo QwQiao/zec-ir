@@ -9,7 +9,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Bull vs bear case page: the strongest honest argument on each side, each point sourced, with "what would change our mind" signals
 - [x] Homepage first-impression rework: sharper lede, audience buttons, "Start here" 4-step path (hero visual still to revisit in design polish)
 - [x] Valuation page: market cap vs peers, mcap per shielded ZEC, fees and security budget (miner revenue per day), honest caveats; no price targets
-- [ ] Quarterly report (Q4 2026), IR-style: KPIs vs last quarter, key events, outlook; printable
+- [x] Quarterly report page (2026 Q1–Q4): auto KPIs vs prior quarter, sourced events, what to watch, printable. Finalize Q4 after 31 Dec; add 2027-Q1 entry in January
 - [ ] Ecosystem map: teams, wallets, exchanges, bridges and integrations, with logos replaced by clean text tiles
 - [ ] Coinholder-vote tracker page (all votes, turnout, results, upcoming)
 - [ ] ETP tracker: ZCSH and other products' ZEC holdings over time from filings, fees compared
