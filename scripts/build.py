@@ -174,7 +174,15 @@ def write_rss():
         body = re.sub(r"\{\{[^}]+\}\}", "", u["summary"] + "<ul>" + "".join(f"<li>{p}</li>" for p in u["points"]) + "</ul>")
         items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://qwqiao.github.io/zec-ir/updates.html#u-{u['id']}</link>"
                      f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(body)}</description></item>")
-    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates (unofficial)</title>'
+    for c in json.loads((ROOT / "data" / "corrections.json").read_text()):
+        d = dt.datetime.fromisoformat(c["d"]).replace(tzinfo=dt.timezone.utc)
+        stem = c["page"].split("#")[0].replace(".html", "")
+        page = {"index": "Overview", "faq": "FAQ"}.get(stem, stem.capitalize())
+        cid = hashlib.sha1((c["d"] + c["page"] + c["was"]).encode()).hexdigest()[:12]
+        body = f"<p><b>Was:</b> {html.escape(c['was'])}</p><p><b>Now:</b> {html.escape(c['now'])}</p><p>{html.escape(c['why'])}</p>"
+        items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://qwqiao.github.io/zec-ir/{c['page']}</link>"
+                     f"<guid isPermaLink=\"false\">zec-ir-fix-{cid}</guid><pubDate>{eu.format_datetime(d)}</pubDate><category>Correction</category><description>{html.escape(body)}</description></item>")
+    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (unofficial)</title>'
            '<link>https://qwqiao.github.io/zec-ir/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Unofficial.</description>'
            + "".join(items) + "</channel></rss>")
     (OUT / "updates.xml").write_text(rss)
