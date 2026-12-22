@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) risks#governance: funding is ZEC-denominated but grants are USD → live CCF USD value and ZCG price-scaled runway; links to tokenomics#devmoney
 - [x] (22 Dec) tokenomics#devmoney: ZCG runway note: CoinDesk-reported ≈6 years at $1,300 & H1-2026 spend; live price-scaled figure (≈2.7 years at $591), labelled as our arithmetic
 - [x] (22 Dec) tokenomics#devmoney: 'Development money today' table: CCF multisig, 12% lockbox, FDLDF (live ZEC + USD) and ZCG (91,453 Oct snapshot per CoinDesk/draft ZIP; ZCG funding address forwards everything, balance 0) with who can spend each
 - [ ] After ZCG's NSM transfer (≈16 Jan): update the ZCG row (−50,000 ZEC, txid) on tokenomics#devmoney and the holders chart
