@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) data page: zcsh-zec-daily.csv (82 trading days, derived estimate, method linked)
 - [x] (22 Dec) ETF rebound since 20 Nov low (≈526,800 → 566,995) added to FAQ why-down, debate bear row, invest outflows card
 - [x] (22 Dec) invest ETF tracker: daily ZEC held by ZCSH since listing (Grayscale spreadsheet, user-approved download; shares × ZEC/share with fee add-back; validated vs 10-Q 30 Sep and 2 Nov cover)
 - [ ] Refresh assets/data/zcsh-daily.json weekly (needs a fresh Grayscale download — ask user each time unless a standing OK is given)

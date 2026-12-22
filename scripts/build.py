@@ -299,6 +299,11 @@ def write_csv():
         save("zec-hashrate.csv", ["date", "hashrate_sol_per_s"], [[day(t), v] for t, v in H.get("hashrate", [])])
     except Exception as e:
         print("csv history skipped:", e)
+    try:
+        Z = json.loads((ROOT / "assets" / "data" / "zcsh-daily.json").read_text())
+        save("zcsh-zec-daily.csv", ["date", "zec_held_est"], [[day(t), v] for t, v in Z])
+    except Exception as e:
+        print("csv zcsh skipped:", e)
     return meta
 
 
