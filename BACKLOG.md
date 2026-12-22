@@ -90,6 +90,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table, report Q4 highlights, holder update
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
+- [ ] When Quorint publishes the Zakura and shielded-voting reports (forum t/60369): add the links and the fix status to risks#technical and the holder update
 - [ ] 1 Jan: DIFC rules in force; close Q4 in report.html (quarter-end metrics), start Q1 2027
 
 ## Upkeep
