@@ -94,6 +94,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] 1 Jan: DIFC rules in force; close Q4 in report.html (quarter-end metrics), start Q1 2027
 
 ## Upkeep
+- [ ] Every substantive correction (a claim changed, not just a citation added): add an entry to data/corrections.json (date, page#anchor, was, now, why, src)
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
