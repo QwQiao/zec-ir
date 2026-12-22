@@ -311,6 +311,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? Math.round(L.pools.ironwood / L.shielded * 100) + "%" : "—"),
     sprout: (L) => fmt.compact(L.pools?.sprout), lockbox: (L) => fmt.zec(L.pools?.lockbox), lockbox_c: (L) => fmt.compact(L.pools?.lockbox),
     lockbox_usd: (L) => fmt.compact((L.pools?.lockbox || 0) * L.price, "$"),
+    lockboxes_all: (L) => fmt.int((L.pools?.lockbox || 0) + (L.pools?.fdldf || 0)),
     fdldf: (L) => fmt.zec(L.pools?.fdldf), removed: (L) => fmt.zec(L.removed, 2),
     height: (L) => fmt.int(L.height), blocks24: (L) => fmt.int(L.blocks24), tx24: (L) => fmt.int(L.tx24),
     hashrate: (L) => (L.hashrate ? (L.hashrate / 1e9).toFixed(1) + " GSol/s" : "—"),

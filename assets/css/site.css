@@ -869,3 +869,5 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
 
 /* grid children never stretch to fit a wide data table; the table scrolls inside its wrapper */
 .chart-card { min-width: 0; }
+.srch-hint a { display: inline; padding: 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.srch-hint a:hover { background: none; }
