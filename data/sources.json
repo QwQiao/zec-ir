@@ -501,10 +501,6 @@
   "t": "Zcash Community Forum — Zcash Foundation names David Campbell Executive Director (20 Oct 2026)",
   "u": "https://forum.zcashcommunity.com/t/zcash-foundation-names-david-campbell-executive-director/58389"
  },
- "cdresdec": {
-  "t": "CoinDesk Research — Zcash monthly: state of encrypted money, December 2026",
-  "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-december-2026-edition"
- },
  "nu7results": {
   "t": "Cointelegraph — Zcash NU7 poll backs faster blocks, keeps halvings",
   "u": "https://cointelegraph.com/news/zcash-nu7-poll-faster-blocks-zec-halvings"
@@ -888,5 +884,17 @@
  "igpro": {
   "t": "Investor.gov (SEC) — Prospectus",
   "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/prospectus"
+ },
+ "gspq": {
+  "t": "Grayscale (The Stack, Zach Pandl) — Zcash Fast-Tracks Its Post-Quantum Upgrade, 17 Dec 2026",
+  "u": "https://www.grayscale.com/the-stack/zcash-fast-tracks-its-post-quantum-upgrade"
+ },
+ "gsinnov": {
+  "t": "Grayscale (The Stack, Zach Pandl) — How Zcash Keeps Innovating, 26 Oct 2026",
+  "u": "https://www.grayscale.com/the-stack/how-zcash-keeps-innovating"
+ },
+ "gs2027": {
+  "t": "Grayscale Research — 2027 Digital Asset Outlook: The Future Will Be Tokenized (Dec 2026)",
+  "u": "https://research.grayscale.com/reports/2027-digital-asset-outlook-the-future-will-be-tokenized"
  }
 }
