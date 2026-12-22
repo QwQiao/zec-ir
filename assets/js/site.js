@@ -71,6 +71,15 @@
     window.addEventListener("hashchange", () => reveal(location.hash.slice(1)));
     const openQA = () => { const h = location.hash.slice(1); const el = h && document.getElementById(h); if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "start" }); } };
     window.addEventListener("hashchange", openQA); openQA();
+    document.querySelectorAll("details.qa[id] > .a").forEach((a) => {
+      const id = a.parentElement.id, l = document.createElement("a");
+      l.className = "qa-link"; l.href = "#" + id; l.textContent = "Link to this answer";
+      l.addEventListener("click", (e) => {
+        const url = location.href.split("#")[0] + "#" + id;
+        if (navigator.clipboard) { e.preventDefault(); history.replaceState(null, "", "#" + id); navigator.clipboard.writeText(url).then(() => { l.textContent = "Link copied"; setTimeout(() => (l.textContent = "Link to this answer"), 1500); }); }
+      });
+      a.appendChild(l);
+    });
     if (location.hash.startsWith("#src-")) { reveal(location.hash.slice(1)); const li = document.getElementById(location.hash.slice(1)); li && li.scrollIntoView(); }
   });
 

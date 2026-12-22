@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) FAQ: 'Link to this answer' on every answer (copies the deep link)
 - [x] (22 Dec) Search: fixed glossary indexing bug (used stale `page` var → only 1 entry; now 49 terms with #anchors); FAQ questions get stable ids at build (qa_ids) and open on deep link; h3[id] subsections indexed (e.g. #devmoney); 132 → 186 entries
 - [x] (22 Dec) debate#governance: bull adds CCF ≈70,863 ZEC (live USD, ≈7× Q4 asks, payouts reconcile on-chain); bear adds ZEC-denominated funding / ZCG runway at today's price / lockboxes can't pay out
 - [x] (22 Dec) risks#governance: funding is ZEC-denominated but grants are USD → live CCF USD value and ZCG price-scaled runway; links to tokenomics#devmoney
