@@ -58,6 +58,49 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
   }
 
+  /* ---------- glossary tooltips: first mention of each term per page ---------- */
+  if (!/glossary\.html$/.test(location.pathname) && $("main")) {
+    fetch("data/glossary.json").then((r) => r.ok ? r.json() : []).then((G) => {
+      const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const entries = G.flatMap((g) => g.terms.map((t) => ({ t, d: g.d, rx: new RegExp("(^|[^\\w-])(" + esc(t) + ")(?![\\w-])", /^[A-Z0-9-]+$/.test(t) || /[A-Z].*[A-Z]/.test(t) ? "" : "i") })));
+      const used = new Set(); let count = 0;
+      const walker = document.createTreeWalker($("main"), NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
+        const p = n.parentElement; if (!p || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return p.closest("a, button, h1, h2, h3, h4, nav, script, style, code, .gl, .eyebrow, .k, .side, .stat, .rp-k, .ticker, svg, .chart, .tip, th, .eco-t, .steps, label, select, .marks, sup") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const n of nodes) {
+        if (count >= 14) break;
+        for (const e of entries) {
+          if (used.has(e.d) || count >= 14) continue;
+          const m = e.rx.exec(n.nodeValue); if (!m) continue;
+          const start = m.index + m[1].length, word = m[2];
+          const after = n.splitText(start); after.splitText(word.length);
+          const span = document.createElement("span"); span.className = "gl"; span.tabIndex = 0; span.dataset.d = e.d; span.textContent = word;
+          span.setAttribute("aria-label", word + ": " + e.d);
+          after.replaceWith(span); used.add(e.d); count++;
+          break;
+        }
+      }
+      let tipEl = null;
+      const show = (el) => {
+        tipEl = tipEl || Object.assign(document.createElement("div"), { className: "gl-tip", role: "tooltip" });
+        tipEl.innerHTML = `${el.dataset.d}<a href="glossary.html">Glossary →</a>`; document.body.appendChild(tipEl);
+        const r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, w = Math.min(320, vw - 24);
+        tipEl.style.width = w + "px"; tipEl.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12)) + scrollX + "px";
+        const above = r.top > tipEl.offsetHeight + 16; tipEl.style.top = (above ? r.top - tipEl.offsetHeight - 10 : r.bottom + 10) + scrollY + "px";
+        tipEl.classList.add("on");
+      };
+      const hide = () => tipEl && tipEl.classList.remove("on");
+      $$(".gl").forEach((el) => {
+        el.addEventListener("mouseenter", () => show(el)); el.addEventListener("focus", () => show(el));
+        el.addEventListener("mouseleave", () => setTimeout(() => { if (!tipEl.matches(":hover")) hide(); }, 120)); el.addEventListener("blur", () => setTimeout(hide, 150));
+        el.addEventListener("click", (ev) => { ev.stopPropagation(); tipEl && tipEl.classList.contains("on") ? hide() : show(el); });
+      });
+      document.addEventListener("click", (ev) => { if (!ev.target.closest(".gl-tip")) hide(); });
+      document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") hide(); });
+    }).catch(() => {});
+  }
+
   /* ---------- scroll reveal (progressive: content is visible without JS) ---------- */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const els = $$(".sec-head, .card, .chart-card, .dcase, .eco-g, .gsteps > li, .thesis > div, .statstrip, .start, .report, .tbl-wrap, .feed li").filter((e) => e.getBoundingClientRect().top > innerHeight * 0.9);

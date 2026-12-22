@@ -515,3 +515,12 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .etf-side { display: grid; gap: 16px; align-content: start; }
 .etf-side .card { padding: 22px 24px; background: var(--bg); }
 @media (max-width: 900px) { .etf-g { grid-template-columns: 1fr; } }
+
+/* Glossary tooltips */
+.gl { text-decoration: underline dotted rgba(39,18,25,.55); text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: help; }
+.gl:hover, .gl:focus { text-decoration-color: var(--gold); outline: none; }
+.dark .gl { text-decoration-color: rgba(255,255,255,.5); }
+.gl-tip { position: absolute; z-index: 80; background: var(--ink); color: #f3ece5; font: 400 .84rem/1.5 var(--sans); padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,.18); opacity: 0; pointer-events: none; transition: opacity .12s; }
+.gl-tip.on { opacity: 1; pointer-events: auto; }
+.gl-tip a { display: block; margin-top: 6px; color: var(--gold); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+@media print { .gl { text-decoration: none; } .gl-tip { display: none; } }
