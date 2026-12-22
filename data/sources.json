@@ -652,5 +652,9 @@
  "hlfunding": {
   "t": "Hyperliquid docs: funding (interest-rate component fixed at 0.01% every 8 hours)",
   "u": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding"
+ },
+ "zkoolvote": {
+  "t": "Zkool documentation: how to vote (coin-weighted voting)",
+  "u": "https://hhanh00.github.io/zkool2/vote/howto.html"
  }
 }
