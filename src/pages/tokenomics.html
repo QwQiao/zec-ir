@@ -68,6 +68,17 @@ nav: tokenomics
       </table>
     </div>
     <p class="note" style="margin-top:12px">Sources: ZIP 208, ZIP 218, ZIP 237.{{src:zip218,zip237}} End-of-era supply is calculated from the schedule and rounded.</p>
+    <div class="card calc" id="dilution" style="margin-top:32px">
+      <span class="k">Dilution calculator</span>
+      <h3>How much ZEC will exist on a given date?</h3>
+      <div class="calc-in">
+        <label>Date <input type="date" id="dlDate" value="2030-01-01" min="2027-01-01" max="2045-12-31"></label>
+        <label>Your ZEC (optional) <input type="number" id="dlHold" min="0" step="any" placeholder="e.g. 100" inputmode="decimal"></label>
+      </div>
+      <dl class="calc-out" id="dlOut"><div><dt>Projected supply</dt><dd>—</dd></div><div><dt>New ZEC from today</dt><dd>—</dd></div><div><dt>Supply growth from today</dt><dd>—</dd></div><div><dt>Annual issuance rate then</dt><dd>—</dd></div></dl>
+      <p class="small" id="dlShare" hidden></p>
+      <p class="small muted">Starts from today's issued supply (live chain data) and applies the protocol schedule: 1,800 ZEC a day until the next halving (≈25 Nov 2028), then half that every four years.{{src:zip218,zip237,node}} Halving dates are estimates, since halvings fall at fixed block heights. 20% of new ZEC goes into lockboxes that cannot pay out yet, so new supply that can trade is lower. Your holding stays on this page; nothing is sent anywhere.</p>
+    </div>
   </div>
 </section>
 
@@ -214,6 +225,27 @@ document.addEventListener("DOMContentLoaded", async () => {
       td[1].textContent = ZFMT.usd(c.current_price); td[2].textContent = ZFMT.compact(c.market_cap, "$") + (c.market_cap_rank ? ` (#${c.market_cap_rank})` : "");
       td[4].textContent = c.max_supply ? (c.circulating_supply / c.max_supply * 100).toFixed(1) + "%" : ZFMT.compact(c.circulating_supply);
     });
+  }).catch(() => {});
+  // dilution calculator: same schedule as the supply projection, from today's live supply
+  ZGET("data/live.json").then(L => {
+    if (!L || !L.supply) return;
+    const DAY = 864e5, HALV = [2028, 2032, 2036, 2040, 2044].map(y => Date.UTC(y, 10, 25)), t0 = Date.parse(L.snapshot_time);
+    const at = t => { let s = L.supply, t1 = t0, rate = 1800;
+      for (const h of [...HALV, Infinity]) { const seg = Math.min(t, h) - t1; if (seg > 0) { s += rate * seg / DAY; t1 = Math.min(t, h); } if (t <= h) break; rate /= 2; }
+      return [Math.min(s, 21e6), rate]; };
+    const d = document.getElementById("dlDate"), hEl = document.getElementById("dlHold"), dd = document.querySelectorAll("#dlOut dd"), sh = document.getElementById("dlShare");
+    const run = () => {
+      const t = Date.parse(d.value); if (!t || t <= t0) { dd.forEach(x => x.textContent = "—"); sh.hidden = true; return; }
+      const [s, rate] = at(t), add = s - L.supply;
+      dd[0].textContent = ZFMT.int(s) + " ZEC (" + (s / 21e6 * 100).toFixed(1) + "% of 21M)";
+      dd[1].textContent = "+" + ZFMT.int(add) + " ZEC";
+      dd[2].textContent = "+" + (add / L.supply * 100).toFixed(1) + "%";
+      dd[3].textContent = (rate * 365.25 / s * 100).toFixed(2) + "% a year";
+      const h = parseFloat(hEl.value);
+      if (h > 0) { sh.hidden = false; sh.textContent = `${ZFMT.int(h)} ZEC is ${(h / L.supply * 100).toPrecision(2)}% of supply today and would be ${(h / s * 100).toPrecision(2)}% on ${ZFMT.date(t)}: your share shrinks by ${((1 - L.supply / s) * 100).toFixed(1)}% unless you add ZEC.`; }
+      else sh.hidden = true;
+    };
+    d.addEventListener("input", run); hEl.addEventListener("input", run); run();
   }).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
   // supply: actual + projection
