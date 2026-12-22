@@ -331,9 +331,43 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
         }
       });
       window.ZLAST = L; document.dispatchEvent(new CustomEvent("zlive", { detail: L }));
-      renderPools(L);
+      renderPools(L); renderWeek(L);
       staleNotice(L.snapshot_time);
     });
+  }
+
+  /* ---------- this week in numbers: 7-day change, any [data-week] element ---------- */
+  async function renderWeek(L) {
+    const els = document.querySelectorAll("[data-week]"); if (!els.length) return;
+    const [H, PX] = await Promise.all([window.ZGET("data/history.json").catch(() => null), window.ZGET("data/price.json").catch(() => null)]);
+    if (!H) return;
+    const D = 864e5, now = Date.now();
+    const before = (ser, t) => { let r = null; for (const p of ser || []) { if (p[0] <= t) r = p; else break; } return r; };
+    const ago = (ser, days, end) => before(ser, (end || now) - days * D);
+    const last = (ser) => (ser && ser.length ? ser[ser.length - 1] : null);
+    const rows = [];
+    const add = (name, cur, prev, unit, note) => { if (cur == null || !prev) return; rows.push({ name, cur, prev: prev[1], t: prev[0], unit, note }); };
+    const P = L.pools || {};
+    if (PX) add("Price", L.price, ago(PX, 7), "usd");
+    add("Issued supply", L.supply, ago(H.total, 7), "zec");
+    add("Shielded, all pools", L.shielded, ago(H.shielded, 7), "zec");
+    add("Ironwood", P.ironwood, ago(H.ironwood, 7), "zec");
+    add("Sapling", P.sapling, ago(H.sapling, 7), "zec");
+    add("Orchard", P.orchard, ago(H.orchard, 7), "zec");
+    add("Transparent", P.transparent, ago(H.transparent, 7), "zec");
+    const pq = last(H.pq); if (pq) add("In post-quantum addresses", pq[1], ago(H.pq, 7, pq[0]) || H.pq[0], "zec", "since NU8");
+    const ns = last(H.nsm); if (ns) add("Removed by the fee burn (NSM)", ns[1], ago(H.nsm, 7, ns[0]), "zec2");
+    const hr = last(H.hashrate); if (hr) add("Hashrate (weekly)", hr[1], before(H.hashrate, hr[0] - 1), "hash");
+    const f = (v, u) => u === "usd" ? fmt.usd(v) : u === "hash" ? (v / 1e9).toFixed(1) + " GSol/s" : u === "zec2" ? v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " ZEC" : fmt.int(v) + " ZEC";
+    const dz = (r) => { const d = r.cur - r.prev; if (r.unit === "usd" || r.unit === "hash") return ""; const a = Math.abs(d);
+      return (d >= 0 ? "+" : "−") + (r.unit === "zec2" ? a.toLocaleString("en-US", { maximumFractionDigits: 1 }) : fmt.int(a)) + " ZEC"; };
+    const pc = (r) => r.prev ? fmt.signed((r.cur / r.prev - 1) * 100, Math.abs(r.cur / r.prev - 1) < 0.01 ? 2 : 1) : "";
+    const body = rows.map(r => { const neg = r.cur < r.prev;
+      return `<tr><th>${r.name}${r.note ? ` <span class="muted small">(${r.note})</span>` : ""}</th><td class="n mono">${f(r.cur, r.unit)}</td><td class="n mono ${neg ? "neg" : "pos"}">${dz(r)}</td><td class="n mono ${neg ? "neg" : "pos"}">${pc(r)}</td><td class="mono small">${fmt.date(r.t)}</td></tr>`; }).join("");
+    const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change since the reading about 7 days earlier; dates vary by dataset</span></div>
+      <div class="tbl-wrap"><table class="data wk-t"><thead><tr><th>Metric</th><th class="n">Now</th><th class="n">Change</th><th class="n">%</th><th>Compared with</th></tr></thead><tbody>${body}</tbody></table></div>
+      <p class="ps-f">Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset.</p>`;
+    els.forEach(e => { e.innerHTML = html; });
   }
 
   /* ---------- pool split: where every ZEC sits (any [data-pools] element) ---------- */
