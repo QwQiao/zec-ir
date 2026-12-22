@@ -449,7 +449,7 @@ def derivs():
     hist[NOW.strftime("%Y-%m-%d")] = [round(v["oi_zec"]) for v in V if v["venue"] in ("OKX", "Hyperliquid")]
     arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
     write("derivs.json", {"t": NOW.isoformat(timespec="seconds"), "venues": V, "oi_zec": round(sum(v["oi_zec"] for v in V)),
-                          "hist": [[k, sum(v)] for k, v in sorted(hist.items())]})
+                          "hist_okx_hl": [[k, sum(v)] for k, v in sorted(hist.items())]})  # Binance excluded: its figure arrives via CoinGecko and may be missing
 
 
 def richlist():

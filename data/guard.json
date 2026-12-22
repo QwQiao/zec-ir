@@ -122,5 +122,17 @@
  {
   "re": "fell about 22% over the month",
   "why": "window-dependent; use dated figures (21 Nov–21 Dec: ZEC −12%, BTC −21%)"
+ },
+ {
+  "re": "roughly 5–6% of supply",
+  "why": "ZCSH+Cypherpunk ≈5.4% (21 Dec / 30 Nov)"
+ },
+ {
+  "re": "Zodl, for example, shows a prompt",
+  "why": "Zodl prompt covers Orchard only, not Sapling"
+ },
+ {
+  "re": "a measure of leverage, which",
+  "why": "open interest is notional; some is hedging"
  }
 ]

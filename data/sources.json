@@ -648,5 +648,9 @@
  "cgderiv": {
   "t": "CoinGecko: crypto derivatives tickers, incl. Binance ZECUSDT open interest (live)",
   "u": "https://www.coingecko.com/en/derivatives"
+ },
+ "hlfunding": {
+  "t": "Hyperliquid docs: funding (interest-rate component fixed at 0.01% every 8 hours)",
+  "u": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding"
  }
 }

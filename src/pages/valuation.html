@@ -100,7 +100,7 @@ nav: tokenomics
         <div><span class="k">Funding, annualized</span><b id="levFund">—</b><span class="small muted" id="levFundS"></span></div>
       </div>
       <div class="tbl-wrap" style="margin-top:14px"><table class="data" id="levTable"><thead><tr><th>Venue</th><th class="n">Open interest (ZEC)</th><th class="n">USD</th><th class="n">Funding, annualized</th></tr></thead><tbody></tbody></table></div>
-      <p class="small" style="margin:12px 0 0">Open interest is the value of futures positions still open: a measure of leverage, which can amplify moves when positions are forced to close. Positive funding means long positions pay short ones (traders lean bullish). Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
+      <p class="small" style="margin:12px 0 0">Open interest is the notional value of futures contracts still open (each long-short pair counted once): a rough gauge of leveraged positioning, though some positions are hedges, such as basis trades against spot or ETF holdings. Forced closing of leveraged positions can amplify moves. Positive funding means longs pay shorts, which usually signals bullish positioning; Hyperliquid builds in a small positive interest component (about 11% a year), so its funding is positive even when positioning is neutral.{{src:hlfunding}} Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
     </div>
   </div>
 </section>
