@@ -14,7 +14,7 @@ nav: invest
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#etp">Exchange-traded products</a><a href="#etf-tracker">ETF tracker</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
+  <a href="#etp">Exchange-traded products</a><a href="#etf-tracker">ETF tracker</a><a href="#costs">Cost of holding</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
 </div></nav>
 
 <section id="etp">
@@ -48,6 +48,20 @@ nav: invest
         <div class="card"><span class="k">Premium / discount</span><p class="small">As an OTC trust, ZCSH swung between a 240% premium and a 55% discount to its holdings (Oct 2021 to Dec 2025). Since listing, creations and redemptions keep the price close to its net asset value.{{src:zcsh10k25,zcsh424}}</p></div>
         <div class="card"><span class="k">21Shares ZCASH (EU)</span><p class="small">Still small: about $2.3M in assets on 18 Dec 2026, three months after launch.{{src:21sharesfs}}</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="costs">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Cost of holding</p><h2>What fees cost you over time</h2></div><p>Annual fees compound. This shows how much of a position each product's fee takes, assuming the ZEC price stays flat. It leaves out trading spreads, brokerage commissions and taxes, which also differ.</p></div>
+    <div class="calc">
+      <div class="calc-in">
+        <label>Amount invested (USD)<input id="cAmt" type="number" min="100" step="100" value="10000" inputmode="numeric"></label>
+        <label>Years held<input id="cYrs" type="range" min="1" max="10" value="5"><output id="cYrsO">5 years</output></label>
+      </div>
+      <div id="cBars" aria-live="polite"></div>
+      <p class="small muted" style="margin-top:12px">Fees: ZCSH 2.5%{{src:zcsh424}}, 21Shares ZCASH 2.5%{{src:21shares}}, Valour ZEC SEK 1.9%{{src:valourcb}}, Winklevoss WINK 0.25% (proposed, not yet trading){{src:winks1}}. Self-custody has no management fee; network fees are fractions of a cent per transaction. The 2× ZECX is left out: its swap costs and daily-reset decay make a flat-price comparison misleading.</p>
     </div>
   </div>
 </section>
@@ -136,4 +150,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
   ZCHART.addTable(document.getElementById("etfCard"), ["Quarter end", "ZEC held", "Net assets (USD)", "Share of supply"], E.map(r => { const s = sup(r[0]); return [ZFMT.date(r[0]), ZFMT.int(r[1]), ZFMT.compact(r[2], "$"), s ? (r[1] / s * 100).toFixed(2) + "%" : "—"]; }));
 });
+
+/* Cost-of-holding calculator: value after n years = amount × (1 − fee)^n at a flat price */
+(() => {
+  const P = [["Grayscale ZCSH", .025, "#c9c1bb", "trading"], ["21Shares ZCASH", .025, "#c9c1bb", "trading"], ["Valour ZEC SEK", .019, "#d39500", "trading"], ["Winklevoss WINK", .0025, "#257de0", "proposed"], ["Self-custody wallet", 0, "#271219", "no fee"]];
+  const amt = document.getElementById("cAmt"), yrs = document.getElementById("cYrs"), out = document.getElementById("cYrsO"), box = document.getElementById("cBars");
+  if (!box) return;
+  const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+  const draw = () => {
+    const A = Math.max(0, +amt.value || 0), n = +yrs.value;
+    out.textContent = n + (n === 1 ? " year" : " years");
+    const rows = P.map(([name, f, c, st]) => ({ name, f, c, st, cost: A - A * Math.pow(1 - f, n) }));
+    const max = Math.max(...rows.map((r) => r.cost), 1);
+    box.innerHTML = rows.map((r) => `<div class="hbar"><div class="hb-l"><b>${r.name}</b><span class="small muted" style="display:block">${(r.f * 100).toFixed(2).replace(/\.?0+$/, "")}% a year · ${r.st}</span></div><div class="hb-t"><div style="width:${r.cost / max * 100}%;background:${r.c}"></div></div><div class="hb-v num">${r.cost ? usd(r.cost) + " · " + (r.cost / (A || 1) * 100).toFixed(1) + "%" : "$0"}</div></div>`).join("");
+  };
+  amt.addEventListener("input", draw); yrs.addEventListener("input", draw); draw();
+})();
 </script>

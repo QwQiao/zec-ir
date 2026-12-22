@@ -42,6 +42,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Regression guard (data/guard.json): build fails if a corrected claim reappears; caught 3 leftovers on first run
 
+- [x] Access: cost-of-holding calculator (fee drag by product, amount and years)
+
 ## Upkeep
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead)
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)
