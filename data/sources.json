@@ -676,5 +676,33 @@
  "eccfr": {
   "t": "Electric Coin Co. — Funding, incentives and governance: the Founders' Reward (2016)",
   "u": "https://electriccoin.co/blog/funding/"
+ },
+ "upovw": {
+  "t": "z.cash — Network upgrade: Overwinter",
+  "u": "https://z.cash/upgrade/overwinter/"
+ },
+ "upsap": {
+  "t": "z.cash — Network upgrade: Sapling",
+  "u": "https://z.cash/upgrade/sapling/"
+ },
+ "upblo": {
+  "t": "z.cash — Network upgrade: Blossom",
+  "u": "https://z.cash/upgrade/blossom/"
+ },
+ "uphw": {
+  "t": "z.cash — Network upgrade: Heartwood",
+  "u": "https://z.cash/upgrade/heartwood/"
+ },
+ "upnu5": {
+  "t": "z.cash — Network upgrade: NU5",
+  "u": "https://z.cash/upgrade/nu5/"
+ },
+ "zksnark": {
+  "t": "z.cash — What are zk-SNARKs?",
+  "u": "https://z.cash/learn/what-are-zk-snarks/"
+ },
+ "zerocash": {
+  "t": "Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)",
+  "u": "http://zerocash-project.org/media/pdf/zerocash-extended-20140518.pdf"
  }
 }
