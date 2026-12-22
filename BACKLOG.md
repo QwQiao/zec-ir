@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Tokenomics CCF lockbox card: live multisig balance after grants paid
 - [x] (22 Dec) Live Coinholder-Controlled Fund balance: multisig t3ev37… (ZIP 271) via Blockchair hourly → governance ballot block (70,863 ZEC ≈ $42.8M ≈ 7× the Q4 ask). Not OpenZcash's 155K figure, which adds the lockbox share that only an upgrade can release
 - [x] (22 Dec) governance#votes: Q4 ballot breakdown, about $5.87M requested across 55 proposals by category (FPF review post), largest asks from FPF GitHub (ZODL $950K, Token Holder Voting $840K, mining lab $550K); half of 54 grants ≤ $25K
 - [x] (22 Dec) Gemini row re-verified on gemini.com: shielded deposits since 24 Nov 2026 are the default; noted that Gemini's undated help article still says transparent only
