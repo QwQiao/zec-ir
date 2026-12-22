@@ -60,16 +60,19 @@
 
   /* ---------- decorative burst (echoes z.cash hero line art) ---------- */
   $$(".burst").forEach((el) => {
-    const n = +el.dataset.lines || 120, ns = "http://www.w3.org/2000/svg";
+    const n = Math.round((+el.dataset.lines || 120) * 0.6), ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "-100 -100 200 200"); svg.setAttribute("aria-hidden", "true");
     let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     for (let i = 0; i < n; i++) {
-      const a = (i / n) * Math.PI * 2, r0 = 30 + rnd() * 14, r1 = 70 + rnd() * 30;
-      const l = document.createElementNS(ns, "line");
+      const a = (i / n) * Math.PI * 2 + rnd() * 0.02, r0 = 38 + rnd() * 10, r1 = 74 + rnd() * 26;
+      const l = document.createElementNS(ns, "line"), gold = i % 23 === 5, grey = !gold && rnd() < 0.38;
       l.setAttribute("x1", (Math.cos(a) * r0).toFixed(2)); l.setAttribute("y1", (Math.sin(a) * r0).toFixed(2));
       l.setAttribute("x2", (Math.cos(a) * r1).toFixed(2)); l.setAttribute("y2", (Math.sin(a) * r1).toFixed(2));
-      l.setAttribute("stroke", i % 17 === 0 ? "#F3B724" : "#271219"); l.setAttribute("stroke-width", i % 17 === 0 ? ".9" : ".32");
+      l.setAttribute("stroke", gold ? "#F3B724" : grey ? "#9a9294" : "#271219");
+      l.setAttribute("stroke-width", gold ? "1.1" : (0.45 + rnd() * 0.5).toFixed(2));
+      l.setAttribute("stroke-linecap", "round");
+      l.style.setProperty("--d", (i % 12) * 40 + "ms");
       svg.appendChild(l);
     }
     el.appendChild(svg);

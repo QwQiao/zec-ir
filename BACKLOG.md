@@ -15,7 +15,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] ETP tracker: ZCSH and other products' ZEC holdings over time from filings, fees compared
 - [x] Guided "How to hold ZEC safely" (buy, withdraw to shielded, back up, viewing keys) with wallet comparison
 - [x] Narrative charts: annotate key events on price and shielded-supply charts (NU launches, ETF launches, ECC exit)
-- [ ] Design polish pass vs z.cash: type scale, spacing rhythm, card styles, illustration/burst art variety, motion on scroll (no libraries)
+- [~] Design polish pass vs z.cash (slice 1 done: bolder hollow-centre burst with draw-in, 'Read both sides.' statement band; next: type scale, spacing rhythm, card variety, scroll motion): type scale, spacing rhythm, card styles, illustration/burst art variety, motion on scroll (no libraries)
 - [ ] Translations (ES, PT-BR, TR)
 
 - [x] Grouped dropdown navigation (The asset / Project / Invest / News), price ticker back on desktop
