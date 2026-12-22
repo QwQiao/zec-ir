@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Glossary +11 investor terms (ETF/ETP, SEC filings, AMLR, DFSA/VARA, Founders' Reward, Dev Fund, activation height, snapshot, finality, multisig, post-quantum), each sourced; tooltips appear site-wide
 - [x] (22 Dec) Homepage price chart: 7D hourly view (data/price_7d.json, CoinGecko), fitted axis, hour-level tooltip
 - [x] (22 Dec) Accessibility audits passed, nothing to fix: text contrast (min 4.92:1 across 16 pages) and keyboard nav menus (buttons, aria-expanded, Esc, skip link)
 - [x] (22 Dec) Print/PDF of any page: compact sections, buttons and filters hidden, rows/answers/callouts never split, footer prints as light text with the community-run / not-advice disclaimer (factsheet and deck keep their own layouts)

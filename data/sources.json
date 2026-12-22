@@ -864,5 +864,29 @@
  "zebra500": {
   "t": "Zebra v5.0.0 release notes (2 Jun 2026): activates NU6.2, re-enables Orchard actions",
   "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v5.0.0"
+ },
+ "igetf": {
+  "t": "Investor.gov (SEC) — Exchange-traded fund (ETF)",
+  "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/exchange-traded-fund-etf"
+ },
+ "ig8k": {
+  "t": "Investor.gov (SEC) — Form 8-K",
+  "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k"
+ },
+ "ig10q": {
+  "t": "Investor.gov (SEC) — Form 10-Q",
+  "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-q"
+ },
+ "ig10k": {
+  "t": "Investor.gov (SEC) — Form 10-K",
+  "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-k"
+ },
+ "igs1": {
+  "t": "Investor.gov (SEC) — Form S-1",
+  "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-s-1"
+ },
+ "igpro": {
+  "t": "Investor.gov (SEC) — Prospectus",
+  "u": "https://www.investor.gov/introduction-investing/investing-basics/glossary/prospectus"
  }
 }
