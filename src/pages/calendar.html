@@ -34,7 +34,9 @@ document.addEventListener("zlive", (e) => {
       li.querySelector(".when").innerHTML = `≈${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}<br><span style="text-transform:none;letter-spacing:0">${left > 0 ? left.toLocaleString("en-US") + " blocks" : "passed"}</span>`; }
     else t = Date.parse(li.dataset.date);
     li.dataset.t = t || "";
-    if (t && t < now) { li.classList.remove("next"); li.classList.add("done"); li.style.opacity = .55; }
+    const end = li.dataset.end ? Date.parse(li.dataset.end) : null;
+    if (t && t < now && !(end && end > now)) { li.classList.remove("next"); li.classList.add("done"); li.style.opacity = .55; }
+    else if (t && t < now && end) li.querySelector(".when").insertAdjacentHTML("beforeend", '<br><b style="text-transform:none;letter-spacing:0">open now</b>');
   });
 });
 
@@ -44,9 +46,9 @@ document.getElementById("icsBtn").addEventListener("click", () => {
   const esc = (x) => x.replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, " ");
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const ev = [...document.querySelectorAll("#cal li")].map((li, i) => {
-    const t = +li.dataset.t || Date.parse(li.dataset.date || ""); if (!t || t < Date.now() - 864e5) return "";
+    const t = +li.dataset.t || Date.parse(li.dataset.date || ""), e = li.dataset.end ? Date.parse(li.dataset.end) : null; if (!t || (e || t) < Date.now() - 864e5) return "";
     const title = li.querySelector("h2,h3,h4").textContent.trim(), desc = li.querySelector("p").textContent.trim();
-    return ["BEGIN:VEVENT", `UID:zec-ir-${i}-${day(t)}@qwqiao.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day(t + 864e5)}`,
+    return ["BEGIN:VEVENT", `UID:zec-ir-${i}-${day(t)}@qwqiao.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day((e || t) + 864e5)}`,
       `SUMMARY:${esc("Zcash: " + title)}`, `DESCRIPTION:${esc(desc + " (" + li.querySelector(".when").textContent.trim() + ") https://casezcash.com/calendar.html")}`, "END:VEVENT"].join("\r\n");
   }).filter(Boolean);
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (community-run)//Calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Zcash dates (ZEC IR, community-run)", ...ev, "END:VCALENDAR"].join("\r\n");
