@@ -236,6 +236,12 @@ def price():
     backfill(hb, "PriceBTC", 8)
     arch.write_text(json.dumps(dict(sorted(hb.items())), indent=0))
     write("price_btc.json", [[int(dt.datetime.strptime(k, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp() * 1000), v] for k, v in sorted(hb.items())])
+    # last 7 days, hourly (CoinGecko returns hourly points for 2-90 day ranges): the homepage 7D view
+    time.sleep(2)
+    d = get("https://api.coingecko.com/api/v3/coins/zcash/market_chart?vs_currency=usd&days=7")
+    pts = [[int(ts), round(v, 2)] for ts, v in d["prices"]]
+    if len(pts) > 100:
+        write("price_7d.json", pts)
 
 
 # ---------- feeds ----------

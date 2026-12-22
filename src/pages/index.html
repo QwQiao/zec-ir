@@ -80,13 +80,13 @@ nav: overview
     <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px" id="mktGrid">
       <div class="chart-card" id="priceCard" style="padding-left:0;padding-right:0;padding-top:0">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-          <h3 style="margin:0">ZEC / USD, daily</h3>
-          <div class="range" role="group" aria-label="Time range" id="pxRange"><button aria-pressed="false" data-d="30">30D</button><button aria-pressed="false" data-d="90">90D</button><button aria-pressed="true" data-d="365">1Y</button><button aria-pressed="false" data-d="1826">5Y</button><button aria-pressed="false" data-d="9999">All</button></div>
+          <h3 style="margin:0" id="pxTitle">ZEC / USD, daily</h3>
+          <div class="range" role="group" aria-label="Time range" id="pxRange"><button aria-pressed="false" data-d="7">7D</button><button aria-pressed="false" data-d="30">30D</button><button aria-pressed="false" data-d="90">90D</button><button aria-pressed="true" data-d="365">1Y</button><button aria-pressed="false" data-d="1826">5Y</button><button aria-pressed="false" data-d="9999">All</button></div>
         </div>
         <div class="chart" id="priceChart"></div>
         <ol class="marks" id="pxMarks" aria-label="Events marked on the chart"></ol>
         <p class="small muted" style="margin:6px 0 0">Event dates: {{src:zip1014,eccquit,secclosed,orchardblockhead,nu63,zcsh8k,zip259,zip280}}</p>
-        <div class="chart-foot"><span>Daily price in US dollars: CoinGecko for the last year, Coin Metrics reference rate before that (back to 29 Oct 2016, the day after launch). The two sources can differ by a few percent on the same day.{{src:cg,coinmetrics}}</span></div>
+        <div class="chart-foot"><span>Daily price in US dollars (the 7D view is hourly): CoinGecko for the last year, Coin Metrics reference rate before that (back to 29 Oct 2016, the day after launch). The two sources can differ by a few percent on the same day.{{src:cg,coinmetrics}}</span></div>
       </div>
       <table class="facts" style="align-self:start">
         <tr><th>7 days</th><td data-live="chg7">—</td></tr>
@@ -235,9 +235,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   const PX = await ZGET("data/price.json").catch(() => null);
   if (PX && PX.length) {
     const box = document.getElementById("priceChart");
-    const draw = (d) => {
-      const pts = PX.filter(p => p[0] >= Date.now() - d * 864e5);
-      ZCHART.lineChart(box, [{ name: "ZEC", color: "#d39500", points: pts }], { area: true, height: 300, yMin: 0, yFmt: v => ZFMT.usd(v), axisFmt: v => "$" + v.toLocaleString("en-US"), label: "ZEC price in USD", marks: EVENTS, marksList: document.getElementById("pxMarks") });
+    let H7 = null;
+    const ttl = document.getElementById("pxTitle");
+    const draw = async (d) => {
+      let pts = PX.filter(p => p[0] >= Date.now() - d * 864e5), hourly = false;
+      if (d === 7) { H7 = H7 || await ZGET("data/price_7d.json").catch(() => null); if (H7 && H7.length > 24) { pts = H7; hourly = true; } }
+      ttl.textContent = hourly ? "ZEC / USD, hourly" : "ZEC / USD, daily";
+      ZCHART.lineChart(box, [{ name: "ZEC", color: "#d39500", points: pts }], { ...(hourly ? { tipX: t => new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" } : {}), area: !hourly, height: 300, yMin: hourly ? Math.floor(Math.min(...pts.map(p => p[1])) * 0.97 / 50) * 50 : 0, yFmt: v => ZFMT.usd(v), axisFmt: v => "$" + v.toLocaleString("en-US"), label: "ZEC price in USD", marks: EVENTS, marksList: document.getElementById("pxMarks") });
     };
     draw(365);
     document.querySelectorAll("#pxRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#pxRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });
