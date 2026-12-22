@@ -43,6 +43,7 @@ nav: factsheet
           <tr><th>ETPs</th><td>ZCSH (NYSE Arca, 2.5%) · ZECX 2x · 21Shares ZCASH (Euronext, 2.5%) · Valour ZEC SEK (Spotlight, 1.9%); WINK and Bitwise filed{{fs:zcsh}}{{src:valourcb}}</td></tr>
           <tr><th>Large holders</th><td>ZCSH ≈567K ZEC · Cypherpunk (CYPH) ≈349K ZEC{{fs:zcsh_holdings}}{{fs:cyph}}</td></tr>
           <tr><th>Latest upgrade</th><td>NU8, 17 Dec 2026, block 3,685,000</td></tr>
+          <tr><th>Market risk</th><td><span id="fsVol">—</span> annualized volatility (1 year, daily) · futures open interest <span id="fsLev">—</span> of supply on 3 venues{{src:cg,okxapi,hlapi,cgderiv}}</td></tr>
           <tr><th>Key risks</th><td>EU AMLR (Jul 2027){{src:amlr}} · protocol bugs · mining concentration · governance coordination · volatility</td></tr>
         </table>
       </div>
@@ -51,3 +52,12 @@ nav: factsheet
   </div>
 </section>
 <section class="tight"><div class="wrap"><h4 class="eyebrow">Sources</h4>{{sources}}</div></section>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const [P, D] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/derivs.json").catch(() => null)]);
+  if (P && P.length > 100) { const y = P.filter((p) => p[0] >= Date.now() - 365 * 864e5).map((p) => p[1]), r = y.slice(1).map((v, i) => Math.log(v / y[i])), m = r.reduce((a, v) => a + v, 0) / r.length;
+    document.getElementById("fsVol").textContent = "≈" + (Math.sqrt(r.reduce((a, v) => a + (v - m) ** 2, 0) / (r.length - 1)) * Math.sqrt(365) * 100).toFixed(0) + "%"; }
+  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
+  if (D && L && L.supply) document.getElementById("fsLev").textContent = "≈" + (D.oi_zec / L.supply * 100).toFixed(1) + "%";
+});
+</script>
