@@ -606,3 +606,21 @@ section[id], [id].card { scroll-margin-top: 140px; }
 .calc-in input[type=range] { width: 220px; accent-color: #d39500; }
 .calc-in output { font: 600 1rem var(--sans); letter-spacing: 0; text-transform: none; }
 @media (max-width: 520px) { .calc { padding: 18px; } .calc-in input[type=range] { width: 100%; } }
+
+/* Factsheet print / PDF: fit on one page */
+@page { margin: 12mm; }
+@media print {
+  body.pg-factsheet { font-size: 8.6pt; }
+  body.pg-factsheet .page-hero { padding: 0 0 6px !important; }
+  body.pg-factsheet .page-hero h1 { font-size: 22pt; margin: 4px 0; }
+  body.pg-factsheet .page-hero .lede { font-size: 9pt; margin: 0; }
+  body.pg-factsheet section { padding: 4px 0 !important; }
+  body.pg-factsheet .statstrip .stat { padding: 6px 4px; }
+  body.pg-factsheet .statstrip .v { font-size: 15pt; }
+  body.pg-factsheet table th, body.pg-factsheet table td { padding: 3px 6px; font-size: 8.4pt; line-height: 1.3; }
+  body.pg-factsheet h3 { font-size: 11pt; margin: 6px 0 2px; }
+  body.pg-factsheet .src-list, body.pg-factsheet ol.sources { columns: 2; column-gap: 18px; font-size: 6.8pt; line-height: 1.25; }
+  body.pg-factsheet ol.sources li, body.pg-factsheet .src-list li { margin: 0 0 1px; break-inside: avoid; }
+  body.pg-factsheet .site-foot { display: none !important; }
+  a { text-decoration: none !important; }
+}

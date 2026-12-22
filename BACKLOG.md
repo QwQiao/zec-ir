@@ -44,6 +44,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - [x] Access: cost-of-holding calculator (fee drag by product, amount and years)
 
+- [x] Fact sheet: one-page print layout; factsheet.pdf regenerated with live figures at every deploy
+
 ## Upkeep
 - [ ] Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead)
 - [ ] Hourly auto-refresh via GitHub Actions (needs `gh auth refresh -s workflow` from the user)

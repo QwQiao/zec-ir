@@ -8,6 +8,12 @@ if curl -s -o /dev/null http://localhost:8765/; then
 else
   echo "note: local server not running; skipped smoke test"
 fi
+# one-page PDF fact sheet with current live figures (needs the local server)
+CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+if [ -x "$CH" ] && curl -s -o /dev/null http://localhost:8765/; then
+  "$CH" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=site/factsheet.pdf "http://localhost:8765/factsheet.html?pdf=$(date +%s)" 2>/dev/null || true
+fi
+[ -s site/factsheet.pdf ] || echo "note: factsheet.pdf not generated"
 REMOTE=$(git remote get-url origin)
 TMP=$(mktemp -d)
 cp -R site/. "$TMP/"
