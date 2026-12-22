@@ -12,6 +12,12 @@
   "status": "ok"
  },
  {
+  "url": "https://blockchair.com/zcash/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo",
+  "where": "source:ccfaddr",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://blog.thorchain.org/zodl-and-thorchain-shielded-zcash-zodl-vault-and-the-case-for-redundant-swap-routes",
   "where": "source:thorzodl",
   "code": 200,
@@ -162,6 +168,12 @@
   "status": "ok"
  },
  {
+  "url": "https://developers.bitgo.com/docs/zcash",
+  "where": "source:bitgozec",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://dfsaen.thomsonreuters.com/sites/default/files/net_file_store/Feedback_statement_on_CP174_part_2.pdf",
   "where": "source:dfsacp174",
   "code": 200,
@@ -170,6 +182,12 @@
  {
   "url": "https://docs.coinmetrics.io/api/v4/",
   "where": "source:coinmetrics",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://econotimes.com/Gemini-Adds-Zcash-Withdrawals-to-Post-Quantum-Address-Format-1788196",
+  "where": "source:geminipq",
   "code": 200,
   "status": "ok"
  },
@@ -390,6 +408,18 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/124",
+  "where": "source:q4thv",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/126",
+  "where": "source:q4zodl",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/33",
   "where": "source:fpfzodl",
   "code": 200,
@@ -404,6 +434,12 @@
  {
   "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/64",
   "where": "source:fpfvalar",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/72",
+  "where": "source:q4mine",
   "code": 200,
   "status": "ok"
  },
@@ -540,6 +576,12 @@
   "status": "ok"
  },
  {
+  "url": "https://mainnet.zcashexplorer.app/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo",
+  "where": "source:ccfexp",
+  "code": 403,
+  "status": "blocked"
+ },
+ {
   "url": "https://mainnet.zcashexplorer.app/api",
   "where": "source:node",
   "code": 200,
@@ -578,6 +620,18 @@
  {
   "url": "https://shieldedlabs.net/crosslink-faq/",
   "where": "source:crosslinkfaq",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://support.fireblocks.io/hc/en-us/articles/26026114047900-Zcash-ZEC-transactions-on-Fireblocks",
+  "where": "source:fbzec",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://support.gemini.com/hc/en-us/articles/31670107364891-What-type-of-Zcash-deposit-address-does-Gemini-issue",
+  "where": "source:geminihelp",
   "code": 200,
   "status": "ok"
  },
@@ -824,6 +878,12 @@
  {
   "url": "https://www.galaxy.com/insights/research/zcash-price-zec-near-intents-zashi-wallet-privacy-zero-knowledge-proofs",
   "where": "source:galaxysoared",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.gemini.com/blog/a-security-manifesto-for-the-post-quantum-era",
+  "where": "source:geminimanif",
   "code": 200,
   "status": "ok"
  },

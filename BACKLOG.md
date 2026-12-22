@@ -18,7 +18,8 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 ## Big improvements (ranked by investor value)
 - [x] (22 Dec) governance: CCF on-chain ledger (78,750 in; net −437 3 Feb, −130 14 Apr, −7,321 16 Oct = 70,863), from Zcash Explorer address page
 - [ ] After Q4 payout (early Jan): add the payout row to the CCF ledger on governance
-- [ ] Blockchair rate-limited this IP (430) on 22 Dec: if live.json values go stale, cut the miners() 30-call scan frequency
+- [x] Blockchair 430 on 22 Dec was temporary (200 again within the hour); miners() already runs at most every 6 h
+- [x] (22 Dec) tokenomics#holders: CCF multisig bar now live (was hard-coded 17 Dec); lockbox 84,490 + multisig 70,863 ≈ OpenZcash's 155,351 total
 - [x] (22 Dec) Tokenomics CCF lockbox card: live multisig balance after grants paid
 - [x] (22 Dec) Live Coinholder-Controlled Fund balance: multisig t3ev37… (ZIP 271) via Blockchair hourly → governance ballot block (70,863 ZEC ≈ $42.8M ≈ 7× the Q4 ask). Not OpenZcash's 155K figure, which adds the lockbox share that only an upgrade can release
 - [x] (22 Dec) governance#votes: Q4 ballot breakdown, about $5.87M requested across 55 proposals by category (FPF review post), largest asks from FPF GitHub (ZODL $950K, Token Holder Voting $840K, mining lab $550K); half of 54 grants ≤ $25K
