@@ -37,6 +37,8 @@ Check every change at 1280 px and 390 px wide: no horizontal scroll (`scrollWidt
 
 Type scale: use only the rem steps listed at the top of assets/css/site.css (.68 label, .75 caption, .84 small, .9 table, 1 ui, 1.0625 body, 1.15 lead, 1.35 h3, 1.5+ display).
 
+Search: a page's `<!--meta` block may carry `search: term, term` (what people type that the page doesn't literally say); it ranks the page first for those terms.
+
 ## Git workflow
 - Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.
 - Don't commit `data/archive/*` changes (the owner's hourly refresh owns them): `git checkout -- data/archive` before committing.

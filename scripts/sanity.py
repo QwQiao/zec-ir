@@ -73,6 +73,14 @@ for p, d in cache.items():
     if t != b:
         fails.append(f"{p}: {t} chart tables but {b} table buttons")
 
+# Search index: every entry tagged with its page's real language (translated pages must not leak into English results)
+import json as _j
+for d in _j.loads((ROOT / "site" / "data" / "search.json").read_text()):
+    want = "pt-BR" if d["u"].split("#")[0] in ("pt.html", "guide-pt.html") else "es" if d["u"].split("#")[0] in ("es.html", "guide-es.html") else "tr" if d["u"].split("#")[0] in ("tr.html", "guide-tr.html") else "en"
+    if d.get("l", "en") != want:
+        fails.append(f"search.json: {d['u']} tagged {d.get('l')} (expected {want})")
+        break
+
 # Valuation: past-year statistics
 v = cache.get("valuation.html", "")
 within_year("valuation.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))

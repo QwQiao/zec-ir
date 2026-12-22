@@ -549,6 +549,8 @@ def build():
         if leftover:
             errors.append(f"{page.name}: unrendered tags {sorted(set(leftover))[:6]}")
         doc = heading_outline(mono_onchain(doc))
+        if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
+            doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/zec-ir/">', 1)
         (OUT / page.name).write_text(doc)
@@ -570,7 +572,7 @@ def build():
         main = re.sub(r"<(script|style|template)[^>]*>.*?</\1>", " ", main, flags=re.S)
         main = re.sub(r'<a class="src"[^>]*>.*?</a>', "", main)
         main = re.sub(r'<div class="srch" id="srch".*?<ol class="srch-r"[^>]*></ol>\s*</div>\s*</div>', " ", main, flags=re.S)  # search dialog markup
-        lang = (re.search(r'<html lang="([a-z]+)"', d) or [None, "en"])[1]
+        lang = (re.search(r'<html lang="([A-Za-z-]+)"', d) or [None, "en"])[1]
         main = re.sub(r'<h3 class="eyebrow">[^<]*Sources</h3><ol class="sources".*?</ol>', " ", main, flags=re.S | re.I)  # source lists
         main = re.sub(r'<span class="cx-was">.*?</span>', " ", main, flags=re.S)  # corrected (old) claims in the corrections log
         main = re.sub(r">\s*(Loading…|—)\s*<", "><", main)  # placeholders filled by JavaScript
@@ -578,10 +580,13 @@ def build():
         clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", main, re.S)
         lede = re.search(r'<p class="lede">(.*?)</p>', main, re.S)
-        idx.append({"u": f.name, "p": title, "h": clean(h1.group(1)) if h1 else title, "t": clean(lede.group(1))[:220] if lede else "", "l": lang})
+        kw = re.search(r'<meta name="zsearch" content="([^"]*)"', d)
+        idx.append({"u": f.name, "p": title, "h": clean(h1.group(1)) if h1 else title, "t": clean(lede.group(1))[:220] if lede else "", "l": lang, **({"k": html.unescape(kw.group(1))} if kw else {})})
         for m in re.finditer(r'<(section|article|div|li|tr)[^>]*\sid="([\w-]+)"[^>]*>(.*?)(?=<(?:section|article)[^>]*\sid="|</main>|$)', main, re.S):
+            if re.search(r"\shidden[\s>=]", m.group(0)[:300].split(">")[0] + ">"):  # empty JS placeholders (e.g. 'since your last visit')
+                continue
             body = m.group(3)
-            hh = re.search(r"<h[2-4][^>]*>(.*?)</h[2-4]>", body, re.S) or re.search(r"<th>(.*?)</th>", body, re.S)
+            hh = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S) or re.search(r"<h[3-4][^>]*>(.*?)</h[3-4]>", body, re.S) or re.search(r"<th>(.*?)</th>", body, re.S)
             if not hh:
                 continue
             txt = clean(body)

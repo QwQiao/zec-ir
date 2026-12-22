@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) Site search quality: fixed pt-BR pages leaking into English results, hidden placeholders mislabelling homepage results, page-title/whole-word/keyword ranking (`search:` page meta), new FAQ 'Can I stake ZEC?'
 - [x] (22 Dec) Signal feed relevance: optional per-feed `match` filter in data/feeds.json; personal accounts keep only Zcash posts (dropped 10 off-topic posts); disclosed on the page
 - [x] (22 Dec) Cross-page consistency checks: halving block/date (arithmetic verified), mining concentration, 21Shares venues (2 pages fixed)
 - [x] (22 Dec) Translation drift audit: ES/PT/TR overview pages synced with today's English fixes (Borsa Italiana; 'findings' not 'flaws'); guides already in sync; guards added

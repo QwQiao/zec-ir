@@ -119,8 +119,11 @@
       const res = IDX.map((d) => {
         if ((d.l || "en") !== lang) return null; // results in the page's language only
         const h = d.h.toLowerCase(), t = d.t.toLowerCase(); let sc = 0;
-        for (const w of words) { const ih = h.indexOf(w), it = t.indexOf(w); if (ih < 0 && it < 0) return null; sc += (ih >= 0 ? 10 + (ih === 0 ? 5 : 0) : 0) + (it >= 0 ? 2 + Math.min(4, t.split(w).length - 1) : 0); }
+        const kk = (d.k || "").toLowerCase(); for (const w of words) { const ih = h.indexOf(w), it = t.indexOf(w); if (ih < 0 && it < 0 && !kk.includes(w)) return null; sc += (ih >= 0 ? 10 + (ih === 0 ? 5 : 0) : 0) + (it >= 0 ? 2 + Math.min(4, t.split(w).length - 1) : 0); }
         if (!d.u.includes("#") && !/faq|glossary/.test(d.u)) sc += 1;
+        const pt = d.p.toLowerCase();
+        if (d.k) { const k = d.k.toLowerCase(); if (words.every((w) => k.includes(w))) sc += 22; }  // page search terms
+        for (const w of words) { if (pt.includes(w)) sc += 6; if (new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(h)) sc += 4; }  // page title and whole-word heading matches
         return { d, sc };
       }).filter(Boolean).sort((a, b) => b.sc - a.sc).slice(0, 12);
       const rx = new RegExp("(" + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
