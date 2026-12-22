@@ -936,3 +936,12 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
 .ledger table.facts td.num, .ledger table.facts th.num { text-align: right; white-space: nowrap; }
 .ledger summary { cursor: pointer; }
 @media (max-width: 560px) { .ledger table.facts tr { display: table-row !important; } .ledger table.facts td, .ledger table.facts th { display: table-cell !important; } }
+#evTable .pos { color: #1f7a3f; } #evTable .neg { color: #b3261e; } #evTable td:first-child { white-space: nowrap; }
+#evTable .ev-d { display: none; }
+@media (max-width: 560px) {
+  #evTable .ev-dt { display: none; }
+  #evTable .ev-d { display: block; font-size: .78rem; color: var(--muted, #6b625d); margin-top: 2px; }
+  #evTable td, #evTable th { padding-left: 6px; padding-right: 6px; }
+  #evTable tr { display: table-row !important; } #evTable td, #evTable th { display: table-cell; }
+  #evTable td.ev-dt, #evTable th.ev-dt { display: none !important; }
+}

@@ -957,5 +957,13 @@
  "ccfexp": {
   "t": "Zcash Explorer — Coinholder-Controlled Fund multisig t3ev37Q…nUwYo: transactions and balance",
   "u": "https://mainnet.zcashexplorer.app/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo"
+ },
+ "orchardpost": {
+  "t": "Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)",
+  "u": "https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015"
+ },
+ "orchardtheblock": {
+  "t": "The Block — Security researcher finds Zcash vulnerability allowing 'unlimited' counterfeit minting (4 Jun 2026)",
+  "u": "https://www.theblock.co/news/ecosystems/2026-06-04-zcash-vulnerability-zec-drops-403698"
  }
 }

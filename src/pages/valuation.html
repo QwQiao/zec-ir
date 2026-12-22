@@ -97,6 +97,11 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
       <div class="card"><span class="k">Worst fall from a high</span><b id="rsDD">—</b><span class="small muted" id="rsDDS"></span></div>
     </div>
     <p class="note" style="margin-top:14px" id="rsDays"></p>
+    <div class="migr" id="evmoves" style="margin-top:28px">
+      <div class="migr-h"><span class="up-k">How ZEC moved after major events</span><span class="small muted">7 days, daily closes</span></div>
+      <div class="tbl-wrap"><table class="data" id="evTable"><thead><tr><th class="ev-dt">Date</th><th>Event</th><th class="n">ZEC</th><th class="n">Bitcoin</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" style="margin:12px 0 0">Change from the 00:00 UTC price on the event day to the same time seven days later; Bitcoin over the same days for context. Other news moved prices in the same weeks, so the table shows timing, not cause.{{src:eccquit,secclosed,orchardpost,orchardtheblock,ironwoodct,zcsh424,zip259,pqblock,cg}}</p>
+    </div>
     <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
     <div class="migr" id="lev" style="margin-top:28px">
       <div class="migr-h"><span class="up-k">Leverage: ZEC perpetual futures</span><span class="small muted" id="levAsOf"></span></div>
@@ -241,5 +246,30 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("rsDDS").textContent = `daily closes, ${f(ddPk)} to ${f(ddLow)}`;
   const dn = zr.filter((x) => x < Math.log(0.9)).length, up = zr.filter((x) => x > Math.log(1.1)).length;
   document.getElementById("rsDays").innerHTML = `In the past year ZEC closed <b>up more than 10%</b> in a day ${up} times and <b>down more than 10%</b> ${dn} times. Bitcoin did so ${br.filter((x) => Math.abs(x) > Math.log(1.1)).length} times in total.`;
+});
+
+/* Moves after dated events (same daily closes as the risk statistics) */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  const box = document.getElementById("evmoves");
+  if (!Z || !R) { box.hidden = true; return; }
+  const day = (t) => Math.floor(t / 864e5), zm = new Map(Z.map(([t, v]) => [day(t), v])), bm = new Map(R.filter(([t]) => zm.has(day(t))).map(([t, r]) => [day(t), zm.get(day(t)) / r]));
+  const EV = [
+    [2026, 0, 7, "ECC's engineering team resigns"],
+    [2026, 0, 14, "SEC closes its Zcash Foundation probe"],
+    [2026, 5, 4, "Orchard counterfeiting bug made public"],
+    [2026, 6, 28, "Ironwood shielded pool launches"],
+    [2026, 7, 25, "Grayscale ZCSH lists on NYSE Arca"],
+    [2026, 10, 6, "NU7: 25-second blocks"],
+    [2026, 11, 17, "NU8: post-quantum addresses"],
+  ];
+  const last = Math.max(...zm.keys());
+  const pct = (m, a, b) => (m.has(a) && m.has(b) ? (m.get(b) / m.get(a) - 1) * 100 : null);
+  const cell = (v) => { if (v == null) return "—"; const r = Math.round(v); return `<span class="${r < 0 ? "neg" : r > 0 ? "pos" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r)}%</span>`; };
+  document.querySelector("#evTable tbody").innerHTML = EV.map(([y, m, d, t]) => {
+    const a = day(Date.UTC(y, m, d)), b = a + 7, dt = new Date(Date.UTC(y, m, d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    if (b > last) { const n = last - a; return `<tr><td class="ev-dt">${dt}</td><td>${t}<span class="ev-d">${dt}</span></td><td class="n" colspan="2"><span class="muted">${n > 0 ? `so far, ${n} of 7 days: ZEC ${cell(pct(zm, a, last))}, Bitcoin ${cell(pct(bm, a, last))}` : "pending"}</span></td></tr>`; }
+    return `<tr><td class="ev-dt">${dt}</td><td>${t}<span class="ev-d">${dt}</span></td><td class="n">${cell(pct(zm, a, b))}</td><td class="n">${cell(pct(bm, a, b))}</td></tr>`;
+  }).join("");
 });
 </script>
