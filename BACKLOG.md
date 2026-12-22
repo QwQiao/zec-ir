@@ -16,6 +16,7 @@ Working list for continuous iteration. Take the top unchecked item, ship it, ver
 Each iteration should ship a visible, substantive improvement: new investor content, a sharper design, or a better first impression. Data upkeep happens in the hourly job.
 
 ## Big improvements (ranked by investor value)
+- [x] (22 Dec) News: cross-posted items (same title, same week, e.g. ZecHub newsletter + video) listed once with 'also on <channel>' (update.py merge; index + signal renderers)
 - [x] (22 Dec) network#poolHist: marks for Ironwood launch (28 Jul) and NU8 Sapling closure (17 Dec), event dates cited
 - [x] (22 Dec) Translations: pt-BR now matched (number formats were still US on pt pages); 'last reviewed' = hourly build date replaced by the page's last content change, localized; data-status label translated
 - [x] (22 Dec) fact-check of 22 Dec diff: 6 fixes (ZCSH Dec dip wording ×2, Ironwood recovery conditional, fee pledge date/scope, es/pt/tr payout wording + local number formatting site-wide on those pages, data.html wording); logged + guarded

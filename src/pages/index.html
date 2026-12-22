@@ -259,7 +259,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     wk.forEach(i => (i.tp || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
     const NAMES = { upgrade: "Upgrades", quantum: "Quantum", security: "Security", governance: "Governance", market: "Market", ecosystem: "Ecosystem", grants: "Grants" };
     document.getElementById("weekStrip").innerHTML = wk.length ? `<span class="ws-k">Last 7 days</span><span class="ws-n"><b class="num">${wk.length}</b> posts, releases and videos</span>` + Object.entries(tc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<a href="signal.html?topic=${t}#feed">${NAMES[t] || t} <b class="num">${n}</b></a>`).join("") : "";
-    ul.innerHTML = pick.map(i => `<li><span class="d">${ZFMT.date(i.ts)}</span><div><a href="${i.u}" rel="noopener" target="_blank">${i.t.replace(/</g,"&lt;")}</a><div class="meta">${i.src}</div></div></li>`).join("");
+    ul.innerHTML = pick.map(i => `<li><span class="d">${ZFMT.date(i.ts)}</span><div><a href="${i.u}" rel="noopener" target="_blank">${i.t.replace(/</g,"&lt;")}</a><div class="meta">${i.src}${(i.also || []).map(a => ` · also on <a href="${a.u}" rel="noopener" target="_blank">${a.src}</a>`).join("")}</div></div></li>`).join("");
   } else ul.innerHTML = "<li>Feed unavailable.</li>";
 });
 

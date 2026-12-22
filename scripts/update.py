@@ -341,11 +341,18 @@ def news():
     with ThreadPoolExecutor(8) as ex:
         for f, res in zip(feeds, ex.map(one, feeds)):
             allitems += res if res is not None else prev.get(f["id"], [])
-    seen, merged = set(), []
+    seen, merged, titles = set(), [], {}
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
     for it in sorted(allitems, key=lambda x: -x["ts"]):
         if it["u"] in seen or not it["t"]:
             continue
         seen.add(it["u"])
+        k = norm(it["t"])
+        first = titles.get(k)
+        if first and len(k) > 12 and abs(first["ts"] - it["ts"]) < 7 * 86400:
+            first.setdefault("also", []).append({"u": it["u"], "src": it.get("src", "")})
+            continue  # same post on another channel (e.g. a newsletter and its video): list once
+        titles[k] = it
         merged.append(it)
     write("news.json", {"updated": NOW.isoformat(timespec="seconds"), "items": merged[:400]})
 

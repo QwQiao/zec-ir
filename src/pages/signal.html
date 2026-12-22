@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const render = () => {
     if (!N) { list.innerHTML = "<li>Feed unavailable.</li>"; return; }
     const items = N.items.filter(i => (cat === "all" || i.cat === cat) && (topic === "all" || (i.tp || []).includes(topic)) && (!q || (i.t + " " + i.s + " " + i.src).toLowerCase().includes(q)));
-    list.innerHTML = items.slice(0, shown).map(i => `<li><span class="d">${i.ts ? ZFMT.date(i.ts) : ""}</span><div><a href="${esc(i.u)}" rel="noopener" target="_blank">${esc(i.t)}</a>${i.s && i.cat !== "voices" ? `<div class="small muted" style="margin-top:4px">${esc(i.s.slice(0, 200))}</div>` : ""}<div class="meta">${esc(i.src)}${(i.tp || []).map(t => ` <span class="tag" style="padding:3px 6px;font-size:.6rem;margin-left:4px">${t}</span>`).join("")}</div></div></li>`).join("") || "<li class='muted'>Nothing matches.</li>";
+    list.innerHTML = items.slice(0, shown).map(i => `<li><span class="d">${i.ts ? ZFMT.date(i.ts) : ""}</span><div><a href="${esc(i.u)}" rel="noopener" target="_blank">${esc(i.t)}</a>${i.s && i.cat !== "voices" ? `<div class="small muted" style="margin-top:4px">${esc(i.s.slice(0, 200))}</div>` : ""}<div class="meta">${esc(i.src)}${(i.also || []).map(a => ` · also on <a href="${esc(a.u)}" rel="noopener" target="_blank">${esc(a.src)}</a>`).join("")}${(i.tp || []).map(t => ` <span class="tag" style="padding:3px 6px;font-size:.6rem;margin-left:4px">${t}</span>`).join("")}</div></div></li>`).join("") || "<li class='muted'>Nothing matches.</li>";
     document.getElementById("more").classList.toggle("hidden", items.length <= shown);
   };
   render();
