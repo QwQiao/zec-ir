@@ -34,7 +34,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
 - [ ] Transparent vs shielded tx share (needs a total-tx daily source)
 - [x] Glossary tooltips inline (first mention per page, generated from glossary.html)
-- [ ] Compact header ticker on small widths; site changelog
+- [x] Compact header ticker on small widths; site changelog (done: compact price + search on phones, 2-line banner)
 
 ## Shipped earlier
 
