@@ -800,5 +800,13 @@
  "gsdecrypt": {
   "t": "Decrypt — Grayscale bets $1 million on Zcash (10 Nov 2026): $400K to four groups; sponsor fees reinvested for up to the first year, voluntary",
   "u": "https://decrypt.co/382962/grayscale-bets-1-million-on-zcash-as-privacy-coin-tumbles"
+ },
+ "zodlios": {
+  "t": "Zodl support — Migrating to Ironwood: iOS walkthrough (updated 11 Aug 2026)",
+  "u": "https://support.zodl.com/article/60-migrating-to-ironwood-ios"
+ },
+ "zodlandroid": {
+  "t": "Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)",
+  "u": "https://support.zodl.com/article/61-migrating-to-ironwood-android"
  }
 }

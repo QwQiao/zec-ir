@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-22",
+  "page": "guide.html#nu8",
+  "was": "“Full post-quantum protection for shielded ZEC” planned Jan–Q1 2027; “your ZEC can vote” / fund holders “cannot vote” stated as if a vote were open; Orchard move advice without its privacy trade-off; dilution notes said 20% goes to lockboxes without an end date and ignored the NSM.",
+  "now": "The Jan–Q1 2027 target is protection against quantum counterfeiting in Ironwood; full post-quantum privacy comes later. Votes are framed as future votes with snapshot eligibility. Orchard advice recommends Zodl's private migration option. Lockbox streams end at the 2028 halving; the 50,000 ZEC NSM removal and later re-issuance are noted as not modelled.",
+  "why": "Independent fact-check of content added on 22 Dec.",
+  "src": "pqgrigg,pqblock,zodlios,zip1018,zip214,zip237"
+ },
+ {
+  "d": "2026-12-22",
   "page": "report.html",
   "was": "Sapling holders “moved to Ironwood”; “Zcash's eighth network upgrade”; Zebra 8.0 end of support conflated with its 5 Jan warning; holder-guide table listed only ZCSH and ZCASH; calendar's Epoch entry read like the Ironwood upgrade.",
   "now": "Holders moved funds out of Sapling (no direct Sapling-to-Ironwood tool yet); Network Upgrade 8 (NU8), a label rather than a count; Zebra 8.0.x stops ≈12 Jan with warnings from ≈5 Jan; Valour added; Epoch named as a separate Shielded Labs pool design.",
