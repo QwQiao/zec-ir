@@ -84,7 +84,7 @@
   "why": "name the finder: Taylor Hornby (Blockhead)"
  },
  {
-  "re": "ZCAP panel \\(about 200 members\\)|miner signalling",
+  "re": "ZCAP panel \\(about 200 members\\)|miner signalling|(?i:about 200 (community )?members)",
   "why": "unsourced"
  },
  {

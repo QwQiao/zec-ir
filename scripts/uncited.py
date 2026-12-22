@@ -4,7 +4,7 @@ Many are fine (cited in a neighbouring cell, or arithmetic); review each new hit
 import glob, html, re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {"404.html", "sources.html", "about.html", "glossary.html", "updates.html"}
+SKIP = {"404.html", "sources.html", "about.html", "updates.html"}
 n = 0
 for f in sorted((ROOT / "src" / "pages").glob("*.html")):
     if f.name in SKIP:
