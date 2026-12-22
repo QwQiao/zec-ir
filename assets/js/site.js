@@ -282,6 +282,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     transparent: (L) => fmt.compact(L.pools?.transparent),
     pct_transparent: (L) => (L.pools?.transparent && L.supply ? Math.round(L.pools.transparent / L.supply * 100) + "%" : "—"),
     ironwood: (L) => fmt.compact(L.pools?.ironwood), orchard: (L) => fmt.compact(L.pools?.orchard), sapling: (L) => fmt.compact(L.pools?.sapling),
+    pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? Math.round(L.pools.ironwood / L.shielded * 100) + "%" : "—"),
     sprout: (L) => fmt.compact(L.pools?.sprout), lockbox: (L) => fmt.zec(L.pools?.lockbox), lockbox_c: (L) => fmt.compact(L.pools?.lockbox),
     lockbox_usd: (L) => fmt.compact((L.pools?.lockbox || 0) * L.price, "$"),
     fdldf: (L) => fmt.zec(L.pools?.fdldf), removed: (L) => fmt.zec(L.removed, 2),
