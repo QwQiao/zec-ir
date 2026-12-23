@@ -712,6 +712,12 @@ def build():
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         doc = live_fallback(doc)
+        HL = {"": ["index.html", "es.html", "pt.html", "tr.html"], "guide": ["guide.html", "guide-es.html", "guide-pt.html", "guide-tr.html"]}
+        grp = next((g for g in HL.values() if page.name in g), None)
+        url = lambda fn: "https://casezcash.com/" + ("" if fn == "index.html" else fn)
+        doc = doc.replace("<!--hreflang-->", "\n".join(f'<link rel="alternate" hreflang="{l}" href="{url(fn)}">' for l, fn in zip(["en", "es", "pt-BR", "tr"], grp)) + f'\n<link rel="alternate" hreflang="x-default" href="{url(grp[0])}">' if grp else "", 1)
+        if page.name == "index.html":
+            doc = doc.replace('<link rel="canonical" href="https://casezcash.com/index.html">', '<link rel="canonical" href="https://casezcash.com/">', 1)
         if 'class="qa"' in doc:
             doc = faq_ld(doc, f"https://casezcash.com/{page.name}")
         if page.name == "index.html":
