@@ -24,7 +24,7 @@ nav: overview
     <div class="stat"><div class="v" data-live="shielded">—</div><div class="l">Shielded ZEC</div><div class="d"><span data-live="pct_shielded">—</span> of supply</div><svg class="spark" id="spSh" aria-hidden="true"></svg><div class="sp-l">1 year</div></div>
   </div>
   <div class="pools-split" data-pools="compact"></div>
-  <div class="callout" id="sapling-alert" style="margin:28px 0 0"><p class="small" style="margin:0"><b>Holding ZEC in the old Sapling pool?</b> A proposal published on 22 Dec 2026 by ten Zcash groups would pause all Sapling withdrawals from 12 January 2027 until a post-quantum recovery method ships. About <b data-live="sapling">246K</b> ZEC sits in Sapling now (live).<span id="sapOut"></span> Polls run 23 Dec – 5 Jan; nothing is decided yet. The proposers advise moving Sapling funds to Ironwood or a post-quantum transparent address before 12 January.{{src:saplingpause}}</p><p class="small" style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px"><a class="textlink" href="guide.html#nu8">What to do</a><a class="textlink" href="guide.html#addrcheck">Check an address</a><a class="textlink" href="network.html#sapling-exit">Sapling exit tracker</a></p></div>
+  <div class="callout" id="sapling-alert" style="margin:28px 0 0"><p class="small" style="margin:0"><b>Holding ZEC in the old Sapling pool?</b> Ten Zcash groups propose pausing Sapling withdrawals from 12 January 2027 until a post-quantum recovery method ships. Polls run 23 Dec – 5 Jan; nothing is decided yet.<span class="sap-adv"> The proposers advise moving Sapling funds to Ironwood or a post-quantum transparent address before 12 January.</span>{{src:saplingpause}}</p><p class="small sap-l" style="margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline"><span>In Sapling now: <b data-live="sapling">246K</b> ZEC (live)<span id="sapOut"></span></span><a class="textlink" href="guide.html#nu8">What to do</a><a class="textlink" href="guide.html#addrcheck">Check an address</a><a class="textlink" href="network.html#sapling-exit">Exit tracker</a></p></div>
   <div class="since" id="since" hidden style="margin:28px 0 0"></div>
   <div class="upnext" id="upnext" hidden>
     <div class="up-h"><span class="up-k">Coming up</span><a class="textlink" href="calendar.html">Full calendar · add to your calendar</a></div>
@@ -239,6 +239,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 document.addEventListener("DOMContentLoaded", () => Promise.all([ZGET("data/history.json"), window.ZLAST || new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }))]).then(([H, L]) => {
   const nu8 = Date.UTC(2026, 11, 17), base = H.sapling.filter((p) => p[0] <= nu8).at(-1), now = L && L.pools && L.pools.sapling;
   if (!base || !now || now >= base[1]) return;
-  document.getElementById("sapOut").textContent = ` ${ZFMT.int(base[1] - now)} ZEC (${((1 - now / base[1]) * 100).toFixed(1)}%) has left since NU8.`;
+  document.getElementById("sapOut").textContent = ` · ${ZFMT.int(base[1] - now)} (${((1 - now / base[1]) * 100).toFixed(1)}%) left since NU8`;
 }).catch(() => {}));
 </script>
