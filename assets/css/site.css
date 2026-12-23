@@ -1177,3 +1177,9 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   table.data.stack.cmp td:nth-child(n+3) { grid-column: 1 / -1; }
   table.data.stack.cmp td:nth-child(n+3)::before { margin-top: 2px; }
 }
+/* sources: filter box */
+.bib-f { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 18px 0 6px; }
+.bib-fl { font: 500 .75rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bib-f input { flex: 1 1 260px; max-width: 420px; font: 400 1rem/1.4 var(--sans); padding: 9px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 0; }
+.bib-f input:focus { outline: 2px solid var(--gold-ink); outline-offset: 1px; }
+@media print { .bib-f { display: none; } }

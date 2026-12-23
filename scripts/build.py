@@ -126,6 +126,7 @@ def bibliography_html():
     primary = sum(len(groups.get(k, [])) for k in order[:4])
     out = [f'<p class="lede" style="font-size:1.05rem">{total} sources, of which {primary} are primary (specifications, filings, data and official announcements). Each entry lists the pages that cite it.</p>']
     out.append('<div class="subnav-inline">' + " · ".join(f'<a href="#k{i}">{k} ({len(groups.get(k, []))})</a>' for i, k in enumerate(order) if groups.get(k)) + "</div>")
+    out.append(f'<div class="bib-f"><label for="bibQ" class="bib-fl">Filter sources</label><input type="search" id="bibQ" placeholder="e.g. Grayscale, ZIP 1018, forum, sec.gov" autocomplete="off"><span id="bibN" class="small muted" aria-live="polite"></span></div>')
     for i, k in enumerate(order):
         items = groups.get(k)
         if not items:

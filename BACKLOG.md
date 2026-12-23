@@ -331,3 +331,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] When the Sapling coinholder/ZCAP polls are announced: remove "tentative" from the poll event in data/events.json, add the voting link and how-to-vote
 - [x] (23 Dec: App Store lookup confirms iPhone 3.24.0 has the migration; cited zodlios3240) Zodl iOS: public repo (zodl-inc/zodl-ios) silent since 23 Nov, changelog stops at 3.17.1; find another source for iOS releases (App Store notes?) before claiming iOS features
 - [x] Guide #wallet: live "Latest iPhone versions" table (App Store lookup API, hourly via update.py wallets) with since-NU8 column (23 Dec)
+- [x] Sources page: live filter box (matches title, host and citing pages; ?q= prefill; hides empty groups) (23 Dec)

@@ -29,6 +29,25 @@ nav: about
 <section style="padding-top:0">
   <div class="wrap">
     {{bibliography}}
+    <p class="muted" id="bibNone" hidden>No source matches that filter.</p>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const q = document.getElementById("bibQ"), n = document.getElementById("bibN"), none = document.getElementById("bibNone");
+      if (!q) return;
+      const lis = [...document.querySelectorAll("ol.bib li")], total = lis.length;
+      lis.forEach((li) => { li.dataset.k = li.textContent.toLowerCase(); });
+      const run = () => {
+        const words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let shown = 0;
+        lis.forEach((li) => { const ok = words.every((w) => li.dataset.k.includes(w)); li.hidden = !ok; if (ok) shown++; });
+        document.querySelectorAll("ol.bib").forEach((ol) => { const any = [...ol.children].some((li) => !li.hidden); ol.hidden = !any; ol.previousElementSibling.hidden = !any; });
+        n.textContent = words.length ? `${shown} of ${total}` : "";
+        none.hidden = shown > 0;
+      };
+      q.addEventListener("input", run);
+      const h = new URLSearchParams(location.search).get("q"); if (h) { q.value = h; run(); }
+    });
+    </script>
     <p class="note" style="margin-top:36px">Found a claim a source does not support? Use the "Report it" link at the bottom of any page.</p>
   </div>
 </section>
