@@ -293,6 +293,6 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Restructure (user feedback 23 Dec: sections poorly organized, too much info on some pages incl. home)
 - [x] Home: cut 2026 timeline, shielded chart, key-facts table and results row; one "Go deeper" link grid (23 Dec)
-- [ ] Nav: regroup menu into fewer, clearer groups (audit pages per group, merge thin pages)
+- [x] Nav + footer regrouped: Understand · Data · Invest · News & reports (23 Dec)
 - [ ] Trim the heaviest pages (measure words per page; move reference material behind tabs/details or to sub-pages)
 - [ ] Start here: single linear path for newcomers
