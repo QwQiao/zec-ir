@@ -1121,5 +1121,9 @@
  "closezippr": {
   "t": "ZIPs pull request #1582 — Draft ZIP: Closing the Sapling and Orchard Pools to Note Creation (opened 15 Dec 2026, open as of 23 Dec)",
   "u": "https://github.com/zcash/zips/pull/1582"
+ },
+ "pausedaira": {
+  "t": "Zcash forum — reply by daira in the Sapling pause thread (23 Dec 2026): what stops a pause becoming indefinite is \"community opposition and lobbying of mining pool operators\"",
+  "u": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414/11"
  }
 }
