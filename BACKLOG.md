@@ -309,3 +309,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Tokenomics: "The rules" and "How ZEC compares" merged into one tabbed section (23 Dec)
 - [x] Invest: ETPs, fee-cost calculator and pending filings merged into one tabbed "Funds & fees" section (23 Dec)
 - [x] News & voices: people, organization accounts and regular events merged into one tabbed "Who and what to follow" section (23 Dec)
+- [x] Governance: decision steps, 2026 timeline and open questions swipe sideways on phones (23 Dec)
