@@ -1115,3 +1115,9 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .grid.kpi2 .kpi-inline { font-size: 1.35rem; }
   .grid.kpi2 .card p { font-size: .72rem; }
 }
+.h-anchor { display: inline-block; margin-top: 8px; font: 500 .64rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity .15s; vertical-align: middle; }
+.sec-head div:hover > .h-anchor, .h-anchor:focus, .h-anchor.ok { opacity: 1; }
+.h-anchor:hover { color: var(--gold-ink); }
+.h-anchor.ok { color: var(--good); }
+@media (hover: none) { .h-anchor { display: none; } }
+@media print { .h-anchor { display: none; } }

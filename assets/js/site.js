@@ -761,3 +761,18 @@ document.addEventListener("DOMContentLoaded", () => {
   nav.innerHTML = ["High", "Medium", "Low"].filter((k) => groups[k]).map((k) =>
     `<div class="rm-g rm-${k.toLowerCase()}"><span class="rm-k">${k} · ${groups[k].length}</span><div class="rm-l">${groups[k].join("")}</div></div>`).join("");
 });
+
+/* Section headings: a "#" link that copies the section's address, for sharing */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("main section[id] .sec-head h2").forEach((h) => {
+    const id = h.closest("section").id; if (!id || (h.nextElementSibling && h.nextElementSibling.classList.contains("h-anchor"))) return;
+    const a = document.createElement("a");
+    a.className = "h-anchor"; a.href = "#" + id; a.textContent = "Copy link";
+    a.setAttribute("aria-label", "Copy link to this section");
+    a.addEventListener("click", (e) => {
+      const url = location.origin + location.pathname + "#" + id;
+      if (navigator.clipboard) { e.preventDefault(); navigator.clipboard.writeText(url).then(() => { a.textContent = "Link copied"; a.classList.add("ok"); setTimeout(() => { a.textContent = "Copy link"; a.classList.remove("ok"); }, 1600); }); history.replaceState && history.replaceState(null, "", "#" + id); }
+    });
+    h.insertAdjacentElement("afterend", a);
+  });
+});
