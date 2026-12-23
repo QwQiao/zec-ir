@@ -302,3 +302,5 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] (23 Dec) upgrade heights → roadmap#heights; FAQ Regulation and access group. - [ ] IA review leftovers to consider: network #dev → roadmap; tokenomics #compare vs valuation #peers; FAQ group names (Regulation, Security & upgrades) and shorter ECC/quantum answers linking to the canonical section; about.html changelog/corrections duplication; signal #rhythm vs calendar
 - [x] Phones: swipe rows for home thesis + risks (all langs), governance orgs, roadmap ahead, signal people, tokenomics reward split, invest pending filings + wallets (23 Dec); home thesis 3 columns on desktop
 - [x] Risks: each card shows the risk; mitigation and extra detail folded (opens for print and for deep links) (23 Dec)
+- [x] Bull vs bear on phones: two sides swipe side by side with a hint (23 Dec)
+- [ ] Research check 23 Dec: a Grayscale report "Zcash Fast-Tracks Its Post-Quantum Upgrade" (≈17 Dec) is cited by one search result but not verified (research.grayscale.com returned 429). Verify on the site via browser before adding to research.html
