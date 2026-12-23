@@ -6,6 +6,12 @@
   "status": "ok"
  },
  {
+  "url": "https://argos.sovright.com",
+  "where": "source:argos",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://blockchair.com/zcash",
   "where": "source:blockchair",
   "code": 200,
@@ -86,6 +92,12 @@
  {
   "url": "https://cointelegraph.com/news/zcash-targets-july-28-launch-for-ironwood-network-upgrade",
   "where": "source:ironwoodct",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrActCnt,TxCnt&frequency=1d&page_size=30&paging_from=end",
+  "where": "source:cmactivity",
   "code": 200,
   "status": "ok"
  },
@@ -218,7 +230,7 @@
  {
   "url": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng",
   "where": "source:amlr",
-  "code": 200,
+  "code": 202,
   "status": "ok"
  },
  {
@@ -332,6 +344,12 @@
  {
   "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414",
   "where": "source:saplingpause",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414/5",
+  "where": "source:dairasap",
   "code": 200,
   "status": "ok"
  },
@@ -540,6 +558,12 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+  "where": "source:anthpqz",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/zakura-core/zakura",
   "where": "source:zakuragh",
   "code": 200,
@@ -548,6 +572,30 @@
  {
   "url": "https://github.com/zcash/librustzcash/issues/3483",
   "where": "source:zodlsapiw",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/pqzcash/issues/28",
+  "where": "source:nu9priv",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/pqzcash/issues/29",
+  "where": "source:nu10goals",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/pqzcash/issues/32",
+  "where": "source:nu9choice",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zcash/pqzcash/issues/34",
+  "where": "source:nu10choice",
   "code": 200,
   "status": "ok"
  },
@@ -740,6 +788,24 @@
  {
   "url": "https://support.zodl.com/article/61-migrating-to-ironwood-android",
   "where": "source:zodlandroid",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://tachyon.z.cash/blog/auditing-orchard-supply/",
+  "where": "source:iwturn",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://tachyon.z.cash/blog/detecting-counterfeiting-in-zcash/",
+  "where": "source:iwcheck",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://tachyon.z.cash/blog/ironwood-verification-complete/",
+  "where": "source:iwbalance",
   "code": 200,
   "status": "ok"
  },
@@ -1200,6 +1266,12 @@
   "status": "ok"
  },
  {
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611",
+  "where": "source:theblockanth",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://www.theblock.co/news/markets/2026-11-10-grayscale-pledges-1-million-alongside-zcash-ad-blitz-as-token-and-etf-fall-12-437277",
   "where": "source:gsadblitz",
   "code": 200,
@@ -1248,6 +1320,12 @@
   "status": "ok"
  },
  {
+  "url": "https://www.youtube.com/watch?v=1VNInLaUKyg",
+  "where": "source:zkoolsapvid",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://z.cash",
   "where": "page:ecosystem.html",
   "code": 200,
@@ -1292,6 +1370,24 @@
  {
   "url": "https://z.cash/upgrade/sapling/",
   "where": "source:upsap",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zcash.github.io/ironwood/formal-verification/guide.html",
+  "where": "source:iwscope",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/commitment-tree-hash.html",
+  "where": "source:iwtree",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/ironwood-joinsplit.html",
+  "where": "source:iwtransfer",
   "code": 200,
   "status": "ok"
  },
@@ -1496,6 +1592,12 @@
  {
   "url": "https://zips.z.cash/zip-0280",
   "where": "source:zip280",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zips.z.cash/zip-0316",
+  "where": "source:zip316",
   "code": 200,
   "status": "ok"
  },
