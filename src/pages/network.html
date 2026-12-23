@@ -159,7 +159,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   <div class="codebg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Quantum readiness</p><h2>Post-quantum migration tracker</h2></div><p>Since NU8, transparent ZEC can move to Bonsai post-quantum addresses. Coins only gain the protection when their holders move them, so this is the number to watch.{{src:pqblock}} How to move: Zodl 3.23 supports it; see <a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener">ZODL's NU8 guide</a> and our <a href="guide.html#migrate">holder guide</a>.{{src:zodlnu8}}</p></div>
-    <div class="grid g3">
+    <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Post-quantum migration figures">
       <div class="card"><span class="k">ZEC in post-quantum addresses</span><div class="kpi-inline" style="color:#fff" id="pqNow">—</div><p class="small muted" id="pqAsOf" style="margin-top:10px"></p></div>
       <div class="card"><span class="k">Share of transparent ZEC</span><div class="kpi-inline" style="color:#fff" id="pqShare">—</div><p class="small muted" style="margin-top:10px">Of <span id="pqT">≈12.1M</span> transparent ZEC.</p></div>
       <div class="card"><span class="k">Shielded ZEC</span><p class="small">This tracker covers transparent balances. The <a href="roadmap.html#pq">Ironwood plan</a> would upgrade the existing pool in place. Jack Grigg estimates Q1 2027 for protection against counterfeiting.{{src:saplingpause,gspq}}</p></div>
@@ -186,7 +186,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
         <div class="chart" id="devChart"></div>
         <div class="chart-foot"><span>Source: GitHub API, default branches only (feature-branch work such as Crosslink's is undercounted).</span></div>
       </div>
-      <div class="tbl-wrap" style="align-self:start"><table class="data" id="devTable"><thead><tr><th>Repository</th><th>Team</th><th class="n">90 days</th></tr></thead><tbody></tbody></table></div>
+      <div class="tbl-wrap" style="align-self:start"><table class="data fold" id="devTable"><thead><tr><th>Repository</th><th>Team</th><th class="n">90 days</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
 </section>

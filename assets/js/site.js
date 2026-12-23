@@ -724,3 +724,15 @@ document.addEventListener("DOMContentLoaded", () => {
     rows.forEach((r) => [...r.cells].forEach((c, i) => { if (heads[i] && !c.hasAttribute("data-l")) c.setAttribute("data-l", heads[i]); if (i === 0 || c.textContent.trim().length > 28) c.classList.add("w"); }));
   });
 });
+
+/* Phones: long tables marked .fold show their first 5 rows, with a button for the rest */
+window.addEventListener("load", () => {
+  document.querySelectorAll("table.fold").forEach((t) => {
+    const n = t.querySelectorAll("tbody tr").length;
+    if (n <= 6 || t.parentElement.querySelector(".fold-btn")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "fold-btn"; b.textContent = "Show all " + n + " rows";
+    b.addEventListener("click", () => { t.classList.add("open"); b.remove(); });
+    t.insertAdjacentElement("afterend", b);
+  });
+});
