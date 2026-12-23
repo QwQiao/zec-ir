@@ -218,7 +218,7 @@ def latest_results_html():
     u = updates[0] if updates else None
     # December and January: the annual review leads (report.html#YYYY must exist in report.html's Q table)
     yr = today.year if today.month == 12 else today.year - 1 if today.month == 1 else None
-    first = (f"report.html#{yr}", f"{yr} annual review", "Year to date · closes 31 Dec" if today.month == 12 else "Full year", "The year against 1 January: price, shielded supply, hashrate and usage, with the year's twelve key events.") if yr and f'"{yr}": {{ year: true' in (SRC / "pages" / "report.html").read_text() else None
+    first = (f"report.html#{yr}", f"{yr} annual review", "Year to date · closes 31 Dec" if today.month == 12 else "Full year", "The year against 1 January: price, shielded supply, hashrate and usage, with the year's key events.") if yr and f'"{yr}": {{ year: true' in (SRC / "pages" / "report.html").read_text() else None
     tiles = [
         first or ("report.html", f"Q{q} {today.year} report", f"Quarter to date · closes {qend.day} {qend.strftime('%b')}", "Supply, shielded share, price and network metrics against last quarter, with the quarter's events."),
         (f"updates.html#u-{u['id']}" if u else "updates.html", "Holder update", fmt_date(u["date"]) if u else "", u["title"] if u else "Monthly letter"),
