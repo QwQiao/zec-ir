@@ -314,3 +314,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Roadmap (phones): delivery record, open commitments and activation heights fold to 5 (newest kept), "Show all" button (23 Dec)
 - [x] Home (phones): "Go deeper" as a two-column grid of titles; news preview shows 4 items (23 Dec)
 - [x] Home (phones): price stats as a two-column grid (23 Dec)
+- [x] Tokenomics: halving schedule and dilution calculator as tabs; debate scorecard folds to 5 on phones (23 Dec)

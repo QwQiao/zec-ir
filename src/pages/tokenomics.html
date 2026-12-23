@@ -66,6 +66,8 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div><p class="eyebrow">Issuance schedule</p><h2>Supply over time</h2></div>
       <p>Actual issued supply from chain data, then the protocol schedule projected forward. The curve flattens at each halving.</p>
     </div>
+    <div class="tabset" data-label="Issuance">
+    <div data-tab="Halving schedule" id="halvings">
     <div class="chart-card" id="supplyCard" style="padding-left:0;padding-right:0">
       <div class="legend"><span><i style="background:#d39500"></i>Issued (chain data)</span><span><i style="background:#257de0"></i>Projected (protocol schedule)</span></div>
       <div class="chart" id="supplyChart"></div>
@@ -84,7 +86,9 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       </table>
     </div>
     <p class="note" style="margin-top:12px">Sources: ZIP 208, ZIP 218, ZIP 237.{{src:zip218,zip237}} End-of-era supply is calculated from the schedule and rounded.</p>
-    <div class="card calc" id="dilution" style="margin-top:32px">
+    </div>
+    <div data-tab="Dilution calculator" id="dilTab">
+    <div class="card calc" id="dilution">
       <span class="k">Dilution calculator</span>
       <h3>How much ZEC will exist on a given date?</h3>
       <div class="calc-in">
@@ -94,6 +98,8 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <dl class="calc-out" id="dlOut"><div><dt>Projected supply</dt><dd>—</dd></div><div><dt>New ZEC from today</dt><dd>—</dd></div><div><dt>Supply growth from today</dt><dd>—</dd></div><div><dt>Annual issuance rate then</dt><dd>—</dd></div></dl>
       <p class="small" id="dlShare" hidden></p>
       <p class="small muted">Starts from today's issued supply (live chain data) and applies the protocol schedule: 1,800 ZEC a day until the next halving (≈25 Nov 2028), then half that every four years.{{src:zip218,zip237,node}} Halving dates are estimates, since halvings fall at fixed block heights. Until the next halving, 20% of new ZEC goes into lockboxes that cannot pay out yet, so new supply that can trade is lower; after it, all new ZEC goes to miners unless an upgrade changes that.{{src:zip1018,zip214}} Not modelled: the pending removal of 50,000 ZEC into the Network Sustainability Mechanism (≈0.3% of supply, due ≈16 Jan 2027) and the mechanism's slow re-issuance from ≈Feb 2031, which roughly offset each other by 2040.{{src:zip1018,zip237}} Your holding stays on this page; nothing is sent anywhere.</p>
+    </div>
+    </div>
     </div>
   </div>
 </section>
