@@ -47,7 +47,7 @@ document.getElementById("icsBtn").addEventListener("click", () => {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const ev = [...document.querySelectorAll("#cal li")].map((li, i) => {
     const t = +li.dataset.t || Date.parse(li.dataset.date || ""), e = li.dataset.end ? Date.parse(li.dataset.end) : null; if (!t || (e || t) < Date.now() - 864e5) return "";
-    const title = li.querySelector("h2,h3,h4").textContent.trim(), desc = li.querySelector("p").textContent.trim();
+    const title = li.querySelector("h2,h3,h4").textContent.trim(), pc = li.querySelector("p").cloneNode(true); pc.querySelectorAll("a, sup").forEach((x) => x.remove()); const desc = pc.textContent.replace(/\s+/g, " ").trim();
     return ["BEGIN:VEVENT", `UID:zec-ir-${i}-${day(t)}@qwqiao.github.io`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day((e || t) + 864e5)}`,
       `SUMMARY:${esc("Zcash: " + title)}`, `DESCRIPTION:${esc(desc + " (" + li.querySelector(".when").textContent.trim() + ") https://casezcash.com/calendar.html")}`, "END:VEVENT"].join("\r\n");
   }).filter(Boolean);

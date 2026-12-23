@@ -291,7 +291,7 @@ def write_ics():
         d0, d1 = t.strftime("%Y%m%d"), (t + dt.timedelta(days=1)).strftime("%Y%m%d")
         if e.get("end"):
             d1 = (dt.datetime.fromisoformat(e["end"].replace("Z", "+00:00")) + dt.timedelta(days=1)).strftime("%Y%m%d")
-        text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"\{\{[^}]+\}\}", "", e["text"]))).strip()
+        text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<a\b[^>]*>.*?</a>", "", re.sub(r"\{\{[^}]+\}\}", "", e["text"])))).strip()  # drop in-page links (their text dangles without the link)
         uid = hashlib.sha1(e["title"].encode()).hexdigest()[:16]
         ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
                fold("SUMMARY:" + esc("Zcash: " + html.unescape(e["title"]))),
