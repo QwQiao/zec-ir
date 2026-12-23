@@ -14,7 +14,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#live">Live</a><a href="#security">Hashrate</a><a href="#pools">Pools</a><a href="#usage">Activity</a><a href="#pq">Quantum</a><a href="#dev">Development</a><a href="#upgrades">Upgrades</a>
+  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Activity</a><a href="#pq">Quantum</a><a href="#dev">Development</a><a href="#upgrades">Upgrades</a>
 </div></nav>
 
 <section class="tight" style="padding-top:0" id="live"><div class="wrap"><div class="pools-split" data-pools style="margin-top:0"></div><div class="pools-split wk" data-week></div></div></section>
@@ -65,6 +65,12 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     <div class="callout warn"><p><b>Concentration.</b> <span id="minersSum">A few large pools produce most blocks.</span> Concentrated mining is a common proof-of-work risk. Crosslink, a proposed proof-of-stake finality layer, would make confirmed blocks irreversible, protecting against the rollbacks and double-spends that a dominant miner could otherwise attempt.{{src:crosslinkfaq}} See <a href="risks.html#mining">risks</a>.</p></div>
     </div>
+    <div class="chart-card" id="ndCard" data-tab="Node software">
+      <h3>Nodes by software, latest week (ZecHub count)</h3>
+      <p class="small" style="margin:0 0 8px">Which software full nodes run, from ZecHub's weekly count. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet. Crawlers see different subsets of the network, so totals differ between sources (Blockchair's count is shown at the top of this page); the split between clients is the useful part.{{src:zechubweekly}}</p>
+      <p class="sub" id="ndSub">Nodes identified by ZecHub's weekly crawl. Nodes behind firewalls are not counted.</p>
+      <div id="ndBars"></div>
+    </div>
     </div>
   </div>
 </section>
@@ -75,14 +81,15 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div><p class="eyebrow">Privacy adoption</p><h2>Shielded pools over time</h2></div>
       <p>The shielded supply has moved between pools as the technology improved. Sapling arrived in 2018, Orchard in 2022 and Ironwood in 2026. Older pools are being wound down: Sprout is frozen, Orchard is spend-only and Sapling is closed to deposits.{{src:sproutfreeze,nu63z,zip280}}</p>
     </div>
-    <div class="chart-card" id="poolHistCard">
+    <div class="tabset" data-label="Shielded pools">
+    <div class="chart-card" id="poolHistCard" data-tab="Pools over time">
       <div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span></div>
       <div class="chart" id="poolHist"></div>
       <ol class="marks" id="phMarks" aria-label="Events marked on the chart"></ol>
       <div class="chart-foot"><span>Weekly ZEC per shielded pool. Source: ZecHub dataset. Event dates: NU5,{{src:upnu5}} Orchard disclosure,{{src:orchardpost}} Ironwood (NU6.3),{{src:nu63}} NU8.{{src:zip280}}</span></div>
       <p class="small" style="margin:12px 0 0"><b>The June dip.</b> Between 2 and 14 June 2026, after the Orchard counterfeiting bug was made public on 4 June, Orchard fell by about 790,000 ZEC while transparent holdings rose by about 770,000, so holders moved coins out of shielded pools. Shielded supply fell from about 5.12M to 4.37M ZEC and began to recover in late August as ZEC moved into Ironwood.{{src:zechubdata,orchardpost}}</p>
     </div>
-    <div class="migr" id="migr">
+    <div class="migr" id="migr" data-tab="Migration to Ironwood">
       <div class="migr-h"><span class="up-k">Migration to Ironwood</span><span class="small muted" id="migrAsOf"></span></div>
       <div class="grid g3 migr-k">
         <div><span class="k">Still in legacy pools</span><b id="mgLeft">—</b><span class="small muted" id="mgLeftSub">Sapling + Orchard + Sprout</span></div>
@@ -91,7 +98,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       </div>
       <p class="small" style="margin:14px 0 0">Why it matters: only ZEC in Ironwood counts in coinholder votes,{{src:nu7vote}} Orchard has been spend-only since NU6.3 and Sapling stopped taking deposits at NU8.{{src:nu63z,zip280}} Sapling and Orchard funds can still be withdrawn, and wallets such as Zodl prompt users to move Orchard funds; Zodl's Sapling-to-Ironwood tool is still in development.{{src:ironwoodmove,zodlnu8}} Sprout's 12,224 ZEC has been unspendable since NU7 and may never be re-enabled.{{src:sproutfreeze}}</p>
     </div>
-    <div class="migr" id="sapling-exit">
+    <div class="migr" id="sapling-exit" data-tab="Sapling exit">
       <div class="migr-h"><span class="up-k">Sapling before the proposed 12 January pause</span><span class="small muted">proposal, not decided</span></div>
       <div class="grid g3 migr-k">
         <div><span class="k">ZEC in Sapling now</span><b data-live="sapling">—</b><span class="small muted">live, public Zebra node</span></div>
@@ -101,7 +108,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="chart" id="sxChart" style="margin-top:14px"></div>
       <p class="small" style="margin:14px 0 0">Ten Zcash groups proposed on 22 December 2026 to pause all Sapling withdrawals from 12 January until a post-quantum recovery method goes live; polls run 23 December to 5 January.{{src:saplingpause}} Sapling has been closed to deposits since NU8, so its balance can only fall.{{src:zip280}} <a class="textlink" href="guide.html#nu8">What Sapling holders can do</a></p>
     </div>
-    <div class="grid g2" style="margin-top:24px">
+    <div class="grid g2" data-tab="Shielded activity" id="shAct">
       <div class="chart-card" id="txCard">
         <h3>Shielded transactions per day</h3>
         <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
@@ -114,6 +121,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
         <div class="chart" id="shareChart"></div>
         <div class="chart-foot"></div>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -144,12 +152,6 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     </div>
 
-    <div class="sec-head" style="margin-top:56px"><div><p class="eyebrow">Node software</p><h2>Who runs the network</h2></div><p>Which software full nodes run, from ZecHub's weekly count. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet. Crawlers see different subsets of the network, so totals differ between sources (Blockchair's count is shown at the top of this page); the split between clients is the useful part.{{src:zechubweekly}}</p></div>
-    <div class="chart-card" id="ndCard" style="background:var(--bg)">
-      <h3>Nodes by software, latest week (ZecHub count)</h3>
-      <p class="sub" id="ndSub">Nodes identified by ZecHub's weekly crawl. Nodes behind firewalls are not counted.</p>
-      <div id="ndBars"></div>
-    </div>
   </div>
 </section>
 

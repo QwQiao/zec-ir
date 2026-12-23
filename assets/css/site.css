@@ -292,7 +292,7 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
 
 /* footer */
 .site-foot { background: var(--black); color: #b7aea8; padding: 72px 0 40px; font-size: .9rem; }
-.site-foot .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+.site-foot .cols { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 36px; }
 @media (max-width: 860px) { .site-foot .cols { grid-template-columns: 1fr 1fr; } }
 .site-foot h4, .site-foot .foot-h, .site-foot .lv4 { color: #fff; font: 500 .75rem/1 var(--sans); text-transform: uppercase; letter-spacing: .2em; margin-bottom: 18px; }
 .site-foot ul { list-style: none; margin: 0; padding: 0; }
@@ -327,7 +327,7 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
-section[id], [id].card { scroll-margin-top: 140px; }
+section[id], [id].card, [data-tab], .tabset [id] { scroll-margin-top: 140px; }
 @media (max-width: 860px) { #mktGrid { grid-template-columns: 1fr !important; } }
 .feed li > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) {

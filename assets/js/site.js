@@ -699,6 +699,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ts.insertBefore(bar, panels[0]);
     const open = () => { const h = decodeURIComponent(location.hash.slice(1)); const k = h ? panels.findIndex((p) => p.id === h || p.querySelector("#" + CSS.escape(h))) : -1; return k; };
     const k0 = open(); show(k0 >= 0 ? k0 : 0);
-    window.addEventListener("hashchange", () => { const k = open(); if (k >= 0) show(k); });
+    if (k0 >= 0) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" })); }
+    window.addEventListener("hashchange", () => { const k = open(); if (k >= 0) { show(k); const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" })); } });
   });
 });
