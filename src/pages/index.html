@@ -225,7 +225,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     else t = Date.parse(li.dataset.date);
     const end = li.dataset.end ? Date.parse(li.dataset.end) : null;
     return t && (t > now || (end && end > now)) ? { t, end, blocks, exact: !!li.dataset.date, when: li.querySelector(".when").textContent, h: li.querySelector("h2,h3,h4").innerHTML, p: li.querySelector("p").innerHTML } : null;
-  }).filter(Boolean).sort((a, b) => a.t - b.t).slice(0, 3);
+  }).filter(Boolean)
+    .filter((e) => !(document.getElementById("sapling-alert") && /Sapling/.test(e.h)))  // the alert above already covers Sapling dates
+    .sort((a, b) => a.t - b.t).slice(0, 3);
   if (!items.length) return;
   const dayN = (x) => Math.floor(x / 864e5);
   const rel = (t, end) => { if (t <= now && end) return "open now"; const d = dayN(t) - dayN(now); return d <= 0 ? (t - now < 36e5 * 2 ? "within hours" : "today") : d === 1 ? "tomorrow" : d < 60 ? `in ${d} days` : `in ${Math.round(d / 30)} months`; };
