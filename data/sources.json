@@ -1113,5 +1113,9 @@
  "zodl3240": {
   "t": "ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow",
   "u": "https://github.com/zodl-inc/zodl-android/releases/tag/3.24.0-4530"
+ },
+ "zakura1110": {
+  "t": "Zakura v1.11.0 release notes (23 Dec 2026): supported on Mainnet until block 3,752,904, around 4 Jan 2027",
+  "u": "https://github.com/zakura-core/zakura/releases/tag/v1.11.0"
  }
 }
