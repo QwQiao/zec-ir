@@ -1108,3 +1108,4 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .riskmap .rm-l a:hover b { text-decoration: underline; text-decoration-color: var(--gold); }
 @media (max-width: 760px) { .riskmap { grid-template-columns: 1fr; } .riskmap .rm-g { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; } .riskmap .rm-g:last-child { border-bottom: 0; } }
 @media (max-width: 560px) { .riskmap .rm-l a span { display: none; } .riskmap .rm-l a { padding: 6px 0; } .riskmap .rm-l a b { font-size: .88rem; } }
+@media (max-width: 560px) { table.data.stack td:first-child br { display: none; } table.data.stack td:first-child .tag { margin: 0 0 0 8px !important; vertical-align: 2px; } }

@@ -726,7 +726,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("table.data").forEach((t) => {
     if (t.closest(".chart-card") || t.classList.contains("wk") || t.classList.contains("cx")) return;
     const heads = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
-    if (heads.length < 3) return;
+    if (heads.length < (t.hasAttribute("data-stack") ? 2 : 3)) return;
     const rows = [...t.querySelectorAll("tbody tr")];
     if (!rows.some((r) => [...r.cells].some((c) => c.textContent.trim().length > 70))) return;
     t.classList.add("stack");
