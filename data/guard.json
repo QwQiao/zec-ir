@@ -306,5 +306,13 @@
   "skip": [
    "updates.html"
   ]
+ },
+ {
+  "re": "(?i)\\b(both )?polls (opened|are open|have opened)\\b|\\bpolls (are )?open until\\b",
+  "why": "Only the ZCAP poll is confirmed open (ZF, 23 Dec); the coinholder poll 'asks the same question over the same dates' and has no published voting link. Say 'the ZCAP poll opened … a coinholder poll runs over the same dates' until a coinholder voting link is published, then remove this rule.",
+  "skip": [
+   "updates.html",
+   "changelog.html"
+  ]
  }
 ]
