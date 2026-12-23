@@ -790,3 +790,18 @@ document.addEventListener("DOMContentLoaded", () => {
     h.insertAdjacentElement("afterend", a);
   });
 });
+
+/* Phones: tables marked data-clamp cut each row's long text to three lines, with a "Read more" button */
+document.addEventListener("DOMContentLoaded", () => {
+  if (!matchMedia("(max-width: 600px)").matches) return;
+  document.querySelectorAll("table[data-clamp] tbody tr").forEach((r) => {
+    const c = r.cells[r.cells.length - 1];
+    if (!c || c.textContent.trim().length < 160 || c.querySelector(".clp")) return;
+    const s = document.createElement("span"); s.className = "clp";
+    while (c.firstChild) s.appendChild(c.firstChild);
+    c.appendChild(s);
+    const b = document.createElement("button"); b.type = "button"; b.className = "clp-btn"; b.textContent = "Read more"; b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", () => { const o = c.classList.toggle("clp-open"); b.textContent = o ? "Show less" : "Read more"; b.setAttribute("aria-expanded", String(o)); });
+    c.appendChild(b);
+  });
+});
