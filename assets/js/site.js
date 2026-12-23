@@ -420,8 +420,8 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const last = (ser) => (ser && ser.length ? ser[ser.length - 1] : null);
     const rows = [];
     // d1: the latest reading 20h–72h before this one (daily datasets); price uses CoinGecko's own 24h change
-    const day = (ser, end) => { const p = before(ser, (end || now) - 0.83 * D); return p && p[0] >= (end || now) - 3 * D ? p : null; };
-    const add = (name, cur, prev, unit, note, d1) => { if (cur == null || !prev) return; rows.push({ name, cur, prev: prev[1], t: prev[0], unit, note, d1: d1 ? d1[1] : null }); };
+    const day = (ser, end) => { const p = before(ser, (end || now) - 0.83 * D); return p && p[0] >= (end || now) - 3 * D ? [p[0], p[1], (end || now) - p[0]] : null; };
+    const add = (name, cur, prev, unit, note, d1) => { if (cur == null || !prev) return; rows.push({ name, cur, prev: prev[1], t: prev[0], unit, note, d1: d1 ? d1[1] : null, d1t: d1 && d1[2] > 1.5 * D ? d1[0] : null }); };
     const P = L.pools || {};
     if (PX) add("Price", L.price, ago(PX, 7), "usd", "", L.chg24 != null ? [0, L.price / (1 + L.chg24 / 100)] : null);
     add("Issued supply", L.supply, ago(H.total, 7), "zec", "", day(H.total));
@@ -447,12 +447,13 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       return (d >= 0 ? "+" : "−") + (r.unit === "zec2" ? a.toLocaleString("en-US", { maximumFractionDigits: 1 }) : fmt.int(a)) + " ZEC"; };
     const pc = (r) => r.unit === "apr" ? "" : r.prev ? fmt.signed((r.cur / r.prev - 1) * 100, Math.abs(r.cur / r.prev - 1) < 0.01 ? 2 : 1) : "";
     const d1 = (r) => { if (r.d1 == null) return `<td class="n mono muted" data-l="24h">—</td>`; const x = { ...r, prev: r.d1 }; const v = r.unit === "apr" ? dz(x) : pc(x) || dz(x);
-      return `<td class="n mono ${r.cur < r.d1 ? "neg" : r.cur > r.d1 ? "pos" : ""}" data-l="24h">${v}</td>`; };
+      const since = r.d1t ? `<span class="wk-abs">since ${new Date(r.d1t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</span>` : "";
+      return `<td class="n mono ${r.cur < r.d1 ? "neg" : r.cur > r.d1 ? "pos" : ""}" data-l="24h">${v}${since}</td>`; };
     const body = rows.map(r => { const neg = r.cur < r.prev;
       return `<tr><th>${r.name}${r.note ? ` <span class="muted small">(${r.note})</span>` : ""}</th><td class="n mono" data-l="Now">${f(r.cur, r.unit)}</td>${d1(r)}<td class="n mono ${neg ? "neg" : "pos"}" data-l="7 days">${pc(r) || dz(r)}${pc(r) && dz(r) ? `<span class="wk-abs">${dz(r)}</span>` : ""}</td><td class="mono small">${fmt.date(r.t)}</td></tr>`; }).join("");
     const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change over 24 hours and over about 7 days; dates vary by dataset</span></div>
       <div class="tbl-wrap"><table class="data wk-t"><thead><tr><th>Metric</th><th class="n">Now</th><th class="n">24h</th><th class="n">7 days</th><th>7 days vs</th></tr></thead><tbody>${body}</tbody></table></div>
-      <p class="ps-f">24h = change since the latest daily reading 20–72 hours earlier (CoinGecko's 24h figure for price); "—" means no such reading. Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest), CoinGecko exchange tickers (depth).</p>`;
+      <p class="ps-f">24h = change since the latest daily reading 20–72 hours earlier (CoinGecko's 24h figure for price); when that reading is more than 36 hours old, its date is shown. "—" means no such reading. Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest), CoinGecko exchange tickers (depth).</p>`;
     els.forEach(e => { e.innerHTML = html; });
   }
 
