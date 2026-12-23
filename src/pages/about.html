@@ -26,7 +26,7 @@ nav: about
         <li><b>Market:</b> CoinGecko public API (price, market cap, volume, all-time high).</li>
         <li><b>Chain:</b> a public Zebra node via the Zcash Explorer API (pool balances, height, upgrades).</li>
         <li><b>Activity:</b> Blockchair (24h transactions, hashrate, fees, nodes). Dollar fees are computed from Blockchair's fee in ZEC times its price, because its own dollar fee field was inconsistent.</li>
-        <li><b>History:</b> ZecHub's open dataset (pool sizes and hashrate since 2016; lockbox and NSM balances since they began).</li>
+        <li><b>History:</b> ZecHub's open dataset (pool sizes and hashrate since 2016; lockbox and NSM balances since they began). Its pool and hashrate series are weekly and can lag by days, so after ZecHub's latest point we add our own daily readings: pool balances from the public Zebra node and Blockchair's 24-hour hashrate estimate.</li>
         <li><b>Holders and mining:</b> Blockchair (largest public addresses; pool names written in recent blocks, every 6 hours).</li>
         <li><b>Derivatives:</b> OKX and Hyperliquid public APIs (ZEC perpetual open interest and funding); Binance open interest via CoinGecko.</li>
         <li><b>Exchanges:</b> CoinGecko tickers (where ZEC trades, by venue and quote currency).</li>

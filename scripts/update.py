@@ -98,6 +98,11 @@ def live():
                  fee_med_usd=(d.get("median_transaction_fee_24h") or 0) / 1e8 * (d.get("market_price_usd") or 0) or None,
                  fee_avg_usd=(d.get("average_transaction_fee_24h") or 0) / 1e8 * (d.get("market_price_usd") or 0) or None,
                  chain_size=d.get("blockchain_size"), addresses=d.get("hodling_addresses"))
+        if L.get("hashrate"):  # daily archive (last reading of each UTC day); ZecHub's series lags by a week or more
+            arch = ARCH / "hashrate.json"
+            h = json.loads(arch.read_text()) if arch.exists() else {}
+            h[NOW.strftime("%Y-%m-%d")] = [int(NOW.timestamp() * 1000), round(L["hashrate"])]
+            arch.write_text(json.dumps(dict(sorted(h.items())), indent=0))
     # Coinholder-Controlled Fund: the 2-of-3 multisig that received the one-time NU6.1 payout (ZIP 271) and pays approved grants
     CCF = "t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo"
     cc = step("ccf-multisig", lambda: get(f"https://api.blockchair.com/zcash/dashboards/address/{CCF}?limit=0"))
@@ -140,7 +145,7 @@ def weekly(points):
 
 
 def history():
-    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app)", "updated": NOW.isoformat(timespec="seconds")}
+    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app); hashrate points after ZecHub's latest are Blockchair's 24-hour estimate, read daily", "updated": NOW.isoformat(timespec="seconds")}
     def series(name, key_date="close", key_val="supply"):
         d = get(ZH + name + ".json")
         return weekly([(parse_date(str(x[key_date])), float(x[key_val])) for x in d if x.get(key_val) not in (None, "")])
@@ -214,6 +219,10 @@ def history():
             lastt = ser[-1][0]
             ser += [[r["t"], r[k]] for _, r in sorted(own.items()) if k in r and r["t"] > lastt + 12 * 3600 * 1000]
         H["own_from"] = min((r["t"] for r in own.values()), default=None)
+    ha = ARCH / "hashrate.json"
+    if ha.exists() and H.get("hashrate"):
+        lastt = H["hashrate"][-1][0]
+        H["hashrate"] += [v for _, v in sorted(json.loads(ha.read_text()).items()) if v[0] > lastt + 12 * 3600 * 1000]
     prev = OUT / "history.json"
     if prev.exists():
         old = json.loads(prev.read_text())

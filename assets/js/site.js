@@ -432,7 +432,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     add("Transparent", P.transparent, ago(H.transparent, 7), "zec", "", day(H.transparent));
     const pq = last(H.pq); if (pq) add("In post-quantum addresses", pq[1], ago(H.pq, 7, pq[0]) || H.pq[0], "zec", "since NU8", day(H.pq, pq[0]));
     const ns = last(H.nsm); if (ns) add("Removed by the fee burn (NSM)", ns[1], ago(H.nsm, 7, ns[0]), "zec2", "", day(H.nsm, ns[0]));
-    const hr = last(H.hashrate); if (hr) add("Hashrate (weekly)", hr[1], before(H.hashrate, hr[0] - 1), "hash");
+    const hr = last(H.hashrate); if (hr) add("Hashrate", hr[1], ago(H.hashrate, 7, hr[0]) || before(H.hashrate, hr[0] - 1), "hash", "", day(H.hashrate, hr[0]));
     const bx = last(BX); if (bx) add("ZEC priced in bitcoin", bx[1], ago(BX, 7, bx[0]), "btc", "daily close", day(BX, bx[0]));
     const etf = (EC || "").trim().split("\n").slice(1).map(l => l.split(",")).filter(r => r.length > 1 && +r[1]).map(r => [Date.parse(r[0] + "T00:00:00Z"), +r[1]]);
     const el = last(etf); if (el) add("Held by the Zcash ETF (ZCSH)", el[1], ago(etf, 7, el[0]), "zec", "our estimate, as of " + new Date(el[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }), day(etf, el[0]));
