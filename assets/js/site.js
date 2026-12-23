@@ -419,36 +419,40 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const ago = (ser, days, end) => before(ser, (end || now) - days * D);
     const last = (ser) => (ser && ser.length ? ser[ser.length - 1] : null);
     const rows = [];
-    const add = (name, cur, prev, unit, note) => { if (cur == null || !prev) return; rows.push({ name, cur, prev: prev[1], t: prev[0], unit, note }); };
+    // d1: the latest reading 20h–72h before this one (daily datasets); price uses CoinGecko's own 24h change
+    const day = (ser, end) => { const p = before(ser, (end || now) - 0.83 * D); return p && p[0] >= (end || now) - 3 * D ? p : null; };
+    const add = (name, cur, prev, unit, note, d1) => { if (cur == null || !prev) return; rows.push({ name, cur, prev: prev[1], t: prev[0], unit, note, d1: d1 ? d1[1] : null }); };
     const P = L.pools || {};
-    if (PX) add("Price", L.price, ago(PX, 7), "usd");
-    add("Issued supply", L.supply, ago(H.total, 7), "zec");
-    add("Shielded, all pools", L.shielded, ago(H.shielded, 7), "zec");
-    add("Ironwood", P.ironwood, ago(H.ironwood, 7), "zec");
-    add("Sapling", P.sapling, ago(H.sapling, 7), "zec");
-    add("Orchard", P.orchard, ago(H.orchard, 7), "zec");
-    add("Transparent", P.transparent, ago(H.transparent, 7), "zec");
-    const pq = last(H.pq); if (pq) add("In post-quantum addresses", pq[1], ago(H.pq, 7, pq[0]) || H.pq[0], "zec", "since NU8");
-    const ns = last(H.nsm); if (ns) add("Removed by the fee burn (NSM)", ns[1], ago(H.nsm, 7, ns[0]), "zec2");
+    if (PX) add("Price", L.price, ago(PX, 7), "usd", "", L.chg24 != null ? [0, L.price / (1 + L.chg24 / 100)] : null);
+    add("Issued supply", L.supply, ago(H.total, 7), "zec", "", day(H.total));
+    add("Shielded, all pools", L.shielded, ago(H.shielded, 7), "zec", "", day(H.shielded));
+    add("Ironwood", P.ironwood, ago(H.ironwood, 7), "zec", "", day(H.ironwood));
+    add("Sapling", P.sapling, ago(H.sapling, 7), "zec", "", day(H.sapling));
+    add("Orchard", P.orchard, ago(H.orchard, 7), "zec", "", day(H.orchard));
+    add("Transparent", P.transparent, ago(H.transparent, 7), "zec", "", day(H.transparent));
+    const pq = last(H.pq); if (pq) add("In post-quantum addresses", pq[1], ago(H.pq, 7, pq[0]) || H.pq[0], "zec", "since NU8", day(H.pq, pq[0]));
+    const ns = last(H.nsm); if (ns) add("Removed by the fee burn (NSM)", ns[1], ago(H.nsm, 7, ns[0]), "zec2", "", day(H.nsm, ns[0]));
     const hr = last(H.hashrate); if (hr) add("Hashrate (weekly)", hr[1], before(H.hashrate, hr[0] - 1), "hash");
-    const bx = last(BX); if (bx) add("ZEC priced in bitcoin", bx[1], ago(BX, 7, bx[0]), "btc", "daily close");
+    const bx = last(BX); if (bx) add("ZEC priced in bitcoin", bx[1], ago(BX, 7, bx[0]), "btc", "daily close", day(BX, bx[0]));
     const etf = (EC || "").trim().split("\n").slice(1).map(l => l.split(",")).filter(r => r.length > 1 && +r[1]).map(r => [Date.parse(r[0] + "T00:00:00Z"), +r[1]]);
-    const el = last(etf); if (el) add("Held by the Zcash ETF (ZCSH)", el[1], ago(etf, 7, el[0]), "zec", "our estimate, as of " + new Date(el[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }));
+    const el = last(etf); if (el) add("Held by the Zcash ETF (ZCSH)", el[1], ago(etf, 7, el[0]), "zec", "our estimate, as of " + new Date(el[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }), day(etf, el[0]));
     const oi = ((DV && DV.hist_okx_hl) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1]]);
-    const ol = last(oi); if (ol) add("Futures open interest (OKX + Hyperliquid)", ol[1], ago(oi, 7, ol[0]), "zec");
+    const ol = last(oi); if (ol) add("Futures open interest (OKX + Hyperliquid)", ol[1], ago(oi, 7, ol[0]), "zec", "", day(oi, ol[0]));
     const fd = ((DV && DV.fund_hist) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1]]);
-    const fl = last(fd); if (fl) add("Futures funding, annualized (OI-weighted)", fl[1], ago(fd, 7, fl[0]), "apr", "OKX + Hyperliquid");
+    const fl = last(fd); if (fl) add("Futures funding, annualized (OI-weighted)", fl[1], ago(fd, 7, fl[0]), "apr", "OKX + Hyperliquid", day(fd, fl[0]));
     const dp = ((MK && MK.depth_hist) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1] + r[2]]);
-    const dl = last(dp); if (dl) add("Order-book depth, ±2% (dollar markets)", dl[1], ago(dp, 7, dl[0]), "usd0", "daily");
+    const dl = last(dp); if (dl) add("Order-book depth, ±2% (dollar markets)", dl[1], ago(dp, 7, dl[0]), "usd0", "daily", day(dp, dl[0]));
     const f = (v, u) => u === "apr" ? v.toFixed(1) + "%" : u === "usd0" ? "$" + (v / 1e6).toFixed(1) + "M" : u === "btc" ? v.toFixed(5) + " BTC" : u === "usd" ? fmt.usd(v) : u === "hash" ? (v / 1e9).toFixed(1) + " GSol/s" : u === "zec2" ? v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " ZEC" : fmt.int(v) + " ZEC";
     const dz = (r) => { const d = r.cur - r.prev; if (r.unit === "apr") return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts"; if (r.unit === "usd" || r.unit === "usd0" || r.unit === "hash" || r.unit === "btc") return ""; const a = Math.abs(d);
       return (d >= 0 ? "+" : "−") + (r.unit === "zec2" ? a.toLocaleString("en-US", { maximumFractionDigits: 1 }) : fmt.int(a)) + " ZEC"; };
     const pc = (r) => r.unit === "apr" ? "" : r.prev ? fmt.signed((r.cur / r.prev - 1) * 100, Math.abs(r.cur / r.prev - 1) < 0.01 ? 2 : 1) : "";
+    const d1 = (r) => { if (r.d1 == null) return `<td class="n mono muted" data-l="24h">—</td>`; const x = { ...r, prev: r.d1 }; const v = r.unit === "apr" ? dz(x) : pc(x) || dz(x);
+      return `<td class="n mono ${r.cur < r.d1 ? "neg" : r.cur > r.d1 ? "pos" : ""}" data-l="24h">${v}</td>`; };
     const body = rows.map(r => { const neg = r.cur < r.prev;
-      return `<tr><th>${r.name}${r.note ? ` <span class="muted small">(${r.note})</span>` : ""}</th><td class="n mono">${f(r.cur, r.unit)}</td><td class="n mono ${neg ? "neg" : "pos"}">${dz(r)}</td><td class="n mono ${neg ? "neg" : "pos"}">${pc(r)}</td><td class="mono small">${fmt.date(r.t)}</td></tr>`; }).join("");
-    const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change since the reading about 7 days earlier; dates vary by dataset</span></div>
-      <div class="tbl-wrap"><table class="data wk-t"><thead><tr><th>Metric</th><th class="n">Now</th><th class="n">Change</th><th class="n">%</th><th>Compared with</th></tr></thead><tbody>${body}</tbody></table></div>
-      <p class="ps-f">Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest), CoinGecko exchange tickers (depth).</p>`;
+      return `<tr><th>${r.name}${r.note ? ` <span class="muted small">(${r.note})</span>` : ""}</th><td class="n mono" data-l="Now">${f(r.cur, r.unit)}</td>${d1(r)}<td class="n mono ${neg ? "neg" : "pos"}" data-l="7 days">${pc(r) || dz(r)}${pc(r) && dz(r) ? `<span class="wk-abs">${dz(r)}</span>` : ""}</td><td class="mono small">${fmt.date(r.t)}</td></tr>`; }).join("");
+    const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change over 24 hours and over about 7 days; dates vary by dataset</span></div>
+      <div class="tbl-wrap"><table class="data wk-t"><thead><tr><th>Metric</th><th class="n">Now</th><th class="n">24h</th><th class="n">7 days</th><th>7 days vs</th></tr></thead><tbody>${body}</tbody></table></div>
+      <p class="ps-f">24h = change since the latest daily reading 20–72 hours earlier (CoinGecko's 24h figure for price); "—" means no such reading. Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest), CoinGecko exchange tickers (depth).</p>`;
     els.forEach(e => { e.innerHTML = html; });
   }
 

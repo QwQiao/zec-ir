@@ -1121,3 +1121,14 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .h-anchor.ok { color: var(--good); }
 @media (hover: none) { .h-anchor { display: none; } }
 @media print { .h-anchor { display: none; } }
+/* weekly table: absolute 7-day change under the % */
+.wk-t .wk-abs{display:block;font-size:.72rem;opacity:.75;margin-top:2px}
+@media (max-width: 600px) {
+  .wk-t, .wk-t tbody { display: block; min-width: 0 !important; width: 100%; font-size: .8rem; }
+  .wk-t thead { display: none; }
+  .wk-t tbody tr { display: grid; grid-template-columns: 1.3fr 1fr 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line, #e6e0da); }
+  .wk-t tbody th { grid-column: 1 / -1; padding: 0 0 4px; border: 0; white-space: normal; }
+  .wk-t tbody th span { white-space: normal; }
+  .wk-t tbody td { padding: 0; border: 0; text-align: left; }
+  .wk-t tbody td::before { content: attr(data-l); display: block; font-family: inherit; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: #6b625c; margin-bottom: 2px; }
+}
