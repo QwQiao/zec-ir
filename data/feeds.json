@@ -91,11 +91,25 @@
   "max": 6
  },
  {
+  "id": "zakura",
+  "name": "Zakura releases",
+  "url": "https://github.com/zakura-core/zakura/releases.atom",
+  "cat": "release",
+  "max": 3
+ },
+ {
   "id": "zallet",
   "name": "Zallet releases",
   "url": "https://github.com/zcash/wallet/releases.atom",
   "cat": "release",
   "max": 4
+ },
+ {
+  "id": "zkool",
+  "name": "Zkool releases",
+  "url": "https://github.com/hhanh00/zkool2/releases.atom",
+  "cat": "release",
+  "max": 3
  },
  {
   "id": "zodl-android",
@@ -107,7 +121,7 @@
  {
   "id": "zodl-ios",
   "name": "Zodl wallet (iOS) releases",
-  "url": "https://github.com/zodl-inc/zashi-ios/releases.atom",
+  "url": "https://github.com/zodl-inc/zodl-ios/releases.atom",
   "cat": "release",
   "max": 4
  },

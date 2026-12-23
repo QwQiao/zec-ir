@@ -363,6 +363,9 @@ def news():
                 items = [x for x in items if re.search(f["match"], x.get("t", ""), re.I)]
             if f["cat"] == "release":  # library-crate tags (e.g. zebra-state-v22.0.0) are not node releases
                 items = [x for x in items if not re.match(r"^[a-z]+(-[a-z]+)+-v?\d", x.get("title", "").strip())]
+                items = [x for x in items if not re.search(r"-rc[.\d]*\b|-rc$|-beta[.\d]*$|-alpha", x.get("title", "").strip(), re.I) or f["id"] == "zallet"]  # skip release candidates (Zallet is beta-only)
+                for x in items:  # "zkool: v6.41.0" / "zkool-v6.40.0" -> "v6.41.0"
+                    x["title"] = re.sub(r"^zkool[:\s-]+", "", x.get("title", ""), flags=re.I)
             if f["id"] == "zips":  # automated dependency bumps are not news
                 items = [x for x in items if not re.search(r"dependabot|^Bump |actions/", x.get("title", ""), re.I)]
             if f["cat"] == "forum":  # forum spam (customer-service scams with phone numbers, WhatsApp, etc.)
