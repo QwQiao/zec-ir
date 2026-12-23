@@ -17,7 +17,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "network.html#hashrate",
+  "page": "network.html#hashCard",
   "was": "about fourfold in a year, from ≈10 GSol/s in early December 2025",
   "now": "roughly 2.5 to 5 times: weekly readings of ≈8.5–17 GSol/s in December 2025 against ≈38–42 GSol/s in December 2026",
   "why": "December 2025 weekly readings varied; the deck had been corrected but network and debate pages still used one low baseline (independent review)",
@@ -329,7 +329,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html#zcash",
+  "page": "valuation.html",
   "was": "One fifth of new ZEC goes to lockboxes that coinholders control.",
   "now": "It goes to on-chain lockboxes that cannot currently pay out.",
   "why": "ZIP 271/1018: no withdrawal mechanism for accrued lockbox funds (independent fact-check).",

@@ -703,6 +703,17 @@ def build():
     write_ics()
     write_csv()
     base = "https://casezcash.com/"
+    # sources page: a "cited on" link only gets a #src- anchor if that page actually lists the source (deck/factsheet cite inline without a list)
+    sp = OUT / "sources.html"
+    if sp.exists():
+        pid = {}
+        def fix(m):
+            fn, sid = m.group(1), m.group(2)
+            if fn not in pid:
+                f = OUT / fn
+                pid[fn] = set(re.findall(r'id="src-([\w-]+)"', f.read_text())) if f.exists() else set()
+            return f'href="{fn}#src-{sid}"' if sid in pid[fn] else f'href="{fn}"'
+        sp.write_text(re.sub(r'href="([\w-]+\.html)#src-([\w-]+)"', fix, sp.read_text()))
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{base}{'' if p == 'index.html' else p}</loc><lastmod>{now.date()}</lastmod></url>" for p in sitemap if p != "404.html") + "</urlset>")
     # site search index: one entry per section with an id, plus the page itself
