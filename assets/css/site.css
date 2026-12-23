@@ -1031,3 +1031,12 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .rmore > *:not(summary) { margin-top: 10px; }
 @media print { .rmore > summary { display: none; } }
 .risk { align-content: start; }
+/* Ecosystem map on phones: two tiles per row, descriptions clipped to three lines */
+@media (max-width: 560px) {
+  .eco-tiles { grid-template-columns: 1fr 1fr; }
+  .eco-t { padding: 12px 12px 12px 14px; gap: 4px; }
+  .eco-t::before { top: 13px; height: 16px; }
+  .eco-t b { font-size: .9rem; }
+  .eco-t span { font-size: .76rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .eco-t em { font-size: .6rem; letter-spacing: .1em; }
+}
