@@ -75,7 +75,7 @@ nav: signal
 document.addEventListener("DOMContentLoaded", async () => {
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const [N, V] = await Promise.all([ZGET("data/news.json").catch(() => null), ZGET("data/voices.json").catch(() => null)]);
-  const list = document.getElementById("feedList"); let cat = "all", topic = "all", q = "", shown = 40;
+  const list = document.getElementById("feedList"); let cat = "all", topic = "all", q = "", shown = 20;
   if (N) document.getElementById("feedUpdated").textContent = new Date(N.updated).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
   const label = { official: "Organization", forum: "Forum", community: "Community", voices: "Voice", video: "Video", release: "Release" };
   const render = () => {
@@ -90,7 +90,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const qt = new URLSearchParams(location.search).get("topic");
   if (qt) { const b = document.querySelector(`#topics button[data-t="${CSS.escape(qt)}"]`); if (b) b.click(); }
   document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
-  document.getElementById("more").onclick = () => { shown += 40; render(); };
+  document.getElementById("more").onclick = () => { shown += 20; render(); };
   if (V) {
     document.getElementById("people").innerHTML = V.people.map(p => `<div class="person"><div class="nm">${esc(p.name)}</div><div class="rl">${esc(p.role)}</div><div class="tag" style="align-self:flex-start;margin-top:6px">${esc(p.org)}</div><div class="lk">${p.x ? `<a href="https://x.com/${esc(p.x)}" rel="noopener" target="_blank">@${esc(p.x)}${p.x_verified ? " ✓" : ""}</a>` : ""}${Object.entries(p.links || {}).map(([k, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(k)}</a>`).join("")}</div></div>`).join("");
     document.getElementById("orgs").innerHTML = V.orgs.map(o => `<div class="person"><div class="nm">${esc(o.name)}</div><div class="rl">${esc(o.role)}</div><div class="lk">${o.x ? `<a href="https://x.com/${esc(o.x)}" rel="noopener" target="_blank">@${esc(o.x)}</a>` : ""}<a href="${esc(o.site)}" rel="noopener" target="_blank">Website</a></div></div>`).join("");

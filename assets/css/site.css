@@ -993,3 +993,15 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .tabset > [data-tab].tab-off { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }
 @media (max-width: 640px) { .tabbar button { padding: 10px 11px; letter-spacing: .06em; } }
 @media print { .tabbar { display: none; } .tabset > [data-tab].tab-off { position: static; visibility: visible; height: auto; } }
+
+/* "Start here" step bar on the newcomer path pages */
+.startpath { padding-bottom: 0; }
+.sp { border: 1px solid var(--line); background: var(--card); padding: 22px 24px; }
+.sp-k { display: block; font: 500 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.sp ol { list-style: none; counter-reset: sp; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 16px; padding: 0; }
+.sp li { counter-increment: sp; font-size: .9rem; }
+.sp li::before { content: counter(sp) ". "; color: var(--muted); }
+.sp li a { color: var(--muted); text-decoration: none; }
+.sp li[aria-current="step"] a { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--gold); }
+.sp-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) { .sp { padding: 18px 16px; } .sp-btns .btn { flex: 1 1 100%; text-align: center; } }

@@ -338,6 +338,27 @@ errors = []
 warnings = []
 
 
+# The "Start here" path from the home page: each step page gets a step bar with previous and next.
+START_PATH = [("index.html#thesis", "The investment case"), ("debate.html", "The other side"),
+              ("tokenomics.html", "The numbers"), ("invest.html", "How to hold it")]
+
+
+def start_path(name, body):
+    names = [u.split("#")[0] for u, _ in START_PATH]
+    if name not in names[1:]:
+        return body
+    i = names.index(name)
+    prev, nxt = START_PATH[i - 1], START_PATH[i + 1] if i + 1 < len(START_PATH) else None
+    steps = "".join(f'<li{" aria-current=\"step\"" if k == i else ""}><a href="{u}">{t}</a></li>' for k, (u, t) in enumerate(START_PATH))
+    bar = (f'<section class="tight startpath"><div class="wrap"><nav class="sp" aria-label="Start here: step {i + 1} of {len(START_PATH)}">'
+           f'<span class="sp-k">New to ZEC · step {i + 1} of {len(START_PATH)}</span><ol>{steps}</ol>'
+           f'<div class="sp-btns"><a class="btn ghost" href="{prev[0]}">← {prev[1]}</a>'
+           + (f'<a class="btn" href="{nxt[0]}">Next: {nxt[1]} →</a>' if nxt else '<a class="btn" href="updates.html">Done: see what\'s new →</a>')
+           + '</div></nav></div></section>\n')
+    k = body.rfind('<section class="tight"')
+    return body[:k] + bar + body[k:] if k > 0 else body + bar
+
+
 def partial(name):
     p = SRC / "partials" / f"{name}.html"
     if not p.exists():
@@ -658,6 +679,7 @@ def build():
         cited = []
         body = render(raw, ctx, cited)
         body = body.replace("{{sources}}", source_list(cited))
+        body = start_path(page.name, body)
         doc = render(partial("head") + partial("header"), ctx, cited) + body + render(partial("footer"), ctx, cited)
         for asset in ("assets/css/site.css", "assets/js/site.js"):
             h = hashlib.sha1((ROOT / asset).read_bytes()).hexdigest()[:10]

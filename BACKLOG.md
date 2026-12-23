@@ -294,5 +294,5 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 ## Restructure (user feedback 23 Dec: sections poorly organized, too much info on some pages incl. home)
 - [x] Home: cut 2026 timeline, shielded chart, key-facts table and results row; one "Go deeper" link grid (23 Dec)
 - [x] Nav + footer regrouped: Understand · Data · Invest · News & reports (23 Dec)
-- [ ] Trim the heaviest pages (measure words per page; move reference material behind tabs/details or to sub-pages)
-- [ ] Start here: single linear path for newcomers
+- [x] Heaviest pages trimmed with tabs: network −2,100px, invest −2,900px, tokenomics −900px; signal feed 20 at a time (23 Dec). Next candidates: governance votes, index thesis, debate
+- [x] Start here: step bar (1–4, prev/next) on debate, tokenomics, invest (23 Dec)
