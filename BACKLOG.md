@@ -321,3 +321,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Governance open vote: countdown and how-to-vote moved above the ballot breakdown (23 Dec)
 - [x] Invest#where: per-region access tags; table becomes cards on phones (4,100px → 1,900px) (23 Dec)
 - [x] Glossary: hashprice, order-book depth, bid-ask spread, premium/discount to NAV (tooltips site-wide) (23 Dec)
+- [ ] Watch forum t/60424 (23 Dec, individual researcher): Bonsai signer counter-reuse risk (ZIP 274 "smallest counter" rule not enforced by verifiers; all 10 mainnet Bonsai signatures checked clean). Add to risks#quantum only if core teams confirm or a wallet is affected
