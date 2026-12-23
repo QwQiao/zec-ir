@@ -350,23 +350,39 @@ def news():
     pf = OUT / "news.json"
     if pf.exists():
         for it in json.loads(pf.read_text()).get("items", []):
+            it.pop("also", None)  # recomputed below; carrying it over made lists grow on every failed fetch
             prev.setdefault(it["id"], []).append(it)
     allitems = []
     with ThreadPoolExecutor(8) as ex:
         for f, res in zip(feeds, ex.map(one, feeds)):
             allitems += res if res is not None else prev.get(f["id"], [])
-    seen, merged, titles = set(), [], {}
+    seen, merged = set(), []
     norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+    WEEK = 7 * 86400 * 1000  # ts is in milliseconds
+
+    def same(a, b):  # same story on another channel: identical or near-identical title, within a week
+        if abs(a["ts"] - b["ts"]) > WEEK or a["src"] == b.get("src"):
+            return False
+        ka, kb = norm(a["t"]), norm(b["t"])
+        if ka == kb:
+            return len(ka) > 12
+        wa, wb = set(ka.split()), set(kb.split())
+        return min(len(wa), len(wb)) >= 6 and len(wa & wb) / len(wa | wb) >= 0.7
+
     for it in sorted(allitems, key=lambda x: -x["ts"]):
         if it["u"] in seen or not it["t"]:
             continue
         seen.add(it["u"])
-        k = norm(it["t"])
-        first = titles.get(k)
-        if first and len(k) > 12 and abs(first["ts"] - it["ts"]) < 7 * 86400:
-            first.setdefault("also", []).append({"u": it["u"], "src": it.get("src", "")})
-            continue  # same post on another channel (e.g. a newsletter and its video): list once
-        titles[k] = it
+        first = next((m for m in merged if same(m, it)), None)
+        if first:
+            if all(x["u"] != it["u"] for x in first.get("also", [])):
+                first.setdefault("also", []).append({"u": it["u"], "src": it.get("src", "")})
+            if it["cat"] == "official" and first["cat"] != "official":  # lead with the official post
+                also = first.pop("also")
+                lead = {k: v for k, v in first.items()}
+                first.clear(); first.update(it)
+                first["also"] = [{"u": lead["u"], "src": lead["src"]}] + [x for x in also if x["u"] != it["u"]]
+            continue
         merged.append(it)
     write("news.json", {"updated": NOW.isoformat(timespec="seconds"), "items": merged[:400]})
 

@@ -325,3 +325,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Section headings: hover "Copy link" copies the section URL (desktop; hidden on touch and print) (23 Dec)
 - [ ] Early Jan: Cypherpunk (CYPH) monthly holdings update for 31 Dec (site shows 349,261 ZEC at 30 Nov) → invest#treasury, tokenomics holders, factsheet, deck
 - [x] News feed: forum spam filter (scam phone numbers, WhatsApp, customer-service spam) after a Shopee scam post reached the feed (23 Dec)
+- [x] News feed: fixed duplicate-merge bug (ms vs s window), near-identical title matching, official post leads, no growing also-lists (23 Dec)
