@@ -41,20 +41,22 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div><p class="eyebrow">Security</p><h2>Hashrate at all-time highs</h2></div>
       <p>More hashrate makes the chain costlier to attack. Weekly hashrate rose roughly 2 to 5 times in a year: weekly readings of ≈8.5–17 GSol/s in December 2025 against ≈38–42 GSol/s in December 2026, as new pools (Foundry), public-company miners (Cypherpunk) and fresh ASIC deployments arrived.{{src:foundrypr,zechubdata}}</p>
     </div>
-    <div class="chart-card" id="hashCard" style="padding-left:0;padding-right:0">
+    <div class="tabset" data-label="Mining and security">
+    <div class="chart-card" id="hashCard" data-tab="Hashrate" style="padding-left:0;padding-right:0">
       <div class="range" role="group" aria-label="Time range" id="hashRange" style="margin-bottom:14px"><button aria-pressed="false" data-y="1">1Y</button><button aria-pressed="true" data-y="3">3Y</button><button aria-pressed="false" data-y="99">All</button></div>
       <div class="chart" id="hashChart"></div>
       <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
     </div>
-    <div class="card" id="minerecon" style="margin-top:24px"><span class="k">Miner economics</span><h3 style="margin:4px 0 8px">What miners earn, and how little comes from fees</h3>
+    <div class="card" id="minerecon" data-tab="Miner economics" style="margin-top:24px"><span class="k">Miner economics</span><h3 style="margin:4px 0 8px">What miners earn, and how little comes from fees</h3>
       <div class="grid g4" id="meGrid" style="margin:14px 0"></div>
       <p class="small">Each block creates 0.5208 ZEC, of which 80% goes to the miner and 20% to development lockboxes.{{src:zip1018}} Fees are tiny by comparison, and since NU7, 60% of fees are removed from circulation rather than paid to miners.{{src:zip235}} So miners are paid almost entirely by new issuance, which halves at block 6,132,390 (about Nov 2028): unless fees or the price rise, the security budget falls with it. <a class="textlink" href="risks.html">Risk factors</a></p>
       <p class="small muted" style="margin:8px 0 0">Live, from the last 24 hours of blocks: miner income = blocks × 0.4167 ZEC; fees ≈ average fee × transactions, from Blockchair; hashprice = miner income in dollars ÷ hashrate.{{src:node,blockchair}}</p>
     </div>
-    <div class="card" id="energy" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
+    <div class="card" id="energy" data-tab="Energy use" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
       <p class="small">Crypto firms licensed under the EU's MiCA rules must publish environmental indicators, including estimated energy use, for each crypto-asset they provide services in. Two such disclosures, both prepared by the same data vendor (Crypto Risk Metrics) for CheckSig (December 2025) and OKX (August 2026), put Zcash at about <b>322 million kWh a year</b> (322 GWh). In OKX's table that ranks sixth among the assets it lists; Bitcoin is about 155 billion kWh, roughly 480 times as much (CheckSig's report gives Bitcoin a higher figure, about 610 times Zcash's).{{src:checksigenv,okxmica}} The Zcash estimate barely changed between the two reports, while mining grew: weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average and about 3 times its average over August 2025 to August 2026 (our calculation from the hashrate series above), so today's consumption is likely well above the estimate unless miners' hardware became correspondingly more efficient.{{src:zechubdata}} These are modelled estimates, not measurements, and other providers' methods give different figures.</p>
     </div>
-    <div class="chart-card" id="minersCard" style="margin-top:24px">
+    <div data-tab="Who mines" id="whomines">
+    <div class="chart-card" id="minersCard">
       <h3 style="margin:0 0 4px">Who produced recent blocks</h3>
       <p class="small muted" id="minersMeta" style="margin:0 0 12px">Loading…</p>
       <div id="minersBars"></div>
@@ -62,6 +64,8 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="chart-foot"><span>Counted from the name each miner writes into its blocks (the coinbase tag), via Blockchair.{{src:blockchair}} A pool is named only when its tag names it, and tags can be copied. “Mined by &lt;account&gt;” tags carry an account name but no pool name. Untagged blocks may come from pools, private miners or large self-mining companies. Refreshed every 6 hours.</span></div>
     </div>
     <div class="callout warn"><p><b>Concentration.</b> <span id="minersSum">A few large pools produce most blocks.</span> Concentrated mining is a common proof-of-work risk. Crosslink, a proposed proof-of-stake finality layer, would make confirmed blocks irreversible, protecting against the rollbacks and double-spends that a dominant miner could otherwise attempt.{{src:crosslinkfaq}} See <a href="risks.html#mining">risks</a>.</p></div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -122,18 +126,22 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="card" style="background:var(--bg)"><span class="k">A year earlier</span><div class="kpi-inline" id="usYr">—</div><p class="small muted" id="usYrS">same week, 2025</p></div>
       <div class="card" style="background:var(--bg)"><span class="k">Peak week</span><div class="kpi-inline" id="usPk">—</div><p class="small muted" id="usPkS">—</p></div>
     </div>
+    <div class="tabset" data-label="Network activity">
+    <div data-tab="Shielded share" id="usTab">
     <div class="chart-card" id="usCard" style="background:var(--bg)">
       <h3>Shielded share of weekly transactions</h3>
       <p class="sub">Percent of all transactions each week. Weekly figures from ZecHub, built from chain data.</p>
       <div id="usChart"></div>
     </div>
     <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
-    <div class="chart-card" id="actCard" style="background:var(--bg);margin-top:28px">
+    </div>
+    <div class="chart-card" id="actCard" data-tab="All transactions and addresses" style="background:var(--bg)">
       <h3>Daily transactions and transparent active addresses</h3>
       <p class="sub">7-day averages since 2022. Transactions leave out block-reward payouts. Active addresses counts only transparent addresses that sent or received that day: shielded addresses are invisible by design, so a falling count can partly reflect activity moving into shielded pools.</p>
       <div class="legend"><span><i style="background:#d39500"></i>Transactions</span><span><i style="background:#8a7f78"></i>Transparent active addresses</span></div>
       <div id="actChart"></div>
       <div class="chart-foot"><span>Source: Coin Metrics Community data, refreshed hourly.{{src:cmactivity}}</span></div>
+    </div>
     </div>
 
     <div class="sec-head" style="margin-top:56px"><div><p class="eyebrow">Node software</p><h2>Who runs the network</h2></div><p>Which software full nodes run, from ZecHub's weekly count. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet. Crawlers see different subsets of the network, so totals differ between sources (Blockchair's count is shown at the top of this page); the split between clients is the useful part.{{src:zechubweekly}}</p></div>

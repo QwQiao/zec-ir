@@ -979,3 +979,17 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .explore a.card:hover, .explore a.card:focus-visible { border-color: var(--gold, #d39500); transform: translateY(-2px); }
 .explore a.card h4 { margin: 6px 0 4px; }
 @media (max-width: 640px) { .explore { grid-template-columns: 1fr; } .explore a.card p { display: none; } }
+
+/* Tabsets: related cards share one space. Inactive panels stay laid out at full width
+   (so charts measure correctly) but take no height. */
+.tabset { position: relative; }
+.tabbar { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin: 0 0 18px; overflow-x: auto; scrollbar-width: none; }
+.tabbar::-webkit-scrollbar { display: none; }
+.tabbar button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 10px 16px; font: 500 .78rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tabbar button:hover { color: var(--ink); }
+.tabbar button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+.tabbar button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.tabset > [data-tab] { margin-top: 0 !important; }
+.tabset > [data-tab].tab-off { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }
+@media (max-width: 640px) { .tabbar button { padding: 10px 11px; letter-spacing: .06em; } }
+@media print { .tabbar { display: none; } .tabset > [data-tab].tab-off { position: static; visibility: visible; height: auto; } }

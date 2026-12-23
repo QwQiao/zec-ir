@@ -671,3 +671,33 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     t.textContent = days <= 0 ? "today" : days === 1 ? "yesterday" : days < 60 ? days + " days ago" : fmt.date(d);
   });
 })();
+
+/* Tabsets: <div class="tabset"> with children [data-tab="Label"]. Deep links to an id inside a panel open it. */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".tabset").forEach((ts, n) => {
+    const panels = [...ts.children].filter((c) => c.hasAttribute("data-tab"));
+    if (panels.length < 2) return;
+    const bar = document.createElement("div");
+    bar.className = "tabbar"; bar.setAttribute("role", "tablist");
+    if (ts.dataset.label) bar.setAttribute("aria-label", ts.dataset.label);
+    const btns = panels.map((p, i) => {
+      if (!p.id) p.id = "tabp" + n + "-" + i;
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = p.dataset.tab; b.id = p.id + "-t";
+      b.setAttribute("role", "tab"); b.setAttribute("aria-controls", p.id);
+      p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id);
+      b.addEventListener("click", () => show(i));
+      b.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const j = (i + d + panels.length) % panels.length; show(j); btns[j].focus(); } });
+      bar.appendChild(b); return b;
+    });
+    const show = (k) => panels.forEach((p, i) => {
+      const on = i === k; p.classList.toggle("tab-off", !on); p.setAttribute("aria-hidden", on ? "false" : "true");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false"); btns[i].tabIndex = on ? 0 : -1;
+      if (on) window.dispatchEvent(new Event("resize"));
+    });
+    ts.insertBefore(bar, panels[0]);
+    const open = () => { const h = decodeURIComponent(location.hash.slice(1)); const k = h ? panels.findIndex((p) => p.id === h || p.querySelector("#" + CSS.escape(h))) : -1; return k; };
+    const k0 = open(); show(k0 >= 0 ? k0 : 0);
+    window.addEventListener("hashchange", () => { const k = open(); if (k >= 0) show(k); });
+  });
+});
