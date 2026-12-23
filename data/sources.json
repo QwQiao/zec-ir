@@ -1149,5 +1149,13 @@
  "zffrost": {
   "t": "Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)",
   "u": "https://forum.zcashcommunity.com/t/60479"
+ },
+ "nsapqc": {
+  "t": "Breaking Defense (Dec 2026) — NSA urges immediate shift to post-quantum encryption for national security systems",
+  "u": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/"
+ },
+ "nsapqccj": {
+  "t": "ClearanceJobs (4 Dec 2026) — NSA says frontier AI advances are accelerating the push to post-quantum cryptography (2 Dec releases; joint ONCD-NSA-CISA statement: no immediate and widespread threat)",
+  "u": "https://news.clearancejobs.com/2026/12/04/nsa-says-frontier-ai-advances-are-accelerating-the-push-to-post-quantum-cryptography/"
  }
 }
