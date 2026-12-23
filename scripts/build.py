@@ -797,6 +797,11 @@ def build():
             if m.group(2) in ("srch", "changelog"):  # search dialog; commit log is noise
                 continue
             idx.append({"u": f.name + "#" + m.group(2), "p": title, "h": clean(hh.group(1)), "t": txt[:1400], "l": lang})
+        # tab panels (nested inside sections): each gets its own entry, so a result opens that tab
+        for m in re.finditer(r'<div(?=[^>]*\sdata-tab="([^"]+)")(?=[^>]*\sid="([\w-]+)")[^>]*>(.*?)(?=<div[^>]*\sdata-tab="|</section>)', main, re.S):
+            head = [h for h in re.findall(r"<h2[^>]*>(.*?)</h2>", main[:m.start()], re.S)]
+            label = clean(m.group(1)) + (" · " + clean(head[-1]) if head else "")
+            idx.append({"u": f.name + "#" + m.group(2), "p": title, "h": label, "t": clean(m.group(3))[:1400], "l": lang})
         for attrs, q, ans in re.findall(r"<details([^>]*)><summary>(.*?)</summary>(.*?)</details>", main, re.S):
             did = re.search(r'\sid="([\w-]+)"', attrs)
             idx.append({"u": f.name + ("#" + did.group(1) if did else ""), "p": title, "h": clean(q), "t": clean(ans)[:600], "l": lang})
