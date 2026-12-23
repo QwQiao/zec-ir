@@ -1095,3 +1095,16 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   #market table.facts th, #market table.facts td { display: block; border: 0; padding: 0; text-align: left; }
   #market table.facts th { font: 500 .62rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 }
+.riskmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); background: #fff; margin-bottom: 36px; }
+.riskmap .rm-g { padding: 18px 20px; border-right: 1px solid var(--line); }
+.riskmap .rm-g:last-child { border-right: 0; }
+.riskmap .rm-k { display: block; font: 500 .66rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; padding-left: 12px; position: relative; }
+.riskmap .rm-k::before { content: ""; position: absolute; left: 0; top: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.riskmap .rm-high .rm-k { color: var(--bad); } .riskmap .rm-high .rm-k::before { background: var(--bad); }
+.riskmap .rm-l a { display: block; padding: 7px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.riskmap .rm-l a:first-child { border-top: 0; }
+.riskmap .rm-l a b { display: block; font-weight: 500; font-size: .92rem; }
+.riskmap .rm-l a span { font-size: .74rem; color: var(--muted); }
+.riskmap .rm-l a:hover b { text-decoration: underline; text-decoration-color: var(--gold); }
+@media (max-width: 760px) { .riskmap { grid-template-columns: 1fr; } .riskmap .rm-g { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; } .riskmap .rm-g:last-child { border-bottom: 0; } }
+@media (max-width: 560px) { .riskmap .rm-l a span { display: none; } .riskmap .rm-l a { padding: 6px 0; } .riskmap .rm-l a b { font-size: .88rem; } }

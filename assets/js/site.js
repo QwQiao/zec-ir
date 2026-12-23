@@ -746,3 +746,16 @@ const zFold = () => {
   });
 };
 window.addEventListener("load", () => { zFold(); setTimeout(zFold, 3000); });
+
+/* Risk factors: an at-a-glance map of every risk, grouped by our severity label, linking to its card */
+document.addEventListener("DOMContentLoaded", () => {
+  const nav = document.getElementById("riskmap"); if (!nav) return;
+  const groups = {};
+  document.querySelectorAll(".risk[id]").forEach((r) => { const hh = r.querySelector("h2, h3"); if (!hh) return;
+    const sev = (r.querySelector(".row .tag") || {}).textContent || "Other";
+    const cat = (r.querySelectorAll(".row .tag")[1] || {}).textContent || "";
+    (groups[sev.trim()] = groups[sev.trim()] || []).push(`<a href="#${r.id}"><b>${hh.textContent}</b><span>${cat}</span></a>`);
+  });
+  nav.innerHTML = ["High", "Medium", "Low"].filter((k) => groups[k]).map((k) =>
+    `<div class="rm-g rm-${k.toLowerCase()}"><span class="rm-k">${k} · ${groups[k].length}</span><div class="rm-l">${groups[k].join("")}</div></div>`).join("");
+});
