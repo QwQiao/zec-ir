@@ -165,11 +165,11 @@
  },
  {
   "re": "current wallets let you move them to Ironwood|up-to-date wallets prompt you to move funds to Ironwood",
-  "why": "Zodl's Sapling-to-Ironwood tool is still in development (ZODL, 18 Dec 2026)"
+  "why": "Migration is user-initiated: Zodl for Android 3.24.0 (22 Dec 2026) added a one-step Sapling-to-Ironwood transfer the user must start"
  },
  {
   "re": "(?i:wallets do this automatically|migrate(s|d)? automatically)",
-  "why": "Migration to Ironwood is user-confirmed, and Zodl's Sapling tool is still in development"
+  "why": "Migration to Ironwood is user-confirmed (Zodl's Sapling tool, 22 Dec 2026, is a transfer the user starts)"
  },
  {
   "re": "ban since Jan 2026",

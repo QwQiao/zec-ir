@@ -1109,5 +1109,9 @@
  "zechubpq": {
   "t": "ZecHub dataset — transparent vs post-quantum (Bonsai) transparent ZEC by block: 5,224.10 PQ ZEC of 12,108,213.72 transparent at block 3,700,682 (21 Dec 2026)",
   "u": "https://github.com/ZecHub/zechub-wiki/blob/main/public/data/zcash/transparent_split_series.json"
+ },
+ "zodl3240": {
+  "t": "ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow",
+  "u": "https://github.com/zodl-inc/zodl-android/releases/tag/3.24.0-4530"
  }
 }
