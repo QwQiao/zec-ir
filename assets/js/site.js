@@ -703,3 +703,11 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("hashchange", () => { const k = open(); if (k >= 0) { show(k); const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) requestAnimationFrame(() => t.scrollIntoView({ block: "start" })); } });
   });
 });
+
+/* Printing: open folded details (risk cards, FAQ) so paper copies are complete; links into folded text open it */
+window.addEventListener("beforeprint", () => document.querySelectorAll("details:not([open])").forEach((d) => { d.dataset.pr = "1"; d.open = true; }));
+window.addEventListener("afterprint", () => document.querySelectorAll("details[data-pr]").forEach((d) => { d.open = false; delete d.dataset.pr; }));
+document.addEventListener("DOMContentLoaded", () => {
+  const openTo = () => { const h = decodeURIComponent(location.hash.slice(1)); const t = h && document.getElementById(h); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView({ block: "start" }); } };
+  openTo(); window.addEventListener("hashchange", openTo);
+});
