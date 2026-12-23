@@ -1157,5 +1157,10 @@
  "nsapqccj": {
   "t": "ClearanceJobs (4 Dec 2026) — NSA says frontier AI advances are accelerating the push to post-quantum cryptography (2 Dec releases; joint ONCD-NSA-CISA statement: no immediate and widespread threat)",
   "u": "https://news.clearancejobs.com/2026/12/04/nsa-says-frontier-ai-advances-are-accelerating-the-push-to-post-quantum-cryptography/"
+ },
+ "str4dpoll": {
+  "t": "str4d (Zcash developer) on the Sapling pause poll choices, forum, 23 Dec 2026",
+  "u": "https://forum.zcashcommunity.com/t/60477/6",
+  "d": "Says voting for choice 3 is in practice equivalent to choice 2: a demonstrable imminent threat would trigger a security-incident pause, as with the Orchard circuit in June"
  }
 }
