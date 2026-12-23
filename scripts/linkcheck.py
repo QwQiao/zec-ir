@@ -24,6 +24,14 @@ def urls():
     return out
 
 def check(u):
+    c, st = check1(u)
+    if st.startswith("dead:"):  # network-level failure (DNS, timeout, reset): retry once before calling it dead
+        import time
+        time.sleep(3)
+        c, st = check1(u)
+    return c, st
+
+def check1(u):
     ctx = ssl.create_default_context()
     for method in ("HEAD", "GET"):
         try:

@@ -852,6 +852,12 @@
   "status": "ok"
  },
  {
+  "url": "https://www.21shares.com/en-eu/product/zcash",
+  "where": "source:21sharespg",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://www.allium.so/reports/zcash-zec-june-2026",
   "where": "source:alliumjune",
   "code": 200,
