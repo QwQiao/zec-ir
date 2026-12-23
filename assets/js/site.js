@@ -819,3 +819,14 @@ document.addEventListener("DOMContentLoaded", () => {
     p.appendChild(b);
   });
 });
+
+/* Deep links: charts above the target load late and push it down, so re-anchor a few times unless the reader has started scrolling */
+(() => {
+  if (!location.hash || location.hash.length < 2) return;
+  let moved = false; const stop = () => { moved = true; };
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
+  const fix = () => { if (moved) return; let t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {} if (t && t.offsetParent !== null && Math.abs(t.getBoundingClientRect().top) > 200) t.scrollIntoView({ block: "start", behavior: "instant" }); };
+  let timer = 0; const ro = window.ResizeObserver ? new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(fix, 120); }) : null;
+  document.addEventListener("DOMContentLoaded", () => { if (ro) { ro.observe(document.documentElement); const m = document.querySelector("main"); if (m) ro.observe(m); } setTimeout(() => ro && ro.disconnect(), 10000); });
+  window.addEventListener("load", () => [300, 1500].forEach((ms) => setTimeout(fix, ms)));
+})();

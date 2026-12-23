@@ -1184,3 +1184,4 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .bib-f input:focus { outline: 2px solid var(--gold-ink); outline-offset: 1px; }
 @media print { .bib-f { display: none; } }
 @media (max-width:600px){table.data.wv-t th{letter-spacing:.02em;font-size:.64rem}table.data.wv-t th,table.data.wv-t td{padding-right:6px}}
+:target { scroll-margin-top: 140px; }
