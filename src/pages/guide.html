@@ -91,27 +91,3 @@ search: scam, scams, phishing, fake support, impersonation, wallet, hardware wal
 </section>
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
-<script>
-/* Address checker: prefix only, entirely client-side */
-(() => {
-  const inp = document.getElementById("addrIn"), out = document.getElementById("addrOut"); if (!inp) return;
-  const tab = (id) => `<a class="textlink" href="#nu8" data-tab="${id}">What to do</a>`;
-  const R = [
-    [/^(sk|secret-extended-key|zxviews|[KL5][1-9A-HJ-NP-Za-km-z]{50})/i, "<b>This looks like a private key or viewing key, not an address.</b> Never paste keys or seed phrases into any website. Clear this box.", null],
-    [/^(abandon|[a-z]+ [a-z]+ [a-z]+ [a-z]+)/, "<b>This looks like words, possibly a seed phrase.</b> Never type a seed phrase into any website. Clear this box.", null],
-    [/^tex1/, "<b>TEX address</b> (transparent-source-only, ZIP 320), usually an exchange deposit address. It accepts funds only from a transparent address.", "exchange"],
-    [/^t[13]/, "<b>Transparent address</b> (legacy t-address). Balances are public, and these addresses are not quantum-safe: NU8 added post-quantum transparent receivers that holders move to themselves.", "transparent"],
-    [/^zs1/, "<b>Sapling address.</b> Since NU8 the Sapling pool is closed to deposits, so do not send new funds here. Funds already in Sapling can still be moved out, and a proposal would pause Sapling withdrawals from 12 January 2027.", "sapling"],
-    [/^zc/, "<b>Sprout address</b> (the 2016 shielded pool). Sprout became unspendable at NU7.", "unsure"],
-    [/^(u|zu|tu)1/, "<b>Unified address.</b> It bundles receivers for several pools, and an up-to-date wallet picks the best one. Where your existing funds sit depends on your wallet: check its balance screen for Sapling, Orchard or Ironwood amounts.", "unsure"],
-  ];
-  const run = () => {
-    const v = inp.value.trim(); if (!v) { out.innerHTML = ""; return; }
-    const hit = R.find(([re]) => re.test(v));
-    out.innerHTML = hit ? `<p style="margin:0">${hit[1]}${hit[2] ? " " + tab(hit[2]) : ""}</p>` : `<p style="margin:0">Not a recognised Zcash mainnet address prefix. Check you copied the whole address.</p>`;
-    if (hit && hit[2] == null) out.querySelector("p").style.color = "var(--bad)";
-  };
-  inp.addEventListener("input", run);
-  out.addEventListener("click", (e) => { const a = e.target.closest("[data-tab]"); if (!a) return; const b = document.getElementById("nu8t-" + a.dataset.tab); if (b) b.click(); });
-})();
-</script>
