@@ -318,3 +318,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Phones: fee-removal, ZEC-in-BTC, valuation caveats and shielded-tx figure cards swipe (23 Dec)
 - [x] (partial, 23 Dec) Weekly table on updates/network now includes ZEC/BTC, ETF ZEC held and futures OI (OI row appears once 7 days of history exist); depth and funding still to add
 - [x] Risks: "at a glance" map grouping all 10 risks by severity, each linking to its card (23 Dec)
+- [x] Governance open vote: countdown and how-to-vote moved above the ballot breakdown (23 Dec)
