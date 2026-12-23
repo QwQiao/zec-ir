@@ -15,7 +15,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#compare">Comparables</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#holders">Holders &amp; pools</a>
+  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#holders">Holders &amp; pools</a>
 </div></nav>
 
 <section id="supply">
@@ -26,7 +26,8 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div class="stat"><div class="v">3.8%</div><div class="l">Annual inflation</div><div class="d">≈1.8% after Nov 2028</div></div>
       <div class="stat"><div class="v" data-live="fdv">—</div><div class="l">Fully diluted value</div><div class="d">price × 21M</div></div>
     </div>
-    <div class="split" style="margin-top:64px">
+    <div class="tabset" data-label="Supply rules" style="margin-top:56px">
+    <div class="split" data-tab="The rules" id="rules">
       <div>
         <h2>The rules</h2>
         <p>Zcash launched on 28 October 2016 with no premine and no token sale. New ZEC is created only as a block reward. For the first four years, 20% of each reward went to the company's founders, investors and employees and to the Zcash Foundation (the Founders' Reward, 10% of the eventual 21 million).{{src:eccfr,zip214}} The schedule is enforced by every node, and changing it would take a network upgrade that node operators choose to run.</p>
@@ -41,6 +42,20 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         <tr><th>Past halvings</th><td>{{f:halvings_past}}</td></tr>
         <tr><th>Next halving</th><td>{{f:next_halving}}</td></tr>
       </table>
+    </div>
+    <div data-tab="How ZEC compares" id="compare">
+      <p class="small" style="margin:0 0 12px">ZEC shares Bitcoin's supply design and competes with Monero on privacy. Market figures are live from CoinGecko; protocol parameters come from each project's own rules. For supply pressure and security budget, see <a href="valuation.html">Valuation</a>.</p>
+    <div class="tbl-wrap"><table class="data" id="compTable">
+      <thead><tr><th></th><th class="n">Price</th><th class="n">Market cap</th><th class="n">Max supply</th><th class="n">Issued</th><th>Block time</th><th>Privacy</th><th>Consensus</th></tr></thead>
+      <tbody>
+        <tr data-id="zcash"><td><b>Zcash (ZEC)</b></td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>25 s</td><td>Optional; zk-SNARKs; whole-pool anonymity set</td><td>PoW (Equihash); PoS finality proposed</td></tr>
+        <tr data-id="bitcoin"><td>Bitcoin (BTC)</td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>10 min</td><td>None (transparent)</td><td>PoW (SHA-256)</td></tr>
+        <tr data-id="monero"><td>Monero (XMR)</td><td class="n">—</td><td class="n">—</td><td class="n">No cap (tail emission)</td><td class="n">—</td><td>2 min</td><td>Mandatory; ring signatures (small decoy sets)</td><td>PoW (RandomX)</td></tr>
+        <tr data-id="litecoin"><td>Litecoin (LTC)</td><td class="n">—</td><td class="n">—</td><td class="n">84M</td><td class="n">—</td><td>2.5 min</td><td>Optional (MWEB extension blocks)</td><td>PoW (Scrypt)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">“Issued” is circulating supply as a share of max supply, where a cap exists. This comparison describes designs and is not a ranking.</p>
+    </div>
     </div>
   </div>
 </section>
@@ -83,24 +98,6 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
   </div>
 </section>
 
-<section id="compare">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Comparables</p><h2>How ZEC compares</h2></div>
-      <p>ZEC shares Bitcoin's supply design and competes with Monero on privacy. Market figures are live from CoinGecko; protocol parameters come from each project's own rules. For supply pressure and security budget, see <a href="valuation.html">Valuation</a>.</p>
-    </div>
-    <div class="tbl-wrap"><table class="data" id="compTable">
-      <thead><tr><th></th><th class="n">Price</th><th class="n">Market cap</th><th class="n">Max supply</th><th class="n">Issued</th><th>Block time</th><th>Privacy</th><th>Consensus</th></tr></thead>
-      <tbody>
-        <tr data-id="zcash"><td><b>Zcash (ZEC)</b></td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>25 s</td><td>Optional; zk-SNARKs; whole-pool anonymity set</td><td>PoW (Equihash); PoS finality proposed</td></tr>
-        <tr data-id="bitcoin"><td>Bitcoin (BTC)</td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>10 min</td><td>None (transparent)</td><td>PoW (SHA-256)</td></tr>
-        <tr data-id="monero"><td>Monero (XMR)</td><td class="n">—</td><td class="n">—</td><td class="n">No cap (tail emission)</td><td class="n">—</td><td>2 min</td><td>Mandatory; ring signatures (small decoy sets)</td><td>PoW (RandomX)</td></tr>
-        <tr data-id="litecoin"><td>Litecoin (LTC)</td><td class="n">—</td><td class="n">—</td><td class="n">84M</td><td class="n">—</td><td>2.5 min</td><td>Optional (MWEB extension blocks)</td><td>PoW (Scrypt)</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note" style="margin-top:10px">“Issued” is circulating supply as a share of max supply, where a cap exists. This comparison describes designs and is not a ranking.</p>
-  </div>
-</section>
 
 <section id="split">
   <div class="wrap">
