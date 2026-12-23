@@ -26,7 +26,6 @@ nav: overview
   <div class="pools-split" data-pools></div>
   <div class="callout" id="sapling-alert" style="margin:28px 0 0"><p class="small" style="margin:0"><b>Holding ZEC in the old Sapling pool?</b> A proposal published on 22 Dec 2026 by ten Zcash groups would pause all Sapling withdrawals from 12 January 2027 until a post-quantum recovery method ships. About <b data-live="sapling">246K</b> ZEC sits in Sapling now (live).<span id="sapOut"></span> Polls run 23 Dec – 5 Jan; nothing is decided yet. The proposers advise moving Sapling funds to Ironwood or a post-quantum transparent address before 12 January.{{src:saplingpause}}</p><p class="small" style="margin:12px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px"><a class="textlink" href="guide.html#nu8">What to do</a><a class="textlink" href="guide.html#addrcheck">Check an address</a><a class="textlink" href="network.html#sapling-exit">Sapling exit tracker</a></p></div>
   <div class="since" id="since" hidden style="margin:28px 0 0"></div>
-  <div style="margin-top:28px">{{latest_results}}</div>
   <div class="upnext" id="upnext" hidden>
     <div class="up-h"><span class="up-k">Coming up</span><a class="textlink" href="calendar.html">Full calendar · add to your calendar</a></div>
     <div class="up-cards swipe" id="upCards" tabindex="0" role="region" aria-label="Coming up"></div>
@@ -103,62 +102,19 @@ nav: overview
   </div>
 </section>
 
-<section class="dark" id="timeline">
-  <div class="codebg" aria-hidden="true"></div>
+<section class="tight" id="explore">
   <div class="wrap">
-    <p class="eyebrow">What changed in 2026</p>
-    <p class="big-statement">The year Zcash rebuilt itself.</p>
-    <p class="lede" style="margin-top:28px;color:#d9d0c8">Its original development team walked out of the company that built it,{{src:eccquit}} a critical bug was found and fixed,{{src:sproutbug}} and the network then shipped faster blocks, a new shielded pool and post-quantum addresses.{{src:zip218,nu63z,pqblock}} Meanwhile the first ETFs and ETPs launched.{{src:zcsh8k,zecx_pr}} If you last looked at Zcash in 2024, most of what you knew is out of date.</p>
-    <div class="grid g4" style="margin-top:48px">
-      <div class="card line"><span class="k">Jan</span><h4>ECC team departs</h4><p class="small muted">The full team resigned after a board dispute and re-formed as ZODL, which in March raised a $25M seed round from Paradigm, a16z and others.{{fs:zodlraise}}</p></div>
-      <div class="card line"><span class="k">Jun–Jul</span><h4>Orchard bug → Ironwood</h4><p class="small muted">A soundness bug was reported by security researcher Taylor Hornby and fixed within days. In July, Ironwood launched with a machine-checked proof that its modeled rules conserve value.{{fs:orchardzf}}{{src:iwbalance,iwscope}}</p></div>
-      <div class="card line"><span class="k">Aug–Nov</span><h4>ETFs and ETPs go live</h4><p class="small muted">Grayscale's ZCSH listed on NYSE Arca, 21Shares' and Valour's ETPs launched in Europe, and Winklevoss and Bitwise filed.{{fs:zcsh8k}}</p></div>
-      <div class="card line"><span class="k">Nov–Dec</span><h4>NU7 and NU8</h4><p class="small muted">25-second blocks, fee removal, Sprout retired; then post-quantum transparent addresses and Sapling closed to deposits.{{fs:zip259}}</p></div>
-    </div>
-    <div class="btns" style="margin-top:40px"><a class="btn ghost" href="roadmap.html">Full timeline &amp; roadmap</a></div>
-  </div>
-</section>
-
-<section id="shielded">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Adoption</p><h2>Shielded supply</h2></div>
-      <p>ZEC held in shielded pools, where amounts and owners are encrypted. This is the clearest on-chain signal that people use Zcash for what it is for.</p>
-    </div>
-    <div class="chart-card" id="shieldCard">
-      <h3>Shielded ZEC, all pools</h3>
-      <p class="sub">Weekly, 2017 to today. Numbered markers are network upgrades. <span id="shDelta"></span> Source: ZecHub public dataset, from chain data.</p>
-      <div class="chart" id="shieldChart" style="height:320px"></div>
-      <ol class="marks" id="shMarks" aria-label="Events marked on the chart"></ol>
-      <div class="chart-foot"><span>Shielded = Sprout + Sapling + Orchard + Ironwood. The lockbox is excluded.</span></div>
+    <div class="sec-head"><div><p class="eyebrow">Go deeper</p><h2>Everything else, one click away</h2></div><p>The home page is the summary. Each area below has the full detail, charts and sources.</p></div>
+    <div class="grid g3 explore">
+      <a class="card" href="report.html#2026"><span class="k">2026 annual review</span><h4>The year Zcash rebuilt itself</h4><p class="small muted">Team exit, Ironwood, ETFs, NU7 and NU8, measured against 1 January.</p></a>
+      <a class="card" href="network.html#pools"><span class="k">Adoption</span><h4>Shielded pools over time</h4><p class="small muted">How much ZEC is encrypted, by pool, since 2016.</p></a>
+      <a class="card" href="factsheet.html"><span class="k">Fact sheet and deck</span><h4>Key facts on one page</h4><p class="small muted">Printable fact sheet, plus a 10-slide <span class="nolink">investor presentation</span>.</p></a>
+      <a class="card" href="valuation.html"><span class="k">Valuation</span><h4>Ratios, leverage and risk</h4><p class="small muted">Market-cap comparisons, futures positioning, volatility.</p></a>
+      <a class="card" href="governance.html"><span class="k">Governance</span><h4>Who decides, and how money is spent</h4><p class="small muted">Coinholder votes, lockboxes and grants.</p></a>
+      <a class="card" href="history.html"><span class="k">Data and history</span><h4>ZEC on any day since launch</h4><p class="small muted">Look up any date, or download the price and pool datasets.</p></a>
     </div>
   </div>
 </section>
-
-<section class="white">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Key facts</p>
-      <h2>At a glance</h2>
-      <p class="muted">Each line links to its source. Dates are when we last checked. <a href="factsheet.html">Printable version →</a></p>
-    </div>
-    <table class="facts">
-      <tr><th>Ticker</th><td>ZEC · launched 28 Oct 2016</td></tr>
-      <tr><th>Max supply</th><td>{{f:max_supply}}</td></tr>
-      <tr><th>Issued so far</th><td><span data-live="supply_full">—</span>{{fs:max_supply}}</td></tr>
-      <tr><th>Block time</th><td>{{f:block_time}}</td></tr>
-      <tr><th>Issuance today</th><td>{{f:daily_issuance}}, {{fv:inflation_now}}</td></tr>
-      <tr><th>Next halving</th><td>{{f:next_halving}}</td></tr>
-      <tr><th>Who gets new ZEC</th><td>{{f:split_now}}</td></tr>
-      <tr><th>Consensus</th><td>Proof of work (Equihash). Proof-of-stake finality (Crosslink) is in testing.{{src:crosslinkforum}}</td></tr>
-      <tr><th>Privacy tech</th><td>zk-SNARKs (Halo 2 for current pools, no trusted setup) · optional, with viewing keys for selective disclosure</td></tr>
-      <tr><th>Exchange-traded products</th><td>ZCSH (US) · ZECX 2x (US) · ZCASH (EU) · Valour ZEC (Sweden); WINK, Bitwise and a ZCSH income fund filed{{fs:zcsh}}{{fs:21shares}}{{src:zcshincome}}</td></tr>
-      <tr><th>Quantum readiness</th><td>Post-quantum transparent addresses live since NU8 (<a href="network.html#pq"><span id="pqKey">see tracker</span></a>); post-quantum protection against counterfeiting in the Ironwood shielded pool targeted for January to end of Q1 2027{{src:pqblock,pqgrigg,gspq}}</td></tr>
-      <tr><th>Latest upgrade</th><td>{{f:nu8}}</td></tr>
-    </table>
-  </div>
-</section>
-
 <section>
   <div class="wrap">
     <div class="sec-head">
@@ -199,28 +155,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   ZGET("data/price.json").then(P => spark(document.getElementById("spPx"), P.filter(p => p[0] >= Date.now() - 90 * 864e5))).catch(() => {});
   const H = await ZGET("data/history.json").catch(() => null);
   if (H && H.shielded) spark(document.getElementById("spSh"), H.shielded.filter(p => p[0] >= Date.now() - 365 * 864e5));
-  if (H && H.pq && H.pq.length) { const l = H.pq.at(-1); document.getElementById("pqKey").textContent = ZFMT.int(l[1]) + " ZEC migrated so far"; }
-  if (H && H.shielded) {
-    const pts = H.shielded.filter(p => p[0] >= Date.UTC(2017,0,1));
-    ZCHART.lineChart(document.getElementById("shieldChart"), [{ name: "Shielded ZEC", color: "#d39500", points: pts }], {
-      area: true, height: 320, label: "Shielded ZEC over time", tipY: v => ZFMT.zec(v),
-      marksList: document.getElementById("shMarks"),
-      marks: [
-        { x: Date.UTC(2018,9,28), label: "Sapling: fast shielded transactions" },
-        { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
-        { x: Date.UTC(2022,4,31), label: "NU5: Orchard pool, no trusted setup" },
-        { x: Date.UTC(2024,10,23), label: "NU6: dev-fund lockbox" },
-        { x: Date.UTC(2026,6,28), label: "Ironwood shielded pool launches" },
-        { x: Date.UTC(2026,11,17), label: "NU8: Sapling closed to deposits" },
-      ],
-    });
-    const near = (t) => pts.reduce((a, p) => Math.abs(p[0] - t) < Math.abs(a[0] - t) ? p : a, pts[0]);
-    const last = pts.at(-1), m1 = near(last[0] - 30 * 864e5), y1 = near(last[0] - 365 * 864e5);
-    const d = (a, b) => (a >= b ? "+" : "−") + ZFMT.compact(Math.abs(a - b)) + " ZEC";
-    document.getElementById("shDelta").innerHTML = `Change: <b>${d(last[1], m1[1])}</b> over 30 days, <b>${d(last[1], y1[1])}</b> (${last[1] >= y1[1] ? "+" : "−"}${Math.abs((last[1] / y1[1] - 1) * 100).toFixed(0)}%) over a year.`;
-    const yearly = {}; pts.forEach(p => yearly[new Date(p[0]).getUTCFullYear()] = p);
-    ZCHART.addTable(document.getElementById("shieldCard"), ["Year end", "Shielded ZEC"], Object.entries(yearly).map(([y, p]) => [y, ZFMT.int(p[1])]));
-  }
   const EVENTS = [
     { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
     { x: Date.UTC(2022,4,31), label: "NU5: Halo 2, no trusted setup" },

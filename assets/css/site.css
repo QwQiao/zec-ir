@@ -973,3 +973,9 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .search-btn { margin-left: 2px; }
 }
 @media (max-width: 600px) { #mktDepth table.data th, #mktDepth table.data td { padding: 10px 6px; letter-spacing: .04em; white-space: normal; } #mktDepth table.data { font-size: .82rem; } }
+
+/* Home: "Go deeper" link cards */
+.explore a.card { text-decoration: none; color: inherit; display: block; transition: border-color .15s, transform .15s; }
+.explore a.card:hover, .explore a.card:focus-visible { border-color: var(--gold, #d39500); transform: translateY(-2px); }
+.explore a.card h4 { margin: 6px 0 4px; }
+@media (max-width: 640px) { .explore { grid-template-columns: 1fr; } .explore a.card p { display: none; } }

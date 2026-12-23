@@ -290,3 +290,9 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Data pipeline: CoinGecko, public Zebra node, Blockchair, ZecHub history, 21 news feeds
 - [x] 13 pages: Overview, Tokenomics, Network, Roadmap, Governance, Access, Risks, Signal, FAQ, Fact sheet, Glossary, Calendar, About
 - [x] GitHub Pages deploy (https://qwqiao.github.io/zec-ir/)
+
+## Restructure (user feedback 23 Dec: sections poorly organized, too much info on some pages incl. home)
+- [x] Home: cut 2026 timeline, shielded chart, key-facts table and results row; one "Go deeper" link grid (23 Dec)
+- [ ] Nav: regroup menu into fewer, clearer groups (audit pages per group, merge thin pages)
+- [ ] Trim the heaviest pages (measure words per page; move reference material behind tabs/details or to sub-pages)
+- [ ] Start here: single linear path for newcomers
