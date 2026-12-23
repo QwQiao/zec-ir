@@ -1017,3 +1017,9 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .thesis h3 { font-size: 1.15rem; }
   .thesis p { font-size: .95rem; }
 }
+@media (max-width: 560px) {
+  .thesis.swipe { border-top: 0; gap: 10px; }
+  .thesis.swipe > div, .thesis.swipe > div:nth-child(even) { padding: 20px 18px; border: 1px solid var(--line); background: #fff; }
+  .ow-g.swipe { border: 0; background: none; gap: 10px; }
+  .ow-g.swipe .ow-c { border: 1px solid var(--line) !important; background: #fff; }
+}
