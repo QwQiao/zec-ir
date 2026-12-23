@@ -119,18 +119,6 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div class="card"><span class="k">8% · ≈144 ZEC/day</span><h3>Future Dev &amp; Legal Defense Fund</h3><p class="small">New at NU8; it replaced the Zcash Community Grants stream. There is no disbursement mechanism yet, so a future ZIP has to define one.{{src:zip1018}}</p></div>
     </div>
     <div class="callout"><p><b>Why this matters for investors.</b> Before Nov 2024, 20% of new supply went straight to organizations, which could sell it to fund operations. From Nov 2024, 12% went to an on-chain lockbox while 8% still went to Zcash Community Grants; since NU8 (17 Dec 2026) the whole 20% accrues in lockboxes that cannot be spent until a future ZIP defines how.{{src:zip1015,zip271,zip1018}} Both lockbox streams end at the third halving (block 6,132,390, about Nov 2028) unless a new upgrade renews them.{{src:zip214}}</p></div>
-    <h3 style="margin-top:32px" id="devmoney">Development money today</h3>
-    <div class="tbl-wrap"><table class="data devm">
-      <thead><tr><th>Where</th><th class="n">ZEC</th><th class="n">≈ USD</th><th>Who can spend it</th></tr></thead>
-      <tbody>
-        <tr><td>Coinholder-Controlled Fund (2-of-3 multisig)</td><td class="n" data-live="ccf_bal">—</td><td class="n" data-live="ccf_usd">—</td><td>Key-holders, only for grants coinholders approve{{src:ccfaddr,zip271}}</td></tr>
-        <tr><td>12% lockbox</td><td class="n" data-live="lockbox_i">—</td><td class="n" data-live="lockbox_usd">—</td><td>No one until a network upgrade adds a mechanism{{src:node,zip271}}</td></tr>
-        <tr><td>Future Dev &amp; Legal Defense Fund lockbox (8%)</td><td class="n" data-live="fdldf_c">—</td><td class="n" data-live="fdldf_usd">—</td><td>No one until a future ZIP defines one{{src:node,zip1018}}</td></tr>
-        <tr><td>Zcash Community Grants treasury</td><td class="n">≈91,453</td><td class="n">—</td><td>ZCG's committee; 50,000 ZEC of it must go to the NSM by ≈16 Jan 2027. Not live.{{src:zip1018}}</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small muted" style="margin-top:8px">Fund and lockbox balances are live from the chain; USD at today's price. ZCG's funding address passes on everything it receives (its balance is zero), so ZCG's treasury cannot be read from the chain; its figure is the October 2026 snapshot cited in the draft ZIP that required the 50,000 ZEC transfer.{{src:zcg50k}}</p>
-    <p class="small" style="margin-top:10px"><b>ZCG's runway depends on the ZEC price.</b> CoinDesk reported an estimate of about six years of grants after the transfer, assuming $1,300 per ZEC and spending at the first-half-2026 pace.{{src:zcg50k}} If spending stays the same in dollars, runway scales with the price: at today's <span data-live="price0">—</span>, that is <b data-live="zcg_runway">—</b> (our arithmetic, not a published estimate).</p>
   </div>
 </section>
 
@@ -162,6 +150,22 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div><p class="eyebrow">Development funding</p><h2>A decade of funding models</h2></div>
       <p>Zcash has always paid for development out of block rewards. Since 2024 that share has moved from organizations into on-chain lockboxes; coinholders vote on grants from a separate fund seeded by a one-time lockbox payout.{{src:zip1015,zip1016,zip1018}}</p>
     </div>
+    <div class="tabset" data-label="Development funding">
+    <div data-tab="Balances today" id="devTab">
+    <h3 style="margin:0 0 10px" id="devmoney">Development money today</h3>
+    <div class="tbl-wrap"><table class="data devm">
+      <thead><tr><th>Where</th><th class="n">ZEC</th><th class="n">≈ USD</th><th>Who can spend it</th></tr></thead>
+      <tbody>
+        <tr><td>Coinholder-Controlled Fund (2-of-3 multisig)</td><td class="n" data-live="ccf_bal">—</td><td class="n" data-live="ccf_usd">—</td><td>Key-holders, only for grants coinholders approve{{src:ccfaddr,zip271}}</td></tr>
+        <tr><td>12% lockbox</td><td class="n" data-live="lockbox_i">—</td><td class="n" data-live="lockbox_usd">—</td><td>No one until a network upgrade adds a mechanism{{src:node,zip271}}</td></tr>
+        <tr><td>Future Dev &amp; Legal Defense Fund lockbox (8%)</td><td class="n" data-live="fdldf_c">—</td><td class="n" data-live="fdldf_usd">—</td><td>No one until a future ZIP defines one{{src:node,zip1018}}</td></tr>
+        <tr><td>Zcash Community Grants treasury</td><td class="n">≈91,453</td><td class="n">—</td><td>ZCG's committee; 50,000 ZEC of it must go to the NSM by ≈16 Jan 2027. Not live.{{src:zip1018}}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Fund and lockbox balances are live from the chain; USD at today's price. ZCG's funding address passes on everything it receives (its balance is zero), so ZCG's treasury cannot be read from the chain; its figure is the October 2026 snapshot cited in the draft ZIP that required the 50,000 ZEC transfer.{{src:zcg50k}}</p>
+    <p class="small" style="margin-top:10px"><b>ZCG's runway depends on the ZEC price.</b> CoinDesk reported an estimate of about six years of grants after the transfer, assuming $1,300 per ZEC and spending at the first-half-2026 pace.{{src:zcg50k}} If spending stays the same in dollars, runway scales with the price: at today's <span data-live="price0">—</span>, that is <b data-live="zcg_runway">—</b> (our arithmetic, not a published estimate).</p>
+    </div>
+    <div data-tab="History since 2016" id="fundHist">
     <div class="tbl-wrap">
       <table class="data">
         <thead><tr><th>Period</th><th>Model</th><th>Who received the 20%</th><th>Source</th></tr></thead>
@@ -174,7 +178,8 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         </tbody>
       </table>
     </div>
-    <div class="grid g2" style="margin-top:40px">
+    </div>
+    <div class="grid g2" data-tab="Lockboxes and grants" id="lockTab">
       <div class="chart-card" id="lockCard">
         <h3>Lockbox balances</h3>
         <p class="sub">ZEC held in each fund, daily. Source: ZecHub dataset.</p>
@@ -191,6 +196,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
           <tr><th>Q4 2026 round</th><td>55 proposals (54 retroactive grants plus the administrator's renewal); voting closes 29 Dec 2026, 20:00 UTC{{src:ccfq4}}</td></tr>
         </table>
       </div>
+    </div>
     </div>
   </div>
 </section>
