@@ -32,6 +32,22 @@
   "why": "Orchard bug was found 29 May 2026"
  },
  {
+  "re": "Ironwood's recovery protocol is specified in ZIP 2005|full post-quantum privacy will take longer",
+  "why": "ZIP 2005 outlines recovery. NU9 has a separate new-payment privacy goal."
+ },
+ {
+  "re": "(?i)formally verified shielded pool|Ironwood, the replacement pool, is formally verified",
+  "why": "Name the property proved for Ironwood and distinguish the model from deployed code."
+ },
+ {
+  "re": "A bug inside one pool cannot create ZEC beyond what went in|so a bug cannot inflate total supply",
+  "why": "The turnstile constrains total withdrawals. It does not authenticate each private note."
+ },
+ {
+  "re": "la privacidad poscuántica completa llevará más tiempo|a privacidade pós-quântica completa levará mais tempo|tam kuantum sonrası gizlilik daha uzun sürecek",
+  "why": "Separate NU9 privacy for new payments from NU10 soundness and privacy."
+ },
+ {
   "re": "no premine left",
   "why": "Zcash never had a premine"
  },
