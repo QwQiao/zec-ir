@@ -39,6 +39,7 @@ nav: data
         <tr><td class="mono"><a href="data/live.json">data/live.json</a></td><td>Latest price, market cap, block height, issued supply, ZEC in each pool (<span class="mono">pools</span>), hashrate, fees, nodes, upgrade heights, Coinholder-Controlled Fund multisig balance (<span class="mono">ccf_bal</span>, ZEC, with <span class="mono">ccf_height</span>)</td><td>Hourly</td></tr>
         <tr><td class="mono"><a href="data/markets.json">data/markets.json</a></td><td>Where ZEC trades: 24-hour spot volume by exchange and by quote currency, plus ±2% order-book depth and spread per exchange for dollar and stablecoin markets (<span class="mono">depth</span>, <span class="mono">depth_total</span>) and a daily depth history (<span class="mono">depth_hist</span>, from 23 Dec 2026). From CoinGecko.</td><td>Hourly</td></tr>
         <tr><td class="mono"><a href="data/wallets.json">data/wallets.json</a></td><td>Latest iPhone version and release date of the wallets named in the holder guide, from Apple's public App Store lookup</td><td>Hourly</td></tr>
+        <tr><td class="mono"><a href="data/watch.json">data/watch.json</a></td><td>Post count and latest posts of key forum threads (currently the Sapling-pause proposal), for the governance page and for agents that cannot reach the forum</td><td>Hourly</td></tr>
         <tr><td class="mono"><a href="data/activity.json">data/activity.json</a></td><td>Daily transactions (excluding block-reward payouts) and transparent active addresses since 2022, from Coin Metrics Community data</td><td>Hourly</td></tr>
         <tr><td class="mono"><a href="data/derivs.json">data/derivs.json</a></td><td>Perpetual-futures open interest (ZEC and USD) and funding rates for OKX and Hyperliquid, with Binance open interest via CoinGecko, plus a daily OKX + Hyperliquid open-interest history</td><td>Hourly</td></tr>
         <tr><td class="mono"><a href="data/history.json">data/history.json</a></td><td>Time series: each shielded pool, transparent, total supply, hashrate, lockboxes, fee burn (NSM), post-quantum adoption, shielded transactions</td><td>Hourly</td></tr>
@@ -66,7 +67,7 @@ nav: data
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
   const get = (f) => ZGET(f).catch(() => null);
-  const [L, H, BX, DV, MK, AC, RL, MN, N, DEV, WL] = await Promise.all(["data/live.json", "data/history.json", "data/price_btc.json", "data/derivs.json", "data/markets.json", "data/activity.json", "data/richlist.json", "data/miners.json", "data/news.json", "data/dev.json", "data/wallets.json"].map(get));
+  const [L, H, BX, DV, MK, AC, RL, MN, N, DEV, WL, WT] = await Promise.all(["data/live.json", "data/history.json", "data/price_btc.json", "data/derivs.json", "data/markets.json", "data/activity.json", "data/richlist.json", "data/miners.json", "data/news.json", "data/dev.json", "data/wallets.json", "data/watch.json"].map(get));
   const etf = await fetch("data/zcsh-zec-daily.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   const ts = (v) => v == null ? null : typeof v === "number" ? (v < 1e11 ? v * 1000 : v) : Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + "T00:00:00Z" : v);
   const lastT = (ser) => ser && ser.length ? ts(ser[ser.length - 1][0]) : null;
@@ -90,6 +91,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ["News feed", "RSS and Atom feeds", ts(N && N.updated), 1],
     ["Developer activity", "GitHub", ts(DEV && DEV.updated), 7],
     ["Wallet app versions (iPhone)", "Apple App Store", ts(WL && WL.t), 1],
+    ["Watched forum threads", "Zcash community forum", ts(WT && WT.t), 1],
     ["Zcash ETF (ZCSH) holdings, daily", "Grayscale (our estimate)", ts(etfLast), 7],
   ];
   const now = Date.now(), H1 = 36e5;
