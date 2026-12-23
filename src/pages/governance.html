@@ -78,12 +78,12 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
     <script>
     document.addEventListener("DOMContentLoaded", () => {
       fetch("data/watch.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
-        const t = d && (d.topics || []).find((x) => x.id === 60414);
+        const T = (d && d.topics) || [], t = T.find((x) => x.id === 60414), z = T.find((x) => x.id === 60477);
         if (!t || !t.last_posted_at) return;
-        const ago = (Date.now() - Date.parse(t.last_posted_at)) / 36e5;
-        const when = ago < 1 ? "less than an hour ago" : ago < 48 ? Math.round(ago) + " hours ago" : Math.round(ago / 24) + " days ago";
+        const rel = (x) => { const ago = (Date.now() - Date.parse(x)) / 36e5; return ago < 1 ? "less than an hour ago" : ago < 48 ? Math.round(ago) + " hours ago" : Math.round(ago / 24) + " days ago"; };
         const el = document.getElementById("spThread");
-        el.innerHTML = `Proposal thread on the Zcash forum: <b class="num">${t.posts}</b> posts, latest ${when}. <a class="textlink" href="${t.url}" rel="noopener">Read the discussion</a>`;
+        el.innerHTML = `On the Zcash forum: the <a class="textlink" href="${t.url}" rel="noopener">proposal thread</a> has <b class="num">${t.posts}</b> posts (latest ${rel(t.last_posted_at)})` +
+          (z && z.last_posted_at ? `; the Foundation's <a class="textlink" href="${z.url}" rel="noopener">poll thread</a> has <b class="num">${z.posts}</b> posts (latest ${rel(z.last_posted_at)})` : "") + ".";
         el.hidden = false;
       }).catch(() => {});
     });
