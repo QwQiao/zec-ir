@@ -1140,3 +1140,10 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   #freshT th, #freshT td { padding-left: 4px; padding-right: 4px; white-space: normal; }
   #freshT td.mono { white-space: nowrap; }
 }
+/* holder updates: older letters fold their points */
+.update details.upd-more { margin: 6px 0 14px; }
+.update details.upd-more > summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--ink, #231816); list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 2px solid #f4b728; }
+.update details.upd-more > summary::-webkit-details-marker { display: none; }
+.update details.upd-more > summary::after { content: "+"; font-weight: 400; }
+.update details.upd-more[open] > summary::after { content: "−"; }
+.update details.upd-more > ul { margin-top: 12px; }

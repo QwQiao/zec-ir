@@ -70,11 +70,15 @@ def fmt_date(iso):
 
 def updates_html(limit=None):
     out = []
-    for u in updates[:limit] if limit else updates:
+    for i, u in enumerate(updates[:limit] if limit else updates):
         tags = "".join(f'<span class="tag">{t}</span>' for t in u.get("tags", []))
         pts = "".join(f"<li>{p}</li>" for p in u["points"])
+        if i > 0 and not limit:  # full archive: only the newest letter is expanded; older ones fold their points
+            pts = f'<details class="upd-more"><summary>Read all {len(u["points"])} points</summary><ul>{pts}</ul></details>'
+        else:
+            pts = f"<ul>{pts}</ul>"
         out.append(f'''<article class="update" id="u-{u['id']}"><div class="when"><time datetime="{u['date']}">{fmt_date(u['date'])}</time></div>
-<div><h3>{u['title']}</h3><div class="pill-row" style="margin:-4px 0 14px">{tags}</div><p class="lede" style="font-size:1.08rem">{u['summary']}</p><ul>{pts}</ul>
+<div><h3>{u['title']}</h3><div class="pill-row" style="margin:-4px 0 14px">{tags}</div><p class="lede" style="font-size:1.08rem">{u['summary']}</p>{pts}
 <a class="textlink" href="updates.html#u-{u['id']}">Permalink</a></div></article>''')
     return "".join(out)
 

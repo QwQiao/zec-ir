@@ -24,3 +24,9 @@ nav: updates
   </div>
 </section>
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
+<script>
+/* a permalink to an older letter opens its folded points */
+const openUpd = () => { const a = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = a && a.querySelector("details.upd-more"); if (d) d.open = true; };
+openUpd(); addEventListener("hashchange", openUpd);
+addEventListener("beforeprint", () => document.querySelectorAll("details.upd-more").forEach((d) => d.open = true));
+</script>
