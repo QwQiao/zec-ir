@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-23",
+  "page": "faq.html#dec22",
+  "was": "ZEC rose from about $600 to as high as $750 on 22 December",
+  "now": "ZEC rose from about $600 to above $800 (CoinGecko hourly: ≈$596 at 18:00 UTC, ≈$806 at 23:00 UTC)",
+  "why": "$750 was The Block's figure at publication, not the day's high (also fixed in the Q4 report and the 22 Dec holder update)",
+  "src": "cghourly22"
+ },
+ {
+  "d": "2026-12-23",
   "page": "risks.html#sprout",
   "was": "draft ZIP #1582 would close the pools to new notes, so no new funds could be created in them",
   "now": "…to new spendable notes, so no one could pay new funds into either pool",

@@ -1133,5 +1133,9 @@
  "appstorewallets": {
   "t": "Apple App Store (US) listings via Apple's public lookup service — latest iPhone version and release date of Zodl, Zkool, Zingo, Edge, Unstoppable and Vizor (checked daily)",
   "u": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439"
+ },
+ "cghourly22": {
+  "t": "CoinGecko ZEC/USD hourly prices, 22 Dec 2026 (public API): about $596 at 18:00 UTC, about $806 at 23:00 UTC",
+  "u": "https://www.coingecko.com/en/coins/zcash"
  }
 }
