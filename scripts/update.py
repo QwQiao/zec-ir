@@ -316,6 +316,8 @@ def news():
             items = parse_feed(xml)
             if f.get("match"):  # personal accounts: keep only on-topic posts
                 items = [x for x in items if re.search(f["match"], x.get("t", ""), re.I)]
+            if f["id"] == "zips":  # automated dependency bumps are not news
+                items = [x for x in items if not re.search(r"dependabot|^Bump |actions/", x.get("title", ""), re.I)]
             if f["cat"] == "forum":  # forum spam (customer-service scams with phone numbers, WhatsApp, etc.)
                 items = [x for x in items if not SPAM.search(x.get("title", "") + " " + strip(x.get("summary", ""), 400))]
             items = sorted(items, key=lambda x: -x["ts"])[: f["max"]]
@@ -324,6 +326,11 @@ def news():
                 title = it["title"]
                 if f["id"] in ("zooko-bsky", "zf-bsky") and (not title or title.startswith("Post by")):
                     title = strip(it["summary"], 180)
+                if f["id"] == "zips":  # "Merge pull request #1590 from nuttycom/zip-316-pq-viewing-keys" -> "ZIPs #1590 merged: zip 316 pq viewing keys (nuttycom)"
+                    mm = re.match(r"Merge pull request #(\d+) from ([^/\s]+)/(\S+)", title)
+                    if mm:
+                        br = re.sub(r"^(\w+/)+", "", mm.group(3)).replace("-", " ").replace("_", " ")
+                        title = f"ZIPs #{mm.group(1)} merged: {br} ({mm.group(2)})"
                 if f["cat"] == "release" and f["id"] != "zips":
                     title = f"{f['name'].replace(' releases', '')}: {title}"
                 summ = strip(it["summary"]) if f["cat"] not in ("release",) else ""
