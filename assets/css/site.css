@@ -1068,6 +1068,13 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 }
 .fold-btn { display: none; }
 @media (max-width: 560px) {
-  table.fold:not(.open) tbody tr:nth-child(n+6) { display: none; }
+  table.fold.folded:not(.open) tbody tr:nth-child(n+6) { display: none; }
   .fold-btn { display: block; width: 100%; margin-top: 8px; padding: 10px; background: #fff; border: 1px solid var(--ink); font: 500 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+}
+@media (max-width: 560px) {
+  table.fold.folded.fold-end:not(.open) tbody tr:nth-child(n+6) { display: revert; }
+  table.fold.folded.stack.fold-end:not(.open) tbody tr:nth-child(n+6) { display: grid; }
+  table.fold.folded.fold-end:not(.open) tbody tr:nth-last-child(n+6), table.fold.folded.stack.fold-end:not(.open) tbody tr:nth-last-child(n+6) { display: none; }
+  table.fold.stack:not(.open) + .fold-btn, .fold-btn + table.stack { margin-top: 0; }
+  .fold-btn:has(+ table) { margin: 0 0 10px; }
 }

@@ -726,13 +726,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* Phones: long tables marked .fold show their first 5 rows, with a button for the rest */
-window.addEventListener("load", () => {
-  document.querySelectorAll("table.fold").forEach((t) => {
+const zFold = () => {
+  document.querySelectorAll("table.fold:not(.open)").forEach((t) => {
     const n = t.querySelectorAll("tbody tr").length;
     if (n <= 6 || t.parentElement.querySelector(".fold-btn")) return;
     const b = document.createElement("button");
-    b.type = "button"; b.className = "fold-btn"; b.textContent = "Show all " + n + " rows";
+    t.classList.add("folded"); b.type = "button"; b.className = "fold-btn"; b.textContent = (t.classList.contains("fold-end") ? "Show all " + n + ", including earlier ones" : "Show all " + n);
     b.addEventListener("click", () => { t.classList.add("open"); b.remove(); });
-    t.insertAdjacentElement("afterend", b);
+    t.classList.contains("fold-end") ? t.insertAdjacentElement("beforebegin", b) : t.insertAdjacentElement("afterend", b);
   });
-});
+};
+window.addEventListener("load", () => { zFold(); setTimeout(zFold, 3000); });

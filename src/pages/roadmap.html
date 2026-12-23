@@ -51,7 +51,7 @@ search: roadmap 2027, what's next, upcoming upgrades, timeline, tachyon, crossli
     <div class="sec-head"><div><p class="eyebrow">Delivery record</p><h2>Promised vs shipped</h2></div><p>Upgrades activate at a block height, so any date given in advance is an estimate. Here is each public target from 2025–2026 against when the work actually went live. Actual times are block timestamps.{{src:blockchair}}</p></div>
     <div class="tabset" data-label="Delivery record">
     <div data-tab="Promised vs shipped" id="shippedTab">
-    <div class="tbl-wrap"><table class="data trtable">
+    <div class="tbl-wrap"><table class="data trtable fold fold-end">
       <thead><tr><th>Deliverable</th><th>Target (and who set it)</th><th>Went live</th><th>Result</th></tr></thead>
       <tbody>
           <tr><td><b>NU6.1 · funding model</b></td><td>≈23 Nov 2025<span class="small muted" style="display:block">zcashd 6.10.0, Oct 2025</span></td><td>24 Nov 2025</td><td><span class="trk tr-ok">1 day late</span>{{src:zcashd610}}</td></tr>
@@ -70,7 +70,7 @@ search: roadmap 2027, what's next, upcoming upgrades, timeline, tachyon, crossli
     <div data-tab="Open commitments" id="openTab">
     <h3 id="open" style="margin:0 0 8px">Open commitments</h3>
     <p class="small muted" style="margin:0 0 14px">Public promises not yet due or not yet delivered, with their status as of 22 Dec 2026. Each moves to the table above once it ships or misses its date.</p>
-    <div class="tbl-wrap"><table class="data">
+    <div class="tbl-wrap"><table class="data fold">
       <thead><tr><th>Commitment</th><th>Who</th><th>Due</th><th>Status</th></tr></thead>
       <tbody><tr><td>Move 50,000 ZEC to the Network Sustainability Mechanism</td><td>Zcash Community Grants (required by ZIP 1018)</td><td>≈16 Jan 2027 (within 30 days of NU8)</td><td>Pending{{src:zip1018}}</td></tr><tr><td>Sapling-to-Ironwood move in Zodl</td><td>ZODL</td><td>No date</td><td>In development (wallet-library and Zodl SDK work items opened 8 Dec 2026, still open); the Orchard-to-Ironwood move is live{{src:zodlnu8,ironwoodmove,zodlsapiw}}</td></tr><tr><td>NU9 privacy for new Ironwood payments</td><td>Zcash protocol developers</td><td>Proposed for NU9</td><td>Design open. The goal covers new notes and memos.{{src:nu9priv,nu9choice}}</td></tr><tr><td>Post-quantum soundness and privacy</td><td>Zcash protocol developers</td><td>Q1 2027 estimate for soundness</td><td>NU10 design open. No activation height yet.{{src:gspq,nu10goals,nu10choice}}</td></tr><tr><td>NU9: post-quantum recovery for Sapling, Orchard and Ironwood</td><td>Proposal by ten groups incl. ZF, ZODL, Shielded Labs, Zcash Labs, Valar Group</td><td>Targeted January 2027</td><td>Proposed. The proposal gives no ZIP number for the Sapling and Orchard recovery circuits (ZIP 2005 outlines a possible Ironwood recovery protocol), and there is no activation height. Sapling withdrawals would stay paused from 12 Jan until recovery works, if polls and miners agree{{src:saplingpause,zip2005}}</td></tr><tr><td>Epoch proof-system choice</td><td>Shielded Labs</td><td>End of January 2027</td><td>Pending{{src:cddec}}</td></tr><tr><td>Crosslink proof-of-stake finality</td><td>Shielded Labs</td><td>No date</td><td>Test network since Apr 2026; draft ZIPs not merged{{src:crosslinkszn,crosslinkzips}}</td></tr><tr><td>Full Zakura and voting-system security reports</td><td>Quorint, for Valar Group</td><td>After coordinated disclosure; no date</td><td>Summary published 21 Dec 2026{{src:quorintblog}}</td></tr><tr><td>$1M to Zcash nonprofits and projects</td><td>Grayscale</td><td>No date</td><td>$400K awarded on 10 Nov 2026; $600K not yet assigned publicly{{src:gsdecrypt,gsadblitz}}</td></tr><tr><td>Reinvest all ZCSH sponsor fees in Zcash development and marketing</td><td>Grayscale</td><td>Up to the ETF's first year (listed 25 Aug 2026)</td><td>Voluntary; Grayscale can change or end it{{src:gsdecrypt,zcshdebut}}</td></tr></tbody>
     </table></div>
@@ -100,7 +100,7 @@ search: roadmap 2027, what's next, upcoming upgrades, timeline, tachyon, crossli
     </div>
     <div data-tab="Activation heights (live)" id="heights">
       <p class="small muted" style="margin:0 0 10px">Each upgrade activates at a set block height. Heights and times are read live from a public Zebra node.{{src:node}}</p>
-    <div class="tbl-wrap"><table class="data" id="upTable"><thead><tr><th>Upgrade</th><th class="n">Height</th><th>Activated (UTC)</th><th>What it did</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+    <div class="tbl-wrap"><table class="data fold fold-end" id="upTable"><thead><tr><th>Upgrade</th><th class="n">Height</th><th>Activated (UTC)</th><th>What it did</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
     <p class="note" style="margin-top:10px">Descriptions summarize the deployment ZIPs.{{src:zips}}</p>
     </div>
     </div>
