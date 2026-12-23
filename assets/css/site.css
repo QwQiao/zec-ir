@@ -1007,3 +1007,13 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 @media (max-width: 640px) { .sp { padding: 18px 16px; } .sp-btns .btn { flex: 1 1 100%; text-align: center; } }
 .ps-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
 .ps-leg i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: 0; }
+
+/* Thesis: three columns on wide screens (two rows of three instead of three of two) */
+@media (min-width: 981px) {
+  .thesis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .thesis > div, .thesis > div:nth-child(even) { padding: 28px 26px; border-right: 1px solid var(--line); }
+  .thesis > div:nth-child(3n+1) { padding-left: 0; }
+  .thesis > div:nth-child(3n) { border-right: 0; padding-right: 0; }
+  .thesis h3 { font-size: 1.15rem; }
+  .thesis p { font-size: .95rem; }
+}
