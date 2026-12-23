@@ -14,7 +14,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Activity</a><a href="#pq">Quantum</a><a href="#dev">Development</a><a href="#upgrades">Upgrades</a>
+  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Activity</a><a href="#pq">Quantum</a><a href="#dev">Development</a>
 </div></nav>
 
 <section class="tight" style="padding-top:0" id="live"><div class="wrap"><div class="pools-split" data-pools style="margin-top:0"></div><div class="pools-split wk" data-week></div></div></section>
@@ -191,34 +191,10 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 
-<section id="upgrades">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Network upgrades</p><h2>Twelve upgrades; no lasting mainnet chain split reported</h2></div>
-      <p>Each upgrade activates at a set block height. Heights and times below are read from the node.</p>
-    </div>
-    <div class="tbl-wrap"><table class="data" id="upTable"><thead><tr><th>Upgrade</th><th class="n">Height</th><th>Activated (UTC)</th><th>What it did</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
-    <p class="note" style="margin-top:10px">Descriptions summarize the deployment ZIPs.{{src:zips}}</p>
-  </div>
-</section>
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
 
 <script>
-const UPG = {
-  Overwinter: "Transaction versioning and replay protection",
-  Sapling: "Fast, mobile-friendly shielded transactions (Sapling pool)",
-  Blossom: "Block time 150 s → 75 s",
-  Heartwood: "Shielded coinbase; FlyClient light-client proofs",
-  Canopy: "First halving; 2020–2024 Dev Fund begins",
-  NU5: "Orchard pool and Halo 2 (no trusted setup); unified addresses",
-  NU6: "Second halving; 8% to ZCG, 12% to on-chain lockbox",
-  "NU6.1": "Coinholder-controlled fund (ZIP 1016)",
-  "NU6.2": "Fixed Orchard circuit soundness bug",
-  "NU6.3": "Ironwood shielded pool (quantum-recoverable); Orchard spend-only",
-  NU7: "25-second blocks; 60% of fees removed (NSM); Sprout retired",
-  NU8: "Post-quantum transparent addresses; Sapling closed to deposits; v7 transactions",
-};
 document.addEventListener("DOMContentLoaded", async () => {
   ZGET("data/dev.json").then(D => {
     const wk = D.weeks.slice(-52);
@@ -288,10 +264,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const share = H.shielded.map(p => [p[0], tot[Math.round(p[0] / 6048e5)] ? p[1] / tot[Math.round(p[0] / 6048e5)] * 100 : null]).filter(p => p[1] != null && p[0] >= Date.UTC(2019, 0, 1));
   ZCHART.lineChart(document.getElementById("shareChart"), [{ name: "Shielded share", color: "#d39500", points: share }], { height: 240, yMin: 0, axisFmt: v => v + "%", yFmt: v => v.toFixed(1) + "%", label: "Shielded share of supply" });
   ZCHART.addTable(document.getElementById("transCard"), ["Week", "Shielded %"], share.filter((_, i) => i % 13 === 0 || i === share.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(1) + "%"]));
-});
-document.addEventListener("zlive", (e) => {
-  const U = e.detail.upgrades; if (!U) return;
-  document.querySelector("#upTable tbody").innerHTML = U.slice().reverse().map(u => `<tr><td><b>${u.name}</b></td><td class="n mono">${u.height.toLocaleString("en-US")}</td><td>${u.time ? new Date(u.time * 1000).toISOString().slice(0, 16).replace("T", " ") : (u.estimated_time ? "est. " + new Date(u.estimated_time * 1000).toISOString().slice(0, 10) : "—")}</td><td>${UPG[u.name] || ""}</td></tr>`).join("");
 });
 
 /* Block producers from coinbase tags (data/miners.json) */
