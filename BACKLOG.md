@@ -305,3 +305,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Bull vs bear on phones: two sides swipe side by side with a hint (23 Dec)
 - [x] Research check 23 Dec: Grayscale 17 Dec "Fast-Tracks" piece already listed on research.html; CoinDesk Dec monthly already listed. Nothing new.
 - [x] Tokenomics: pools + holders + address concentration merged into one tabbed "Who holds ZEC, and where" section (23 Dec)
+- [x] Phones: text-heavy tables render as labelled cards (short fields two-up) site-wide (23 Dec)

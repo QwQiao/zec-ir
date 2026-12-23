@@ -711,3 +711,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const openTo = () => { const h = decodeURIComponent(location.hash.slice(1)); const t = h && document.getElementById(h); const d = t && t.closest("details"); if (d && !d.open) { d.open = true; t.scrollIntoView({ block: "start" }); } };
   openTo(); window.addEventListener("hashchange", openTo);
 });
+
+/* Phones: text-heavy tables (any cell over 70 characters) become one labelled card per row */
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("table.data").forEach((t) => {
+    if (t.closest(".chart-card") || t.classList.contains("wk") || t.classList.contains("cx")) return;
+    const heads = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    if (heads.length < 3) return;
+    const rows = [...t.querySelectorAll("tbody tr")];
+    if (!rows.some((r) => [...r.cells].some((c) => c.textContent.trim().length > 70))) return;
+    t.classList.add("stack");
+    rows.forEach((r) => [...r.cells].forEach((c, i) => { if (heads[i] && !c.hasAttribute("data-l")) c.setAttribute("data-l", heads[i]); if (i === 0 || c.textContent.trim().length > 28) c.classList.add("w"); }));
+  });
+});
