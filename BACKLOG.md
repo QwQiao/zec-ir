@@ -296,3 +296,5 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Nav + footer regrouped: Understand · Data · Invest · News & reports (23 Dec)
 - [x] Heaviest pages trimmed with tabs: network −2,100px, invest −2,900px, tokenomics −900px; signal feed 20 at a time (23 Dec). Next candidates: governance votes, index thesis, debate
 - [x] Start here: step bar (1–4, prev/next) on debate, tokenomics, invest (23 Dec)
+- [x] Tabs also on valuation (peers, risk stats), roadmap (delivery record); compact pool split on home pages (23 Dec)
+- [ ] Restructure next: governance votes (open vote vs all 2026 votes), overlap audit of updates/signal/calendar/report (4 news pages), data/history/verify (3 data-access pages)
