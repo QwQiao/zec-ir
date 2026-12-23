@@ -640,6 +640,25 @@ def wallets():
     write("wallets.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Apple App Store (US)", "rows": rows})
 
 
+WATCH_TOPICS = [60414]  # forum threads whose replies matter (60414: Sapling withdrawal pause proposal and polls)
+
+
+def watch():
+    """Latest posts in a few key forum threads, so agents without forum access can follow replies (data only, not shown)."""
+    out = []
+    for tid in WATCH_TOPICS:
+        d = get(f"https://forum.zcashcommunity.com/t/{tid}.json")
+        n = d.get("posts_count", 0)
+        last = get(f"https://forum.zcashcommunity.com/t/{tid}/{max(1, n - 4)}.json") if n > 20 else d
+        posts = [p for p in last["post_stream"]["posts"] if p["post_number"] > n - 5][-5:]
+        out.append({"id": tid, "title": d["title"], "posts": n, "last_posted_at": d.get("last_posted_at"),
+                    "url": f"https://forum.zcashcommunity.com/t/{tid}",
+                    "latest": [{"n": p["post_number"], "by": p["username"], "at": p["created_at"],
+                                "text": strip(p["cooked"], 600),
+                                "url": f"https://forum.zcashcommunity.com/t/{tid}/{p['post_number']}"} for p in posts]})
+    write("watch.json", {"t": NOW.isoformat(timespec="seconds"), "topics": out})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -665,6 +684,8 @@ if __name__ == "__main__":
         step("activity", activity)
     if not only or "wallets" in only:
         step("wallets", wallets)
+    if not only or "watch" in only:
+        step("watch", watch)
     status["seconds"] = round(time.time() - t0, 1)
     write("status.json", status)
     print(f"ok={len(status['ok'])} fail={len(status['fail'])} in {status['seconds']}s")
