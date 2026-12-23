@@ -22,6 +22,7 @@ nav: verify
         <pre class="term"><code>[rpc]
 listen_addr = "127.0.0.1:8232"</code></pre>
         <p class="small muted">RPC calls need a cookie, which Zebra writes to its cache directory while running (on Linux, <span class="mono">~/.cache/zebra/.cookie</span>).{{src:zebramining}}</p>
+        <p class="small muted">Use a current release: 8.0.1 was the latest on 23 Dec 2026. Every 8.0.x version starts warning after block 3,752,931 and stops after block 3,777,123 (projected around 12 January 2027), so plan to upgrade to the next release before then.{{src:zebra801,zebra800}} <a class="textlink" href="calendar.html">Calendar</a></p>
       </div></li>
       <li><div class="vs-n">2</div><div>
         <h3>Ask it for the chain's books</h3>

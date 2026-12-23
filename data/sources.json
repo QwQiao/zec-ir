@@ -1137,5 +1137,9 @@
  "cghourly22": {
   "t": "CoinGecko ZEC/USD hourly prices, 22 Dec 2026 (public API): about $596 at 18:00 UTC, about $806 at 23:00 UTC",
   "u": "https://www.coingecko.com/en/coins/zcash"
+ },
+ "zebra801": {
+  "t": "Zebra v8.0.1 release (GitHub, 16 Dec 2026; latest as of 23 Dec 2026)",
+  "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.1"
  }
 }
