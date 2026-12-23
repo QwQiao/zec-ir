@@ -812,6 +812,15 @@ def build():
                 tid = re.search(r'\sid="([\w-]+)"', attrs)
                 idx.append({"u": f.name + ("#" + tid.group(1) if tid else ""), "p": title, "h": clean(th), "t": clean(td)[:400], "l": lang})
     (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
+    # internal links to page anchors that no longer exist (e.g. after a section was merged or renamed)
+    _ids = {f.name: set(re.findall(r'\sid="([^"]+)"', f.read_text())) for f in OUT.glob("*.html")}
+    _bad = set()
+    for f in list(OUT.glob("*.html")) + list((OUT / "data").glob("*.json")):
+        for pg, frag in re.findall(r'([a-z0-9-]+\.html)#([A-Za-z][\w-]*)', f.read_text()):
+            if pg in _ids and frag not in _ids[pg] and not (pg == "report.html" and re.match(r"\d{4}", frag)) and not frag.endswith("-"):
+                _bad.add(f"{f.name} -> {pg}#{frag}")
+    for b in sorted(_bad):
+        print("WARN broken anchor:", b)
     # glossary terms for inline tooltips
     gl = []
     gsrc = (SRC / "pages" / "glossary.html").read_text()
