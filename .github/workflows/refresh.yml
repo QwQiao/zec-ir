@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main  # newest main, not the triggering commit: queued runs start from current data
           fetch-depth: 0  # the About page changelog is built from git history
 
       - name: Tools
@@ -55,4 +56,20 @@ jobs:
           git add data/archive
           git diff --cached --quiet && exit 0
           git commit -q -m "data: archive refresh (hourly job)"
-          git pull -q --rebase origin main && git push -q origin HEAD:main
+          mine=$(git rev-parse HEAD)
+          # Overlapping runs both append to the same archive files: on a conflict keep this run's
+          # (newer) side of each conflicting hunk; non-conflicting upstream lines merge normally.
+          for i in 1 2 3; do
+            if git pull -q --rebase -X theirs origin main; then
+              # a hunk-level merge must still be valid JSON; otherwise take this run's whole file
+              bad=0
+              for f in data/archive/*.json; do
+                python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f" 2>/dev/null || { git show "$mine:$f" > "$f"; bad=1; }
+              done
+              if [ $bad = 1 ]; then git commit -q -am "data: archive merge fix (hourly job)"; fi
+              git push -q origin HEAD:main && exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1
