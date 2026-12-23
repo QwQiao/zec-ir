@@ -710,5 +710,21 @@
   "now": "Lowest among spot (unleveraged) products only.",
   "why": "ZECX's net fee is lower.",
   "src": "valourpr,zecx"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "governance.html",
+  "was": "The Sapling-pause polls opened on 23 December (stated for both polls on several pages).",
+  "now": "The ZCAP poll opened on 23 December; the Zcash Foundation says a coinholder poll runs over the same dates. Both close at 23:59 UTC on 5 January.",
+  "why": "The Foundation's post confirms only that the ZCAP poll opened; no coinholder voting link had been found.",
+  "src": "zfsappoll"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "risks.html",
+  "was": "The co-authors would recommend pausing immediately … or sooner on other evidence of an imminent threat.",
+  "now": "They would recommend pausing immediately on a demonstrated attack under the stated cost, and may recommend pausing sooner on other evidence.",
+  "why": "The proposal says 'will' for the attack threshold but 'may' for other evidence.",
+  "src": "saplingpause"
  }
 ]
