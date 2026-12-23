@@ -436,12 +436,14 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const el = last(etf); if (el) add("Held by the Zcash ETF (ZCSH)", el[1], ago(etf, 7, el[0]), "zec", "our estimate, as of " + new Date(el[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }));
     const oi = ((DV && DV.hist_okx_hl) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1]]);
     const ol = last(oi); if (ol) add("Futures open interest (OKX + Hyperliquid)", ol[1], ago(oi, 7, ol[0]), "zec");
+    const fd = ((DV && DV.fund_hist) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1]]);
+    const fl = last(fd); if (fl) add("Futures funding, annualized (OI-weighted)", fl[1], ago(fd, 7, fl[0]), "apr", "OKX + Hyperliquid");
     const dp = ((MK && MK.depth_hist) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1] + r[2]]);
     const dl = last(dp); if (dl) add("Order-book depth, ±2% (dollar markets)", dl[1], ago(dp, 7, dl[0]), "usd0", "daily");
-    const f = (v, u) => u === "usd0" ? "$" + (v / 1e6).toFixed(1) + "M" : u === "btc" ? v.toFixed(5) + " BTC" : u === "usd" ? fmt.usd(v) : u === "hash" ? (v / 1e9).toFixed(1) + " GSol/s" : u === "zec2" ? v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " ZEC" : fmt.int(v) + " ZEC";
-    const dz = (r) => { const d = r.cur - r.prev; if (r.unit === "usd" || r.unit === "usd0" || r.unit === "hash" || r.unit === "btc") return ""; const a = Math.abs(d);
+    const f = (v, u) => u === "apr" ? v.toFixed(1) + "%" : u === "usd0" ? "$" + (v / 1e6).toFixed(1) + "M" : u === "btc" ? v.toFixed(5) + " BTC" : u === "usd" ? fmt.usd(v) : u === "hash" ? (v / 1e9).toFixed(1) + " GSol/s" : u === "zec2" ? v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " ZEC" : fmt.int(v) + " ZEC";
+    const dz = (r) => { const d = r.cur - r.prev; if (r.unit === "apr") return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + " pts"; if (r.unit === "usd" || r.unit === "usd0" || r.unit === "hash" || r.unit === "btc") return ""; const a = Math.abs(d);
       return (d >= 0 ? "+" : "−") + (r.unit === "zec2" ? a.toLocaleString("en-US", { maximumFractionDigits: 1 }) : fmt.int(a)) + " ZEC"; };
-    const pc = (r) => r.prev ? fmt.signed((r.cur / r.prev - 1) * 100, Math.abs(r.cur / r.prev - 1) < 0.01 ? 2 : 1) : "";
+    const pc = (r) => r.unit === "apr" ? "" : r.prev ? fmt.signed((r.cur / r.prev - 1) * 100, Math.abs(r.cur / r.prev - 1) < 0.01 ? 2 : 1) : "";
     const body = rows.map(r => { const neg = r.cur < r.prev;
       return `<tr><th>${r.name}${r.note ? ` <span class="muted small">(${r.note})</span>` : ""}</th><td class="n mono">${f(r.cur, r.unit)}</td><td class="n mono ${neg ? "neg" : "pos"}">${dz(r)}</td><td class="n mono ${neg ? "neg" : "pos"}">${pc(r)}</td><td class="mono small">${fmt.date(r.t)}</td></tr>`; }).join("");
     const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change since the reading about 7 days earlier; dates vary by dataset</span></div>

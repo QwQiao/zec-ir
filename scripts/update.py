@@ -510,8 +510,15 @@ def derivs():
     hist = json.loads(arch.read_text()) if arch.exists() else {}
     hist[NOW.strftime("%Y-%m-%d")] = [round(v["oi_zec"]) for v in V if v["venue"] in ("OKX", "Hyperliquid")]
     arch.write_text(json.dumps(dict(sorted(hist.items())), indent=0))
+    fv = [v for v in V if v["venue"] in ("OKX", "Hyperliquid") and v["funding_apr"] is not None]
+    farch = ARCH / "funding.json"
+    fh = json.loads(farch.read_text()) if farch.exists() else {}
+    if fv:  # open-interest-weighted annualized funding, last reading of each UTC day
+        fh[NOW.strftime("%Y-%m-%d")] = round(sum(v["funding_apr"] * v["oi_zec"] for v in fv) / sum(v["oi_zec"] for v in fv), 2)
+        farch.write_text(json.dumps(dict(sorted(fh.items())), indent=0))
     write("derivs.json", {"t": NOW.isoformat(timespec="seconds"), "venues": V, "oi_zec": round(sum(v["oi_zec"] for v in V)),
-                          "hist_okx_hl": [[k, sum(v)] for k, v in sorted(hist.items())]})  # Binance excluded: its figure arrives via CoinGecko and may be missing
+                          "hist_okx_hl": [[k, sum(v)] for k, v in sorted(hist.items())],
+                          "fund_hist": [[k, v] for k, v in sorted(fh.items())]})  # Binance excluded: its figure arrives via CoinGecko and may be missing
 
 
 def richlist():

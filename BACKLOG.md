@@ -316,7 +316,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Home (phones): price stats as a two-column grid (23 Dec)
 - [x] Tokenomics: halving schedule and dilution calculator as tabs; debate scorecard folds to 5 on phones (23 Dec)
 - [x] Phones: fee-removal, ZEC-in-BTC, valuation caveats and shielded-tx figure cards swipe (23 Dec)
-- [x] (partial, 23 Dec) Weekly table on updates/network now includes ZEC/BTC, ETF ZEC held and futures OI (OI row appears once 7 days of history exist); depth and funding still to add
+- [x] (23 Dec) Weekly table on updates/network: ZEC/BTC, ETF ZEC held, futures OI, OI-weighted funding (daily archive from 23 Dec), ±2% depth; OI/funding/depth rows appear once 7 days of history exist (≈30 Dec)
 - [x] Risks: "at a glance" map grouping all 10 risks by severity, each linking to its card (23 Dec)
 - [x] Governance open vote: countdown and how-to-vote moved above the ballot breakdown (23 Dec)
 - [x] Invest#where: per-region access tags; table becomes cards on phones (4,100px → 1,900px) (23 Dec)
