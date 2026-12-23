@@ -805,3 +805,17 @@ document.addEventListener("DOMContentLoaded", () => {
     c.appendChild(b);
   });
 });
+
+/* Phones: long section intros (.sec-head > p) show three lines, with "Read more" (not on the home page) */
+document.addEventListener("DOMContentLoaded", () => {
+  if (!matchMedia("(max-width: 600px)").matches || /(^|\/)(index\.html)?$/.test(location.pathname)) return;
+  document.querySelectorAll(".sec-head > p").forEach((p) => {
+    if (p.textContent.trim().length < 240 || p.querySelector(".clp")) return;
+    const s = document.createElement("span"); s.className = "clp";
+    while (p.firstChild) s.appendChild(p.firstChild);
+    p.appendChild(s);
+    const b = document.createElement("button"); b.type = "button"; b.className = "clp-btn"; b.textContent = "Read more"; b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", () => { const o = p.classList.toggle("clp-open"); b.textContent = o ? "Show less" : "Read more"; b.setAttribute("aria-expanded", String(o)); });
+    p.appendChild(b);
+  });
+});
