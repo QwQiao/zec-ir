@@ -26,7 +26,7 @@ cd site && python3 -m http.server 8765   # open http://localhost:8765
    Verify against the primary source (ZIPs, SEC filings, official posts, chain data) before writing. Never invent or estimate figures.
 2. Live numbers come from data, not prose: use `data-live` / `{{f:key}}` facts instead of hard-coding values that change.
 3. Fixing a wrong claim: correct it everywhere (grep all pages incl. es/pt/tr), add an entry to `data/corrections.json`,
-   and add a regex to `data/guard.json` so the build fails if it comes back.
+   and add a regex to `data/guard.json` so the build fails if it comes back. Optional keys: `skip` (page names to ignore, e.g. dated letters) and `while_tentative` (only enforced while an events.json event whose title contains that text has `"tentative": true`).
 4. Link to research; never repeat price targets, ratings or advice. "Not investment advice" stays.
 5. Dates in en-GB ("22 Dec 2026"), times in UTC with the label.
 `build.py` fails on unknown source keys, unrendered `{{tags}}`, guard hits, dangling citations and links nested in links. Never bypass it.

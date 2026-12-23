@@ -298,5 +298,13 @@
  {
   "re": "the market leader” in financial privacy",
   "why": "unverified quote"
+ },
+ {
+  "re": "(?i)\\bpolls (run|are running|are open|have opened)\\b|\\bvoting (is|now) open\\b[^.]{0,80}Sapling",
+  "why": "The Sapling-pause polls are scheduled but no voting link has been published. Say 'scheduled' until they open; then remove 'tentative' from events.json.",
+  "while_tentative": "Polls on pausing Sapling",
+  "skip": [
+   "updates.html"
+  ]
  }
 ]

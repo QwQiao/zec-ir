@@ -708,6 +708,10 @@ def build():
                     errors.append(f"{page.name}: inline script {i} syntax error: " + (r.stderr.strip().splitlines() or [""])[-1][:200])
         # regression guard: phrases that were corrected in fact-checks must not come back
         for g in GUARD:
+            if page.name in g.get("skip", []):
+                continue
+            if g.get("while_tentative") and not any(g["while_tentative"] in e.get("title", "") and e.get("tentative") for e in json.loads((DATA / "events.json").read_text())):
+                continue  # rule only applies while that event is still unconfirmed
             m = re.search(g["re"], re.sub(r"<[^>]+>", " ", re.sub(r'<div class="clog">.*?</ul></div>|<span class="cx-was">.*?</span>', "", doc, flags=re.S)))
             if m:
                 errors.append(f"{page.name}: corrected claim reappeared: '{m.group(0)}' ({g['why']})")
