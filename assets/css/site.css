@@ -1147,3 +1147,10 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .update details.upd-more > summary::after { content: "+"; font-weight: 400; }
 .update details.upd-more[open] > summary::after { content: "−"; }
 .update details.upd-more > ul { margin-top: 12px; }
+/* weekly table: phones show six metrics until expanded */
+.wk-all { display: none; }
+@media (max-width: 600px) {
+  .wk:not(.wk-open) .wk-t tr.wk-x { display: none; }
+  .wk-all { display: inline-block; margin: 12px 0 4px; font: 600 .85rem/1.2 inherit; background: none; border: 0; border-bottom: 2px solid #f4b728; padding: 6px 0; cursor: pointer; color: inherit; }
+}
+@media print { .wk .wk-t tr.wk-x { display: grid; } }

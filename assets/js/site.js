@@ -454,7 +454,16 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change over 24 hours and over about 7 days; dates vary by dataset</span></div>
       <div class="tbl-wrap"><table class="data wk-t"><thead><tr><th>Metric</th><th class="n">Now</th><th class="n">24h</th><th class="n">7 days</th><th>7 days vs</th></tr></thead><tbody>${body}</tbody></table></div>
       <p class="ps-f">24h = change since the latest daily reading 20–72 hours earlier (CoinGecko's 24h figure for price); when that reading is more than 36 hours old, its date is shown. "—" means no such reading. Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest), CoinGecko exchange tickers (depth).</p>`;
-    els.forEach(e => { e.innerHTML = html; });
+    els.forEach(e => {
+      e.innerHTML = html;
+      const tb = e.querySelector(".wk-t tbody"), n = tb ? tb.rows.length : 0;
+      if (n > 8) {  // phones: first six metrics, then a button (CSS hides .wk-x rows only at phone widths)
+        [...tb.rows].slice(6).forEach(r => r.classList.add("wk-x"));
+        const b = document.createElement("button"); b.type = "button"; b.className = "wk-all"; b.textContent = `Show all ${n} metrics`;
+        b.onclick = () => { e.classList.add("wk-open"); b.remove(); };
+        e.querySelector(".tbl-wrap").after(b);
+      }
+    });
   }
 
   /* ---------- pool split: where every ZEC sits (any [data-pools] element) ---------- */
