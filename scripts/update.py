@@ -640,7 +640,7 @@ def wallets():
     write("wallets.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Apple App Store (US)", "rows": rows})
 
 
-WATCH_TOPICS = [60414]  # forum threads whose replies matter (60414: Sapling withdrawal pause proposal and polls)
+WATCH_TOPICS = [60414, 60477]  # forum threads whose replies matter (60414: Sapling pause proposal; 60477: ZF post on the Sapling pause polls, watch for the voting link)
 
 
 def watch():
