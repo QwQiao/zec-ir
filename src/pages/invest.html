@@ -15,12 +15,14 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#etp">Exchange-traded products</a><a href="#etf-tracker">ETF tracker</a><a href="#costs">Cost of holding</a><a href="#pending">Pending filings</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
+  <a href="#etp">Funds &amp; fees</a><a href="#etf-tracker">ETF tracker</a><a href="#treasury">Treasury companies</a><a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#where">Where it's restricted</a>
 </div></nav>
 
 <section id="etp">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">In a brokerage account</p><h2>Exchange-traded products</h2></div><p>These products hold ZEC (or, for ZECX, swaps on ZCSH), so you get price exposure without handling keys. You give up privacy and pay a management fee.</p></div>
+    <div class="tabset" data-label="Funds">
+    <div data-tab="Listed products" id="etpTab">
     <div class="tbl-wrap"><table class="data">
       <thead><tr><th>Product</th><th>Ticker · venue</th><th>Since</th><th class="n">Fee</th><th>Notes</th></tr></thead>
       <tbody>
@@ -31,6 +33,29 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       </tbody>
     </table></div>
     <div class="callout"><p><b>Fees compound.</b> A 2.5% annual fee costs about 12% over five years compared with holding ZEC directly. ZCSH also traded at large premiums and discounts in its trust years.{{src:zcsh10k25}} Check the price against net asset value before buying.</p></div>
+    </div>
+    <div data-tab="What fees cost you" id="costs">
+      <p class="small" style="margin:0 0 12px">Annual fees compound. This shows how much of a position each product's fee takes, assuming the ZEC price stays flat. It leaves out trading spreads, brokerage commissions and taxes, which also differ.</p>
+
+    <div class="calc">
+      <div class="calc-in">
+        <label>Amount invested (USD)<input id="cAmt" type="number" min="100" step="100" value="10000" inputmode="numeric"></label>
+        <label>Years held<input id="cYrs" type="range" min="1" max="10" value="5"><output id="cYrsO">5 years</output></label>
+      </div>
+      <div id="cBars" aria-live="polite"></div>
+      <p class="small muted" style="margin-top:12px">Fees: ZCSH 2.5%{{src:zcsh424}}, 21Shares ZCASH 2.5%{{src:21shares}}, Valour ZEC SEK 1.9%{{src:valourcb}}, Winklevoss WINK 0.25% (proposed, not yet trading){{src:winks1}}. Self-custody has no management fee; network fees are about 2 cents per transaction (median, Dec 2026).{{src:blockchair}} The 2× ZECX is left out: its swap costs and daily-reset decay make a flat-price comparison misleading.</p>
+    </div>
+    </div>
+    <div data-tab="Pending filings" id="pending">
+      <p class="small" style="margin:0 0 12px">Filed with the SEC but not yet trading. A lower-fee competitor could pull assets from ZCSH. Grayscale's Bitcoin trust, which charged 1.5%, saw its bitcoin holdings fall 55% in the first half of 2024 as cheaper ETFs launched.{{src:gbtc55}}</p>
+
+    <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Pending filings">
+      <div class="card"><span class="k">S-1 filed 6 Oct 2026</span><h3>Winklevoss Zcash ETF</h3><p class="small">Ticker WINK, Nasdaq. 0.25% fee proposed, Gemini as custodian. Not yet effective. Because coinholder votes require shielded ZEC in a self-custodied wallet, the draft filing says the trust does not expect to take part in them.{{src:winks1}}</p></div>
+      <div class="card"><span class="k">S-1 filed 17 Nov 2026</span><h3>Bitwise Zcash ETF</h3><p class="small">Texas Stock Exchange (TXSE), proposed ticker ZEC. Coinbase Custody as custodian; the fee is still blank in the filing. The trust would not use shielded transactions, and screens ZEC delivered to it for illicit origins, a check the filing says works less well on coins that have passed through a shielded pool. Bitwise first included ZEC in a strategy-ETF filing in late December 2025. Not yet launched.{{src:bitwises1,bitwisestrat}}</p></div>
+      <div class="card"><span class="k">Filed 25 Sep 2026</span><h3>Grayscale ZCSH High Income ETF</h3><p class="small">Would not hold ZEC: it would trade options on ZCSH and aim to pay income every two weeks. No ticker announced; we found no launch as of 22 Dec 2026.{{src:zcshincome}}</p></div>
+    </div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -66,30 +91,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
   </div>
 </section>
 
-<section id="costs">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Cost of holding</p><h2>What fees cost you over time</h2></div><p>Annual fees compound. This shows how much of a position each product's fee takes, assuming the ZEC price stays flat. It leaves out trading spreads, brokerage commissions and taxes, which also differ.</p></div>
-    <div class="calc">
-      <div class="calc-in">
-        <label>Amount invested (USD)<input id="cAmt" type="number" min="100" step="100" value="10000" inputmode="numeric"></label>
-        <label>Years held<input id="cYrs" type="range" min="1" max="10" value="5"><output id="cYrsO">5 years</output></label>
-      </div>
-      <div id="cBars" aria-live="polite"></div>
-      <p class="small muted" style="margin-top:12px">Fees: ZCSH 2.5%{{src:zcsh424}}, 21Shares ZCASH 2.5%{{src:21shares}}, Valour ZEC SEK 1.9%{{src:valourcb}}, Winklevoss WINK 0.25% (proposed, not yet trading){{src:winks1}}. Self-custody has no management fee; network fees are about 2 cents per transaction (median, Dec 2026).{{src:blockchair}} The 2× ZECX is left out: its swap costs and daily-reset decay make a flat-price comparison misleading.</p>
-    </div>
-  </div>
-</section>
 
-<section id="pending" class="white">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Coming</p><h2>Pending filings</h2></div><p>Filed with the SEC but not yet trading. A lower-fee competitor could pull assets from ZCSH. Grayscale's Bitcoin trust, which charged 1.5%, saw its bitcoin holdings fall 55% in the first half of 2024 as cheaper ETFs launched.{{src:gbtc55}}</p></div>
-    <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Pending filings">
-      <div class="card"><span class="k">S-1 filed 6 Oct 2026</span><h3>Winklevoss Zcash ETF</h3><p class="small">Ticker WINK, Nasdaq. 0.25% fee proposed, Gemini as custodian. Not yet effective. Because coinholder votes require shielded ZEC in a self-custodied wallet, the draft filing says the trust does not expect to take part in them.{{src:winks1}}</p></div>
-      <div class="card"><span class="k">S-1 filed 17 Nov 2026</span><h3>Bitwise Zcash ETF</h3><p class="small">Texas Stock Exchange (TXSE), proposed ticker ZEC. Coinbase Custody as custodian; the fee is still blank in the filing. The trust would not use shielded transactions, and screens ZEC delivered to it for illicit origins, a check the filing says works less well on coins that have passed through a shielded pool. Bitwise first included ZEC in a strategy-ETF filing in late December 2025. Not yet launched.{{src:bitwises1,bitwisestrat}}</p></div>
-      <div class="card"><span class="k">Filed 25 Sep 2026</span><h3>Grayscale ZCSH High Income ETF</h3><p class="small">Would not hold ZEC: it would trade options on ZCSH and aim to pay income every two weeks. No ticker announced; we found no launch as of 22 Dec 2026.{{src:zcshincome}}</p></div>
-    </div>
-  </div>
-</section>
 
 <section id="treasury">
   <div class="wrap">

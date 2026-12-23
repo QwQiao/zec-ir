@@ -307,3 +307,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Tokenomics: pools + holders + address concentration merged into one tabbed "Who holds ZEC, and where" section (23 Dec)
 - [x] Phones: text-heavy tables render as labelled cards (short fields two-up) site-wide (23 Dec)
 - [x] Tokenomics: "The rules" and "How ZEC compares" merged into one tabbed section (23 Dec)
+- [x] Invest: ETPs, fee-cost calculator and pending filings merged into one tabbed "Funds & fees" section (23 Dec)
