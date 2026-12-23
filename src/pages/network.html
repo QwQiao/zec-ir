@@ -105,7 +105,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
         <div><span class="k">Change since NU8</span><b id="sxChg">—</b><span class="small muted" id="sxChgSub"></span></div>
         <div><span class="k">Days to proposed pause</span><b id="sxDays">—</b><span class="small muted">12 Jan 2027, if polls and miners agree</span></div>
       </div>
-      <div class="chart" id="sxChart" style="margin-top:14px"></div>
+      <div class="chart" id="sxChart" style="margin-top:14px"></div><p class="small muted" style="margin:6px 0 0">ZEC in Sapling since 1 October 2026; the axis does not start at zero.</p>
       <p class="small" style="margin:14px 0 0">Ten Zcash groups proposed on 22 December 2026 to pause all Sapling withdrawals from 12 January until a post-quantum recovery method goes live; polls run 23 December to 5 January.{{src:saplingpause}} Sapling has been closed to deposits since NU8, so its balance can only fall.{{src:zip280}} <a class="textlink" href="guide.html#nu8">What Sapling holders can do</a></p>
     </div>
     <div class="grid g2" data-tab="Shielded activity" id="shAct">
@@ -314,10 +314,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("sxDays").textContent = days > 0 ? days : "—";
   if (!H || !H.sapling) return;
   const nu8 = Date.UTC(2026, 11, 17), base = H.sapling.filter((p) => p[0] <= nu8).at(-1), now = L && L.pools && L.pools.sapling;
-  if (base && now) { const d = now - base[1]; document.getElementById("sxChg").textContent = (d < 0 ? "−" : "+") + ZFMT.int(Math.abs(d)) + " ZEC"; document.getElementById("sxChgSub").textContent = `vs ${ZFMT.int(base[1])} ZEC on ${ZFMT.date(base[0])}, the last reading before NU8 (${(d / base[1] * 100).toFixed(1)}%)`; }
-  const pts = H.sapling.filter((p) => p[0] >= Date.UTC(2026, 0, 1)).map((p) => [p[0], p[1]]);
+  if (base && now) { const d = now - base[1]; document.getElementById("sxChg").textContent = (d < 0 ? "−" : "+") + ZFMT.int(Math.abs(d)) + " ZEC"; document.getElementById("sxChgSub").textContent = `vs ${ZFMT.int(base[1])} ZEC on ${ZFMT.date(base[0])}, the last reading before NU8 (${(d < 0 ? "−" : "+") + Math.abs(d / base[1] * 100).toFixed(1)}%)`; }
+  if (base && now && now < base[1]) {  // average daily outflow since the last pre-NU8 reading (our arithmetic)
+    const perDay = (base[1] - now) / ((Date.now() - base[0]) / 864e5);
+    document.getElementById("sxChgSub").textContent += ` · about ${ZFMT.int(perDay)} ZEC a day on average`;
+  }
+  const pts = H.sapling.filter((p) => p[0] >= Date.UTC(2026, 9, 1)).map((p) => [p[0], p[1]]);
   if (now) pts.push([Date.now(), now]);
-  ZCHART.lineChart(document.getElementById("sxChart"), [{ name: "Sapling", color: "#d39500", points: pts }], { area: true, height: 200, yMin: 0, yFmt: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => ZFMT.compact(v), label: "ZEC in the Sapling pool, 2026", marks: [{ x: Date.UTC(2026, 6, 28), label: "Ironwood launches" }, { x: nu8, label: "NU8: Sapling closed to deposits" }] });
+  const lo = Math.min(...pts.map((p) => p[1]));
+  ZCHART.lineChart(document.getElementById("sxChart"), [{ name: "Sapling", color: "#d39500", points: pts }], { area: false, height: 200, yMin: Math.floor(lo * 0.97 / 5000) * 5000, yFmt: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => ZFMT.compact(v), label: "ZEC in the Sapling pool since October 2026 (axis does not start at zero)", marks: [{ x: Date.UTC(2026, 6, 28), label: "Ironwood launches" }, { x: nu8, label: "NU8: Sapling closed to deposits" }] });
   ZCHART.addTable(document.getElementById("sapling-exit"), ["Date", "ZEC in Sapling"], pts.slice().reverse().map((p) => [ZFMT.date(p[0]), ZFMT.int(p[1])]));
 });
 </script>
