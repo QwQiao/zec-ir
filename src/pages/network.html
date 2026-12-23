@@ -46,6 +46,11 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="chart" id="hashChart"></div>
       <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
     </div>
+    <div class="card" id="minerecon" style="margin-top:24px"><span class="k">Miner economics</span><h3 style="margin:4px 0 8px">What miners earn, and how little comes from fees</h3>
+      <div class="grid g4" id="meGrid" style="margin:14px 0"></div>
+      <p class="small">Each block creates 0.5208 ZEC, of which 80% goes to the miner and 20% to development lockboxes.{{src:zip1018}} Fees are tiny by comparison, and since NU7, 60% of fees are removed from circulation rather than paid to miners.{{src:zip235}} So miners are paid almost entirely by new issuance, which halves at block 6,132,390 (about Nov 2028): unless fees or the price rise, the security budget falls with it. <a class="textlink" href="risks.html">Risk factors</a></p>
+      <p class="small muted" style="margin:8px 0 0">Live, from the last 24 hours of blocks: miner income = blocks × 0.4167 ZEC; fees ≈ average fee × transactions, from Blockchair; hashprice = miner income in dollars ÷ hashrate.{{src:node,blockchair}}</p>
+    </div>
     <div class="card" id="energy" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
       <p class="small">Crypto firms licensed under the EU's MiCA rules must publish environmental indicators, including estimated energy use, for each crypto-asset they provide services in. Two such disclosures, both prepared by the same data vendor (Crypto Risk Metrics) for CheckSig (December 2025) and OKX (August 2026), put Zcash at about <b>322 million kWh a year</b> (322 GWh). In OKX's table that ranks sixth among the assets it lists; Bitcoin is about 155 billion kWh, roughly 480 times as much (CheckSig's report gives Bitcoin a higher figure, about 610 times Zcash's).{{src:checksigenv,okxmica}} The Zcash estimate barely changed between the two reports, while mining grew: weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average and about 3 times its average over August 2025 to August 2026 (our calculation from the hashrate series above), so today's consumption is likely well above the estimate unless miners' hardware became correspondingly more efficient.{{src:zechubdata}} These are modelled estimates, not measurements, and other providers' methods give different figures.</p>
     </div>
@@ -326,4 +331,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   ZCHART.lineChart(document.getElementById("sxChart"), [{ name: "Sapling", color: "#d39500", points: pts }], { area: true, height: 200, yMin: 0, yFmt: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => ZFMT.compact(v), label: "ZEC in the Sapling pool, 2026", marks: [{ x: Date.UTC(2026, 6, 28), label: "Ironwood launches" }, { x: nu8, label: "NU8: Sapling closed to deposits" }] });
   ZCHART.addTable(document.getElementById("sapling-exit"), ["Date", "ZEC in Sapling"], pts.slice().reverse().map((p) => [ZFMT.date(p[0]), ZFMT.int(p[1])]));
 });
+</script>
+<script>
+/* Miner economics (live.json) */
+document.addEventListener("DOMContentLoaded", () => (window.ZLAST ? Promise.resolve(window.ZLAST) : new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }))).then((L) => {
+  const g = document.getElementById("meGrid"); if (!g || !L || !L.blocks24 || !L.price) return;
+  const sub = L.blocks24 * 0.5208 * 0.8, fees = L.fee_avg_zec && L.tx24 ? L.fee_avg_zec * L.tx24 : null;
+  const usd = sub * L.price, hp = L.hashrate ? usd / (L.hashrate / 1e9) : null;
+  const k = (v, l, d) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
+  g.innerHTML = k(ZFMT.int(sub) + " ZEC", "Paid to miners, 24h", ZFMT.compact(usd, "$")) +
+    k(fees != null ? fees.toFixed(1) + " ZEC" : "—", "All fees paid, 24h", fees != null ? ZFMT.compact(fees * L.price, "$") : "") +
+    k(fees != null ? (fees / (sub + fees) * 100).toFixed(2) + "%" : "—", "Fees as share of miner-side income", "before the 60% fee removal") +
+    k(hp != null ? "$" + ZFMT.int(hp) : "—", "Hashprice", "per GSol/s per day");
+}).catch(() => {}));
 </script>
