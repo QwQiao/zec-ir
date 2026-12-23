@@ -249,6 +249,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] (23 Dec 18:15: 285 links, 0 dead, 31 bot-blocked; network errors now retried once) Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [x] Hourly auto-refresh via GitHub Actions (.github/workflows/refresh.yml, :23 each hour; first run 22 Dec green; ZecHub feed 403s from GitHub IPs — not bypassed)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
+- [ ] faq.html #now 'Happening now' box: drop the grants link after 29 Dec, the Sapling link after the pause question is settled (polls close 5 Jan). 23 Dec
 - [ ] After 29 Dec 20:00 UTC: rewrite faq.html 'How do I vote in the current coinholder grants round?' (Q4 round closed; results; next round) and governance Q4 card. 23 Dec
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
 - [x] Transparent vs shielded tx share: weekly chart on network.html#usage (ZecHub weekly CSV), plus node software counts
