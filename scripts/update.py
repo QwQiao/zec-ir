@@ -471,9 +471,18 @@ def markets():
             sp = t.get("bid_ask_spread_percentage")
             if sp is not None and (e[2] is None or float(sp) < e[2]):
                 e[2] = float(sp)
+    dhist = []
+    if depth:  # daily archive of total ±2% depth across dollar markets (last reading of each UTC day)
+        arch = ARCH / "depth.json"
+        h = json.loads(arch.read_text()) if arch.exists() else {}
+        h[NOW.strftime("%Y-%m-%d")] = [round(sum(v[0] for v in depth.values())), round(sum(v[1] for v in depth.values()))]
+        arch.write_text(json.dumps(dict(sorted(h.items())), indent=0))
+        dhist = [[k] + v for k, v in sorted(h.items())]
     write("markets.json", {"t": NOW.isoformat(timespec="seconds"), "markets": n, "total": round(sum(ex.values())),
                            "exchanges": sorted(([k, round(v)] for k, v in ex.items()), key=lambda kv: -kv[1]),
                            "quote": sorted(([k, round(v)] for k, v in quote.items()), key=lambda kv: -kv[1]),
+                           "depth_total": [round(sum(v[0] for v in depth.values())), round(sum(v[1] for v in depth.values())), len(depth)] if depth else None,
+                           "depth_hist": dhist,
                            "depth": sorted(([k, round(u), round(d), sp] for k, (u, d, sp) in depth.items()), key=lambda r: -(r[1] + r[2]))[:10]})
 
 

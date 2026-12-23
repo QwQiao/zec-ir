@@ -135,6 +135,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <div class="up-h" style="margin:16px 0 6px"><span class="up-k">Traded against</span></div>
       <div id="mktQuote" class="small"></div>
       <div id="mktDepth" hidden><div class="up-h" style="margin:20px 0 6px"><span class="up-k">Order-book depth (±2%), dollar markets</span></div>
+      <p class="small" id="depthTot" style="margin:0 0 10px"></p>
       <div class="tbl-wrap"><table class="data"><thead><tr><th>Exchange</th><th class="n">+2% depth</th><th class="n">−2% depth</th><th class="n">Spread</th></tr></thead><tbody></tbody></table></div>
       <p class="small muted" style="margin:8px 0 0">+2% depth is the approximate dollars of sell orders a buyer would absorb to lift the price 2%; −2% is the buy orders a seller would absorb to push it down 2%. Spread is the tightest bid–ask gap. Figures cover each exchange's ZEC/USD and ZEC/stablecoin books, as reported by CoinGecko at the time shown. Like volume, depth comes from each exchange's own order book and can include orders that are pulled when prices move fast, so smaller venues near the top deserve caution.{{src:cg}} Depth changes minute to minute; a large order would move the price more than these figures suggest once it exhausts the book.</p></div>
       <div class="chart-foot"><span>Reported spot volume for the 100 most active ZEC markets, from CoinGecko, refreshed hourly.{{src:cg}} Exchanges self-report volume and some inflate it; treat smaller venues' figures with caution. Derivatives are not included.</span></div>
@@ -216,6 +217,7 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/markets.json").th
   const dk = (v) => "$" + (v >= 1e6 ? (v / 1e6).toFixed(1) + "M" : Math.round(v / 1e3) + "K");
   if (M.depth && M.depth.length) {
     dp.querySelector("tbody").innerHTML = M.depth.map(([k, u, d, sp]) => `<tr><td>${k}</td><td class="n">${dk(u)}</td><td class="n">${dk(d)}</td><td class="n">${sp == null ? "—" : sp.toFixed(2) + "%"}</td></tr>`).join("");
+    if (M.depth_total) document.getElementById("depthTot").innerHTML = `Across all ${M.depth_total[2]} exchanges with dollar or stablecoin ZEC books: about <b>${dk(M.depth_total[0])}</b> of sell orders within 2% above the price and <b>${dk(M.depth_total[1])}</b> of buy orders within 2% below. The table shows the ten deepest.`;
     dp.hidden = false;
   }
 }).catch(() => { const c = document.getElementById("mktCard"); if (c) c.hidden = true; }));
