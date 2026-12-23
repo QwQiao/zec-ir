@@ -308,3 +308,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Phones: text-heavy tables render as labelled cards (short fields two-up) site-wide (23 Dec)
 - [x] Tokenomics: "The rules" and "How ZEC compares" merged into one tabbed section (23 Dec)
 - [x] Invest: ETPs, fee-cost calculator and pending filings merged into one tabbed "Funds & fees" section (23 Dec)
+- [x] News & voices: people, organization accounts and regular events merged into one tabbed "Who and what to follow" section (23 Dec)

@@ -14,7 +14,7 @@ nav: signal
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#feed">Feed</a><a href="#voices">Voices</a><a href="#channels">Channels</a><a href="#rhythm">Regular events</a>
+  <a href="#feed">Feed</a><a href="#voices">People</a><a href="#channels">Accounts</a><a href="#rhythm">Regular events</a>
 </div></nav>
 
 <section id="feed" style="padding-top:40px">
@@ -41,23 +41,23 @@ nav: signal
   </div>
 </section>
 
-<section id="voices" class="white">
+<section id="follow" class="white">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Voices</p><h2>People worth following</h2></div><p>The engineers, researchers and organizers whose posts often <i>are</i> the news. Affiliations are as of December 2026. Handles marked ✓ are confirmed from the person's own profile.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Sources to watch</p><h2>Who and what to follow</h2></div><p>The people, official accounts and recurring events where Zcash news breaks first.</p></div>
+    <div class="tabset" data-label="Who to follow">
+    <div data-tab="People" id="voices">
+      <p class="small" style="margin:0 0 12px">The engineers, researchers and organizers whose posts often <i>are</i> the news. Affiliations are as of December 2026. Handles marked ✓ are confirmed from the person's own profile.</p>
+
     <div class="grid g4 swipe" id="people" tabindex="0" role="region" aria-label="People worth following"></div>
-  </div>
-</section>
+    </div>
+    <div data-tab="Organization accounts" id="channels">
+      <p class="small" style="margin:0 0 12px">Official and semi-official channels. The Zcash Foundation took over z.cash and @Zcash in 2026; ZecHub runs them day to day under a Foundation grant.{{src:zfassets,zfzechub}}</p>
 
-<section id="channels">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Channels</p><h2>Organization accounts</h2></div><p>Official and semi-official channels. The Zcash Foundation took over z.cash and @Zcash in 2026; ZecHub runs them day to day under a Foundation grant.{{src:zfassets,zfzechub}}</p></div>
     <div class="grid g4" id="orgs"></div>
-  </div>
-</section>
+    </div>
+    <div data-tab="Regular events" id="rhythm">
+      <p class="small" style="margin:0 0 12px">Where decisions and updates are announced first.</p>
 
-<section id="rhythm" class="white">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Regular events</p><h2>The ecosystem's rhythm</h2></div><p>Where decisions and updates are announced first.</p></div>
     <div class="grid g3">
       <div class="card line"><h4>Arborist calls</h4><p class="small">Regular technical calls where core teams report progress. Recordings go to YouTube; ZecHub posts written summaries.{{src:arborist1112}}</p><p class="small"><a href="https://www.youtube.com/playlist?list=PL40dyJ0UYTLJqD_3PE9qiJTxse-iHnn1G" rel="noopener">Recordings →</a></p></div>
       <div class="card line"><h4>Coinholder fund votes</h4><p class="small">Quarterly grant votes by shielded ZEC holders. Proposals are posted on the forum at least 30 days before. The Q4 2026 round closes on 29 Dec.{{src:ccfq4}}</p><p class="small"><a href="https://forum.zcashcommunity.com/c/grants/33" rel="noopener">Grants forum →</a></p></div>
@@ -66,8 +66,11 @@ nav: signal
       <div class="card line"><h4>ZCG and ZCAP</h4><p class="small">Grants committee minutes every two weeks. ZCAP panel polls on elections and upgrades.{{src:zcgelect}}</p></div>
       <div class="card line"><h4>ZIP repository</h4><p class="small">Every protocol change starts as a ZIP. Watching the repository is the earliest warning of what's coming.{{src:zips}}</p><p class="small"><a href="https://github.com/zcash/zips" rel="noopener">github.com/zcash/zips →</a></p></div>
     </div>
+    </div>
+    </div>
   </div>
 </section>
+
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
 
