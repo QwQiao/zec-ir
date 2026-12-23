@@ -329,3 +329,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Pool history: daily node readings archived (data/archive/pools.json) and appended after ZecHub's latest point, so 24h/7d pool changes and the Sapling tracker stay current (23 Dec)
 - [x] Build warns when a ZCSH holdings mention carries a date other than facts.zcsh_holdings.as_of (after two missed 21→22 Dec mentions, 23 Dec)
 - [ ] When the Sapling coinholder/ZCAP polls are announced: remove "tentative" from the poll event in data/events.json, add the voting link and how-to-vote
+- [ ] Zodl iOS: public repo (zodl-inc/zodl-ios) silent since 23 Nov, changelog stops at 3.17.1; find another source for iOS releases (App Store notes?) before claiming iOS features
