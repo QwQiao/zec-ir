@@ -320,3 +320,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Risks: "at a glance" map grouping all 10 risks by severity, each linking to its card (23 Dec)
 - [x] Governance open vote: countdown and how-to-vote moved above the ballot breakdown (23 Dec)
 - [x] Invest#where: per-region access tags; table becomes cards on phones (4,100px → 1,900px) (23 Dec)
+- [x] Glossary: hashprice, order-book depth, bid-ask spread, premium/discount to NAV (tooltips site-wide) (23 Dec)
