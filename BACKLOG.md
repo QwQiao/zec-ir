@@ -233,7 +233,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Dated follow-ups
 - [ ] 23 Dec: Sapling-pause coinholder poll and ZCAP poll open → add how-to-vote (wallets, snapshot) to governance#sapling-poll and the home alert
-- [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
+- [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → rename the governance#votes tab "Open now: Q4 round" to "Q4 round: results"; governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
 - [ ] When Quorint publishes the Zakura and shielded-voting reports (quorint.xyz audits page; forum t/60369): add the links and the fix status to risks#technical and the holder update
@@ -297,4 +297,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Heaviest pages trimmed with tabs: network −2,100px, invest −2,900px, tokenomics −900px; signal feed 20 at a time (23 Dec). Next candidates: governance votes, index thesis, debate
 - [x] Start here: step bar (1–4, prev/next) on debate, tokenomics, invest (23 Dec)
 - [x] Tabs also on valuation (peers, risk stats), roadmap (delivery record); compact pool split on home pages (23 Dec)
-- [ ] Restructure next: governance votes (open vote vs all 2026 votes), overlap audit of updates/signal/calendar/report (4 news pages), data/history/verify (3 data-access pages)
+- [x] Governance votes tabbed (open vote full-width · turnout · all 2026 votes) 23 Dec. Audited news pages (updates/signal/calendar/report) and data pages: distinct jobs, kept. - [ ] Restructure next: overlap audit of updates/signal/calendar/report (4 news pages), data/history/verify (3 data-access pages)

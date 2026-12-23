@@ -58,8 +58,8 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Recent votes</p><h2>What coinholders decided in 2026</h2></div><p>Turnout is measured in ZEC. About <span data-live="supply">17.1M</span> ZEC is issued, and only shielded Ironwood ZEC can vote.{{src:nu7vote}} ZEC held by funds may not vote at all. For example, the Winklevoss ETF's draft S-1 says its trust does not expect to vote, because voting needs shielded ZEC in a self-custodied wallet.{{src:winks1}}</p></div>
     <p class="note" id="sapling-poll" style="margin:0 0 18px"><b>Next: polls on pausing Sapling withdrawals, 23 Dec 2026 – 5 Jan 2027.</b> A non-binding coinholder poll and a Zcash Foundation community (ZCAP) poll on a proposal by ten groups to pause Sapling withdrawals from 12 January until post-quantum recovery goes live. Miners would also have to agree to the soft fork. Both polls ask the same question: “Do you support temporarily disabling withdrawals in the Sapling pool on January 12th, 2027, until the quantum recovery circuits are live?” The three answers are <b>Support</b> (schedule the pause for 12 January), <b>No fixed date</b> (pause only if an imminent threat is demonstrated, possibly with little or no warning) and <b>Do not set any policy</b> (defer the decision).{{src:saplingpause}} <a class="textlink" href="guide.html#nu8">What it means for holders</a></p>
-    <div class="vote-top">
-      <div class="card vote-open">
+    <div class="tabset" data-label="Coinholder votes">
+      <div class="card vote-open" data-tab="Open now: Q4 round" id="openVote">
         <span class="k"><i class="live-dot"></i>Open now</span>
         <h3>Coinholder fund, Q4 2026 round</h3>
         <p class="small">55 proposals: 54 retroactive grants plus the administrator's renewal. Each needs a 420,000 ZEC quorum (yes, no and abstain) and more yes than no. Both “Reject” and “Lower Amount” count as no, and a proposal you skip is not counted as an abstention; to abstain you must select Abstain.{{src:ccfq4}} Approved grants are paid from a 2-of-3 multisig held by the Zcash Foundation, Shielded Labs and ZODL, any one of which can veto on legal grounds. Voting closes 29 Dec, 20:00 UTC.{{src:ccfq4,ccfq4review,zip271}}</p>
@@ -83,12 +83,12 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
         <p class="small muted" style="margin:0">Closes 29 Dec 2026, 20:00 UTC · <a class="textlink" href="https://forum.zcashcommunity.com/t/60272" rel="noopener">Official announcement</a> (rules and links to every proposal) · <a class="textlink" href="https://zecblock.com/governance" rel="noopener">ZecBlock voting guide</a> (independent)</p>
         <p class="small" style="margin:12px 0 0">Coinholder votes run on a dedicated voting chain built by Valar Group. An October security review of that system reported 4 critical and 5 high-severity findings; the full reports, with each finding's remediation status at the time of review, are due after coordinated disclosure with the teams. <a href="risks.html#technical">Risk factors</a>{{src:nu7vote,quorint,quorintblog}}</p>
       </div>
-      <div class="chart-card">
+      <div class="chart-card" data-tab="Turnout" id="turnoutCard">
         <h3>Turnout in 2026</h3>
         <p class="sub">ZEC voting as a share of issued supply. Approximate, from published results.</p>
         <div class="chart" id="turnoutChart"></div>
       </div>
-    </div>
+    <div data-tab="All 2026 votes" id="allVotes">
     <div class="tbl-wrap"><table class="data">
       <thead><tr><th>When</th><th>Vote</th><th class="n">ZEC voting</th><th>Outcome</th></tr></thead>
       <tbody>
@@ -101,6 +101,8 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
         <tr><td>Dec 2026</td><td>Coinholder fund, Q4 round</td><td class="n">open</td><td>55 proposals (54 retroactive grants plus the administrator's renewal); closes 29 Dec 2026{{src:ccfq4}}</td></tr>
       </tbody>
     </table></div>
+    </div>
+    </div>
   </div>
 </section>
 
