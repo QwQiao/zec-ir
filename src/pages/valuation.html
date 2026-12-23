@@ -114,6 +114,7 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
         <div><span class="k">Funding, annualized</span><b id="levFund">—</b><span class="small muted" id="levFundS"></span></div>
       </div>
       <div class="tbl-wrap" style="margin-top:14px"><table class="data" id="levTable"><thead><tr><th>Venue</th><th class="n">Open interest (ZEC)</th><th class="n">USD</th><th class="n">Funding, annualized</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" id="levDepth" style="margin:12px 0 0" hidden></p>
       <p class="small" style="margin:12px 0 0">Open interest is the notional value of futures contracts still open (each long-short pair counted once): a rough gauge of leveraged positioning, though some positions are hedges, such as basis trades against spot or ETF holdings. Forced closing of leveraged positions can amplify moves. Positive funding means longs pay shorts, which usually signals bullish positioning; Hyperliquid builds in a small positive interest component (about 11% a year), so its funding is positive even when positioning is neutral.{{src:hlfunding}} Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
     </div>
   </div>
@@ -223,6 +224,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("levFund").textContent = f.length ? pf(fw) : "—";
   document.getElementById("levFundS").textContent = f.length ? "weighted by open interest, " + f.map((v) => v.venue).join(" and ") + " (" + (fw >= 0 ? "longs pay shorts" : "shorts pay longs") + ")" : "";
   document.querySelector("#levTable tbody").innerHTML = D.venues.sort((a, b) => b.oi_zec - a.oi_zec).map((v) => `<tr><td>${v.venue}${v.via ? ` <span class="small muted">(via ${v.via})</span>` : ""}</td><td class="n">${Math.round(v.oi_zec).toLocaleString("en-US")}</td><td class="n">${ZFMT.compact(v.oi_usd, "$")}</td><td class="n">${v.funding_apr == null ? "—" : pf(v.funding_apr)}</td></tr>`).join("");
+  ZGET("data/markets.json").then((M) => { const d = M && M.depth_total; if (!d || !d[1]) return; const e = document.getElementById("levDepth");
+    e.innerHTML = `<b>Against spot liquidity:</b> open futures positions of about ${ZFMT.compact(usd, "$")} compare with about ${ZFMT.compact(d[1], "$")} of buy orders resting within 2% below the price on spot exchanges' dollar and stablecoin books, about ${Math.round(usd / d[1])}×. Liquidations hit the futures venues' own order books first, which this comparison leaves out, and arbitrage then carries the move to spot. The ratio is a rough gauge of how leveraged positioning compares with spot liquidity. <a class="textlink" href="invest.html#mktCard">Depth by exchange</a>`; e.hidden = false; }).catch(() => {});
   document.getElementById("levAsOf").textContent = "As of " + new Date(D.t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
 });
 /* Risk statistics from daily closes: ZEC/USD and ZEC/BTC give BTC/USD on the same days */
