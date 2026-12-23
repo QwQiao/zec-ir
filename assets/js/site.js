@@ -687,7 +687,7 @@ document.addEventListener("DOMContentLoaded", () => {
       b.type = "button"; b.textContent = p.dataset.tab; b.id = p.id + "-t";
       b.setAttribute("role", "tab"); b.setAttribute("aria-controls", p.id);
       p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", b.id);
-      b.addEventListener("click", () => show(i));
+      b.addEventListener("click", () => { show(i); if (history.replaceState) history.replaceState(null, "", location.pathname + location.search + "#" + p.id); });
       b.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const j = (i + d + panels.length) % panels.length; show(j); btns[j].focus(); } });
       bar.appendChild(b); return b;
     });
