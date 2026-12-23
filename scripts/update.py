@@ -109,6 +109,11 @@ def live():
     if cc:
         a = cc["data"][CCF]["address"]
         L.update(ccf_bal=a["balance"] / 1e8, ccf_height=cc["context"]["state"])
+    if L.get("pools") and "lockbox" in L["pools"] and L.get("ccf_bal") is not None:  # daily lockbox archive: [t, CCF lockbox, CCF multisig, FDLDF lockbox]
+        arch = ARCH / "lockbox.json"
+        h = json.loads(arch.read_text()) if arch.exists() else {}
+        h[NOW.strftime("%Y-%m-%d")] = [int(NOW.timestamp() * 1000), round(L["pools"]["lockbox"], 2), round(L["ccf_bal"], 2), round(L["pools"].get("fdldf", 0), 2)]
+        arch.write_text(json.dumps(dict(sorted(h.items())), indent=0))
     prev = OUT / "live.json"
     if prev.exists():  # never regress to emptier data
         old = json.loads(prev.read_text())
@@ -145,7 +150,7 @@ def weekly(points):
 
 
 def history():
-    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app); hashrate points after ZecHub's latest are Blockchair's 24-hour estimate, read daily", "updated": NOW.isoformat(timespec="seconds")}
+    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app); hashrate points after ZecHub's latest are Blockchair's 24-hour estimate, read daily; lockbox points after ZecHub's latest are daily node readings, with the Coinholder-Controlled Fund multisig balance from Blockchair", "updated": NOW.isoformat(timespec="seconds")}
     def series(name, key_date="close", key_val="supply"):
         d = get(ZH + name + ".json")
         return weekly([(parse_date(str(x[key_date])), float(x[key_val])) for x in d if x.get(key_val) not in (None, "")])
@@ -219,6 +224,10 @@ def history():
             lastt = ser[-1][0]
             ser += [[r["t"], r[k]] for _, r in sorted(own.items()) if k in r and r["t"] > lastt + 12 * 3600 * 1000]
         H["own_from"] = min((r["t"] for r in own.values()), default=None)
+    la = ARCH / "lockbox.json"
+    if la.exists() and H.get("lockbox"):
+        lastt = H["lockbox"][-1][0]
+        H["lockbox"] += [v for _, v in sorted(json.loads(la.read_text()).items()) if v[0] > lastt + 12 * 3600 * 1000]
     ha = ARCH / "hashrate.json"
     if ha.exists() and H.get("hashrate"):
         lastt = H["hashrate"][-1][0]
