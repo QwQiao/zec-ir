@@ -1040,3 +1040,15 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .eco-t span { font-size: .76rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .eco-t em { font-size: .6rem; letter-spacing: .1em; }
 }
+/* Bull vs bear: the two sides sit in a wrapper that is invisible on desktop; on phones they swipe side by side */
+.dsides { display: contents; }
+@media (max-width: 560px) {
+  .dsides { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; border-top: 1px solid var(--line); }
+  .dsides > .dcol { scroll-snap-align: start; }
+  .dsides > .dcol.bear { border-top: 0; border-left: 1px solid var(--line); }
+  .dcol { padding: 18px 18px 20px; }
+  .dcol p { font-size: .95rem; }
+}
+@media (max-width: 560px) {
+  .dsides .dcol.bull .side::after { content: "bear case →"; width: auto; height: auto; background: none; margin-left: 8px; font-weight: 500; letter-spacing: .06em; text-transform: none; color: var(--muted); font-size: .72rem; }
+}
