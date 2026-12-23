@@ -312,3 +312,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Governance: decision steps, 2026 timeline and open questions swipe sideways on phones (23 Dec)
 - [x] Network (phones): post-quantum figures swipe; repo table shows 5 rows with "Show all" (23 Dec)
 - [x] Roadmap (phones): delivery record, open commitments and activation heights fold to 5 (newest kept), "Show all" button (23 Dec)
+- [x] Home (phones): "Go deeper" as a two-column grid of titles; news preview shows 4 items (23 Dec)
