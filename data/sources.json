@@ -1117,5 +1117,9 @@
  "zakura1110": {
   "t": "Zakura v1.11.0 release notes (23 Dec 2026): supported on Mainnet until block 3,752,904, around 4 Jan 2027",
   "u": "https://github.com/zakura-core/zakura/releases/tag/v1.11.0"
+ },
+ "closezippr": {
+  "t": "ZIPs pull request #1582 — Draft ZIP: Closing the Sapling and Orchard Pools to Note Creation (opened 15 Dec 2026, open as of 23 Dec)",
+  "u": "https://github.com/zcash/zips/pull/1582"
  }
 }
