@@ -319,6 +319,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const perDay = (base[1] - now) / ((Date.now() - base[0]) / 864e5);
     document.getElementById("sxChgSub").textContent += ` · about ${ZFMT.int(perDay)} ZEC a day on average`;
   }
+  if (now) {  // most recent change: the reading 20–72 hours back (same rule as "This week in numbers")
+    const prev = H.sapling.filter((p) => p[0] <= Date.now() - 20 * 36e5 && p[0] >= Date.now() - 72 * 36e5).at(-1);
+    if (prev) {
+      const d = now - prev[1], hrs = (Date.now() - prev[0]) / 36e5;
+      document.getElementById("sxChgSub").textContent += ` · ${d < 0 ? "−" : "+"}${ZFMT.int(Math.abs(d))} ZEC ${hrs > 36 ? "since " + ZFMT.date(prev[0]).replace(/ \d{4}$/, "") : "in the last 24 hours"}`;
+    }
+  }
   const pts = H.sapling.filter((p) => p[0] >= Date.UTC(2026, 9, 1)).map((p) => [p[0], p[1]]);
   if (now) pts.push([Date.now(), now]);
   const lo = Math.min(...pts.map((p) => p[1]));
