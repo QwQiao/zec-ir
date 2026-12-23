@@ -1101,5 +1101,9 @@
  "cmactivity": {
   "t": "Coin Metrics Community API — Zcash daily active addresses (AdrActCnt) and transactions (TxCnt)",
   "u": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrActCnt,TxCnt&frequency=1d&page_size=30&paging_from=end"
+ },
+ "21sharespg": {
+  "t": "21Shares — Zcash ETP (ZCASH) product page: AUM $2,106,086, 265,000 units, NAV $7.95, fee 2.50% (as of 22 Dec 2026)",
+  "u": "https://www.21shares.com/en-eu/product/zcash"
  }
 }
