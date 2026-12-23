@@ -621,6 +621,25 @@ def activity():
     write("activity.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Coin Metrics Community", "rows": rows})
 
 
+WALLETS_IOS = [("Zodl", 1672392439), ("Zkool", 6736854027), ("Zingo", 1668209531), ("Edge", 1344400091),
+               ("Unstoppable", 1447619907), ("Vizor", 6776591245)]
+
+
+def wallets():
+    """Latest iPhone version and release date of each wallet the guide names, from Apple's public lookup API."""
+    ids = ",".join(str(i) for _, i in WALLETS_IOS)
+    res = {r["trackId"]: r for r in get(f"https://itunes.apple.com/lookup?id={ids}&country=us")["results"]}
+    rows = []
+    for name, i in WALLETS_IOS:
+        r = res.get(i)
+        if r:
+            rows.append({"name": name, "version": r["version"], "date": r["currentVersionReleaseDate"][:10],
+                         "url": r["trackViewUrl"].split("?")[0]})
+    if len(rows) < 4:
+        raise ValueError(f"only {len(rows)} wallets found")
+    write("wallets.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Apple App Store (US)", "rows": rows})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -644,6 +663,8 @@ if __name__ == "__main__":
         step("miners", miners)
     if not only or "activity" in only:
         step("activity", activity)
+    if not only or "wallets" in only:
+        step("wallets", wallets)
     status["seconds"] = round(time.time() - t0, 1)
     write("status.json", status)
     print(f"ok={len(status['ok'])} fail={len(status['fail'])} in {status['seconds']}s")

@@ -1154,3 +1154,10 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .wk-all { display: inline-block; margin: 12px 0 4px; font: 600 .85rem/1.2 inherit; background: none; border: 0; border-bottom: 2px solid #f4b728; padding: 6px 0; cursor: pointer; color: inherit; }
 }
 @media print { .wk .wk-t tr.wk-x { display: grid; } }
+/* guide: wallet versions table */
+.wv-t{width:100%;max-width:560px}
+.wv-t td,.wv-t th{padding:6px 10px 6px 0}
+.wv-t{min-width:0;table-layout:auto}
+@media (max-width:600px){.wv-t{font-size:14px}.wv-t td,.wv-t th{padding:6px 8px 6px 0;white-space:nowrap}}
+table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
+@media (max-width:600px){table.data.wv-t{font-size:14px}table.data.wv-t th{letter-spacing:.06em;font-size:.68rem}table.data.wv-t th,table.data.wv-t td{padding:6px 8px 6px 0;white-space:nowrap}}

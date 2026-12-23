@@ -1129,5 +1129,9 @@
  "zodlios3240": {
   "t": "Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): \"a fast way to migrate your funds from Sapling to Ironwood in a single transfer\"",
   "u": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439"
+ },
+ "appstorewallets": {
+  "t": "Apple App Store (US) listings via Apple's public lookup service — latest iPhone version and release date of Zodl, Zkool, Zingo, Edge, Unstoppable and Vizor (checked daily)",
+  "u": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439"
  }
 }

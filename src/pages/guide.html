@@ -60,6 +60,22 @@ search: scam, scams, phishing, fake support, impersonation, wallet, hardware wal
       <li id="wallet"><div class="gs-n">2</div><div>
         <h2>Pick a shielded wallet</h2>
         <p>Use a current wallet that shields by default, such as <b>Zodl</b> (from the former ECC team). Other Zcash wallets include Zingo, Edge, Unstoppable and Vizor; check a wallet's release notes for Ironwood support first, because Ironwood is now the only shielded pool that accepts deposits.{{src:nu63z,zip280}} For larger amounts, a hardware wallet keeps your keys offline: <b>Ledger</b> (shielded on desktop; mobile coming) and <b>Keystone</b> support shielded Ironwood ZEC; Trezor supports only transparent ZEC.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Latest iPhone versions</h3>
+          <table class="data wv-t"><thead><tr><th>Wallet</th><th>Version</th><th>Released</th><th>Since NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 activated on 17 December 2026. A wallet with no release since then may still work, but check its release notes before moving funds. Checked daily from the App Store listings.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "Yes" : '<b>No</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
         <div class="gs-tip"><b>Check:</b> download wallets only from the developer's own site or official app store listing. Fake wallet apps are a common scam.</div>
       </div></li>
       <li id="backup"><div class="gs-n">3</div><div>
