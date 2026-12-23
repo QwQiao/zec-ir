@@ -60,6 +60,22 @@ lang: pt-BR
       <li id="wallet"><div class="gs-n">2</div><div>
         <h2>Escolha uma carteira blindada</h2>
         <p>Use uma carteira atual que blinde por padrão, como a <b>Zodl</b> (da antiga equipe da ECC). Outras carteiras de Zcash são Zingo, Edge, Unstoppable e Vizor; antes, confira nas notas de versão se suportam o Ironwood, pois o Ironwood é agora o único pool blindado que aceita depósitos.{{src:nu63z,zip280}} Para valores maiores, uma carteira de hardware mantém suas chaves offline: <b>Ledger</b> (blindado no desktop; celular em breve) e <b>Keystone</b> suportam ZEC blindado no Ironwood; a Trezor suporta apenas ZEC transparente.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Últimas versões para iPhone</h3>
+          <table class="data wv-t"><thead><tr><th>Carteira</th><th>Versão</th><th>Lançada</th><th>Desde o NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" style="margin:6px 0 0">O NU8 foi ativado em 17 de dezembro de 2026. Uma carteira sem nova versão desde então pode continuar funcionando, mas confira as notas de versão antes de mover fundos. Verificado diariamente nas páginas da App Store.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const fmt = (x) => new Date(x + "T12:00:00Z").toLocaleDateString("pt-BR", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, x.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= "2026-12-17" ? "Sim" : "<b>Não</b>"}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
         <div class="gs-tip"><b>Verifique:</b> baixe carteiras apenas do site do próprio desenvolvedor ou da página oficial na loja de aplicativos. Apps de carteira falsos são um golpe comum.</div>
       </div></li>
       <li id="backup"><div class="gs-n">3</div><div>

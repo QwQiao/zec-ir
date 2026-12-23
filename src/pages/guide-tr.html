@@ -60,6 +60,22 @@ lang: tr
       <li id="wallet"><div class="gs-n">2</div><div>
         <h2>Korumalı bir cüzdan seçin</h2>
         <p>Varsayılan olarak koruma uygulayan güncel bir cüzdan kullanın: örneğin <b>Zodl</b> (eski ECC ekibinden). Diğer Zcash cüzdanları arasında Zingo, Edge, Unstoppable ve Vizor var; önce sürüm notlarından Ironwood desteğini kontrol edin, çünkü artık para yatırmayı kabul eden tek korumalı havuz Ironwood.{{src:nu63z,zip280}} Daha büyük tutarlar için donanım cüzdanı anahtarlarınızı çevrimdışı tutar: <b>Ledger</b> (masaüstünde korumalı; mobil yakında) ve <b>Keystone</b> korumalı Ironwood ZEC'i destekler; Trezor yalnızca şeffaf ZEC'i destekler.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">En son iPhone sürümleri</h3>
+          <table class="data wv-t"><thead><tr><th>Cüzdan</th><th>Sürüm</th><th>Yayın</th><th>NU8'den beri?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" style="margin:6px 0 0">NU8, 17 Aralık 2026'da etkinleşti. O tarihten beri yeni sürümü olmayan bir cüzdan çalışmaya devam edebilir, ancak fon taşımadan önce sürüm notlarını kontrol edin. App Store sayfalarından her gün kontrol edilir.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const fmt = (x) => new Date(x + "T12:00:00Z").toLocaleDateString("tr-TR", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, x.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= "2026-12-17" ? "Evet" : "<b>Hayır</b>"}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
         <div class="gs-tip"><b>Kontrol edin:</b> cüzdanları yalnızca geliştiricinin kendi sitesinden veya resmî uygulama mağazası sayfasından indirin. Sahte cüzdan uygulamaları yaygın bir dolandırıcılık yöntemidir.</div>
       </div></li>
       <li id="backup"><div class="gs-n">3</div><div>

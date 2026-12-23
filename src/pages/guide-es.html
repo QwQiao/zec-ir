@@ -60,6 +60,22 @@ lang: es
       <li id="wallet"><div class="gs-n">2</div><div>
         <h2>Elige una cartera blindada</h2>
         <p>Usa una cartera actual que blinde por defecto, como <b>Zodl</b> (del antiguo equipo de ECC). Otras carteras de Zcash son Zingo, Edge, Unstoppable y Vizor; comprueba antes en sus notas de versión que admitan Ironwood, porque Ironwood es ahora el único fondo blindado que acepta depósitos.{{src:nu63z,zip280}} Para importes mayores, una cartera de hardware mantiene tus claves sin conexión: <b>Ledger</b> (blindado en escritorio; en móvil, próximamente) y <b>Keystone</b> admiten ZEC blindado en Ironwood; Trezor solo admite ZEC transparente.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Últimas versiones para iPhone</h3>
+          <table class="data wv-t"><thead><tr><th>Cartera</th><th>Versión</th><th>Publicada</th><th>¿Desde NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" style="margin:6px 0 0">NU8 se activó el 17 de diciembre de 2026. Una cartera sin versión nueva desde entonces puede seguir funcionando, pero revisa sus notas de versión antes de mover fondos. Se comprueba a diario en las fichas de la App Store.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const fmt = (x) => new Date(x + "T12:00:00Z").toLocaleDateString("es-ES", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, x.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= "2026-12-17" ? "Sí" : "<b>No</b>"}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
         <div class="gs-tip"><b>Comprueba:</b> descarga carteras solo desde el sitio web del propio desarrollador o desde su ficha oficial en la tienda de aplicaciones. Las apps de cartera falsas son una estafa habitual.</div>
       </div></li>
       <li id="backup"><div class="gs-n">3</div><div>
