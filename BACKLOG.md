@@ -246,7 +246,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Every substantive correction to an English page: apply the same fix to es/pt/tr (overview) and guide-es/pt/tr if they carry the claim, plus a guard for the old wording in each language
 - [ ] Every substantive correction (a claim changed, not just a citation added): add an entry to data/corrections.json (date, page#anchor, was, now, why, src)
 - [ ] Refresh ZCSH holdings weekly from etfs.grayscale.com/zcsh (script fetch is rate-limited; use the browser)
-- [ ] (23 Dec 13:00: 283 links, 0 dead, 29 bot-blocked; network errors now retried once) Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
+- [ ] (23 Dec 18:15: 285 links, 0 dead, 31 bot-blocked; network errors now retried once) Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [x] Hourly auto-refresh via GitHub Actions (.github/workflows/refresh.yml, :23 each hour; first run 22 Dec green; ZecHub feed 403s from GitHub IPs — not bypassed)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
 - [ ] After 29 Dec 20:00 UTC: rewrite faq.html 'How do I vote in the current coinholder grants round?' (Q4 round closed; results; next round) and governance Q4 card. 23 Dec
