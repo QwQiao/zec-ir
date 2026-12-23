@@ -45,16 +45,15 @@ nav: about
 </section>
 <section id="corrections">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Corrections</p><h2>What we got wrong</h2></div><p>Claims we published and later corrected, newest first, with what each page said, what it says now and why. Added citations and wording polish are not listed; the full history is in the changelog below. Spotted an error? Use the link in the footer.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Corrections</p><h2>What we got wrong</h2></div><p>Claims we published and later corrected, newest first, with what each page said, what it says now and why. Added citations and wording polish are not listed; the full history is in the <a href="changelog.html">changelog</a>. Spotted an error? Use the link in the footer.</p></div>
     {{corrections}}
     {{sources}}
   </div>
 </section>
 <section class="white" id="changelog">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Changelog</p><h2>What changed on this site</h2></div><p>Every change to the site, newest first, generated from its public commit history. Hourly data refreshes are left out.</p></div>
-    <div class="range" role="group" aria-label="Filter changes" id="clogFilter" style="margin-bottom:18px"><button aria-pressed="true" data-f="all">All changes</button><button aria-pressed="false" data-f="fix">Corrections only <span id="fixN"></span></button></div>
-    <div id="clogList" data-more="15" data-more-item=".clog li" data-more-unit="changes" data-more-off="#clogFilter">{{changelog}}</div>
+    <div class="sec-head"><div><p class="eyebrow">Changelog</p><h2>What changed on this site</h2></div><p>Every change to the site, newest first, is generated from its public commit history.</p></div>
+    <p><a class="btn ghost" href="changelog.html">Full changelog</a></p>
   </div>
 </section>
 <script>
@@ -62,16 +61,5 @@ fetch("data/status.json").then(r => r.json()).then(s => {
   document.getElementById("status").textContent = `Last refresh ${new Date(s.run).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC"}: ${s.ok.length} sources OK, ${s.fail.length} failed.`;
 }).catch(() => document.getElementById("status").textContent = "Status unavailable.");
 
-/* Changelog filter: corrections only */
-(() => {
-  const g = document.getElementById("clogFilter"), list = document.getElementById("clogList"); if (!g) return;
-  document.getElementById("fixN").textContent = "(" + list.querySelectorAll("li.fix").length + ")";
-  g.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-    list.classList.toggle("only-fix", b.dataset.f === "fix");
-    list.querySelectorAll(".clog").forEach((d) => { d.hidden = b.dataset.f === "fix" && !d.querySelector("li.fix"); });
-  });
-  
-})();
+
 </script>
