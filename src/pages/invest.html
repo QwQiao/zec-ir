@@ -37,7 +37,8 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
 <section class="white" id="etf-tracker">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">ETF tracker</p><h2>How much ZEC the ETF holds</h2></div><p>Grayscale's trust held roughly 390,000 ZEC for about two years as an over-the-counter product. After it listed on NYSE Arca in August 2026, new money lifted it to about 617,600 ZEC by 30 September. It has since fallen to about 567,000 ZEC (21 Dec). Quarter-end figures come from SEC filings, the latest from Grayscale's fund page.{{src:zcshxbrl,zcsh10q}}</p></div>
-    <div class="grid etf-g">
+    <div class="tabset" data-label="ETF holdings">
+    <div class="grid etf-g" data-tab="Quarter ends and flows" id="etfQ">
       <div class="chart-card" id="etfCard" style="background:var(--bg)">
         <h3>ZCSH: ZEC held at each quarter end, and latest</h3>
         <p class="sub">Quarter ends from SEC filings, plus the latest daily figure from Grayscale's fund page (21 Dec 2026).{{src:zcshfund}} Share of issued supply in the tooltip.</p>
@@ -51,7 +52,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
         <div class="card"><span class="k">21Shares ZCASH (EU)</span><p class="small">Still small: about $2.3M in assets on 18 Dec 2026, three months after launch.{{src:21sharesfs}}</p></div>
       </div>
     </div>
-    <div class="chart-card" id="etfDaily" style="background:var(--bg);margin-top:24px">
+    <div class="chart-card" id="etfDaily" data-tab="Every trading day" style="background:var(--bg)">
       <h3>ZCSH: ZEC held, every trading day since listing</h3>
       <p class="sub">Holdings peaked at about <b>644,900 ZEC</b> on 22 Sep, fell to about <b>526,800</b> on 20 Nov, then rose to about <b>582,700</b> on 7 Dec before easing to about <b>567,100</b> (18 Dec): still net creations in December so far.{{src:zcshxls}}</p>
       <div class="chart" id="etfDailyChart"></div>
@@ -60,6 +61,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <p class="small muted" style="margin:0 0 8px">Creations minus redemptions and the fee, Friday to Friday (or the last trading day of the week). Same calculation as the chart.</p>
       <div class="tbl-wrap"><table class="data wk" id="etfWeeks" style="max-width:560px"><thead><tr><th>Week to</th><th class="n">ZEC held</th><th class="n">Net change</th></tr></thead><tbody></tbody></table></div>
       <div class="chart-foot"><span>Our calculation: shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee, which the trust pays in ZEC. Each figure in the spreadsheet is the previous trading day's close: the 10-Q's 23,167,900 shares at 30 Sep appear on Grayscale's 1 Oct row. Checked against the 10-Q: 617,642 ZEC vs 617,643 reported for 30 Sep.{{src:zcshxls,zcsh10q,zcshxbrl,zcshdcg8k,gsadblitz}} We do not convert flows to dollars, because the result depends on which day's price is used.</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -106,6 +108,8 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
 <section id="exchanges" class="white">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Buy directly</p><h2>Major exchanges</h2></div><p>ZEC trades on most large international exchanges. On some, shielded deposits or withdrawals are limited. Withdraw to your own wallet if you want privacy.</p></div>
+    <div class="tabset" data-label="Where to buy and hold">
+    <div data-tab="Exchanges" id="exTab">
     <div class="tbl-wrap"><table class="data">
       <thead><tr><th>Exchange</th><th>Status</th><th>Shielded support</th></tr></thead>
       <tbody>
@@ -117,7 +121,9 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       </tbody>
     </table></div>
     <p class="note" style="margin-top:12px"><b>Since NU8 (17 Dec 2026), nothing new can enter the Sapling pool.</b> Exchanges have to pay out to Ironwood or transparent addresses, so withdraw to one of those, never to a Sapling address. If your exchange only sends to transparent addresses, shield the ZEC in an Ironwood wallet afterwards.{{src:zechubnu8,zip280}} Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>
-    <h3 style="margin:36px 0 6px" id="custody">Institutional custody</h3>
+    </div>
+    <div data-tab="Institutional custody" id="custodyTab">
+    <h3 style="margin:0 0 6px" id="custody">Institutional custody</h3>
     <p class="small muted" style="margin:0 0 14px">Where funds, treasuries and ETFs hold ZEC. Custodians that handle transparent ZEC only hold it in public addresses, visible on-chain like bitcoin.</p>
     <div class="tbl-wrap"><table class="data">
       <thead><tr><th>Custodian</th><th>ZEC support</th></tr></thead>
@@ -128,7 +134,8 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
         <tr><td>Fireblocks</td><td>Transparent addresses only, with “no current plans” for shielded support. ZEC received from a shielded address shows no traceable sender, which Fireblocks flags for travel-rule and source-of-funds checks.{{src:fbzec}}</td></tr>
       </tbody>
     </table></div>
-    <div class="chart-card" id="mktCard" style="margin-top:28px">
+    </div>
+    <div class="chart-card" id="mktCard" data-tab="Volume and depth">
       <h3 style="margin:0 0 4px">Where ZEC trades, last 24 hours</h3>
       <p class="small muted" id="mktMeta" style="margin:0 0 12px">Loading…</p>
       <div id="mktBars"></div>
@@ -139,6 +146,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <div class="tbl-wrap"><table class="data"><thead><tr><th>Exchange</th><th class="n">+2% depth</th><th class="n">−2% depth</th><th class="n">Spread</th></tr></thead><tbody></tbody></table></div>
       <p class="small muted" style="margin:8px 0 0">+2% depth is the approximate dollars of sell orders a buyer would absorb to lift the price 2%; −2% is the buy orders a seller would absorb to push it down 2%. Spread is the tightest bid–ask gap. Figures cover each exchange's ZEC/USD and ZEC/stablecoin books, as reported by CoinGecko at the time shown. Like volume, depth comes from each exchange's own order book and can include orders that are pulled when prices move fast, so smaller venues near the top deserve caution.{{src:cg}} Depth changes minute to minute; a large order would move the price more than these figures suggest once it exhausts the book.</p></div>
       <div class="chart-foot"><span>Reported spot volume for the 100 most active ZEC markets, from CoinGecko, refreshed hourly.{{src:cg}} Exchanges self-report volume and some inflate it; treat smaller venues' figures with caution. Derivatives are not included.</span></div>
+    </div>
     </div>
   </div>
 </section>
