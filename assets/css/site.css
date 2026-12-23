@@ -1133,3 +1133,10 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
   .wk-t tbody td::before { content: attr(data-l); display: block; font-family: inherit; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: #6b625c; margin-bottom: 2px; }
 }
 @media (max-width: 560px) { #sapling-alert .sap-adv { display: none; } }
+.tag.lag { border-color: #a35f00; color: #8a5000; }
+@media (max-width: 560px) {
+  #freshT { min-width: 0 !important; width: 100%; font-size: .78rem; }
+  #freshT th:nth-child(2), #freshT td:nth-child(2), #freshT th:nth-child(3), #freshT td:nth-child(3) { display: none; }
+  #freshT th, #freshT td { padding-left: 4px; padding-right: 4px; white-space: normal; }
+  #freshT td.mono { white-space: nowrap; }
+}

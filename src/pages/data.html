@@ -22,6 +22,14 @@ nav: data
   </div>
 </section>
 
+<section class="tight" id="freshness">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Freshness</p><h2>How current is each dataset?</h2></div><p>The site refreshes hourly, but upstream sources update on their own schedules. This table reads the latest point in each published file, live in your browser.</p></div>
+    <div class="tbl-wrap"><table class="data" id="freshT"><thead><tr><th>Dataset</th><th>Source</th><th>Latest reading (UTC)</th><th class="n">Age</th><th>Status</th></tr></thead><tbody><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></div>
+    <p class="small muted" style="margin-top:10px">Current = less than 2 days old for daily data, or less than 9 days for weekly data. Some sources publish with a delay; where ZecHub lags, pool, hashrate, lockbox and fee-burn series continue with our own daily readings (see <a href="about.html">About</a>).</p>
+  </div>
+</section>
+
 <section class="tight white" id="endpoints">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Open data</p><h2>Endpoints</h2></div><p>Static files on GitHub Pages, refreshed by the same job that updates the site. No key, no rate limit beyond GitHub's own. Free to reuse; credit the original source named in each file or in <a href="sources.html">Sources</a>.</p></div>
@@ -53,3 +61,41 @@ nav: data
     <p class="small muted">Pool balances in <span class="mono">live.json</span> come from a public Zebra node, so you can <a href="verify.html">check them against your own</a>.</p>
   </div>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const get = (f) => ZGET(f).catch(() => null);
+  const [L, H, BX, DV, MK, AC, RL, MN, N, DEV] = await Promise.all(["data/live.json", "data/history.json", "data/price_btc.json", "data/derivs.json", "data/markets.json", "data/activity.json", "data/richlist.json", "data/miners.json", "data/news.json", "data/dev.json"].map(get));
+  const etf = await fetch("data/zcsh-zec-daily.csv").then(r => r.ok ? r.text() : "").catch(() => "");
+  const ts = (v) => v == null ? null : typeof v === "number" ? (v < 1e11 ? v * 1000 : v) : Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + "T00:00:00Z" : v);
+  const lastT = (ser) => ser && ser.length ? ts(ser[ser.length - 1][0]) : null;
+  const etfLast = (etf.trim().split("\n").slice(-1)[0] || "").split(",")[0];
+  const R = [
+    ["Price, market cap, volume", "CoinGecko", ts(L && (L.market_time || L.snapshot_time)), 1],
+    ["Pool balances, supply, height", "Public Zebra node", ts(L && L.snapshot_time), 1],
+    ["Pool history", "ZecHub, then our daily node readings", lastT(H && H.sapling), 1],
+    ["Hashrate history", "ZecHub, then Blockchair daily", lastT(H && H.hashrate), 1],
+    ["Lockbox and coinholder-fund history", "ZecHub, then our daily readings", lastT(H && H.lockbox), 1],
+    ["Fee burn (NSM) history", "ZecHub, then our daily node readings", lastT(H && H.nsm), 1],
+    ["Post-quantum address balances", "ZecHub", lastT(H && H.pq), 1],
+    ["Shielded transactions", "ZecHub", lastT(H && H.shielded_tx), 7],
+    ["Transaction mix and node versions", "ZecHub weekly metrics", lastT(H && H.weekly), 7],
+    ["Active addresses, transactions", "Coin Metrics", AC && AC.rows && AC.rows.length ? ts(AC.rows[AC.rows.length - 1][0]) : null, 1],
+    ["ZEC priced in bitcoin", "CoinGecko daily close", lastT(BX), 1],
+    ["Futures open interest, funding", "OKX, Hyperliquid", ts(DV && DV.t), 1],
+    ["Exchange volume, order-book depth", "CoinGecko tickers", ts(MK && MK.t), 1],
+    ["Largest transparent addresses", "Public chain data", ts(RL && RL.t), 1],
+    ["Mining-pool shares", "Public chain data", ts(MN && MN.t), 1],
+    ["News feed", "RSS and Atom feeds", ts(N && N.updated), 1],
+    ["Developer activity", "GitHub", ts(DEV && DEV.updated), 7],
+    ["Zcash ETF (ZCSH) holdings, daily", "Grayscale (our estimate)", ts(etfLast), 7],
+  ];
+  const now = Date.now(), H1 = 36e5;
+  const age = (t) => { const h = (now - t) / H1; return h < 1 ? "<1 h" : h < 48 ? Math.round(h) + " h" : Math.round(h / 24) + " days"; };
+  document.querySelector("#freshT tbody").innerHTML = R.map(([name, src, t, cad]) => {
+    if (!t || isNaN(t)) return `<tr><th>${name}</th><td>${src}</td><td class="muted">unavailable</td><td class="n">—</td><td>—</td></tr>`;
+    const ok = now - t < (cad === 7 ? 9 : 2) * 24 * H1;
+    return `<tr><th>${name}</th><td>${src}</td><td class="mono small">${new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" })}</td><td class="n mono">${age(t)}</td><td><span class="tag ${ok ? "" : "lag"}">${ok ? "Current" : "Lagging"}</span></td></tr>`;
+  }).join("");
+});
+</script>
