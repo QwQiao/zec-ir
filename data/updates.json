@@ -2,7 +2,7 @@
  {
   "id": "2026-12-23",
   "date": "2026-12-23",
-  "title": "Sapling pause polls are open until 5 January",
+  "title": "Sapling pause polls open until 5 January; FROST multisig holders told to move",
   "summary": "The Zcash Foundation said on 23 December that the advisory poll on pausing Sapling withdrawals from 12 January has opened, with a coinholder poll on the same question and dates; both close at 23:59 UTC on 5 January 2027. Nothing is decided, and miners would also have to adopt the fork. If you hold ZEC in Sapling, the proposers' advice to move it before 12 January applies whatever the result.{{src:zfsappoll,saplingpause}}",
   "points": [
    "<b>The choices.</b> Support (pause on 12 January), No fixed date (pause only on demonstrable risk of an imminent threat, possibly with little or no warning) or Do not set any policy (defer). There is no abstain option, and results of both polls will be shared after they close.{{src:zfsappoll}} <a href=\"governance.html#sapling-choices\">What each means for holders</a>",
