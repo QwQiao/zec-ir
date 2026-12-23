@@ -145,6 +145,10 @@ def bibliography_html():
 def events_html():
     """Upcoming dated or block-height events (data/events.json), as timeline items."""
     ev = json.loads((DATA / "events.json").read_text())
+    dated = [(e["date"][:10], e["title"]) for e in ev if e.get("date")]
+    for (d1, t1), (d2, t2) in zip(dated, dated[1:]):
+        if d2 < d1:  # the calendar lists events in file order
+            print(f"WARN events.json out of date order: '{t2}' ({d2}) is listed after '{t1}' ({d1})")
     out = []
     for e in ev:
         attr = f'data-height="{e["height"]}"' if e.get("height") else f'data-date="{e["date"]}"'
