@@ -1,6 +1,30 @@
 [
  {
   "d": "2026-12-23",
+  "page": "risks.html#sprout",
+  "was": "draft ZIP #1582 would close the pools to new notes, so no new funds could be created in them",
+  "now": "…to new spendable notes, so no one could pay new funds into either pool",
+  "why": "Precision: Orchard actions still add zero-value commitments (independent re-check)",
+  "src": "closezippr"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "roadmap.html#pq",
+  "was": "Zakura v1.11.0 supported until around 4 January",
+  "now": "around 4–5 January",
+  "why": "The release header says 4 Jan; its changelog projects 5 Jan, 19:00 UTC",
+  "src": "zakura1110"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "roadmap.html",
+  "was": "Open commitment: Sapling-to-Ironwood move in Zodl, in development",
+  "now": "Moved to Promised vs shipped: shipped 22 Dec 2026 in Zodl 3.24.0",
+  "why": "Update, not an error",
+  "src": "zodl3240"
+ },
+ {
+  "d": "2026-12-23",
   "page": "guide.html#nu8",
   "was": "Zodl's Sapling-to-Ironwood tool is still in development",
   "now": "Zodl for Android 3.24.0 (22 Dec 2026) added a one-step Sapling-to-Ironwood migration; a more private method is coming",

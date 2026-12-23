@@ -229,7 +229,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Translate the NU8 picker into guide-es/pt/tr (22 Dec)
 - [x] Roadmap#open: open-commitments table (8 promises: who, due, status), sourced (22 Dec)
 - [ ] Upkeep: when an open commitment ships or misses its date (ZCG 50K ≈16 Jan, Epoch end Jan, PQ Ironwood Q1), move it to 'Promised vs shipped' with the result; re-date the 'as of' line
-- [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) · [x] factsheet+about+signal+sources (22 Dec: 4 precision fixes; ZCSH 566,994.98 ZEC confirmed in browser) · [x] deck+research+documents+verify (23 Dec: 4 fixes) — full pass done; repeat weekly
+- [ ] Independent fact-check rotation (subagent, primary sources): [x] invest+ecosystem (22 Dec: 5 fixes) · [x] tokenomics+governance (22 Dec: 9 fixes) · [x] risks+faq (22 Dec: 8 fixes) · [x] network+roadmap+report (22 Dec: 9 fixes) · [x] index+debate+valuation+glossary (22 Dec: 12 fixes) · [x] guide+translations+updates+calendar (22 Dec: 10 fixes) · [x] factsheet+about+signal+sources (22 Dec: 4 precision fixes; ZCSH 566,994.98 ZEC confirmed in browser) · [x] deck+research+documents+verify (23 Dec: 4 fixes) · [x] 23 Dec new-claims check (Zodl/Zakura/ZIP 1582/daira/App Store: 3 fixes + ZCAP name) — full pass done; repeat weekly
 
 ## Dated follow-ups
 - [ ] 23 Dec: Sapling-pause coinholder poll and ZCAP poll open → add how-to-vote (wallets, snapshot) to governance#sapling-poll and the home alert

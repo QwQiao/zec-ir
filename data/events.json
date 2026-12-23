@@ -4,7 +4,7 @@
   "when": "23 Dec 2026 – 5 Jan 2027",
   "title": "Polls on pausing Sapling withdrawals",
   "tentative": true,
-  "text": "Non-binding coinholder poll and a Zcash Foundation community (ZCAP) poll on the proposal to pause Sapling withdrawals from 12 January. These are the dates set in the proposal; no voting link had been published as of 23 Dec.{{src:saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>",
+  "text": "Non-binding coinholder poll and a poll of the Zcash Community Advisory Panel (ZCAP), run by the Zcash Foundation, on the proposal to pause Sapling withdrawals from 12 January. These are the dates set in the proposal; no voting link had been published as of 23 Dec.{{src:saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>",
   "end": "2027-01-05T23:59:59Z"
  },
  {
@@ -27,7 +27,7 @@
  },
  {
   "height": 3752904,
-  "when": "≈4 Jan 2027",
+  "when": "≈4–5 Jan 2027",
   "title": "Zakura v1.11.0 end of support",
   "text": "Block 3,752,904. Zakura node operators need a newer release; warnings start about three days earlier.{{src:zakura1110}}"
  },
