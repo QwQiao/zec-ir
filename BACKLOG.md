@@ -326,3 +326,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] Early Jan: Cypherpunk (CYPH) monthly holdings update for 31 Dec (site shows 349,261 ZEC at 30 Nov) → invest#treasury, tokenomics holders, factsheet, deck
 - [x] News feed: forum spam filter (scam phone numbers, WhatsApp, customer-service spam) after a Shopee scam post reached the feed (23 Dec)
 - [x] News feed: fixed duplicate-merge bug (ms vs s window), near-identical title matching, official post leads, no growing also-lists (23 Dec)
+- [x] Pool history: daily node readings archived (data/archive/pools.json) and appended after ZecHub's latest point, so 24h/7d pool changes and the Sapling tracker stay current (23 Dec)

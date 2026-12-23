@@ -79,6 +79,13 @@ def live():
     if p:
         L.update(height=p["height"], supply=p["supply_zat"] / 1e8, shielded=p["shielded_zat"] / 1e8, removed=p["removed_zat"] / 1e8,
                  pools={x["id"]: x["value_zat"] / 1e8 for x in p["pools"]}, pool_notes={x["id"]: x["note"] for x in p["pools"]})
+        # daily archive of pool balances from the node (last reading of each UTC day): fills the days after ZecHub's latest point
+        arch = ARCH / "pools.json"
+        h = json.loads(arch.read_text()) if arch.exists() else {}
+        P = L["pools"]
+        h[NOW.strftime("%Y-%m-%d")] = {"t": int(NOW.timestamp() * 1000), "height": p["height"], "total": round(L["supply"], 2), "shielded": round(L["shielded"], 2),
+                                       **{k: round(P[k], 2) for k in ("transparent", "sprout", "sapling", "orchard", "ironwood") if k in P}}
+        arch.write_text(json.dumps(dict(sorted(h.items())), indent=0))
     u = step("explorer-upgrades", lambda: get("https://mainnet.zcashexplorer.app/api/v1/upgrades"))
     if u:
         L["upgrades"] = u["upgrades"]
@@ -133,7 +140,7 @@ def weekly(points):
 
 
 def history():
-    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash)", "updated": NOW.isoformat(timespec="seconds")}
+    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app)", "updated": NOW.isoformat(timespec="seconds")}
     def series(name, key_date="close", key_val="supply"):
         d = get(ZH + name + ".json")
         return weekly([(parse_date(str(x[key_date])), float(x[key_val])) for x in d if x.get(key_val) not in (None, "")])
@@ -196,6 +203,17 @@ def history():
         H["weekly"] = rows  # [ts, all txs, shielded txs, transparent txs, zebra, zcashd, zakura]
         if pq and "height" in pq[-1]:
             x = pq[-1]; H["pq"][-1] = [H["pq"][-1][0], round(float(x["pq_zec"]), 2), round(float(x["transparent_total_zec"])), int(x["height"])]
+    # append our own daily node readings after ZecHub's latest point (ZecHub's pool series is weekly and lags a few days)
+    pa = ARCH / "pools.json"
+    if pa.exists():
+        own = json.loads(pa.read_text())
+        for k in ("shielded", "sapling", "orchard", "ironwood", "sprout", "transparent", "total"):
+            ser = H.get(k)
+            if not ser:
+                continue
+            lastt = ser[-1][0]
+            ser += [[r["t"], r[k]] for _, r in sorted(own.items()) if k in r and r["t"] > lastt + 12 * 3600 * 1000]
+        H["own_from"] = min((r["t"] for r in own.values()), default=None)
     prev = OUT / "history.json"
     if prev.exists():
         old = json.loads(prev.read_text())
