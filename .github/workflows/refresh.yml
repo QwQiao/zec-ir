@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17,47 * * * *"
   workflow_dispatch:
+  push:  # any content push (the daily cloud task, merged PRs) rebuilds and publishes; archive-only commits are skipped
+    branches: [main]
+    paths-ignore: ["data/archive/**"]
 
 permissions:
   contents: write
