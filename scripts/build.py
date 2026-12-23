@@ -825,6 +825,17 @@ def build():
                 _bad.add(f"{f.name} -> {pg}#{frag}")
     for b in sorted(_bad):
         print("WARN broken anchor:", b)
+    # stale "as of" dates next to ZCSH holdings: every "567,000 ZEC ... <date>" style mention should carry the fact's date
+    try:
+        _zd = dt.date.fromisoformat(facts["zcsh_holdings"]["as_of"])
+        _want = f"{_zd.day} {_zd.strftime('%b')}"
+        for f in sorted((SRC / "pages").glob("*.html")):
+            for m in re.finditer(r"(ZCSH|Grayscale)[^<]{0,160}?\b(\d{1,2}) (Dec|Nov|Jan)(?:ember|uary)?\b", f.read_text()):
+                ctx = m.group(0)
+                if re.search(r"\d{3},\d{3} ZEC|≈?\d{3}K ZEC|567,000|holdings", ctx) and f"{m.group(2)} {m.group(3)}" != _want and "30 Sep" not in ctx[-20:]:
+                    print(f"WARN ZCSH holdings date: {f.name}: …{ctx[-90:]}  (fact is {_want})")
+    except Exception as e:
+        print("zcsh date check skipped:", e)
     # glossary terms for inline tooltips
     gl = []
     gsrc = (SRC / "pages" / "glossary.html").read_text()

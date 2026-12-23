@@ -327,3 +327,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] News feed: forum spam filter (scam phone numbers, WhatsApp, customer-service spam) after a Shopee scam post reached the feed (23 Dec)
 - [x] News feed: fixed duplicate-merge bug (ms vs s window), near-identical title matching, official post leads, no growing also-lists (23 Dec)
 - [x] Pool history: daily node readings archived (data/archive/pools.json) and appended after ZecHub's latest point, so 24h/7d pool changes and the Sapling tracker stay current (23 Dec)
+- [x] Build warns when a ZCSH holdings mention carries a date other than facts.zcsh_holdings.as_of (after two missed 21→22 Dec mentions, 23 Dec)
