@@ -1105,5 +1105,9 @@
  "21sharespg": {
   "t": "21Shares — Zcash ETP (ZCASH) product page: AUM $2,106,086, 265,000 units, NAV $7.95, fee 2.50% (as of 22 Dec 2026)",
   "u": "https://www.21shares.com/en-eu/product/zcash"
+ },
+ "zechubpq": {
+  "t": "ZecHub dataset — transparent vs post-quantum (Bonsai) transparent ZEC by block: 5,224.10 PQ ZEC of 12,108,213.72 transparent at block 3,700,682 (21 Dec 2026)",
+  "u": "https://github.com/ZecHub/zechub-wiki/blob/main/public/data/zcash/transparent_split_series.json"
  }
 }
