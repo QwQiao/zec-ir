@@ -410,8 +410,8 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
   /* ---------- this week in numbers: 7-day change, any [data-week] element ---------- */
   async function renderWeek(L) {
     const els = document.querySelectorAll("[data-week]"); if (!els.length) return;
-    const [H, PX, BX, DV, EC] = await Promise.all([window.ZGET("data/history.json").catch(() => null), window.ZGET("data/price.json").catch(() => null),
-      window.ZGET("data/price_btc.json").catch(() => null), window.ZGET("data/derivs.json").catch(() => null),
+    const [H, PX, BX, DV, MK, EC] = await Promise.all([window.ZGET("data/history.json").catch(() => null), window.ZGET("data/price.json").catch(() => null),
+      window.ZGET("data/price_btc.json").catch(() => null), window.ZGET("data/derivs.json").catch(() => null), window.ZGET("data/markets.json").catch(() => null),
       fetch("data/zcsh-zec-daily.csv").then(r => r.ok ? r.text() : "").catch(() => "")]);
     if (!H) return;
     const D = 864e5, now = Date.now();
@@ -436,15 +436,17 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const el = last(etf); if (el) add("Held by the Zcash ETF (ZCSH)", el[1], ago(etf, 7, el[0]), "zec", "our estimate, as of " + new Date(el[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }));
     const oi = ((DV && DV.hist_okx_hl) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1]]);
     const ol = last(oi); if (ol) add("Futures open interest (OKX + Hyperliquid)", ol[1], ago(oi, 7, ol[0]), "zec");
-    const f = (v, u) => u === "btc" ? v.toFixed(5) + " BTC" : u === "usd" ? fmt.usd(v) : u === "hash" ? (v / 1e9).toFixed(1) + " GSol/s" : u === "zec2" ? v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " ZEC" : fmt.int(v) + " ZEC";
-    const dz = (r) => { const d = r.cur - r.prev; if (r.unit === "usd" || r.unit === "hash" || r.unit === "btc") return ""; const a = Math.abs(d);
+    const dp = ((MK && MK.depth_hist) || []).map(r => [Date.parse(r[0] + "T00:00:00Z"), r[1] + r[2]]);
+    const dl = last(dp); if (dl) add("Order-book depth, ±2% (dollar markets)", dl[1], ago(dp, 7, dl[0]), "usd0", "daily");
+    const f = (v, u) => u === "usd0" ? "$" + (v / 1e6).toFixed(1) + "M" : u === "btc" ? v.toFixed(5) + " BTC" : u === "usd" ? fmt.usd(v) : u === "hash" ? (v / 1e9).toFixed(1) + " GSol/s" : u === "zec2" ? v.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " ZEC" : fmt.int(v) + " ZEC";
+    const dz = (r) => { const d = r.cur - r.prev; if (r.unit === "usd" || r.unit === "usd0" || r.unit === "hash" || r.unit === "btc") return ""; const a = Math.abs(d);
       return (d >= 0 ? "+" : "−") + (r.unit === "zec2" ? a.toLocaleString("en-US", { maximumFractionDigits: 1 }) : fmt.int(a)) + " ZEC"; };
     const pc = (r) => r.prev ? fmt.signed((r.cur / r.prev - 1) * 100, Math.abs(r.cur / r.prev - 1) < 0.01 ? 2 : 1) : "";
     const body = rows.map(r => { const neg = r.cur < r.prev;
       return `<tr><th>${r.name}${r.note ? ` <span class="muted small">(${r.note})</span>` : ""}</th><td class="n mono">${f(r.cur, r.unit)}</td><td class="n mono ${neg ? "neg" : "pos"}">${dz(r)}</td><td class="n mono ${neg ? "neg" : "pos"}">${pc(r)}</td><td class="mono small">${fmt.date(r.t)}</td></tr>`; }).join("");
     const html = `<div class="wk-h"><span class="up-k">This week in numbers</span><span class="ps-meta">Change since the reading about 7 days earlier; dates vary by dataset</span></div>
       <div class="tbl-wrap"><table class="data wk-t"><thead><tr><th>Metric</th><th class="n">Now</th><th class="n">Change</th><th class="n">%</th><th>Compared with</th></tr></thead><tbody>${body}</tbody></table></div>
-      <p class="ps-f">Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest).</p>`;
+      <p class="ps-f">Now = live price and pool balances; post-quantum, fee-burn and hashrate figures are their latest dataset readings. Sources: CoinGecko, a public Zebra node, ZecHub's dataset, Grayscale (ETF), OKX and Hyperliquid (open interest), CoinGecko exchange tickers (depth).</p>`;
     els.forEach(e => { e.innerHTML = html; });
   }
 
