@@ -17,6 +17,22 @@
  },
  {
   "d": "2026-12-22",
+  "page": "report.html#2026-Q1",
+  "was": "The first quarter used the end of the annual review as its comparison date. Quarter labels showed the first day of the next quarter.",
+  "now": "Each quarter compares with its own opening balance. Q1 2026 runs from the 1 Jan baseline through 31 Mar.",
+  "why": "The report used menu order to choose the comparison period. The annual review appeared before Q1.",
+  "src": "cg,zechubdata"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "report.html#2026-Q3",
+  "was": "Development lockboxes included the grant fund, showing 145.0K ZEC for Q3 2026.",
+  "now": "The report shows 66.8K ZEC in protocol lockboxes for Q3 and lists the grant balance separately with the observation date.",
+  "why": "The Coinholder-Controlled Fund holds previously released funds that can pay approved grants.",
+  "src": "zechubdata,zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
   "page": "index.html#thesis",
   "was": "Bitcoin's monetary policy … and no premine",
   "now": "Fixed cap and halvings … no premine, but 20% of 2016–2020 issuance went to a Founders' Reward and 20% of new issuance goes to development lockboxes",
