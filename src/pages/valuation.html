@@ -29,6 +29,8 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
 <section id="peers">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Peers</p><h2>Supply pressure and security budget</h2></div><p>Two ratios that matter for any proof-of-work coin. <b>New supply per year</b> is the value of coins miners create, which the market has to absorb. <b>Security budget</b> is what miners are paid to secure the chain, as a share of what they secure. Fees are excluded for all four coins; they are usually small next to block rewards.</p></div>
+    <div class="tabset" data-label="Peer comparison">
+    <div data-tab="Supply and security" id="peerTab">
     <div class="tbl-wrap"><table class="data" id="peerTable">
       <thead><tr><th>Coin</th><th class="n">Market cap</th><th class="n">New coins per day</th><th class="n">New supply per year</th><th class="n">As % of market cap</th><th class="n">Paid to miners per year</th></tr></thead>
       <tbody>
@@ -39,7 +41,13 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
       </tbody>
     </table></div>
     <p class="small muted" style="margin-top:14px">New coins per day from each protocol's rules: ZEC 1,800 (0.52083 ZEC per 25-second block; 80% to miners, 20% to development lockboxes), BTC 450 (3.125 per block, 144 blocks), XMR 432 (0.6 per block, 720 blocks), LTC 3,600 (6.25 per block, 576 blocks).{{src:zip237,zip1018,btcsupply,xmrtail,ltchalving}}</p>
-    <h3 style="margin:40px 0 6px" id="peer-returns">Price performance against the same peers</h3>
+    <div class="grid g2" style="margin-top:30px">
+      <div class="card"><span class="k">How to read it</span><p class="small"><span id="peerRead">ZEC has the highest ratio of the four: new supply worth about 3.8% of its market cap each year, roughly twice Litecoin's and over four times Bitcoin's or Monero's.</span> That is a real headwind for price, and it also pays for more security per dollar of market cap. The ratio doesn't depend on price; it falls by about half at the November 2028 halving.{{src:zip237}}</p></div>
+      <div class="card"><span class="k">What's different about ZEC</span><p class="small">One fifth of new ZEC doesn't go to miners. It goes to on-chain lockboxes that cannot currently pay out, so it is not sold straight away: counting only the 80% paid to miners, new supply that can reach the market is about four-fifths of ZEC's figure (≈3.0% a year at today's rate), while Bitcoin, Litecoin and Monero pay all new coins to miners. Some may sit unspent for years.{{src:zip1018}}</p></div>
+    </div>
+    </div>
+    <div data-tab="Price performance" id="retTab">
+    <h3 style="margin:0 0 6px" id="peer-returns">Price performance against the same peers</h3>
     <p class="small muted" style="margin:0 0 14px">Change in US-dollar price, live from CoinGecko.{{src:cg}} Past returns do not predict future ones.</p>
     <div class="tbl-wrap"><table class="data" id="retTable">
       <thead><tr><th>Coin</th><th class="n">7 days</th><th class="n">30 days</th><th class="n">1 year</th><th class="n">Below all-time high</th></tr></thead>
@@ -50,12 +58,12 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
         <tr data-id="litecoin"><td>LTC</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
       </tbody>
     </table></div>
-    <h3 style="margin:36px 0 6px" id="yearly">Year by year: ZEC and Bitcoin</h3>
+    </div>
+    <div data-tab="Year by year" id="yrTab">
+    <h3 style="margin:0 0 6px" id="yearly">Year by year: ZEC and Bitcoin</h3>
     <p class="small muted" style="margin:0 0 14px">Change in US-dollar price over each calendar year: from CoinGecko's 1 January 00:00 UTC price (the close of 31 December) to the same point a year later. The current year runs to the latest daily price. Our calculation; past returns do not predict future ones.{{src:cg}}</p>
     <div class="tbl-wrap"><table class="data wk" id="yrTable"><thead><tr><th>Year</th><th class="n">ZEC</th><th class="n">Bitcoin</th><th class="n">ZEC in BTC</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
-    <div class="grid g2" style="margin-top:30px">
-      <div class="card"><span class="k">How to read it</span><p class="small"><span id="peerRead">ZEC has the highest ratio of the four: new supply worth about 3.8% of its market cap each year, roughly twice Litecoin's and over four times Bitcoin's or Monero's.</span> That is a real headwind for price, and it also pays for more security per dollar of market cap. The ratio doesn't depend on price; it falls by about half at the November 2028 halving.{{src:zip237}}</p></div>
-      <div class="card"><span class="k">What's different about ZEC</span><p class="small">One fifth of new ZEC doesn't go to miners. It goes to on-chain lockboxes that cannot currently pay out, so it is not sold straight away: counting only the 80% paid to miners, new supply that can reach the market is about four-fifths of ZEC's figure (≈3.0% a year at today's rate), while Bitcoin, Litecoin and Monero pay all new coins to miners. Some may sit unspent for years.{{src:zip1018}}</p></div>
+    </div>
     </div>
   </div>
 </section>
@@ -94,19 +102,22 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
 <section class="white" id="risk-stats">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Risk statistics</p><h2>How much ZEC moves</h2></div><p>Computed from daily closing prices (CoinGecko) for the past year, updated hourly.{{src:cg}} Bitcoin's price is derived from the same feed, so both use identical days. Past volatility says nothing certain about the future.</p></div>
+    <div class="tabset" data-label="Risk statistics">
+    <div data-tab="Volatility" id="volTab">
     <div class="grid g3 migr-k rstats" id="rstats">
       <div class="card"><span class="k">Volatility, annualized</span><b id="rsVol">—</b><span class="small muted" id="rsVolS"></span></div>
       <div class="card"><span class="k">Moves with Bitcoin?</span><b id="rsCor">—</b><span class="small muted" id="rsCorS"></span></div>
       <div class="card"><span class="k">Worst fall from a high</span><b id="rsDD">—</b><span class="small muted" id="rsDDS"></span></div>
     </div>
     <p class="note" style="margin-top:14px" id="rsDays"></p>
-    <div class="migr" id="evmoves" style="margin-top:28px">
+    <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
+    </div>
+    <div class="migr" id="evmoves" data-tab="After major events">
       <div class="migr-h"><span class="up-k">How ZEC moved after major events</span><span class="small muted">7 days, daily closes</span></div>
       <div class="tbl-wrap"><table class="data" id="evTable"><thead><tr><th class="ev-dt">Date</th><th>Event</th><th class="n">ZEC</th><th class="n">Bitcoin</th></tr></thead><tbody></tbody></table></div>
       <p class="small" style="margin:12px 0 0">Change from the 00:00 UTC price on the event day to the same time seven days later; Bitcoin over the same days for context. Other news moved prices in the same weeks, so the table shows timing, not cause.{{src:eccquit,secclosed,orchardpost,orchardtheblock,ironwoodct,zcsh424,zip259,pqblock,cg}}</p>
     </div>
-    <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
-    <div class="migr" id="lev" style="margin-top:28px">
+    <div class="migr" id="lev" data-tab="Leverage">
       <div class="migr-h"><span class="up-k">Leverage: ZEC perpetual futures</span><span class="small muted" id="levAsOf"></span></div>
       <div class="grid g3 migr-k">
         <div><span class="k">Open interest, 3 venues</span><b id="levOi">—</b><span class="small muted" id="levOiS"></span></div>
@@ -116,6 +127,7 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
       <div class="tbl-wrap" style="margin-top:14px"><table class="data" id="levTable"><thead><tr><th>Venue</th><th class="n">Open interest (ZEC)</th><th class="n">USD</th><th class="n">Funding, annualized</th></tr></thead><tbody></tbody></table></div>
       <p class="small" id="levDepth" style="margin:12px 0 0" hidden></p>
       <p class="small" style="margin:12px 0 0">Open interest is the notional value of futures contracts still open (each long-short pair counted once): a rough gauge of leveraged positioning, though some positions are hedges, such as basis trades against spot or ETF holdings. Forced closing of leveraged positions can amplify moves. Positive funding means longs pay shorts, which usually signals bullish positioning; Hyperliquid builds in a small positive interest component (about 11% a year), so its funding is positive even when positioning is neutral.{{src:hlfunding}} Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
+    </div>
     </div>
   </div>
 </section>
