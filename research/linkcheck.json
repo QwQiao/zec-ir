@@ -6,6 +6,12 @@
   "status": "ok"
  },
  {
+  "url": "https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439",
+  "where": "source:appstorewallets",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://argos.sovright.com",
   "where": "source:argos",
   "code": 200,
@@ -348,6 +354,12 @@
   "status": "ok"
  },
  {
+  "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414/11",
+  "where": "source:pausedaira",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414/5",
   "where": "source:dairasap",
   "code": 200,
@@ -552,6 +564,12 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/ZecHub/zechub-wiki/blob/main/public/data/zcash/transparent_split_series.json",
+  "where": "source:zechubpq",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash",
   "where": "source:zhsupply",
   "code": 200,
@@ -566,6 +584,12 @@
  {
   "url": "https://github.com/zakura-core/zakura",
   "where": "source:zakuragh",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zakura-core/zakura/releases/tag/v1.11.0",
+  "where": "source:zakura1110",
   "code": 200,
   "status": "ok"
  },
@@ -648,8 +672,20 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/zcash/zips/pull/1582",
+  "where": "source:closezippr",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/zcash/zips/pull/1586",
   "where": "source:sharedpqzip",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://github.com/zodl-inc/zodl-android/releases/tag/3.24.0-4530",
+  "where": "source:zodl3240",
   "code": 200,
   "status": "ok"
  },
