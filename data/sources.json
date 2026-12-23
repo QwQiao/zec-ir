@@ -1141,5 +1141,9 @@
  "zebra801": {
   "t": "Zebra v8.0.1 release (GitHub, 16 Dec 2026; latest as of 23 Dec 2026)",
   "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.1"
+ },
+ "zfsappoll": {
+  "t": "Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)",
+  "u": "https://forum.zcashcommunity.com/t/60477"
  }
 }
