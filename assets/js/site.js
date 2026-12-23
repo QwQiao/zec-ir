@@ -369,7 +369,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     shielded: (L) => fmt.compact(L.shielded), shielded_full: (L) => fmt.zec(L.shielded), pct_shielded: (L) => fmt.pct(L.pct_shielded),
     transparent: (L) => fmt.compact(L.pools?.transparent),
     pct_transparent: (L) => (L.pools?.transparent && L.supply ? fmt.pct(L.pools.transparent / L.supply * 100) : "—"),
-    ironwood: (L) => fmt.compact(L.pools?.ironwood), orchard: (L) => fmt.compact(L.pools?.orchard), sapling: (L) => fmt.compact(L.pools?.sapling),
+    ironwood: (L) => fmt.compact(L.pools?.ironwood), orchard: (L) => fmt.compact(L.pools?.orchard), sapling: (L) => fmt.compact(L.pools?.sapling), sapling_usd: (L) => (L.pools?.sapling != null && L.price ? "≈$" + Math.round(L.pools.sapling * L.price / 1e6) + "M at today’s price" : "live, public Zebra node"),
     pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? Math.round(L.pools.ironwood / L.shielded * 100) + "%" : "—"),
     sprout: (L) => fmt.compact(L.pools?.sprout), lockbox: (L) => fmt.zec(L.pools?.lockbox), lockbox_c: (L) => fmt.compact(L.pools?.lockbox),
     lockbox_usd: (L) => fmt.compact((L.pools?.lockbox || 0) * L.price, "$"),
