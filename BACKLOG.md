@@ -88,7 +88,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] (22 Dec) FAQ#why-down ZEC/BTC since-peak figures now live from price files; homepage 'deep pullback' links to it
 - [x] (22 Dec) FAQ#why-down: 'Why is ZEC so far below its 2026 peak?': ZEC −64% vs BTC −47% since 27 Sep (same feed), ZCSH 617,643→566,995 ZEC, Nov −41% on closes; coverage (KuCoin/BitcoinWorld, AI-assisted) only for the cited causes
 - [x] (22 Dec) valuation#evmoves: 7-day ZEC vs BTC moves after 7 dated events (ECC exit, SEC close, Orchard disclosure 4 Jun, Ironwood, ZCSH, NU7, NU8), live from daily closes; NU8 row completes 24 Dec; 'timing, not cause' caveat
-- [ ] Add new rows to valuation#evmoves when a major dated event happens (e.g. Q4 vote result 29 Dec)
+- [ ] (23 Dec: added Anthropic PQ notes, 22 Dec) Add new rows to valuation#evmoves when a major dated event happens (e.g. Q4 vote result 29 Dec)
 - [x] (22 Dec) Price-claim audit vs CoinGecko closes/ZecHub history: ECC-exit drop now 'nearly 14% within 24 hours' (CoinDesk's window; The Block's 8% was undated, dropped from the cite); shielded ≈12% at start of 2025 confirmed (12.4%); tenfold and $1,650 already guarded
 - [x] (22 Dec) risks: Orchard-disclosure drop corrected from 'more than 30%' to ≈42% on daily closes (4→7 Jun; correction + guard); holder concentration adds Bitwise S-1's 'cannot be fully observed' warning; mitigation narrowed to disclosed holders
 - [x] (22 Dec) invest#pending + governance#votes: from the S-1s read in browser: Bitwise trust won't use shielded transactions, screens incoming ZEC, fee still blank; Winklevoss trust doesn't expect to vote in coinholder polls (needs shielded self-custody)

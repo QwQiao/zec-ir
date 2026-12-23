@@ -115,7 +115,7 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
     <div class="migr" id="evmoves" data-tab="After major events">
       <div class="migr-h"><span class="up-k">How ZEC moved after major events</span><span class="small muted">7 days, daily closes</span></div>
       <div class="tbl-wrap"><table class="data" id="evTable"><thead><tr><th class="ev-dt">Date</th><th>Event</th><th class="n">ZEC</th><th class="n">Bitcoin</th></tr></thead><tbody></tbody></table></div>
-      <p class="small" style="margin:12px 0 0">Change from the 00:00 UTC price on the event day to the same time seven days later; Bitcoin over the same days for context. Other news moved prices in the same weeks, so the table shows timing, not cause.{{src:eccquit,secclosed,orchardpost,orchardtheblock,ironwoodct,zcsh424,zip259,pqblock,cg}}</p>
+      <p class="small" style="margin:12px 0 0">Change from the 00:00 UTC price on the event day to the same time seven days later; Bitcoin over the same days for context. Other news moved prices in the same weeks, so the table shows timing, not cause.{{src:eccquit,secclosed,orchardpost,orchardtheblock,ironwoodct,zcsh424,zip259,pqblock,anthpqz,theblockanth,cg}}</p>
     </div>
     <div class="migr" id="lev" data-tab="Leverage">
       <div class="migr-h"><span class="up-k">Leverage: ZEC perpetual futures</span><span class="small muted" id="levAsOf"></span></div>
@@ -298,6 +298,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     [2026, 7, 25, "Grayscale ZCSH lists on NYSE Arca"],
     [2026, 10, 6, "NU7: 25-second blocks"],
     [2026, 11, 17, "NU8: post-quantum addresses"],
+    [2026, 11, 22, "Anthropic publishes post-quantum research notes on Zcash"],
   ];
   const last = Math.max(...zm.keys());
   const pct = (m, a, b) => (m.has(a) && m.has(b) ? (m.get(b) / m.get(a) - 1) * 100 : null);
