@@ -1161,3 +1161,5 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 @media (max-width:600px){.wv-t{font-size:14px}.wv-t td,.wv-t th{padding:6px 8px 6px 0;white-space:nowrap}}
 table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 @media (max-width:600px){table.data.wv-t{font-size:14px}table.data.wv-t th{letter-spacing:.06em;font-size:.68rem}table.data.wv-t th,table.data.wv-t td{padding:6px 8px 6px 0;white-space:nowrap}}
+/* home: shorter news list on phones (full feed is one tap away) */
+@media (max-width:600px){#homeFeed li:nth-child(n+5){display:none}}
