@@ -224,15 +224,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (li.dataset.height) { if (!h) return null; blocks = +li.dataset.height - h; t = now + blocks * 25e3; }
     else t = Date.parse(li.dataset.date);
     const end = li.dataset.end ? Date.parse(li.dataset.end) : null;
-    return t && (t > now || (end && end > now)) ? { t, end, blocks, exact: !!li.dataset.date, when: li.querySelector(".when").textContent, h: li.querySelector("h2,h3,h4").innerHTML, p: li.querySelector("p").innerHTML } : null;
+    return t && (t > now || (end && end > now)) ? { t, end, blocks, tent: !!li.dataset.tentative, exact: !!li.dataset.date, when: li.querySelector(".when").textContent, h: li.querySelector("h2,h3,h4").innerHTML, p: li.querySelector("p").innerHTML } : null;
   }).filter(Boolean)
     .filter((e) => !(document.getElementById("sapling-alert") && /Sapling/.test(e.h)))  // the alert above already covers Sapling dates
     .sort((a, b) => a.t - b.t).slice(0, 3);
   if (!items.length) return;
   const dayN = (x) => Math.floor(x / 864e5);
-  const rel = (t, end) => { if (t <= now && end) return "open now"; const d = dayN(t) - dayN(now); return d <= 0 ? (t - now < 36e5 * 2 ? "within hours" : "today") : d === 1 ? "tomorrow" : d < 60 ? `in ${d} days` : `in ${Math.round(d / 30)} months`; };
+  const rel = (t, end, tent) => { if (t <= now && end) return tent ? "scheduled" : "open now"; const d = dayN(t) - dayN(now); return d <= 0 ? (t - now < 36e5 * 2 ? "within hours" : "today") : d === 1 ? "tomorrow" : d < 60 ? `in ${d} days` : `in ${Math.round(d / 30)} months`; };
   const dfmt = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  document.getElementById("upCards").innerHTML = items.map((e) => `<div class="up-c"><div class="up-when"><b>${rel(e.t, e.end)}</b><span>${e.blocks != null ? "≈" + dfmt(e.t) + " · " + e.blocks.toLocaleString("en-US") + " blocks" : e.when}</span></div><h2 class="lv4">${e.h}</h2><p class="small">${e.p}</p></div>`).join("");
+  document.getElementById("upCards").innerHTML = items.map((e) => `<div class="up-c"><div class="up-when"><b>${rel(e.t, e.end, e.tent)}</b><span>${e.blocks != null ? "≈" + dfmt(e.t) + " · " + e.blocks.toLocaleString("en-US") + " blocks" : e.when}</span></div><h2 class="lv4">${e.h}</h2><p class="small">${e.p}</p></div>`).join("");
   box.hidden = false;
 })();
 </script>

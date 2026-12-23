@@ -2,7 +2,7 @@
  {
   "date": "2026-12-23T00:00:00Z",
   "when": "23 Dec 2026 – 5 Jan 2027",
-  "title": "Polls on pausing Sapling withdrawals",
+  "title": "Polls on pausing Sapling withdrawals", "tentative": true,
   "text": "Non-binding coinholder poll and a Zcash Foundation community (ZCAP) poll on the proposal to pause Sapling withdrawals from 12 January. These are the dates set in the proposal; no voting link had been published as of 23 Dec.{{src:saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>",
   "end": "2027-01-05T23:59:59Z"
  },

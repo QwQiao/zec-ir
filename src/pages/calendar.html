@@ -36,7 +36,7 @@ document.addEventListener("zlive", (e) => {
     li.dataset.t = t || "";
     const end = li.dataset.end ? Date.parse(li.dataset.end) : null;
     if (t && t < now && !(end && end > now)) { li.classList.remove("next"); li.classList.add("done"); li.style.opacity = .55; }
-    else if (t && t < now && end) li.querySelector(".when").insertAdjacentHTML("beforeend", '<br><b style="text-transform:none;letter-spacing:0">open now</b>');
+    else if (t && t < now && end) li.querySelector(".when").insertAdjacentHTML("beforeend", li.dataset.tentative ? '<br><b style="text-transform:none;letter-spacing:0">scheduled, not yet open</b>' : '<br><b style="text-transform:none;letter-spacing:0">open now</b>');
   });
 });
 

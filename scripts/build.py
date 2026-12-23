@@ -149,6 +149,8 @@ def events_html():
         attr = f'data-height="{e["height"]}"' if e.get("height") else f'data-date="{e["date"]}"'
         if e.get("end"):
             attr += f' data-end="{e["end"]}"'
+        if e.get("tentative"):  # dates announced but not yet confirmed as open (e.g. a poll with no voting link yet)
+            attr += ' data-tentative="1"'
         out.append(f'<li class="next" {attr}><span class="when">{e["when"]}</span><div><h4>{e["title"]}</h4><p>{e["text"]}</p></div></li>')
     return "\n      ".join(out)
 
