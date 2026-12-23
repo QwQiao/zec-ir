@@ -316,6 +316,8 @@ def news():
             items = parse_feed(xml)
             if f.get("match"):  # personal accounts: keep only on-topic posts
                 items = [x for x in items if re.search(f["match"], x.get("t", ""), re.I)]
+            if f["cat"] == "release":  # library-crate tags (e.g. zebra-state-v22.0.0) are not node releases
+                items = [x for x in items if not re.match(r"^[a-z]+(-[a-z]+)+-v?\d", x.get("title", "").strip())]
             if f["id"] == "zips":  # automated dependency bumps are not news
                 items = [x for x in items if not re.search(r"dependabot|^Bump |actions/", x.get("title", ""), re.I)]
             if f["cat"] == "forum":  # forum spam (customer-service scams with phone numbers, WhatsApp, etc.)
