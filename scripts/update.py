@@ -86,6 +86,11 @@ def live():
         h[NOW.strftime("%Y-%m-%d")] = {"t": int(NOW.timestamp() * 1000), "height": p["height"], "total": round(L["supply"], 2), "shielded": round(L["shielded"], 2),
                                        **{k: round(P[k], 2) for k in ("transparent", "sprout", "sapling", "orchard", "ironwood") if k in P}}
         arch.write_text(json.dumps(dict(sorted(h.items())), indent=0))
+        # daily NSM balance (the node's removed_zat), appended after ZecHub's nsm series
+        na = ARCH / "nsm.json"
+        hn = json.loads(na.read_text()) if na.exists() else {}
+        hn[NOW.strftime("%Y-%m-%d")] = [int(NOW.timestamp() * 1000), round(L["removed"], 4)]
+        na.write_text(json.dumps(dict(sorted(hn.items())), indent=0))
     u = step("explorer-upgrades", lambda: get("https://mainnet.zcashexplorer.app/api/v1/upgrades"))
     if u:
         L["upgrades"] = u["upgrades"]
@@ -150,7 +155,7 @@ def weekly(points):
 
 
 def history():
-    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app); hashrate points after ZecHub's latest are Blockchair's 24-hour estimate, read daily; lockbox points after ZecHub's latest are daily node readings, with the Coinholder-Controlled Fund multisig balance from Blockchair", "updated": NOW.isoformat(timespec="seconds")}
+    H = {"source": "ZecHub public dataset (github.com/ZecHub/zechub-wiki, public/data/zcash); pool and supply points after ZecHub's latest are our daily readings from a public Zebra node (mainnet.zcashexplorer.app); hashrate points after ZecHub's latest are Blockchair's 24-hour estimate, read daily; lockbox points after ZecHub's latest are daily node readings, with the Coinholder-Controlled Fund multisig balance from Blockchair; NSM points after ZecHub's latest are the node's daily removed-ZEC total", "updated": NOW.isoformat(timespec="seconds")}
     def series(name, key_date="close", key_val="supply"):
         d = get(ZH + name + ".json")
         return weekly([(parse_date(str(x[key_date])), float(x[key_val])) for x in d if x.get(key_val) not in (None, "")])
@@ -224,6 +229,10 @@ def history():
             lastt = ser[-1][0]
             ser += [[r["t"], r[k]] for _, r in sorted(own.items()) if k in r and r["t"] > lastt + 12 * 3600 * 1000]
         H["own_from"] = min((r["t"] for r in own.values()), default=None)
+    na = ARCH / "nsm.json"
+    if na.exists() and H.get("nsm"):
+        lastt = H["nsm"][-1][0]
+        H["nsm"] += [v for _, v in sorted(json.loads(na.read_text()).items()) if v[0] > lastt + 12 * 3600 * 1000]
     la = ARCH / "lockbox.json"
     if la.exists() and H.get("lockbox"):
         lastt = H["lockbox"][-1][0]
