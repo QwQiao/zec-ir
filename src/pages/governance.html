@@ -72,13 +72,6 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
       }).catch(() => {});
     });
     </script>
-    <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const end = Date.UTC(2026, 11, 29, 20), el = document.getElementById("q4Left"); if (!el) return;
-      const h = (end - Date.now()) / 36e5;
-      el.textContent = h <= 0 ? " (voting has closed; results pending)" : h < 48 ? ` (about ${Math.max(1, Math.round(h))} hours left)` : ` (${Math.floor(h / 24)} days left)`;
-    });
-    </script>
     <div class="tabset" data-label="Coinholder votes">
       <div class="card vote-open" data-tab="Open now: Q4 round" id="openVote">
         <span class="k"><i class="live-dot"></i>Open now</span>
@@ -92,7 +85,7 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
             <li>For each proposal choose Accept, Reject, Lower Amount or (where offered) Abstain, then submit before the deadline. The round is split into two polls (23 and 32 proposals).</li>
           </ol>
           <p class="small muted" style="margin:6px 0 0">Voting does not involve sending ZEC anywhere; never share your recovery phrase with anyone who offers to help you vote. Abstain counts toward the 420,000 ZEC quorum only.{{src:zecblockgov,ccfq4}}</p></div>
-        <p class="small muted" style="margin:0">Closes 29 Dec 2026, 20:00 UTC<span id="q4Left"></span> · <a class="textlink" href="https://forum.zcashcommunity.com/t/60272" rel="noopener">Official announcement</a> (rules and links to every proposal) · <a class="textlink" href="https://zecblock.com/governance" rel="noopener">ZecBlock voting guide</a> (independent)</p>
+        <p class="small muted" style="margin:0">Closes 29 Dec 2026, 20:00 UTC · <a class="textlink" href="https://forum.zcashcommunity.com/t/60272" rel="noopener">Official announcement</a> (rules and links to every proposal) · <a class="textlink" href="https://zecblock.com/governance" rel="noopener">ZecBlock voting guide</a> (independent)</p>
         <div class="ballot" style="margin-top:18px">
           <p class="small" style="margin:14px 0 8px"><b>What's on the ballot: about $5.87M requested</b> across the 55 proposals, by category:{{src:ccfq4review}}</p>
           <ul class="barlist"><li><span class="bl-t">Core protocol, nodes and voting <span class="muted">· 8</span></span><span class="bl-b"><i style="width:100.0%"></i></span><span class="bl-v num">$2.24M</span></li><li><span class="bl-t">Security and vulnerability disclosures <span class="muted">· 15</span></span><span class="bl-b"><i style="width:54.2%"></i></span><span class="bl-v num">$1.21M</span></li><li><span class="bl-t">Community, media and mining <span class="muted">· 3</span></span><span class="bl-b"><i style="width:40.9%"></i></span><span class="bl-v num">$0.92M</span></li><li><span class="bl-t">Wallets and hardware signing <span class="muted">· 9</span></span><span class="bl-b"><i style="width:32.6%"></i></span><span class="bl-v num">$0.73M</span></li><li><span class="bl-t">Payments, swaps and integrations <span class="muted">· 7</span></span><span class="bl-b"><i style="width:21.0%"></i></span><span class="bl-v num">$0.47M</span></li><li><span class="bl-t">Explorers, developer and privacy tools <span class="muted">· 12</span></span><span class="bl-b"><i style="width:10.8%"></i></span><span class="bl-v num">$0.24M</span></li><li><span class="bl-t">Program administration (2027) <span class="muted">· 1</span></span><span class="bl-b"><i style="width:2.6%"></i></span><span class="bl-v num">$0.06M</span></li></ul>
