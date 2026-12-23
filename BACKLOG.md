@@ -323,3 +323,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Glossary: hashprice, order-book depth, bid-ask spread, premium/discount to NAV (tooltips site-wide) (23 Dec)
 - [ ] Watch forum t/60424 (23 Dec, individual researcher): Bonsai signer counter-reuse risk (ZIP 274 "smallest counter" rule not enforced by verifiers; all 10 mainnet Bonsai signatures checked clean). Add to risks#quantum only if core teams confirm or a wallet is affected
 - [x] Section headings: hover "Copy link" copies the section URL (desktop; hidden on touch and print) (23 Dec)
+- [ ] Early Jan: Cypherpunk (CYPH) monthly holdings update for 31 Dec (site shows 349,261 ZEC at 30 Nov) → invest#treasury, tokenomics holders, factsheet, deck
