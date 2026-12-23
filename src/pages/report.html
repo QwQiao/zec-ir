@@ -40,7 +40,7 @@ search: quarterly report, annual report, year in review, results, kpi
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Event sources</h3>{{sources}}</div></section>
 
-<template id="evSrc">{{src:cg,saplingpause,anthpqz,theblockanth,zakuragh,zakura,gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424,ccfexp,fpfvalar,orchardpost,zechubdata}}</template>
+<template id="evSrc">{{src:zodlraisefo,cg,saplingpause,anthpqz,theblockanth,zakuragh,zakura,gsadblitz,eccquit,secclosed,india,zsapoll,zodlraise,foundrypr,krakenindia,orchardblockhead,zip257,zcashdeol,nu63,zcashlabs,zcsh8k,zcshdebut,21shares,krakenuae,ccfq3,high1249,winks1,zfcampbell,zip259,bitwises1,zecx_pr,gemini,nu71,pqpollblock,zip280,ccfq4,zebra800,zcg50k,amlr,pqgrigg,crosslinkforum,fortunepeak,valourpr,cyphnov,pqpoll,dfsacp174,cnsapling,sapling41,zcgresults,quorintblog,quorint,zcsh424,ccfexp,fpfvalar,orchardpost,zechubdata}}</template>
 
 <script>
 const Q = {
@@ -92,6 +92,7 @@ const Q = {
   "2026": { year: true, start: Date.UTC(2026, 0, 1), end: Date.UTC(2027, 0, 1), events: [
     ["7 Jan", "The Electric Coin Company team resigned after a governance dispute with the Bootstrap board, and re-formed as an independent company.", "eccquit"],
     ["14 Jan", "The Zcash Foundation said the SEC had closed its multi-year inquiry without action.", "secclosed"],
+    ["9 Mar", "ZODL, the re-formed former ECC team, raised a $25M seed round from Paradigm, a16z crypto, Winklevoss Capital, Coinbase Ventures and others.", "zodlraisefo,zodlraise"],
     ["13 Apr", "Foundry launched its Zcash mining pool with about 30% of hashrate.", "foundrypr"],
     ["29 May – 3 Jun", "A critical soundness bug in the Orchard pool was found by Taylor Hornby during an independent protocol audit for Shielded Labs. The pool was paused and fixed in NU6.2 within days, with no known exploitation.", "orchardblockhead"],
     ["18 Jul", "zcashd, the original node software, reached end of life; Zebra and Zakura now run the network.", "zcashdeol,zakura"],
@@ -102,6 +103,7 @@ const Q = {
     ["Oct – Nov", "Winklevoss (6 Oct) and Bitwise (17 Nov) filed S-1s for US Zcash ETFs.", "winks1,bitwises1"],
     ["6 Nov", "NU7 activated: 25-second blocks, and 60% of fees removed from circulation.", "zip259"],
     ["17 Dec", "NU8 activated: post-quantum transparent addresses, Sapling closed to deposits, and the 8% grants stream moved into a lockbox.", "zip280"],
+    ["22 Dec", "Ten Zcash groups proposed pausing all Sapling withdrawals from 12 January 2027 until post-quantum recovery is live, subject to polls and miner agreement.", "saplingpause"],
   ], watch: ["Q4 coinholder grants vote result (closes 29 Dec)", "Polls on pausing Sapling withdrawals (23 Dec – 5 Jan) and whether the 12 Jan soft fork goes ahead", "ZCG's 50,000 ZEC transfer to the NSM (due about 16 Jan)", "Dubai DIFC rules in force 1 Jan 2027", "EU AMLR privacy-coin rules from 10 July 2027", "Decisions on the Winklevoss and Bitwise ETF filings"] },
 };
 const SRC = {};
