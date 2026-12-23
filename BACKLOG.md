@@ -248,6 +248,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [ ] (23 Dec 13:00: 283 links, 0 dead, 29 bot-blocked; network errors now retried once) Run scripts/linkcheck.py daily; replace any dead source (403/429 = bot-blocked, not dead). Review new hits from scripts/uncited.py
 - [x] Hourly auto-refresh via GitHub Actions (.github/workflows/refresh.yml, :23 each hour; first run 22 Dec green; ZecHub feed 403s from GitHub IPs — not bypassed)
 - [x] Second fact-check pass (21 Dec: 14 prose corrections, see research/factcheck-2026-12-21.md)
+- [ ] After 29 Dec 20:00 UTC: rewrite faq.html 'How do I vote in the current coinholder grants round?' (Q4 round closed; results; next round) and governance Q4 card. 23 Dec
 - [ ] Next holder update when anything material happens (Q4 CCF results 29 Dec, ZCG burn deadline ~16 Jan, Zebra EOS ~12 Jan)
 - [x] Transparent vs shielded tx share: weekly chart on network.html#usage (ZecHub weekly CSV), plus node software counts
 - [x] Glossary tooltips inline (first mention per page, generated from glossary.html)
