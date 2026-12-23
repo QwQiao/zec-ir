@@ -244,7 +244,7 @@ def write_rss():
         d = dt.datetime.fromisoformat(u["date"]).replace(tzinfo=dt.timezone.utc)
         body = re.sub(r"\{\{[^}]+\}\}", "", u["summary"] + "<ul>" + "".join(f"<li>{p}</li>" for p in u["points"]) + "</ul>")
         items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://casezcash.com/updates.html#u-{u['id']}</link>"
-                     f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(body)}</description></item>")
+                     f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(re.sub(r'href="(?!https?:|mailto:|#)([^"]+)"', r'href="https://casezcash.com/\1"', body))}</description></item>")
     for c in json.loads((ROOT / "data" / "corrections.json").read_text()):
         d = dt.datetime.fromisoformat(c["d"]).replace(tzinfo=dt.timezone.utc)
         stem = c["page"].split("#")[0].replace(".html", "")
