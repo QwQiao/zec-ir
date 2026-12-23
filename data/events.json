@@ -37,6 +37,12 @@
   "text": "Block 3,752,931. Node operators should be on a newer release.{{src:zebra800}}"
  },
  {
+  "date": "2027-01-05T23:59:00Z",
+  "when": "5 Jan 2027, 23:59 UTC",
+  "title": "Sapling pause polls close",
+  "text": "Last moment to answer the coinholder and ZCAP polls on pausing Sapling withdrawals from 12 January. Results of both are to be shared after they close; the polls are advisory and miners would also have to adopt the fork.{{src:zfsappoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
+ },
+ {
   "height": 3777123,
   "when": "≈12 Jan 2027",
   "title": "Zebra 8.0.x stops",
