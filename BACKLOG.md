@@ -304,3 +304,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Risks: each card shows the risk; mitigation and extra detail folded (opens for print and for deep links) (23 Dec)
 - [x] Bull vs bear on phones: two sides swipe side by side with a hint (23 Dec)
 - [x] Research check 23 Dec: Grayscale 17 Dec "Fast-Tracks" piece already listed on research.html; CoinDesk Dec monthly already listed. Nothing new.
+- [x] Tokenomics: pools + holders + address concentration merged into one tabbed "Who holds ZEC, and where" section (23 Dec)

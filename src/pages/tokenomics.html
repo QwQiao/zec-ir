@@ -15,7 +15,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#compare">Comparables</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#pools">Pools</a><a href="#holders">Large holders</a>
+  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#compare">Comparables</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#holders">Holders &amp; pools</a>
 </div></nav>
 
 <section id="supply">
@@ -201,27 +201,23 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
   </div>
 </section>
 
-<section id="pools" class="white">
+
+<section id="holders">
   <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">Value pools</p><h2>Where the supply sits</h2></div>
-      <p>Every ZEC is in exactly one pool. Pool totals are public even though shielded balances and owners are not. That makes the supply auditable without breaking privacy.</p>
+    <div class="sec-head"><div><p class="eyebrow">Holders and pools</p><h2>Who holds ZEC, and where</h2></div><p>Holdings disclosed in filings or visible on-chain. Most ZEC is held anonymously, by design, so this list covers only what is public.{{src:zcshfund,cyphnov,zcg50k,zechubdata,ccfaddr}}</p></div>
+    <div class="tabset" data-label="Holders and pools">
+    <div class="chart-card" id="holdCard" data-tab="Known large holders">
+      <div id="holdBars"></div>
+      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest disclosures; fund balances are live from the chain.</span></div>
     </div>
+    <div data-tab="By pool" id="pools">
+    <p class="small" style="margin:0 0 12px">Every ZEC is in exactly one pool. Pool totals are public even though shielded balances and owners are not. That makes the supply auditable without breaking privacy.</p>
     <div class="chart-card" id="poolsCard"><div id="poolsBar"></div>
       <div class="tbl-wrap"><table class="data" id="poolsTable"><thead><tr><th>Pool</th><th>Status</th><th class="n">ZEC</th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
     </div>
     <p class="note" style="margin-top:12px">Live from a public Zebra node.{{src:node}} Sprout became unspendable at NU7, stranding about 12,224 ZEC; no recovery path has been agreed. Orchard is spend-only since NU6.3, and Sapling closed to new deposits at NU8.{{src:sproutfreeze,nu63z,zip280}}</p>
-  </div>
-</section>
-
-<section id="holders">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Concentration</p><h2>Known large holders</h2></div><p>Holdings disclosed in filings or visible on-chain. Most ZEC is held anonymously, by design, so this list covers only what is public.{{src:zcshfund,cyphnov,zcg50k,zechubdata,ccfaddr}}</p></div>
-    <div class="chart-card" id="holdCard">
-      <div id="holdBars"></div>
-      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest disclosures; fund balances are live from the chain.</span></div>
     </div>
-    <div class="migr" id="rich" style="margin-top:24px">
+    <div class="migr" id="rich" data-tab="Address concentration">
       <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated</span><span class="small muted" id="richAsOf"></span></div>
       <div class="grid g3 migr-k">
         <div><span class="k">Largest single address</span><b id="rk1">—</b><span class="small muted" id="rk1s"></span></div>
@@ -229,6 +225,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         <div><span class="k">Top 100 addresses</span><b id="rk100">—</b><span class="small muted" id="rk100s"></span></div>
       </div>
       <p class="small" style="margin:14px 0 0">Balances of the largest public (transparent) addresses, from Blockchair, refreshed hourly.{{src:blockchair}} An address is not an owner: a large one may belong to an exchange or custodian holding many customers' coins, and one owner can use many addresses. Shielded balances cannot be ranked at all; that is the point of shielding.</p>
+    </div>
     </div>
   </div>
 </section>
