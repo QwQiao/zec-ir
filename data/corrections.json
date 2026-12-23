@@ -1,6 +1,14 @@
 [
  {
   "d": "2026-12-23",
+  "page": "valuation.html#evmoves",
+  "was": "Anthropic publishes post-quantum research notes on Zcash",
+  "now": "Anthropic research note uses Zcash as a post-quantum case study",
+  "why": "Only one note in Anthropic's set is about Zcash, and it states it is not a proposal for Zcash (independent review)",
+  "src": "anthpqz"
+ },
+ {
+  "d": "2026-12-23",
   "page": "tokenomics.html#devmoney",
   "was": "Today that 20% accrues in on-chain lockboxes",
   "now": "From Nov 2024, 12% went to a lockbox and 8% to Zcash Community Grants; since NU8 the whole 20% accrues in lockboxes",
