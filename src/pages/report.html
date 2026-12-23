@@ -22,6 +22,7 @@ search: quarterly report, annual report, year in review, results, kpi
         <p class="small muted" id="rpNote"></p>
       </header>
       <div class="rp-kpis" id="rpKpis"></div>
+      <div class="rp-f small muted"><span id="rpFunding"></span> The <a href="tokenomics.html#devmoney">Coinholder-Controlled Fund</a> can pay approved grants. Its balance is separate from the protocol lockboxes.{{src:zip271,zip1018,zechubdata}}</div>
       <div class="rp-body">
         <div>
           <h3>Highlights</h3>
@@ -32,7 +33,7 @@ search: quarterly report, annual report, year in review, results, kpi
           <ul class="rp-list" id="rpWatch"></ul>
         </div>
       </div>
-      <footer class="rp-f small muted">Prices: CoinGecko daily close. Chain metrics: ZecHub open dataset, from chain data, nearest weekly reading to the quarter end. Market cap is price × issued supply. Not investment advice.{{src:cg,zechubdata}}</footer>
+      <footer class="rp-f small muted">CoinGecko daily closes use midnight UTC at the end of the period. Supply and hashrate use the nearest weekly ZecHub reading. Funding uses the last ZecHub reading on or before the cutoff. Market cap is price × issued supply. Not investment advice.{{src:cg,zechubdata}}</footer>
     </div>
     <div class="btns" style="margin-top:24px"><button class="btn ghost" onclick="window.print()">Print or save as PDF</button><a class="btn ghost" href="updates.html">Monthly holder updates</a></div>
   </div>
@@ -115,7 +116,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const val = (key, t) => { const p = near(H && H[key], t); return p && Math.abs(p[0] - t) < 21 * 864e5 ? p[1] : null; };
   const px = (t) => { const p = near(PX, t); return p && Math.abs(p[0] - t) < 4 * 864e5 ? p[1] : null; };
   const now = Date.now();
-  const keys = Object.keys(Q);
+  const keys = Object.keys(Q).sort((a, b) => Q[a].end - Q[b].end || Number(!!Q[a].year) - Number(!!Q[b].year));
+  const funding = (t) => {
+    // ZecHub sometimes publishes several rows with the same date. Keep the last one.
+    const row = H?.lockbox?.reduce((last, p) =>
+      p[0] <= t && (!last || p[0] >= last[0]) ? p : last, null);
+    if (!row || t - row[0] >= 21 * 864e5) return null;
+    const [date, deferred, grants, legal] = row;
+    if (![deferred, grants, legal].every(Number.isFinite)) return null;
+    return {date, locked: deferred + legal, grants};
+  };
   const pick = document.getElementById("qPick");
   pick.innerHTML = keys.map(k => `<button data-q="${k}" aria-pressed="false">${Q[k].year ? k + " full year" : k.replace("-", " ")}</button>`).join("");
   let VS = "vs prior quarter";
@@ -129,10 +139,12 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
   const render = (k) => {
     pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === k));
-    const q = Q[k], i = keys.indexOf(k), prevEnd = q.year ? q.start : i ? Q[keys[i - 1]].end : Date.UTC(2026, 0, 1);
+    // Quarter ends are exclusive UTC boundaries. Annual entries can share those dates.
+    const q = Q[k], end = new Date(q.end);
+    const prevEnd = q.year ? q.start : Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 3, 1);
     VS = q.year ? "vs 1 Jan" : "vs prior quarter";
     const open = q.end > now, t = open ? (PX && PX.length ? PX.at(-1)[0] : now) : q.end;
-    document.getElementById("rpEyebrow").textContent = q.year ? (open ? "Annual review · year to date" : "Annual review") : open ? "Quarter to date" : "Quarter ended " + ZFMT.date(q.end);
+    document.getElementById("rpEyebrow").textContent = q.year ? (open ? "Annual review · year to date" : "Annual review") : open ? "Quarter to date" : "Quarter ended " + ZFMT.date(q.end - 1);
     document.getElementById("rpTitle").textContent = (q.year ? k + ", the year in review" : k.replace("-", " ")) + (open ? " (in progress)" : "");
     let hl = "";
     if (q.year && PX) { const yr = PX.filter(p => p[0] >= q.start && p[0] <= t); if (yr.length) { const hi = yr.reduce((a, p) => p[1] > a[1] ? p : a), lo = yr.reduce((a, p) => p[1] < a[1] ? p : a); hl = ` Highest daily price ${ZFMT.usd(hi[1])} (${ZFMT.date(hi[0])}), lowest ${ZFMT.usd(lo[1])} (${ZFMT.date(lo[0])}).`; } }
@@ -140,7 +152,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     const p1 = px(t), p0 = px(prevEnd), s1 = val("total", t), s0 = val("total", prevEnd);
     const sh1 = val("shielded", t), sh0 = val("shielded", prevEnd);
     const tx = (tt) => { if (!H || !H.shielded_tx) return null; const w = H.shielded_tx.filter(p => p[0] <= tt && p[0] > tt - 91 * 864e5); return w.length ? w.reduce((a, p) => a + p[1], 0) / w.length : null; };
-    const lb = (tt) => { const p = near(H && H.lockbox, tt); return p ? p[1] + p[2] + p[3] : null; };
+    const funds = funding(t), priorFunds = funding(prevEnd);
+    document.getElementById("rpFunding").textContent = funds
+      ? `On ${ZFMT.date(funds.date)}, the lockboxes held ${ZFMT.zec(funds.locked)} and the grant fund held ${ZFMT.zec(funds.grants)}.`
+      : "No recent funding data for this period.";
     document.getElementById("rpKpis").innerHTML = [
       metric("ZEC price", p1, p0, ZFMT.usd),
       metric("Market cap", p1 && s1 ? p1 * s1 : null, p0 && s0 ? p0 * s0 : null, v => ZFMT.compact(v, "$")),
@@ -148,7 +163,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       metric("Shielded share", sh1 && s1 ? sh1 / s1 * 100 : null, sh0 && s0 ? sh0 / s0 * 100 : null, v => v.toFixed(1) + "%", "", "pts"),
       metric("Hashrate", val("hashrate", t), val("hashrate", prevEnd), v => (v / 1e9).toFixed(1) + " GSol/s"),
       metric("Shielded transactions / day", tx(t), tx(prevEnd), v => ZFMT.int(v), "3-month average"),
-      metric("Development lockboxes", lb(t), lb(prevEnd), v => ZFMT.compact(v) + " ZEC", "", "neutral"),
+      metric("Development lockboxes", funds?.locked, priorFunds?.locked, v => ZFMT.compact(v) + " ZEC", "", "neutral"),
       metric("Issued supply", s1, s0, v => ZFMT.compact(v) + " ZEC", "", "neutral"),
     ].join("");
     document.getElementById("rpEvents").innerHTML = q.events.map(e => `<li><span class="rp-d">${e[0]}</span><span>${e[1]}${e[2].split(",").map(k => SRC[k] || "").join("")}</span></li>`).join("");
@@ -158,6 +173,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   };
   pick.querySelectorAll("button").forEach(b => b.onclick = () => render(b.dataset.q));
   const want = location.hash.slice(1);
-  render(Q[want] ? want : keys.filter(x => !Q[x].year).at(-1));
+  render(keys.includes(want) ? want : keys.filter(x => !Q[x].year).at(-1));
 });
 </script>

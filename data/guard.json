@@ -1,5 +1,13 @@
 [
  {
+  "re": "Q\\[keys\\[i\\s*-\\s*1\\]\\]\\.end",
+  "why": "Annual reviews and quarters share a menu. Calculate the baseline from the quarter boundary."
+ },
+ {
+  "re": "p\\[1\\]\\s*\\+\\s*p\\[2\\]\\s*\\+\\s*p\\[3\\]",
+  "why": "The second balance in a ZecHub lockbox row is the separate grant fund (ZIP 271)."
+ },
+ {
   "re": "\\$1,700|1,650–1,700|1,650-1,700",
   "why": "2026 peak is ≈$1,650 (daily close 27 Sep); no source for $1,700"
  },
