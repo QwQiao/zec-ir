@@ -839,7 +839,8 @@ def build():
                     print(f"WARN ZCSH holdings date: {f.name}: …{ctx[-90:]}  (fact is {_want})")
     except Exception as e:
         print("zcsh date check skipped:", e)
-    # glossary terms for inline tooltips
+    # glossary terms for inline tooltips (everyday words stay in the glossary but get no inline tooltip)
+    NO_INLINE_TIP = {"Note"}
     gl = []
     gsrc = (SRC / "pages" / "glossary.html").read_text()
     for th, td in re.findall(r"<tr[^>]*><th>(.*?)</th><td>(.*?)</td></tr>", gsrc):
@@ -848,7 +849,7 @@ def build():
             m = re.match(r"(.+?)\s*\((.+)\)$", part.strip())
             terms += [m.group(1), m.group(2)] if m else [part.strip()]
         defn = re.sub(r"\{\{[^}]+\}\}", "", re.sub(r"<[^>]+>", "", td)).strip()
-        gl.append({"terms": [t for t in terms if t], "d": defn, "id": gl_slug(th)})
+        gl.append({"terms": [t for t in terms if t and t not in NO_INLINE_TIP], "d": defn, "id": gl_slug(th)})
     (OUT / "data" / "glossary.json").write_text(json.dumps(gl, ensure_ascii=False))
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
     stale = [k for k, f in facts.items() if f.get("as_of") and (now.date() - dt.date.fromisoformat(f["as_of"])).days > 120]
