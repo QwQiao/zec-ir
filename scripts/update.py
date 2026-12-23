@@ -305,6 +305,9 @@ def topics_for(text):
     return [name for name, rx in TOPICS if re.search(rx, t)][:3]
 
 
+SPAM = re.compile(r"(\+\d{2,3}[\d\s-]{8,}\d)|whats\s?app|\bWA\b|shopee|customer (care|service)|helpline|call ?cent(er|re)|nomor|hubungi|toll[- ]free", re.I)
+
+
 def news():
     feeds = json.loads((ROOT / "data" / "feeds.json").read_text())
     def one(f):
@@ -313,6 +316,8 @@ def news():
             items = parse_feed(xml)
             if f.get("match"):  # personal accounts: keep only on-topic posts
                 items = [x for x in items if re.search(f["match"], x.get("t", ""), re.I)]
+            if f["cat"] == "forum":  # forum spam (customer-service scams with phone numbers, WhatsApp, etc.)
+                items = [x for x in items if not SPAM.search(x.get("title", "") + " " + strip(x.get("summary", ""), 400))]
             items = sorted(items, key=lambda x: -x["ts"])[: f["max"]]
             out = []
             for it in items:
