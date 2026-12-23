@@ -1,6 +1,22 @@
 [
  {
   "d": "2026-12-23",
+  "page": "tokenomics.html#devmoney",
+  "was": "Today that 20% accrues in on-chain lockboxes",
+  "now": "From Nov 2024, 12% went to a lockbox and 8% to Zcash Community Grants; since NU8 the whole 20% accrues in lockboxes",
+  "why": "The earlier wording implied the full 20% had been locked since Nov 2024 (independent review)",
+  "src": "zip1015,zip1018"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "valuation.html#leverage",
+  "was": "OKX funding from the predicted rate for the current period",
+  "now": "OKX funding from the last settled rate",
+  "why": "OKX's fundingRate field is a live prediction; settFundingRate is what was paid (independent review)",
+  "src": "okxapi"
+ },
+ {
+  "d": "2026-12-23",
   "page": "research.html",
   "was": "names Zcash “the market leader” in financial privacy",
   "now": "names financial privacy one of its themes to watch, with Zcash as its example",

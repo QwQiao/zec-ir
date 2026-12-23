@@ -493,7 +493,7 @@ def derivs():
     V = []
     o = get("https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=ZEC-USDT-SWAP")["data"][0]
     f = get("https://www.okx.com/api/v5/public/funding-rate?instId=ZEC-USDT-SWAP")["data"][0]
-    V.append({"venue": "OKX", "oi_zec": float(o["oiCcy"]), "oi_usd": float(o["oiUsd"]), "funding_apr": float(f["fundingRate"]) * 3 * 365 * 100})
+    V.append({"venue": "OKX", "oi_zec": float(o["oiCcy"]), "oi_usd": float(o["oiUsd"]), "funding_apr": float(f.get("settFundingRate") or f["fundingRate"]) * 3 * 365 * 100})  # last settled rate; fundingRate is OKX's live prediction for the current period
     req = ur.Request("https://api.hyperliquid.xyz/info", data=b'{"type":"metaAndAssetCtxs"}', headers={"Content-Type": "application/json", "User-Agent": UA})
     with ur.urlopen(req, timeout=25) as r:
         meta, ctx = json.loads(r.read())
