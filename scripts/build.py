@@ -785,7 +785,7 @@ def build():
         main = re.sub(r'<span class="cx-was">.*?</span>', " ", main, flags=re.S)  # corrected (old) claims in the corrections log
         main = re.sub(r">\s*(Loading…|—)\s*<", "><", main)  # placeholders filled by JavaScript
         title = re.search(r"<title>(.*?)</title>", d, re.S).group(1).split(" · ")[0]
-        clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+        clean = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r'<summary>Read all \d+ points</summary>|<a class="textlink" href="updates\.html#u-[^"]+">Permalink</a>', " ", x)))).strip()
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", main, re.S)
         lede = re.search(r'<p class="lede">(.*?)</p>', main, re.S)
         kw = re.search(r'<meta name="zsearch" content="([^"]*)"', d)
