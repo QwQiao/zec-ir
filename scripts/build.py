@@ -587,6 +587,24 @@ def live_fallback(doc):
     return re.sub(r'(<[a-z0-9]+ [^>]*data-live="(\w+)"[^>]*>)—(</)', sub, doc)
 
 
+def faq_ld(doc, url):
+    """schema.org FAQPage JSON-LD from the page's <details class="qa"> blocks (search engines; no tracking)."""
+    items = []
+    for q, a in re.findall(r'<details class="qa"[^>]*>\s*<summary>(.*?)</summary>\s*<div class="a">(.*?)</div>\s*</details>', doc, re.S):
+        a = re.sub(r'<a class="src"[^>]*>.*?</a>', "", a)
+        a = re.sub(r'<a class="qa-link".*?</a>', "", a)
+        txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a))).strip()
+        txt = re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\(\s+", "(", txt))
+        qq = html.unescape(re.sub(r"<[^>]+>", "", q)).strip()
+        if qq and txt:
+            items.append({"@type": "Question", "name": qq, "acceptedAnswer": {"@type": "Answer", "text": txt}})
+    if not items:
+        return doc
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": url, "mainEntity": items}
+    tag = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    return doc.replace("</head>", tag + "</head>", 1)
+
+
 def build():
     if OUT.exists():
         for p in OUT.iterdir():
@@ -694,6 +712,10 @@ def build():
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         doc = live_fallback(doc)
+        if 'class="qa"' in doc:
+            doc = faq_ld(doc, f"https://casezcash.com/{page.name}")
+        if page.name == "index.html":
+            doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Investor Relations (community-run)","url":"https://casezcash.com/","description":"Community-run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
         (OUT / page.name).write_text(doc)
