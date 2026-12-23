@@ -526,6 +526,16 @@ def richlist():
                             "hist": [[k] + v for k, v in sorted(hist.items())]})
 
 
+# ---------- daily on-chain activity (Coin Metrics community API, free, no key) ----------
+def activity():
+    """Daily active addresses and transactions since 2022. Coin Metrics sees transparent addresses only, and its TxCnt
+    leaves out block-reward (coinbase) transactions."""
+    d = get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrActCnt,TxCnt"
+            "&frequency=1d&start_time=2022-01-01&page_size=10000&paging_from=start")["data"]
+    rows = [[x["time"][:10], int(float(x["AdrActCnt"])), int(float(x["TxCnt"]))] for x in d if x.get("AdrActCnt") and x.get("TxCnt")]
+    write("activity.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Coin Metrics Community", "rows": rows})
+
+
 if __name__ == "__main__":
     only = set(sys.argv[1:])
     t0 = time.time()
@@ -547,6 +557,8 @@ if __name__ == "__main__":
         step("markets", markets)
     if not only or "miners" in only:
         step("miners", miners)
+    if not only or "activity" in only:
+        step("activity", activity)
     status["seconds"] = round(time.time() - t0, 1)
     write("status.json", status)
     print(f"ok={len(status['ok'])} fail={len(status['fail'])} in {status['seconds']}s")

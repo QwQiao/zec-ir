@@ -18,7 +18,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 ## Big improvements (ranked by investor value)
 - [x] (analyst review 23 Dec) Miner economics on network#hashrate: miner revenue/day, hashprice, fees as % of miner income (live.json)
 - [x] (23 Dec: OI ÷ −2% depth shipped; perp volume/basis/Binance funding still open) (analyst review) Derivatives: perp volume vs spot, basis by venue, OI ÷ ±2% depth; Binance funding via CoinGecko /derivatives (verify units)
-- [ ] (analyst review) Coin Metrics community: daily active addresses, TxCnt, transparent-only MVRV with caveat, peers
+- [x] (23 Dec: activity chart shipped; MVRV not added) (analyst review) Coin Metrics community: daily active addresses, TxCnt, transparent-only MVRV with caveat, peers
 - [ ] (analyst review) Daily monitor strip: 24h/7d changes for price, ZEC/BTC, OI, funding, depth, net shielded flow, lockboxes, ETF ZEC
 - [ ] EVERY iteration (user, 23 Dec): `gh pr list -R QwQiao/zec-ir` — review robustus's fork PRs (verify sources/figures, scan for scripts/trackers), merge locally resolving conflicts, build, Chrome-check, deploy. 23 Dec: #1 report quarter baselines + lockbox/grant split, #2 Ironwood in-place/balance-proof wording — both merged
 - [ ] From ≈30 Dec (7+ days in data/archive/depth.json): chart total ±2% depth over time on invest#mktCard (markets.json depth_hist)

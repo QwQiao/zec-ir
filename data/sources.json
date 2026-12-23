@@ -1097,5 +1097,9 @@
  "zip316": {
   "t": "ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)",
   "u": "https://zips.z.cash/zip-0316"
+ },
+ "cmactivity": {
+  "t": "Coin Metrics Community API — Zcash daily active addresses (AdrActCnt) and transactions (TxCnt)",
+  "u": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrActCnt,TxCnt&frequency=1d&page_size=30&paging_from=end"
  }
 }

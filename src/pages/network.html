@@ -128,6 +128,13 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div id="usChart"></div>
     </div>
     <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
+    <div class="chart-card" id="actCard" style="background:var(--bg);margin-top:28px">
+      <h3>Daily transactions and transparent active addresses</h3>
+      <p class="sub">7-day averages since 2022. Transactions leave out block-reward payouts. Active addresses counts only transparent addresses that sent or received that day: shielded addresses are invisible by design, so a falling count can partly reflect activity moving into shielded pools.</p>
+      <div class="legend"><span><i style="background:#d39500"></i>Transactions</span><span><i style="background:#8a7f78"></i>Transparent active addresses</span></div>
+      <div id="actChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data, refreshed hourly.{{src:cmactivity}}</span></div>
+    </div>
 
     <div class="sec-head" style="margin-top:56px"><div><p class="eyebrow">Node software</p><h2>Who runs the network</h2></div><p>Which software full nodes run, from ZecHub's weekly count. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet. Crawlers see different subsets of the network, so totals differ between sources (Blockchair's count is shown at the top of this page); the split between clients is the useful part.{{src:zechubweekly}}</p></div>
     <div class="chart-card" id="ndCard" style="background:var(--bg)">
@@ -344,4 +351,13 @@ document.addEventListener("DOMContentLoaded", () => (window.ZLAST ? Promise.reso
     k(fees != null ? (fees / (sub + fees) * 100).toFixed(2) + "%" : "—", "Fees as share of miner-side income", "before the 60% fee removal") +
     k(hp != null ? "$" + ZFMT.int(hp) : "—", "Hashprice", "per GSol/s per day");
 }).catch(() => {}));
+</script>
+<script>
+/* Daily activity (Coin Metrics) */
+document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").then((A) => {
+  const R = A && A.rows; if (!R || R.length < 30) { document.getElementById("actCard").hidden = true; return; }
+  const ma = (k) => R.map((r, i) => i < 6 ? null : [Date.parse(r[0]), R.slice(i - 6, i + 1).reduce((a, x) => a + x[k], 0) / 7]).filter(Boolean);
+  ZCHART.lineChart(document.getElementById("actChart"), [{ name: "Transactions", color: "#d39500", points: ma(2) }, { name: "Transparent active addresses", color: "#8a7f78", points: ma(1) }], { height: 260, yMin: 0, tipY: (v) => ZFMT.int(v) + " a day", axisFmt: (v) => Math.round(v / 1000) + "K", label: "Daily transactions and transparent active addresses, 7-day average" });
+  ZCHART.addTable(document.getElementById("actCard"), ["Date", "Transactions", "Transparent active addresses"], R.slice(-60).reverse().map((r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[2]), ZFMT.int(r[1])]));
+}).catch(() => { const c = document.getElementById("actCard"); if (c) c.hidden = true; }));
 </script>
