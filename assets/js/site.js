@@ -475,7 +475,8 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       <div class="ps-bar" role="img" aria-label="${t.aria}">${bar}</div>
       <div class="ps-grid">${cell(segs[0])}<div class="ps-sh"><span class="ps-shl">${t.shp} · ${fmt.int(sh)} ZEC</span><div class="ps-shg">${segs.slice(1, 5).map(cell).join("")}</div></div>${cell(segs[5])}</div>
       <p class="ps-f">${t.f(fmt.int(T), fmt.int(L.height))}</p>`;
-    els.forEach(e => { e.innerHTML = html; });
+    const compact = html.slice(0, html.indexOf('<div class="ps-grid">')) + `<div class="ps-leg">${segs.filter(x => x[1]).map(x => `<span><i style="background:${x[2]}"></i>${x[0]} ${f2(pc(x[1]))}</span>`).join("")}</div>`;
+    els.forEach(e => { e.innerHTML = e.dataset.pools === "compact" ? compact : html; });
   }
 
   /* ---------- tiny chart kit (SVG) ---------- */
