@@ -34,6 +34,46 @@
   "t": "ZIP 280: NU8 deployment",
   "u": "https://zips.z.cash/zip-0280"
  },
+ "iwbalance": {
+  "t": "Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)",
+  "u": "https://tachyon.z.cash/blog/ironwood-verification-complete/"
+ },
+ "iwscope": {
+  "t": "The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions",
+  "u": "https://zcash.github.io/ironwood/formal-verification/guide.html"
+ },
+ "iwcheck": {
+  "t": "Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood",
+  "u": "https://tachyon.z.cash/blog/detecting-counterfeiting-in-zcash/"
+ },
+ "iwturn": {
+  "t": "Project Tachyon — Ironwood and the Orchard supply audit",
+  "u": "https://tachyon.z.cash/blog/auditing-orchard-supply/"
+ },
+ "iwtransfer": {
+  "t": "Post-Quantum Zcash — IronwoodJoinSplit transfer model (candidate design)",
+  "u": "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/ironwood-joinsplit.html"
+ },
+ "iwtree": {
+  "t": "Post-Quantum Zcash — Commitment tree rehashing (candidate transition)",
+  "u": "https://zcash.github.io/pqzcash/interim-pq-protocol/shielded/commitment-tree-hash.html"
+ },
+ "nu9priv": {
+  "t": "Zcash protocol developers — NU9 privacy goal for new Ironwood payments, issue #28",
+  "u": "https://github.com/zcash/pqzcash/issues/28"
+ },
+ "nu9choice": {
+  "t": "Zcash protocol developers — NU9 note encryption design and scope, issue #32",
+  "u": "https://github.com/zcash/pqzcash/issues/32"
+ },
+ "nu10goals": {
+  "t": "Zcash protocol developers — NU10 privacy and soundness goals, issue #29",
+  "u": "https://github.com/zcash/pqzcash/issues/29"
+ },
+ "nu10choice": {
+  "t": "Zcash protocol developers — candidate shielded protocols for NU10, issue #34",
+  "u": "https://github.com/zcash/pqzcash/issues/34"
+ },
  "zip258": {
   "t": "ZIP 258: NU6.3 (Ironwood) deployment",
   "u": "https://zips.z.cash/zip-0258"

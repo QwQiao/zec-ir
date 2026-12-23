@@ -57,6 +57,22 @@
  },
  {
   "d": "2026-12-22",
+  "page": "roadmap.html#pq",
+  "was": "ZIP 2005 specifies the recovery protocol. The date estimate for Ironwood read like a deadline.",
+  "now": "ZIP 2005 outlines recovery. The in-place upgrade, recovery, privacy for new payments and protection against counterfeiting have separate design and scheduling questions.",
+  "why": "The teams describe a plan. The developer trackers still list open decisions. Clarified the holder guides and overviews in English, Spanish, Portuguese and Turkish.",
+  "src": "zip2005,saplingpause,nu9priv,nu10goals,gspq"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#technical",
+  "was": "Ironwood is formally verified. A bug inside one pool cannot create ZEC beyond what went in.",
+  "now": "The published proof covers balance integrity in a model under stated assumptions. Pool accounting caps withdrawals and cannot verify individual notes.",
+  "why": "The previous wording blurred the difference between a proof about protocol rules and the public check on withdrawals. Also clarified the FAQ, glossary, overview, debate, report and roadmap.",
+  "src": "iwbalance,iwscope,iwturn,iwcheck"
+ },
+ {
+  "d": "2026-12-22",
   "page": "guide.html#nu8",
   "was": "Paused funds are not lost; Sapling and Orchard were not designed for recovery",
   "now": "Paused funds could not move; standard seed-phrase wallets are expected to be recoverable; NU9 plans recovery for Sapling and Orchard, non-standard keys may not be covered",
