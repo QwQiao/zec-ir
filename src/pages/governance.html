@@ -58,6 +58,20 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Recent votes</p><h2>What coinholders decided in 2026</h2></div><p>Turnout is measured in ZEC. About <span data-live="supply">17.1M</span> ZEC is issued, and only shielded Ironwood ZEC can vote.{{src:nu7vote}} ZEC held by funds may not vote at all. For example, the Winklevoss ETF's draft S-1 says its trust does not expect to vote, because voting needs shielded ZEC in a self-custodied wallet.{{src:winks1}}</p></div>
     <p class="note" id="sapling-poll" style="margin:0 0 18px"><b>Next: polls on pausing Sapling withdrawals, 23 Dec 2026 – 5 Jan 2027.</b> A non-binding coinholder poll and a poll of the Zcash Community Advisory Panel (ZCAP), run by the Zcash Foundation, on a proposal by ten groups to pause Sapling withdrawals from 12 January until post-quantum recovery goes live. Miners would also have to agree to the soft fork. Both polls ask the same question: “Do you support temporarily disabling withdrawals in the Sapling pool on January 12th, 2027, until the quantum recovery circuits are live?” The three answers are <b>Support</b> (schedule the pause for 12 January), <b>No fixed date</b> (pause only if an imminent threat is demonstrated, possibly with little or no warning) and <b>Do not set any policy</b> (defer the decision).{{src:saplingpause}} As of 23 December, neither poll had published its voting link, eligible wallets or snapshot; we will add them here when they appear. <a class="textlink" href="guide.html#nu8">What it means for holders</a></p>
+    <p class="small muted" id="spThread" hidden style="margin:-6px 0 18px"></p>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("data/watch.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+        const t = d && (d.topics || []).find((x) => x.id === 60414);
+        if (!t || !t.last_posted_at) return;
+        const ago = (Date.now() - Date.parse(t.last_posted_at)) / 36e5;
+        const when = ago < 1 ? "less than an hour ago" : ago < 48 ? Math.round(ago) + " hours ago" : Math.round(ago / 24) + " days ago";
+        const el = document.getElementById("spThread");
+        el.innerHTML = `Proposal thread on the Zcash forum: <b class="num">${t.posts}</b> posts, latest ${when}. <a class="textlink" href="${t.url}" rel="noopener">Read the discussion</a>`;
+        el.hidden = false;
+      }).catch(() => {});
+    });
+    </script>
     <div class="tabset" data-label="Coinholder votes">
       <div class="card vote-open" data-tab="Open now: Q4 round" id="openVote">
         <span class="k"><i class="live-dot"></i>Open now</span>
