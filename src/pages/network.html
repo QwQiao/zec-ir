@@ -103,7 +103,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="grid g3 migr-k">
         <div><span class="k">ZEC in Sapling now</span><b data-live="sapling">—</b><span class="small muted" data-live="sapling_usd">live, public Zebra node</span></div>
         <div><span class="k">Change since NU8</span><b id="sxChg">—</b><span class="small muted" id="sxChgSub"></span></div>
-        <div><span class="k">Days to proposed pause</span><b id="sxDays">—</b><span class="small muted">12 Jan 2027, if polls and miners agree</span></div>
+        <div><span class="k">Days to proposed pause</span><b id="sxDays">—</b><span class="small muted">12 Jan 2027, if polls and miners agree<span id="sxProj"></span></span></div>
       </div>
       <div class="chart" id="sxChart" style="margin-top:14px"></div><p class="small muted" style="margin:6px 0 0">ZEC in Sapling since 1 October 2026; the axis does not start at zero. The 22 December marker is when the pause was proposed and Zodl 3.24.0 added a one-step move out.{{src:saplingpause,zodl3240}}</p>
       <p class="small" style="margin:14px 0 0">Ten Zcash groups proposed on 22 December 2026 to pause all Sapling withdrawals from 12 January until a post-quantum recovery method goes live; polls opened on 23 December and close on 5 January.{{src:saplingpause,zfsappoll}} Sapling has been closed to deposits since NU8, so its balance can only fall.{{src:zip280}} <a class="textlink" href="guide.html#nu8">What Sapling holders can do</a></p>
@@ -318,6 +318,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (base && now && now < base[1]) {  // average daily outflow since the last pre-NU8 reading (our arithmetic)
     const perDay = (base[1] - now) / ((Date.now() - base[0]) / 864e5);
     document.getElementById("sxChgSub").textContent += ` · about ${ZFMT.int(perDay)} ZEC a day on average`;
+    if (days > 0) document.getElementById("sxProj").textContent = ` · at that average pace, about ${ZFMT.compact(Math.max(0, now - perDay * days))} ZEC would still be in Sapling on 12 Jan (a straight-line projection; the pace could change)`;
   }
   if (now) {  // most recent change: the reading 20–72 hours back (same rule as "This week in numbers")
     const prev = H.sapling.filter((p) => p[0] <= Date.now() - 20 * 36e5 && p[0] >= Date.now() - 72 * 36e5).at(-1);
