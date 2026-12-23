@@ -9,6 +9,33 @@ nav: none
     <p class="eyebrow">404</p>
     <h1>This page is shielded. Or missing.</h1>
     <p class="lede">We couldn't find that page. Try the overview, or browse the latest holder updates.</p>
-    <div class="btns"><a class="btn" href="/index.html">Overview</a><a class="btn ghost" href="/updates.html">Holder updates</a></div>
+    <p class="lede" id="nfGuess" hidden></p>
+    <div class="btns"><a class="btn" href="/index.html">Overview</a><a class="btn ghost" href="/updates.html">Holder updates</a><button class="btn ghost" type="button" id="nfSearch" hidden>Search the site</button></div>
   </div>
 </section>
+<script>
+/* 404: suggest the closest page name and offer a search for what was typed */
+document.addEventListener("DOMContentLoaded", () => {
+  const raw = decodeURIComponent(location.pathname).replace(/\.html?$/i, "").split("/").filter(Boolean).pop() || "";
+  const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); if (!slug) return;
+  const lev = (a, b) => { const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+  fetch("data/search.json").then((r) => r.json()).then((I) => {
+    const pages = I.filter((d) => d.u && !d.u.includes("#") && /\.html$/.test(d.u) && d.u !== "404.html");
+    let best = null;
+    for (const d of pages) {
+      const k = d.u.replace(/\.html$/, "").replace(/-/g, " "), dist = lev(slug.replace(/ /g, ""), k.replace(/ /g, ""));
+      const sc = k.startsWith(slug) || slug.startsWith(k) ? 0 : dist / Math.max(k.length, slug.length);
+      if (!best || sc < best.sc) best = { sc, d };
+    }
+    if (best && best.sc <= 0.4) {
+      const g = document.getElementById("nfGuess"), a = document.createElement("a");
+      a.href = best.d.u; a.className = "textlink"; a.textContent = best.d.p || best.d.u;
+      g.append("Did you mean ", a, "?"); g.hidden = false;
+    }
+  }).catch(() => {});
+  const b = document.getElementById("nfSearch"), sb = document.querySelector(".search-btn");
+  if (!sb) return;
+  b.textContent = `Search the site for “${slug}”`; b.hidden = false;
+  b.addEventListener("click", () => { sb.click(); setTimeout(() => { const q = document.getElementById("srchQ"); if (q) { q.value = slug; q.dispatchEvent(new Event("input")); } }, 60); });
+});
+</script>
