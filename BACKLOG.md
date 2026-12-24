@@ -342,3 +342,4 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - NOTE 23 Dec: GitHub fires the 17,47 cron only ~3x/day (02:56, 10:01, 17:18 UTC on 23 Dec); pushes trigger refreshes. Asked user about an hourly cloud task that dispatches refresh.yml.
 
 - NOTE 24 Dec: user approved an hourly cloud task (trig_01JCwx5P4ZukZqTDkLSKDePg, Haiku, :23 UTC) that dispatches refresh.yml unless a run happened <40 min ago. Verify dispatch permission after its 16:23 UTC run.
+- NOTE 24 Dec: owner lifted the home-page PR hold ("no" to keeping it). Home-page PRs get the normal review and merge.
