@@ -734,5 +734,37 @@
   "now": "The first planned recovery will not support FROST keys; later support is possible but not scheduled.",
   "why": "A developer reply in the Foundation's FROST thread says the limit is engineering time, not design; ZIP 2005 describes a FROST path.",
   "src": "frostqsk"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "In October, users could swap directly into shielded ZEC.",
+  "now": "Zashi users could swap into ZEC and then shield it.",
+  "why": "Zodl's announcement says the swap delivers transparent ZEC, which the app then prompts you to shield.",
+  "src": "zashiswaps"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "When ZEC fell to $25, funding for the global ambassador program dried up.",
+  "now": "In January 2024 Zcash Community Grants suspended the program.",
+  "why": "The suspension notice is dated 9 Jan 2024; the $25 figure was a recollection, not a sourced price.",
+  "src": "ambpause"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "Much of the selling pressure from early founder and developer rewards is likely behind us.",
+  "now": "States the Foundation's recorded sales, including 233,055 ZEC sold in 2023–25, and that other holders' positions are not public.",
+  "why": "Speculative; the cited statements show most sales were recent.",
+  "src": "zfsales23,zfsales25"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "If savers held 1% of offshore household wealth in ZEC, its market cap would be $130 billion.",
+  "now": "1% of offshore household wealth is $130 billion.",
+  "why": "Holding that amount does not set the market cap, and no cited source makes the scenario.",
+  "src": "offshore23"
  }
 ]
