@@ -7,7 +7,7 @@
 
   /* ---------- formatting ---------- */
   const LOC = { es: "es-ES", pt: "pt-BR", tr: "tr-TR", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", ru: "ru-RU", de: "de-DE", fr: "fr-FR" }[document.documentElement.lang.slice(0, 2)] || "en-US";
-  const dec = (t) => (LOC === "en-US" ? t : t.replace(".", ","));
+  const dec = (t) => (/^(en|zh|ja|ko)/.test(LOC) ? t : t.replace(".", ",")); // CJK locales use a decimal point
   const fmt = {
     usd(v, d) {
       if (v == null || isNaN(v)) return "—";
@@ -401,7 +401,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     hashrate: (L) => (L.hashrate ? (L.hashrate / 1e9).toFixed(1) + " GSol/s" : "—"),
     nodes: (L) => fmt.int(L.nodes), fee_med_usd: (L) => (L.fee_med_usd != null ? "$" + L.fee_med_usd.toFixed(3) : "—"),
     chain_size: (L) => (L.chain_size ? (L.chain_size / 1e9).toFixed(0) + " GB" : "—"),
-    blocktime: (L) => (L.blocks24 ? (86400 / L.blocks24).toFixed(1) + " s" : "—"),
+    blocktime: (L) => (L.blocks24 ? dec((86400 / L.blocks24).toFixed(1)) + " s" : "—"),
     market_time: (L) => (L.market_time ? new Date(L.market_time).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "—"),
     sources: (L) => (L.sources.market === "live" && L.sources.chain === "live" ? "live" : "snapshot" + (L.snapshot_time ? " from " + ageText(L.snapshot_time) : "")),
   };
