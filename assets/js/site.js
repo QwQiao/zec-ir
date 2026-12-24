@@ -559,7 +559,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
   /* Line/area chart. series: [{name,color,points:[[x(ms),y]]}]; opts: {yFmt, xFmt, area, height, refs:[{y,label}], logY, yMin} */
   function lineChart(box, series, opts = {}) {
     box.innerHTML = "";
-    const W = box.clientWidth || 640, H = opts.height || 300, m = { t: 14, r: opts.right ?? 64, b: 28, l: opts.left ?? 54 };
+    const W = box.clientWidth || 640, H = opts.height || 300, m = { t: 14, r: Math.min(opts.right ?? 64, W < 480 ? 50 : 1e9), b: 28, l: opts.left ?? 54 };
     const all = series.flatMap((s) => s.points);
     if (!all.length) { box.textContent = "No data."; return; }
     const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
@@ -598,7 +598,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       if (wmax && wmax + 14 > m.l) return lineChart(box, series, Object.assign({}, opts, { left: Math.ceil(wmax + 16), _fit: true }));
     }
     const plotW = W - m.l - m.r, maxT = Math.max(2, Math.floor(plotW / 78)), spanD = (x1 - x0) / 864e5;
-    let stepM = [1, 2, 3, 6, 12, 24, 48, 96].find((k) => spanD / 30.4 / k <= maxT) || 96;
+    let stepM = [1, 2, 3, 6, 12, 24, 48, 96].find((k) => spanD / 30.4 / k <= maxT + 0.25) || 96;
     const xt = opts.xTicks ? opts.xTicks(x0, x1) : (() => {
       const out = [];
       if (spanD < 45) { for (let i = 0; i <= Math.min(4, maxT); i++) out.push(x0 + ((x1 - x0) * i) / Math.min(4, maxT)); stepM = 0; return out; }
@@ -724,6 +724,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       bar.appendChild(s);
     });
     box.appendChild(leg); box.appendChild(bar);
+    requestAnimationFrame(() => bar.querySelectorAll("div").forEach((s) => { if (s.scrollWidth > s.clientWidth + 1) s.textContent = ""; })); // label too wide for its segment (phones)
   }
 
   window.ZCHART = { lineChart, barChart, segBar, addTable, niceTicks };
