@@ -1167,5 +1167,10 @@
   "t": "Forum reply on FROST and post-quantum recovery (use_qsk), 23 Dec 2026",
   "u": "https://forum.zcashcommunity.com/t/60479/4",
   "d": "The recovery circuit must ship as soon as possible and there is no time to make it work for use_qsk = true (the setting FROST requires); it could possibly be supported eventually"
+ },
+ "str4dkeys": {
+  "t": "str4d on zcashd Sapling key exports and post-quantum recovery, forum, 24 Dec 2026",
+  "u": "https://forum.zcashcommunity.com/t/60414/19",
+  "d": "Says zcashd exposing Sapling private-key backup is a major problem for the post-quantum recovery circuit that is still being worked out; all modern wallets can recover from a seed phrase"
  }
 }
