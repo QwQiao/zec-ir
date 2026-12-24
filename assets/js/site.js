@@ -727,7 +727,59 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     requestAnimationFrame(() => bar.querySelectorAll("div").forEach((s) => { if (s.scrollWidth > s.clientWidth + 1) s.textContent = ""; })); // label too wide for its segment (phones)
   }
 
-  window.ZCHART = { lineChart, barChart, segBar, addTable, niceTicks };
+
+  /* Stacked area. xs: [ms], groups: [{name, color, vals:[number per x]}] (bottom first); opts: {height, axisFmt, tipFmt, label, marks:[{x,label}], marksList, totalName} */
+  function stackChart(box, xs, groups, opts = {}) {
+    box.innerHTML = "";
+    if (!xs.length) { box.textContent = "No data."; return; }
+    const W = box.clientWidth || 640, H = opts.height || 320, m = { t: 14, r: W < 480 ? 50 : 70, b: 28, l: 58 };
+    const tot = xs.map((_, i) => groups.reduce((a, g) => a + (g.vals[i] || 0), 0)), hi = Math.max(...tot) * 1.06;
+    const af = opts.axisFmt || fmt.axis, tf = opts.tipFmt || fmt.compact;
+    const tk = niceTicks(0, hi, 4); const lw = Math.max(...tk.map((v) => String(af(v)).length)); m.l = Math.max(54, Math.round(lw * 9.2 + 16));
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = (v) => m.l + ((v - x0) / (x1 - x0 || 1)) * (W - m.l - m.r), Y = (v) => H - m.b - (v / hi) * (H - m.t - m.b);
+    const vis = (opts.marks || []).filter((mk) => mk.x >= x0 && mk.x <= x1).sort((a, b) => a.x - b.x);
+    if (vis.length) m.t = 30;
+    const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "stacked chart" }, box);
+    const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
+    tk.forEach((v) => { if (v > hi) return; el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g); const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = af(v); });
+    const plotW = W - m.l - m.r, spanY = (x1 - x0) / 31557600000, step = [1, 2, 3, 4, 5, 10].find((k) => spanY / k <= Math.max(2, Math.floor(plotW / 60))) || 10;
+    for (let y = new Date(x0).getUTCFullYear() + 1; Date.UTC(y, 0, 1) <= x1; y++) if (y % step === 0) { const t = el("text", { x: X(Date.UTC(y, 0, 1)), y: H - 8, "text-anchor": "middle" }, ax); t.textContent = y; }
+    const base = xs.map(() => 0);
+    groups.forEach((gr) => {
+      const top = base.map((b, i) => b + (gr.vals[i] || 0));
+      if (top.some((v, i) => v > base[i])) {
+        const d = "M" + top.map((v, i) => X(xs[i]).toFixed(1) + "," + Y(v).toFixed(1)).join("L") + "L" + base.map((v, i) => X(xs[i]).toFixed(1) + "," + Y(v).toFixed(1)).reverse().join("L") + "Z";
+        el("path", { d, fill: gr.color, "fill-opacity": 0.9, stroke: "#fff", "stroke-width": 0.5 }, svg);
+      }
+      top.forEach((v, i) => (base[i] = v));
+    });
+    el("path", { d: "M" + tot.map((v, i) => X(xs[i]).toFixed(1) + "," + Y(v).toFixed(1)).join("L"), fill: "none", stroke: "#271219", "stroke-width": 1.5 }, svg);
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#cfc8c2" }, svg);
+    const et = el("text", { x: X(x1) + 6, y: Y(tot[tot.length - 1]) + 4, class: "lbl" }, svg); et.textContent = af(tot[tot.length - 1]);
+    let ew = 0; try { ew = et.getComputedTextLength(); } catch (_) {}
+    if (ew && X(x1) + 6 + ew > W - 2) { et.setAttribute("text-anchor", "end"); et.setAttribute("x", W - 2); et.setAttribute("y", Y(tot[tot.length - 1]) - 8); }
+    let lastBx = -99, row = 0;
+    vis.forEach((mk, i) => {
+      const bx = X(mk.x); row = bx - lastBx < 22 ? (row + 1) % 2 : 0; lastBx = bx; const by = 12 + row * 0;
+      el("line", { x1: bx, x2: bx, y1: by + 8, y2: H - m.b, stroke: "#271219", "stroke-width": 1, "stroke-dasharray": "2 3", opacity: 0.5 }, svg);
+      el("circle", { cx: bx, cy: by, r: 8.5, fill: "#271219", stroke: "#fff", "stroke-width": 1.5 }, svg);
+      const t = el("text", { x: bx, y: by + 3.5, "text-anchor": "middle", fill: "#fff", "font-size": "10", "font-weight": "600", style: "font-family:var(--sans)" }, svg); t.textContent = i + 1; mk._n = i + 1;
+    });
+    if (opts.marksList) opts.marksList.innerHTML = vis.map((mk) => `<li><span class="mk-n">${mk._n}</span><span class="mk-d">${fmt.date(mk.x)}</span><span class="mk-t">${mk.label}</span></li>`).join("");
+    const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "#271219", "stroke-width": 1, opacity: 0 }, svg);
+    const hit = el("rect", { x: m.l, y: 0, width: plotW, height: H, fill: "transparent" }, svg), tip = tipFor(box);
+    const move = (ev) => {
+      const r = svg.getBoundingClientRect(), px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, xv = x0 + ((px - m.l) / plotW) * (x1 - x0);
+      let i = 0; for (let k = 0; k < xs.length; k++) if (Math.abs(xs[k] - xv) < Math.abs(xs[i] - xv)) i = k;
+      cross.setAttribute("x1", X(xs[i])); cross.setAttribute("x2", X(xs[i])); cross.setAttribute("opacity", 0.35);
+      tip.innerHTML = `<b>${fmt.date(xs[i])}</b><br>` + groups.slice().reverse().filter((gr) => gr.vals[i]).map((gr) => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${gr.color};margin-right:6px"></span>${gr.name}: ${tf(gr.vals[i])}`).join("<br>") + `<br><b>${opts.totalName || "Total"}: ${tf(tot[i])}</b>`;
+      tip.style.left = Math.min(Math.max(X(xs[i]), 90), W - 90) + "px"; tip.style.top = Y(tot[i]) + "px"; tip.classList.add("on");
+    };
+    const leave = () => { tip.classList.remove("on"); cross.setAttribute("opacity", 0); };
+    hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, { passive: true }); hit.addEventListener("mouseleave", leave); hit.addEventListener("touchend", leave);
+  }
+
+  window.ZCHART = { lineChart, barChart, segBar, stackChart, addTable, niceTicks };
 
   /* ---------- in-page subnav highlight ---------- */
   const sub = $(".subnav");

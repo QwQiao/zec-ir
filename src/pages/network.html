@@ -83,10 +83,10 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     <div class="tabset" data-label="Shielded pools">
     <div class="chart-card" id="poolHistCard" data-tab="Pools over time">
-      <div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span></div>
+      <h3>Shielded ZEC by pool, stacked</h3><p class="sub">The top edge is all shielded ZEC; each band is one pool.</p><div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span><span><i style="background:#271219;height:2px;margin-top:5px"></i>Total shielded</span></div>
       <div class="chart" id="poolHist"></div>
       <ol class="marks" id="phMarks" aria-label="Events marked on the chart"></ol>
-      <div class="chart-foot"><span>Weekly ZEC per shielded pool. Source: ZecHub dataset. Event dates: NU5,{{src:upnu5}} Orchard disclosure,{{src:orchardpost}} Ironwood (NU6.3),{{src:nu63}} NU8.{{src:zip280}}</span></div>
+      <div class="chart-foot"><span>Weekly ZEC per shielded pool, stacked, then daily readings from a public Zebra node. Source: ZecHub dataset. Event dates: NU5,{{src:upnu5}} Orchard disclosure,{{src:orchardpost}} Ironwood (NU6.3),{{src:nu63}} NU8.{{src:zip280}}</span></div>
       <p class="small" style="margin:12px 0 0"><b>The June dip.</b> Between 2 and 14 June 2026, after the Orchard counterfeiting bug was made public on 4 June, Orchard fell by about 790,000 ZEC while transparent holdings rose by about 770,000, so holders moved coins out of shielded pools. Shielded supply fell from about 5.12M to 4.37M ZEC and began to recover in late August as ZEC moved into Ironwood.{{src:zechubdata,orchardpost}}</p>
     </div>
     <div class="migr" id="migr" data-tab="Migration to Ironwood">
@@ -278,12 +278,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   ZCHART.addTable(document.getElementById("hashCard"), ["Week", "GSol/s"], H.hashrate.slice(-26).map(p => [ZFMT.date(p[0]), (p[1] / 1e9).toFixed(1)]));
 
   const from = Date.UTC(2018, 9, 1), f = s => (H[s] || []).filter(p => p[0] >= from);
-  ZCHART.lineChart(document.getElementById("poolHist"), [
-    { name: "Ironwood", color: "#d39500", points: f("ironwood").filter(p => p[0] >= Date.UTC(2026, 6, 20)) },
-    { name: "Sapling", color: "#257de0", points: f("sapling") },
-    { name: "Orchard", color: "#e0558f", points: f("orchard").filter(p => p[0] >= Date.UTC(2022, 4, 20)) },
-    { name: "Sprout", color: "#6a4ce2", points: f("sprout") },
-  ], { height: 340, yMin: 0, tipY: v => ZFMT.zec(v), label: "ZEC by shielded pool", marksList: document.getElementById("phMarks"), marks: [{ x: Date.UTC(2022, 4, 31), label: "NU5: Orchard launches" }, { x: Date.UTC(2026, 5, 4), label: "Orchard bug made public" }, { x: Date.UTC(2026, 6, 28), label: "NU6.3: Ironwood launches" }, { x: Date.UTC(2026, 11, 17), label: "NU8: Sapling closed to deposits" }] });
+  { // stacked: the top edge is total shielded ZEC
+    const xs = H.shielded.map((p) => p[0]).filter((t) => t >= from);
+    const carry = (s, start) => { const P = (H[s] || []).filter((p) => p[0] >= (start || 0)); let k = 0, v = 0; return xs.map((t) => { while (k < P.length && P[k][0] <= t + 36e5) v = P[k++][1]; return k ? v : 0; }); };
+    ZCHART.stackChart(document.getElementById("poolHist"), xs, [
+      { name: "Sprout", color: "#6a4ce2", vals: carry("sprout") },
+      { name: "Sapling", color: "#257de0", vals: carry("sapling") },
+      { name: "Orchard", color: "#e0558f", vals: carry("orchard", Date.UTC(2022, 4, 20)) },
+      { name: "Ironwood", color: "#d39500", vals: carry("ironwood", Date.UTC(2026, 6, 20)) },
+    ], { height: 340, axisFmt: (v) => v === 0 ? "0" : (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + "M", tipFmt: (v) => ZFMT.zec(v), totalName: "All shielded", label: "ZEC by shielded pool, stacked; the top edge is total shielded ZEC", marksList: document.getElementById("phMarks"), marks: [{ x: Date.UTC(2022, 4, 31), label: "NU5: Orchard launches" }, { x: Date.UTC(2026, 5, 4), label: "Orchard bug made public" }, { x: Date.UTC(2026, 6, 28), label: "NU6.3: Ironwood launches" }, { x: Date.UTC(2026, 11, 17), label: "NU8: Sapling closed to deposits" }] });
+  }
   const byWeek = (s) => Object.fromEntries((H[s] || []).map(p => [Math.round(p[0] / 6048e5), p[1]]));
   const rows = H.shielded.filter((_, i) => i % 13 === 0 || i === H.shielded.length - 1);
   const pools = ["ironwood", "sapling", "orchard", "sprout"].map(byWeek);
