@@ -114,7 +114,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) { .hero .burst { opacity: .18; right: -300px; } }
 .page-hero { padding: clamp(48px, 7vw, 96px) 0 clamp(36px, 5vw, 64px); position: relative; overflow: hidden; }
 .page-hero h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); max-width: 14em; }
-.page-hero .burst { position: absolute; right: -260px; top: -160px; width: 620px; height: 620px; opacity: .55; pointer-events: none; }
+/* Keep the rays in the outer 18% of the page, up to the original 360px. */
+.page-hero .burst { position: absolute; left: max(82%, calc(100% - 360px)); top: -160px; width: 620px; height: 620px; opacity: .55; pointer-events: none; }
+@media (max-width: 1180px) { .page-hero .burst { display: none; } }
 .asof { font: 400 .84rem/1.4 var(--sans); color: var(--muted); margin-top: 1.4em; }
 .asof b { color: var(--ink); font-weight: 600; }
 
