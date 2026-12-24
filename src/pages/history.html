@@ -1,20 +1,56 @@
 <!--meta
-title: Historical data
-description: Look up ZEC on any day since launch (29 Oct 2016): closing price in dollars and bitcoin, issued supply, ZEC in each transparent and shielded pool, and hashrate, beside today's figures. CSV download.
+title: Historical price
+description: ZEC's price history since launch on 29 Oct 2016, in US dollars and in bitcoin: interactive chart, highs and lows, year-by-year returns against bitcoin, a look-up for any date with a return calculator, and a CSV download.
 nav: history
-search: price history, past price, historical price, return calculator, what if I bought, csv download
+search: price history, historical price, past price, chart, all-time high, ath, zec btc, yearly returns, return calculator, what if I bought, csv download
 -->
 <section class="page-hero">
   <div class="burst" data-lines="90" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow">Historical data</p>
-    <h1>ZEC on any day since launch.</h1>
-    <p class="lede">Pick a date to see the price, the supply and where it sat (transparent or shielded) beside today's figures. Every number comes from the same public datasets as the charts, and you can download them whole.</p>
+    <p class="eyebrow">Historical price</p>
+    <h1>ZEC's price, every day since launch.</h1>
+    <p class="lede">Daily closing prices in dollars and in bitcoin since 29 October 2016: chart them, compare years, or look up any date. CoinGecko for the last year, Coin Metrics' reference rate before that.{{src:cg,coinmetrics}}</p>
   </div>
 </section>
 
-<section class="tight" style="padding-top:0">
+<div class="wrap">
+  <div class="statstrip">
+    <div class="stat"><div class="v" id="pNow">—</div><div class="l">Latest daily close</div><div class="d" id="pNowS">—</div></div>
+    <div class="stat"><div class="v" id="pAth">—</div><div class="l">Highest close since 2017</div><div class="d" id="pAthS">—</div></div>
+    <div class="stat"><div class="v" id="pYr">—</div><div class="l">Past-year range</div><div class="d" id="pYrS">—</div></div>
+    <div class="stat"><div class="v" id="pFrom">—</div><div class="l">Below the high</div><div class="d" id="pFromS">latest close vs highest</div></div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#chart">Chart</a><a href="#yearly">Year by year</a><a href="#lookup">Look up a date</a><a href="#method">Method</a>
+</div></nav>
+
+<section id="chart">
   <div class="wrap">
+    <div class="chart-card" id="pxCard">
+      <div class="hl-pre" role="group" aria-label="Time range" id="pxRange" style="margin:0 0 12px"><button type="button" data-d="30">1M</button><button type="button" data-d="90">3M</button><button type="button" data-d="365" aria-pressed="true">1Y</button><button type="button" data-d="1826">5Y</button><button type="button" data-d="0">Since 2017</button>
+        <label class="small" style="display:inline-flex;align-items:center;gap:6px;margin-left:8px"><input type="checkbox" id="pxLog"> Log scale</label></div>
+      <h3 style="margin:6px 0 4px">In US dollars</h3>
+      <div id="pxChart"></div>
+      <h3 style="margin:22px 0 4px">In bitcoin (BTC per ZEC)</h3>
+      <p class="sub" style="margin:0 0 4px">A rising line means ZEC outperformed bitcoin over that stretch.</p>
+      <div id="pbChart"></div>
+      <div class="chart-foot"><span>Daily closes (00:00 UTC). "Since 2017" leaves out the launch weeks, when ZEC traded at thousands of dollars and above 1 BTC on thin volume, which would flatten everything after.{{src:coinmetrics}}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="yearly">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Year by year</p><h2>ZEC and bitcoin, each calendar year</h2></div><p>Change in US-dollar price over each calendar year: from CoinGecko's 1 January 00:00 UTC price (the close of 31 December) to the same point a year later. The current year runs to the latest daily price. Our calculation; past returns do not predict future ones.{{src:cg}}</p></div>
+    <div class="tbl-wrap"><table class="data wk" id="yrTable" style="max-width:720px"><thead><tr><th>Year</th><th class="n">ZEC</th><th class="n">Bitcoin</th><th class="n">ZEC in BTC</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="white" id="lookup">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Any day</p><h2>Look up a date</h2></div><p>Pick a day to see ZEC's closing price then and now, and what an investment made that day would be worth today, against the same money put into bitcoin.</p></div>
     <div class="hl-ctl">
       <label for="hlDate"><span class="up-k">Date</span><input type="date" id="hlDate" min="2016-10-29"></label>
       <div class="hl-pre" role="group" aria-label="Jump to a date" id="hlPre"></div>
@@ -30,20 +66,19 @@ search: price history, past price, historical price, return calculator, what if 
       <tbody></tbody>
     </table></div>
     <p class="small muted" id="hlNote" style="margin-top:12px"></p>
-    <p style="margin-top:16px"><button class="btn ghost" id="hlCsv" type="button">Download this comparison (CSV)</button> <a class="textlink" href="sources.html#data" style="margin-left:14px">Full daily and weekly datasets</a></p>
+    <p style="margin-top:16px"><button class="btn ghost" id="hlCsv" type="button">Download this comparison (CSV)</button> <a class="textlink" href="data/zec-price-daily.csv" download style="margin-left:14px">Every daily price since launch (CSV)</a></p>
   </div>
 </section>
 
-<section class="tight white">
+<section class="tight" id="method">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>Where each figure comes from</h2></div></div>
+    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>Where the figures come from</h2></div></div>
     <ul class="small" style="line-height:1.9">
       <li><b>Price:</b> daily close in US dollars and in bitcoin. CoinGecko for the last year, Coin Metrics' reference rate before that. The two can differ by a few percent on the same day.{{src:cg,coinmetrics}}</li>
-      <li><b>Supply and pools:</b> ZecHub's public dataset, built from chain data. It is weekly in earlier years and daily recently, so we show the nearest reading on or before your date, and say which day it is. Shielded is the sum of the four shielded pools, and pool shares are of issued supply (the dev-fund lockboxes make up the rest since Nov 2024). Where the dataset's pool readings add up to more than its supply figure, or fall short by over 2% (mostly in the first months after launch), shares are of the pool total instead.{{src:zechubdata}} Today's pool figures are live from a public Zebra node.{{src:node}}</li>
-      <li><b>Value of issued ZEC:</b> price × issued supply. Market-data sites quote a "market cap" that can use a slightly different supply figure.</li>
-      <li><b>Return calculator:</b> buys at that day's close and values at today's live price; ignores trading fees, spreads, custody costs and taxes. The bitcoin comparison uses the BTC price implied by the ZEC/USD and ZEC/BTC series on both days. Past returns do not predict future ones.</li>
-      <li><b>Hashrate:</b> ZecHub dataset, solutions per second.{{src:zechubdata}}</li>
-      <li>Pools that did not exist yet on a date show "not launched": Sapling activated Oct 2018, Orchard May 2022, Ironwood Jul 2026.{{src:upsap,upnu5,nu63}}</li>
+      <li><b>Bitcoin price:</b> implied by the ZEC/USD and ZEC/BTC series on the same day, so both always use identical days.</li>
+      <li><b>Value of issued ZEC:</b> price × issued supply (ZecHub's dataset, nearest reading on or before the date). Market-data sites quote a "market cap" that can use a slightly different supply figure.{{src:zechubdata}}</li>
+      <li><b>Return calculator:</b> buys at that day's close and values at today's live price; ignores trading fees, spreads, custody costs and taxes. Past returns say nothing about future ones.</li>
+      <li>Supply, shielded pools and hashrate over time are charted on <a href="network.html">Network data</a>; futures and volatility on <a href="valuation.html">Leverage</a>.</li>
     </ul>
   </div>
 </section>
@@ -81,16 +116,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     rows = [
       ["Price (USD)", v(a.price, F.usd), v(b.price, F.usd), chg(a.price, b.price)],
       ["Price (BTC)", v(a.btc, x => x.toFixed(5) + " BTC"), v(b.btc, x => x.toFixed(5) + " BTC"), chg(a.btc, b.btc)],
-      ["Issued supply", v(a.supply, F.zec), v(b.supply, F.zec), chg(a.supply, b.supply)],
-      ["Share of the 21M cap issued", v(a.supply, x => F.pct(x / 21e6 * 100)), v(b.supply, x => F.pct(x / 21e6 * 100)), ""],
+      ["Bitcoin price (USD)", (a.price && a.btc) ? F.usd(a.price / a.btc, 0) : "—", (b.price && b.btc) ? F.usd(b.price / b.btc, 0) : "—", (a.price && a.btc && b.price && b.btc) ? chg(a.price / a.btc, b.price / b.btc) : ""],
       ["Value of issued ZEC", (a.price && a.supply) ? F.compact(a.price * a.supply, "$") : "—", (b.price && b.supply) ? F.compact(b.price * b.supply, "$") : "—", chg(a.price * a.supply, b.price * b.supply)],
-      ["Shielded ZEC, all pools", v(a.shielded, F.zec) + (a.shielded ? " · " + pct(a.shielded, a.pooled || a.supply) : ""), v(b.shielded, F.zec) + (b.shielded ? " · " + pct(b.shielded, b.supply) : ""), chg(a.shielded, b.shielded)],
-      ...POOLS.map(([k, n]) => [n, v(a[k], F.zec) + (typeof a[k] === "number" ? " · " + pct(a[k], a.pooled || a.supply) : ""), v(b[k], F.zec) + (typeof b[k] === "number" ? " · " + pct(b[k], b.supply) : ""), chg(a[k], b[k])]),
-      ["Hashrate", v(a.hash, hsh), v(b.hash, hsh), chg(a.hash, b.hash)],
     ];
     document.getElementById("hlH1").textContent = F.date(t);
-    document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr${i === 5 ? ' class="hl-sec"' : ""}><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] ? "pos" : ""}">${r[3]}</td></tr>`).join("");
-    document.getElementById("hlNote").textContent = (a.poolDay && iso(a.poolDay) !== iso(t) ? `Supply and pool figures are the nearest reading on or before that date: ${F.date(a.poolDay)}. ` : "") + "Today = live price and pool balances" + (L ? ` at block ${F.int(L.height)}.` : ".");
+    document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] ? "pos" : ""}">${r[3]}</td></tr>`).join("");
+    document.getElementById("hlNote").textContent = (a.poolDay && iso(a.poolDay) !== iso(t) ? `Issued supply is the nearest reading on or before that date: ${F.date(a.poolDay)}. ` : "") + "Today = live price" + (L ? ` at block ${F.int(L.height)}.` : ".");
     history.replaceState(null, "", "?d=" + iso(t));
     cur = { a, b }; ret();
   };
@@ -125,4 +156,53 @@ document.addEventListener("DOMContentLoaded", async () => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `zec-${inp.value}-vs-today.csv`; a.click();
   };
 });
+
+
+/* Price chart and headline figures */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [PX, PB] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  if (!PX || !PX.length) { document.getElementById("pxCard").hidden = true; return; }
+  const F = ZFMT, last = PX[PX.length - 1], y17 = Date.UTC(2017, 0, 1);
+  const post = PX.filter((p) => p[0] >= y17), ath = post.reduce((m, p) => p[1] > m[1] ? p : m), yr = PX.filter((p) => p[0] >= last[0] - 365 * 864e5);
+  const lo = yr.reduce((m, p) => p[1] < m[1] ? p : m), hi = yr.reduce((m, p) => p[1] > m[1] ? p : m);
+  const bAt = (t) => { const m = (PB || []).find((p) => Math.floor(p[0] / 864e5) === Math.floor(t / 864e5)); return m ? m[1].toFixed(5) + " BTC" : ""; };
+  const bpost = (PB || []).filter((p) => p[0] >= y17), bath = bpost.length ? bpost.reduce((m, p) => p[1] > m[1] ? p : m) : null;
+  document.getElementById("pNow").textContent = F.usd(last[1], 0); document.getElementById("pNowS").textContent = bAt(last[0]) + " · " + F.date(last[0]);
+  document.getElementById("pAth").textContent = F.usd(ath[1], 0); document.getElementById("pAthS").textContent = F.date(ath[0]) + (bath ? " · in BTC: " + bath[1].toFixed(4) + " (" + F.date(bath[0]) + ")" : "");
+  document.getElementById("pYr").textContent = F.usd(lo[1], 0) + "–" + F.usd(hi[1], 0); document.getElementById("pYrS").textContent = "low " + F.date(lo[0]) + " · high " + F.date(hi[0]);
+  document.getElementById("pFrom").textContent = "−" + Math.round((1 - last[1] / ath[1]) * 100) + "%";
+  let days = 365;
+  const one = (id, S, name, fy, fa, h, ef) => {
+    const from = days ? last[0] - days * 864e5 : y17, pts = (S || []).filter((p) => p[0] >= Math.max(from, y17)), log = document.getElementById("pxLog").checked;
+    ZCHART.lineChart(document.getElementById(id), [{ name, color: "#d39500", points: pts }], { area: !log, height: h, logY: log, yMin: log ? undefined : 0, left: 60, right: 92, tipY: fy, axisFmt: fa, endFmt: ef || fy, label: name + ", daily close" });
+  };
+  const draw = () => {
+    one("pxChart", PX, "ZEC/USD", (v) => F.usd(v, v < 10 ? 2 : 0), (v) => "$" + (v >= 1000 ? +(v / 1000).toFixed(1) + "K" : +v.toFixed(v < 10 ? 1 : 0)), 300);
+    one("pbChart", PB, "ZEC/BTC", (v) => v.toFixed(5) + " BTC", (v) => +v.toFixed(4) + "", 240, (v) => v.toFixed(4));
+  };
+  draw();
+  ZCHART.addTable(document.getElementById("pxCard"), ["Date", "US$", "BTC"], (() => { const bm = new Map((PB || []).map((p) => [Math.floor(p[0] / 864e5), p[1]])); return PX.slice(-90).reverse().map((p) => [F.date(p[0]), F.usd(p[1], 2), bm.has(Math.floor(p[0] / 864e5)) ? bm.get(Math.floor(p[0] / 864e5)).toFixed(5) : "—"]); })());
+  document.querySelectorAll("#pxRange button").forEach((b) => b.onclick = () => { days = +b.dataset.d; document.querySelectorAll("#pxRange button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  document.getElementById("pxLog").onchange = draw;
+  let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 150); });
+});
+
+/* Calendar-year returns */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  const tb = document.querySelector("#yrTable tbody");
+  if (!Z || !R) { document.getElementById("yrTable").closest(".tbl-wrap").hidden = true; return; }
+  const day = (t) => Math.floor(t / 864e5), rm = new Map(R.map(([t, r]) => [day(t), r]));
+  const ye = new Map();
+  for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const dt = new Date(t), y = dt.getUTCFullYear() - 1; if (dt.getUTCMonth() === 0 && dt.getUTCDate() <= 2 && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
+  { const [t, v] = Z.at(-1), r = rm.get(day(t)); const y = new Date(t).getUTCFullYear(); if (r && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
+  const ys = [...ye.keys()].sort((a, b) => b - a), lastY = ys[0];
+  const cell = (v) => { const r = Math.round(v); return `<td class="n ${r < 0 ? "neg" : r > 0 ? "pos" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${ZFMT.int ? ZFMT.int(Math.abs(r)) : Math.abs(r).toLocaleString("en-US")}%</td>`; };
+  tb.innerHTML = ys.filter((y) => ye.has(y - 1)).map((y) => {
+    const a = ye.get(y - 1), b = ye.get(y), z = (b.z / a.z - 1) * 100, bt = (b.b / a.b - 1) * 100, rel = ((b.z / b.b) / (a.z / a.b) - 1) * 100;
+    const lab = y === lastY ? `${y}<br><span class="muted small">to ${new Date(b.t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</span>` : y;
+    return `<tr><td>${lab}</td>${cell(z)}${cell(bt)}${cell(rel)}</tr>`;
+  }).join("");
+});
+
 </script>

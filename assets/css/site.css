@@ -1485,3 +1485,4 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .fl-t tr.fl-m th, .fl-t tr.fl-m td { background: var(--bg); border-top: 2px solid var(--line); text-align: left; }
 .fl-t tr.fl-m td.n { text-align: right; }
 #flStats .v.pos { color: #1f7a3f; } #flStats .v.neg { color: #b3261e; }
+.hl-pre button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }

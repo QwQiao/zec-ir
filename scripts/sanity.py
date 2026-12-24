@@ -138,7 +138,7 @@ else:
 
 # Historical lookup renders a full comparison; return calculator filled
 h = cache.get("history.html", "")
-if len(re.findall(r'<tr[^>]*><th>', h[h.find('id="hlT"'):])) < 10:
+if len(re.findall(r'<tr[^>]*><th>', h[h.find('id="hlT"'):])) < 4:
     fails.append("history.html: comparison table did not render")
 if not re.search(r'id="hlV">\$[\d,]+<', h):
     fails.append("history.html: return calculator empty")
