@@ -1475,3 +1475,13 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   .pg-index #pxRange button { padding-inline: 8px; }
   .zec-example figcaption { flex-wrap: wrap; }
 }
+
+/* ETF flows page */
+.fl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.fl-head h3 { margin: 0; }
+.fl-tog { display: inline-flex; border: 1px solid var(--line); }
+.fl-tog button { font: 600 .8rem/1 var(--sans); padding: 8px 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.fl-tog button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fl-t tr.fl-m th, .fl-t tr.fl-m td { background: var(--bg); border-top: 2px solid var(--line); text-align: left; }
+.fl-t tr.fl-m td.n { text-align: right; }
+#flStats .v.pos { color: #1f7a3f; } #flStats .v.neg { color: #b3261e; }

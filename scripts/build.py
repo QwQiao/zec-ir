@@ -336,6 +336,17 @@ def write_csv():
     try:
         Z = json.loads((ROOT / "assets" / "data" / "zcsh-daily.json").read_text())
         save("zcsh-zec-daily.csv", ["date", "zec_held_est"], [[day(t), v] for t, v in Z])
+        # Daily net flows (creations minus redemptions): change in ZEC held, with the 2.5%/yr fee (paid in ZEC) added back,
+        # priced at the ZEC/USD price stamped 00:00 UTC the next day (the end of the trading day in UTC terms).
+        px = {day(t): v for t, v in json.loads((D / "price.json").read_text())}
+        fl = []
+        for (t0, h0), (t1, h1) in zip(Z, Z[1:]):
+            gap = (t1 - t0) / 864e5
+            f = round(h1 - h0 * (1 - 0.025 * gap / 365))
+            p = px.get(day(t1 + 864e5)) or px.get(day(t1))
+            fl.append([day(t1), h1, f, p, round(f * p) if p else None])
+        save("zcsh-flows-daily.csv", ["date", "zec_held_est", "net_flow_zec_est", "zec_usd", "net_flow_usd_est"], fl)
+        (D / "etf-flows.json").write_text(json.dumps({"fund": "ZCSH", "first": day(Z[0][0]), "first_held": Z[0][1], "rows": fl}, separators=(",", ":")))
     except Exception as e:
         print("csv zcsh skipped:", e)
     return meta

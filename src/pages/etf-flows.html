@@ -1,0 +1,158 @@
+<!--meta
+title: ETF flows
+description: Daily net flows into and out of the Zcash ETF (ZCSH) since it listed on NYSE Arca on 25 Aug 2026, in ZEC and US dollars, with weekly and monthly totals, a chart and a CSV download. Our estimate from Grayscale's daily data, checked against the 10-Q.
+nav: etf-flows
+search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh flows, grayscale flows, farside, daily flows
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="90" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">ETF flows</p>
+    <h1>Money into and out of the Zcash ETF, day by day.</h1>
+    <p class="lede">Every trading day since Grayscale's ZCSH listed on 25 Aug 2026: how much ZEC new shares added (creations) or redeemed shares took out (redemptions), and roughly what that was worth in dollars. ZCSH is the only ZEC fund that publishes daily data we can use.{{src:zcshxls,zcsh424}}</p>
+    <p class="asof" id="flAsof">Data through —</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="statstrip" id="flStats">
+    <div class="stat"><div class="v">—</div><div class="l">Latest day</div><div class="d">—</div></div>
+    <div class="stat"><div class="v">—</div><div class="l">Last 5 trading days</div><div class="d">—</div></div>
+    <div class="stat"><div class="v">—</div><div class="l">Month to date</div><div class="d">—</div></div>
+    <div class="stat"><div class="v">—</div><div class="l">Since listing</div><div class="d">—</div></div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#daily">Daily flows</a><a href="#monthly">By month</a><a href="#funds">All ZEC funds</a><a href="#method">Method</a>
+</div></nav>
+
+<section id="daily">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Daily</p><h2>Net flow each trading day</h2></div><p>Above the line, money came in: new shares were created and the fund bought or received ZEC. Below it, shares were redeemed and ZEC left the fund. The sponsor's fee, which the fund pays in ZEC, is not counted as a flow.{{src:zcsh10q}}</p></div>
+    <div class="chart-card" id="flCard">
+      <div class="fl-head">
+        <h3 id="flTitle">ZCSH net flows, US$ millions</h3>
+        <div class="fl-tog" role="group" aria-label="Units"><button type="button" data-u="usd" aria-pressed="true">US$</button><button type="button" data-u="zec" aria-pressed="false">ZEC</button></div>
+      </div>
+      <div class="chart" id="flChart" style="position:relative"></div>
+      <div class="chart-foot"><span>Dollar values are estimates: each day's ZEC flow times the ZEC price at the end of that day (00:00 UTC, CoinGecko).{{src:cg}} Press reports may differ, because they use other prices or methods. The Block, for example, cited about $46M of net outflows in October;{{src:gsadblitz}} this page's estimate for October is in the monthly table below.</span></div>
+    </div>
+
+    <h3 style="margin:34px 0 8px">Every trading day</h3>
+    <p class="small muted" style="margin:0 0 10px">Newest first, with a total for each month. Positive numbers are inflows.</p>
+    <div class="tbl-wrap"><table class="data wk fl-t" id="flDaily">
+      <thead><tr><th>Date</th><th class="n">Net flow (US$M)</th><th class="n">Net flow (ZEC)</th><th class="n">ZEC held after</th><th class="n">ZEC price</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p><button type="button" class="btn ghost" id="flMore" hidden>Show every day since listing</button></p>
+  </div>
+</section>
+
+<section class="white" id="monthly">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Monthly</p><h2>Flows by month</h2></div><p>September's inflows include an 85,705 ZEC in-kind contribution from DCG, Grayscale's parent, on 8 Sep.{{src:zcshdcg8k}} For the third quarter as a whole, the 10-Q reports 269,102 ZEC created and 37,338 ZEC redeemed, a net 231,764 ZEC. This page's daily figures for the same period add up to <b id="flQ3">—</b>.{{src:zcsh10q}}</p></div>
+    <div class="tbl-wrap"><table class="data wk" id="flMonthly" style="max-width:720px">
+      <thead><tr><th>Month</th><th class="n">Net flow (US$M)</th><th class="n">Net flow (ZEC)</th><th class="n">Days in / out<span class="muted">*</span></th><th class="n">ZEC held at month end</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small muted">* Trading days with a net flow of at least 100 ZEC either way. Smaller daily figures are within the estimate's rounding.</p>
+  </div>
+</section>
+
+<section id="funds">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Coverage</p><h2>Which ZEC funds are tracked</h2></div><p>Only ZCSH appears in the tables above. The other products either hold no ZEC or don't publish daily data we can use. They are small next to ZCSH.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Product</th><th>Ticker · venue</th><th>Daily flows here?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>The Zcash ETF</b> (Grayscale)</td><td>ZCSH · NYSE Arca</td><td>Yes</td><td>Grayscale publishes daily shares outstanding and ZEC per share.{{src:zcshxls}}</td></tr>
+        <tr><td><b>Grayscale 2x ZCSH ETF</b></td><td>ZECX · NYSE Arca</td><td>No</td><td>Gets its exposure through swaps and holds no ZEC, so its flows do not move ZEC.{{src:zecx}}</td></tr>
+        <tr><td><b>21Shares Zcash ETP</b></td><td>ZCASH · Euronext, Borsa Italiana</td><td>No</td><td>About $2.1M in assets (22 Dec 2026), well under 1% of ZCSH. No daily history published.{{src:21sharespg}}</td></tr>
+        <tr><td><b>Valour Zcash (ZEC) SEK ETP</b></td><td>Spotlight Stock Market (Sweden)</td><td>No</td><td>No daily holdings data published that we can use.{{src:valourpr}}</td></tr>
+        <tr><td>Winklevoss Zcash ETF · Bitwise Zcash ETF</td><td>WINK · ZEC (proposed)</td><td>Not trading</td><td>S-1 registrations filed with the SEC; neither has launched.{{src:winks1,bitwises1}}</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Fees, custodians and how to buy each product are on <a href="invest.html#etp">Ways to get exposure</a>.</p>
+  </div>
+</section>
+
+<section class="white" id="method">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>How the numbers are made</h2></div><p>Grayscale doesn't publish flows directly, so we calculate them. Treat every figure here as an estimate.</p></div>
+    <ol class="small" style="max-width:820px;line-height:1.6">
+      <li><b>ZEC held each day</b> = shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee. Each spreadsheet row shows the previous trading day's close, and we date it to that day.{{src:zcshxls,zcsh424}}</li>
+      <li><b>Net flow</b> = today's ZEC held − yesterday's ZEC held, after adding back the fee paid in between (2.5% a year, about 40 ZEC a day at current size). What's left is creations minus redemptions.{{src:zcsh10q}}</li>
+      <li><b>Dollars</b> = that ZEC amount × the ZEC price at the end of the day (00:00 UTC the next day, CoinGecko).{{src:cg}}</li>
+      <li><b>Check:</b> the third-quarter total from these daily figures (<span id="flQ3b">—</span>) matches the 10-Q's net 231,764 ZEC almost exactly, and the 10-Q's 617,643 ZEC at 30 Sep.{{src:zcsh10q,zcshxbrl}}</li>
+    </ol>
+    <p class="small">Grayscale's spreadsheet blocks automated downloads, so we update it by hand, and new days can lag by several days. Download: <a href="data/zcsh-flows-daily.csv" download>zcsh-flows-daily.csv</a> (date, ZEC held, net flow in ZEC, ZEC price, net flow in US$). More datasets are on <a href="data.html">Follow and open data</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => ZGET("data/etf-flows.json").then((F) => {
+  const R = F.rows.map(([d, h, z, p, u]) => ({ d, h, z, p, u })), last = R[R.length - 1];
+  const m$ = (v) => v == null ? "—" : (v < 0 ? "−" : v > 0 ? "+" : "") + "$" + (Math.abs(v) / 1e6).toFixed(1) + "M";
+  const zz = (v) => (v < 0 ? "−" : v > 0 ? "+" : "") + ZFMT.int(Math.abs(v)) + " ZEC";
+  const pn = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
+  const dd = (s) => ZFMT.date(Date.parse(s + "T00:00:00Z"));
+  const sum = (a, k) => a.reduce((x, r) => x + (r[k] || 0), 0);
+  const age = (Date.now() - Date.parse(last.d + "T00:00:00Z")) / 864e5;
+  document.getElementById("flAsof").innerHTML = `Data through <b>${dd(last.d)}</b>` + (age > 5 ? ` · Grayscale's spreadsheet hasn't been updated here for ${Math.floor(age)} days` : "");
+  const mo = last.d.slice(0, 7), mtd = R.filter((r) => r.d.startsWith(mo)), l5 = R.slice(-5);
+  const S = [[last.u, last.z, dd(last.d)], [sum(l5, "u"), sum(l5, "z")], [sum(mtd, "u"), sum(mtd, "z"), new Date(last.d + "T00:00:00Z").toLocaleString("en-GB", { month: "long", timeZone: "UTC" })], [sum(R, "u"), sum(R, "z"), "since listing " + dd(F.first)]];
+  document.querySelectorAll("#flStats .stat").forEach((s, i) => { s.querySelector(".v").textContent = m$(S[i][0]); s.querySelector(".v").className = "v " + pn(S[i][0]); s.querySelector(".d").textContent = zz(S[i][1]) + (S[i][2] ? " · " + S[i][2] : ""); });
+  const q3 = sum(R.filter((r) => r.d <= "2026-09-30"), "z");
+  ["flQ3", "flQ3b"].forEach((id) => document.getElementById(id).textContent = "+" + ZFMT.int(q3) + " ZEC");
+
+  // daily table, newest first, month total rows
+  const months = [...new Set(R.map((r) => r.d.slice(0, 7)))].reverse(), mname = (m) => new Date(m + "-01T00:00:00Z").toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const tb = document.querySelector("#flDaily tbody"), more = document.getElementById("flMore");
+  const draw = (all) => {
+    tb.innerHTML = (all ? months : months.slice(0, 2)).map((m) => { const rs = R.filter((r) => r.d.startsWith(m)), tu = sum(rs, "u"), tz = sum(rs, "z");
+      return `<tr class="fl-m"><th scope="rowgroup">${mname(m)}</th><td class="n ${pn(tu)}"><b>${m$(tu)}</b></td><td class="n ${pn(tz)}"><b>${zz(tz)}</b></td><td class="n">${ZFMT.int(rs[rs.length - 1].h)}</td><td></td></tr>` +
+        rs.slice().reverse().map((r) => `<tr><td>${dd(r.d)}</td><td class="n ${pn(r.u)}">${m$(r.u)}</td><td class="n ${pn(r.z)}">${zz(r.z)}</td><td class="n">${ZFMT.int(r.h)}</td><td class="n">${r.p ? ZFMT.usd(r.p) : "—"}</td></tr>`).join(""); }).join("");
+    more.hidden = all || months.length <= 2;
+  };
+  draw(false); more.addEventListener("click", () => draw(true));
+
+  // monthly table
+  document.querySelector("#flMonthly tbody").innerHTML = months.map((m) => { const rs = R.filter((r) => r.d.startsWith(m)), tu = sum(rs, "u"), tz = sum(rs, "z");
+    return `<tr><td>${mname(m)}${m === mo ? " (to date)" : ""}</td><td class="n ${pn(tu)}">${m$(tu)}</td><td class="n ${pn(tz)}">${zz(tz)}</td><td class="n">${rs.filter((r) => r.z >= 100).length} / ${rs.filter((r) => r.z <= -100).length}</td><td class="n">${ZFMT.int(rs[rs.length - 1].h)}</td></tr>`; }).join("");
+
+  // diverging bar chart
+  const box = document.getElementById("flChart"), NS = "http://www.w3.org/2000/svg";
+  const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  let unit = "usd";
+  const chart = () => {
+    box.innerHTML = "";
+    const v = R.map((r) => unit === "usd" ? (r.u || 0) / 1e6 : r.z), W = box.clientWidth || 640, H = 300, m = { t: 14, r: 8, b: 28, l: 52 };
+    const hi = Math.max(0, ...v), lo = Math.min(0, ...v), Y = (x) => m.t + (hi - x) / (hi - lo) * (H - m.t - m.b);
+    const svg = mk("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `ZCSH daily net flows in ${unit === "usd" ? "US dollars" : "ZEC"}; the tables below list every value` }, box);
+    const g = mk("g", { class: "grid" }, svg), ax = mk("g", { class: "axis" }, svg);
+    ZCHART.niceTicks(lo, hi, 5).forEach((t) => { if (t < lo || t > hi) return; mk("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, g); const tx = mk("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, ax); tx.textContent = unit === "usd" ? (t < 0 ? "−$" : "$") + Math.abs(t) + "M" : (t < 0 ? "−" : "") + Math.abs(t) / 1000 + "K"; });
+    const band = (W - m.l - m.r) / v.length, bw = Math.max(1, Math.min(10, band - 2)), tip = document.createElement("div");
+    tip.className = "tip"; box.appendChild(tip);
+    let lastM = "";
+    R.forEach((r, i) => {
+      const cx = m.l + band * i + band / 2, y0 = Y(0), y1 = Y(v[i]);
+      mk("rect", { x: cx - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)), rx: Math.min(2, bw / 2), fill: v[i] >= 0 ? "#1f7a3f" : "#b3261e" }, svg);
+      const mm = r.d.slice(0, 7); if (mm !== lastM) { lastM = mm; const tx = mk("text", { x: cx, y: H - 8, "text-anchor": "start" }, ax); tx.textContent = new Date(r.d + "T00:00:00Z").toLocaleString("en-GB", { month: "short", timeZone: "UTC" }); }
+      const hit = mk("rect", { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
+      hit.addEventListener("mouseenter", () => { tip.innerHTML = `<b>${dd(r.d)}</b><br>${m$(r.u)} · ${zz(r.z)}<br>Held after: ${ZFMT.int(r.h)} ZEC`; tip.style.left = cx + "px"; tip.style.top = Math.min(y0, y1) + "px"; tip.classList.add("on"); });
+      hit.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    });
+    mk("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#8a817b" }, svg);
+  };
+  chart();
+  document.querySelectorAll(".fl-tog button").forEach((b) => b.addEventListener("click", () => {
+    unit = b.dataset.u; document.querySelectorAll(".fl-tog button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.getElementById("flTitle").textContent = unit === "usd" ? "ZCSH net flows, US$ millions" : "ZCSH net flows, ZEC";
+    chart();
+  }));
+  let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(chart, 150); });
+}).catch(() => { document.getElementById("flAsof").textContent = "Flow data could not be loaded."; }));
+</script>
