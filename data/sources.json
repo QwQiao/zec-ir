@@ -1172,5 +1172,10 @@
   "t": "str4d on zcashd Sapling key exports and post-quantum recovery, forum, 24 Dec 2026",
   "u": "https://forum.zcashcommunity.com/t/60414/19",
   "d": "Says zcashd exposing Sapling private-key backup is a major problem for the post-quantum recovery circuit that is still being worked out; all modern wallets can recover from a seed phrase"
+ },
+ "zip209": {
+  "t": "ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances",
+  "u": "https://zips.z.cash/zip-0209",
+  "d": "Defines each shielded pool's balance as the negated sum of the per-transaction valueBalance fields (valueBalanceSapling etc.), which are public in every transaction"
  }
 }
