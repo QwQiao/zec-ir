@@ -7,6 +7,12 @@
   "end": "2027-01-05T23:59:59Z"
  },
  {
+  "height": 3722500,
+  "when": "≈28 Dec 2026, block 3,722,500",
+  "title": "Miner poll on the Sapling pause opens",
+  "text": "Miners and pools can signal Support, No fixed date or Do not set any policy in the blocks they mine, from block 3,722,500 to 3,753,600 (about 5 January). Ballots are public; the Zcash Foundation publishes a tally.{{src:zfminerpoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
+ },
+ {
   "date": "2026-12-29T20:00:00Z",
   "when": "29 Dec 2026",
   "title": "Coinholder fund Q4 vote closes",
@@ -40,7 +46,7 @@
   "date": "2027-01-05T23:59:00Z",
   "when": "5 Jan 2027, 23:59 UTC",
   "title": "Sapling pause polls close",
-  "text": "Last moment to answer the coinholder and ZCAP polls on pausing Sapling withdrawals from 12 January. Results of both are to be shared after they close; the polls are advisory and miners would also have to adopt the fork.{{src:zfsappoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
+  "text": "Last moment to answer the coinholder and ZCAP polls (the miner poll ends at block 3,753,600, about the same time) on pausing Sapling withdrawals from 12 January. Results of both are to be shared after they close; the polls are advisory and miners would also have to adopt the fork.{{src:zfsappoll,zfminerpoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
  },
  {
   "height": 3777123,

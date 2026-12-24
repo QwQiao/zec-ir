@@ -1454,5 +1454,9 @@
  "lighterapi": {
   "t": "Lighter API — ZEC perpetual: open interest and funding rate",
   "u": "https://apidocs.lighter.xyz/"
+ },
+ "zfminerpoll": {
+  "t": "Zcash Foundation (forum, 24 Dec 2026): Miner sentiment poll on pausing Sapling withdrawals — on-chain coinbase ballots, blocks 3,722,500–3,753,600 (≈28 Dec – 5 Jan); tally at miner-poll.zfnd.org",
+  "u": "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513"
  }
 }
