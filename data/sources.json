@@ -1177,5 +1177,10 @@
   "t": "ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances",
   "u": "https://zips.z.cash/zip-0209",
   "d": "Defines each shielded pool's balance as the negated sum of the per-transaction valueBalance fields (valueBalanceSapling etc.), which are public in every transaction"
+ },
+ "konclave0273": {
+  "t": "Konclave v0.27.3 release notes (FROST multisig wallet), 24 Dec 2026",
+  "u": "https://github.com/deegalabs/konclave/releases/tag/v0.27.3",
+  "d": "Closes creation of new vaults; existing vaults can move funds out with a normal payment to a single-signature shielded wallet; vaults marked Open cannot sign a payment in this version"
  }
 }
