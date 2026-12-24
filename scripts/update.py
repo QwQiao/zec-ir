@@ -672,12 +672,37 @@ def richlist():
 
 # ---------- daily on-chain activity (Coin Metrics community API, free, no key) ----------
 def activity():
-    """Daily active addresses and transactions since 2022. Coin Metrics sees transparent addresses only, and its TxCnt
-    leaves out block-reward (coinbase) transactions."""
-    d = get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrActCnt,TxCnt"
+    """Daily on-chain series since 2022. Coin Metrics Community (free, no key): transparent active addresses (AdrActCnt),
+    transactions excluding block-reward payouts (TxCnt), addresses holding a balance (AdrBalCnt), total fees (FeeTotNtv),
+    reported spot exchange volume. Blockchair: transparent output value per day (includes change outputs; shielded amounts
+    are invisible), fetched incrementally once a day to stay inside the free request budget.
+    Row: [date, active_addr, tx, addr_with_balance, fees_zec, spot_volume_usd, transparent_output_zec, transparent_output_usd]"""
+    M = ["AdrActCnt", "TxCnt", "AdrBalCnt", "FeeTotNtv", "volume_reported_spot_usd_1d"]
+    d = get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=" + ",".join(M) +
             "&frequency=1d&start_time=2022-01-01&page_size=10000&paging_from=start")["data"]
-    rows = [[x["time"][:10], int(float(x["AdrActCnt"])), int(float(x["TxCnt"]))] for x in d if x.get("AdrActCnt") and x.get("TxCnt")]
-    write("activity.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Coin Metrics Community", "rows": rows})
+    num = lambda v, f=float: (f(float(v)) if v not in (None, "") else None)
+    try:
+        old = json.loads((OUT / "activity.json").read_text())
+    except Exception:
+        old = {}
+    vol = {r[0]: r[6:8] for r in old.get("rows", []) if len(r) >= 8 and r[6] is not None}
+    bt = old.get("bc_t")
+    if not bt or (NOW - dt.datetime.fromisoformat(bt)).total_seconds() > 20 * 3600 or not vol:
+        try:
+            start = (max(vol) if vol else "2022-01-01")
+            if vol:
+                start = (dt.date.fromisoformat(start) - dt.timedelta(days=3)).isoformat()
+            B = get(f"https://api.blockchair.com/zcash/transactions?a=date,sum(output_total),sum(output_total_usd)&q=time({start}..{NOW.date().isoformat()})")["data"]
+            for x in B:
+                if x["date"] < NOW.date().isoformat():  # today's partial day is left out
+                    vol[x["date"]] = [round(x["sum(output_total)"] / 1e8), round(x["sum(output_total_usd)"])]
+            bt = NOW.isoformat(timespec="seconds")
+        except Exception as e:
+            print("blockchair volume skipped:", e)
+    rows = [[x["time"][:10], num(x.get("AdrActCnt"), int), num(x.get("TxCnt"), int), num(x.get("AdrBalCnt"), int),
+             num(x.get("FeeTotNtv"), lambda v: round(v, 4)), num(x.get("volume_reported_spot_usd_1d"), round)] + vol.get(x["time"][:10], [None, None])
+            for x in d if x.get("AdrActCnt") and x.get("TxCnt")]
+    write("activity.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Coin Metrics Community; Blockchair", "bc_t": bt, "rows": rows})
 
 
 WALLETS_IOS = [("Zodl", 1672392439), ("Zkool", 6736854027), ("Zingo", 1668209531), ("Edge", 1344400091),

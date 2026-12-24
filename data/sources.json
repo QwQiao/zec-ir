@@ -1402,5 +1402,13 @@
  "bklzooko": {
   "t": "Bankless — Zcash founder on privacy, AI and how ZEC is “encrypted Bitcoin”, with Zooko Wilcox-O’Hearn (26 Jan 2026)",
   "u": "https://www.bankless.com/podcast/zcash-founder-on-privacy-ai-and-how-zec-is-encrypted-bitcoin-zooko"
+ },
+ "cmseries": {
+  "t": "Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume",
+  "u": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrBalCnt,FeeTotNtv,volume_reported_spot_usd_1d&frequency=1d&page_size=30&paging_from=end"
+ },
+ "bcvolume": {
+  "t": "Blockchair API — Zcash daily sum of transparent transaction outputs (ZEC and USD)",
+  "u": "https://api.blockchair.com/zcash/transactions?a=date,sum(output_total),sum(output_total_usd)&q=time(2026-12-01..)"
  }
 }

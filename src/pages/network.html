@@ -14,7 +14,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Activity</a><a href="#pq">Quantum</a><a href="#dev">Development</a>
+  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Private activity</a><a href="#activity">Usage over time</a><a href="#pq">Quantum</a><a href="#dev">Development</a>
 </div></nav>
 
 <section class="tight" style="padding-top:0" id="live"><div class="wrap"><div class="pools-split" data-pools style="margin-top:0"></div><div class="pools-split wk" data-week></div></div></section>
@@ -152,6 +152,39 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     </div>
 
+  </div>
+</section>
+
+<section id="activity">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">On-chain activity</p><h2>Usage over time</h2></div><p>Daily series since 2022, updated every day. Shielded transactions hide their amounts and addresses, so every count and value here covers only the transparent part of the chain. A move into shielded pools can make these numbers fall while real use holds steady.</p></div>
+    <div class="tabset" data-label="On-chain activity">
+    <div class="chart-card" id="volCard" data-tab="Transfer volume">
+      <h3>Value moved through transparent addresses (ZEC)</h3>
+      <p class="sub">The total of all transparent transaction outputs each day, in ZEC, 30-day average. Measured in ZEC so price swings don't distort it; dollar values are in the data table. It overstates real transfers, because it counts change sent back to the sender and exchanges moving their own coins, and it misses shielded payments entirely. Latest day: <b id="volLast">—</b>.</p>
+      <div id="volChart"></div>
+      <div class="chart-foot"><span>Source: Blockchair, daily sums of transparent outputs in ZEC and dollars.{{src:bcvolume}}</span></div>
+    </div>
+    <div class="chart-card" id="feeCard" data-tab="Fees">
+      <h3>Total transaction fees per day (ZEC)</h3>
+      <p class="sub">In ZEC, 30-day average. Zcash fees are set per transaction part by ZIP 317, not bid up in an auction, so they track usage rather than congestion. Latest day: <b id="feeLast">—</b>.{{src:zip317}}</p>
+      <div id="feeChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data.{{src:cmseries}}</span></div>
+    </div>
+    <div class="chart-card" id="balCard" data-tab="Addresses holding ZEC">
+      <h3>Transparent addresses with a balance</h3>
+      <p class="sub">Count of transparent addresses holding any ZEC at the end of each day. One person can control many addresses, and shielded holders don't appear at all. Latest: <b id="balLast">—</b>.</p>
+      <div id="balChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data.{{src:cmseries}}</span></div>
+    </div>
+    <div class="chart-card" id="spotCard" data-tab="Exchange volume">
+      <h3>Spot trading volume on exchanges</h3>
+      <p class="sub">US$ per day across the exchanges Coin Metrics tracks, 30-day average. This is trading, not on-chain transfer: most exchange trades never touch the chain. Latest day: <b id="spotLast">—</b>.</p>
+      <div id="spotChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data (reported volume).{{src:cmseries}} Price, futures and leverage are on <a href="valuation.html#risk-stats">Valuation</a>.</span></div>
+    </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Daily transactions and active addresses are under <a href="#usage">Private activity</a>, and ZEC in each shielded pool over time is under <a href="#pools">Pools over time</a>. Download all of these as <a href="data/activity.json">activity.json</a>.</p>
   </div>
 </section>
 
@@ -355,4 +388,31 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").t
   ZCHART.lineChart(document.getElementById("actChart"), [{ name: "Transactions", color: "#d39500", points: ma(2) }, { name: "Transparent active addresses", color: "#8a7f78", points: ma(1) }], { height: 260, yMin: 0, tipY: (v) => ZFMT.int(v) + " a day", axisFmt: (v) => Math.round(v / 1000) + "K", label: "Daily transactions and transparent active addresses, 7-day average" });
   ZCHART.addTable(document.getElementById("actCard"), ["Date", "Transactions", "Transparent active addresses"], R.slice(-60).reverse().map((r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[2]), ZFMT.int(r[1])]));
 }).catch(() => { const c = document.getElementById("actCard"); if (c) c.hidden = true; }));
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").then((A) => {
+  const R = (A && A.rows) || [];
+  const ma = (k, n = 30) => { const out = []; for (let i = n - 1; i < R.length; i++) { const w = R.slice(i - n + 1, i + 1).map((r) => r[k]).filter((v) => v != null); if (w.length >= n * 0.8) out.push([Date.parse(R[i][0]), w.reduce((a, v) => a + v, 0) / w.length]); } return out; };
+  const lastOf = (k) => { for (let i = R.length - 1; i >= 0; i--) if (R[i][k] != null) return R[i]; return null; };
+  const M = (v) => "$" + (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : Math.round(v / 1e6) + "M");
+  const set = (id, k, f) => { const r = lastOf(k); document.getElementById(id).textContent = r ? f(r) + " (" + ZFMT.date(Date.parse(r[0])) + ")" : "—"; };
+  const draw = (card, chart, k, name, color, tipY, axisFmt, table) => {
+    const pts = ma(k); if (pts.length < 30) { document.getElementById(card).hidden = true; return; }
+    ZCHART.lineChart(document.getElementById(chart), [{ name, color, points: pts }], { height: 260, yMin: 0, tipY, axisFmt, endFmt: axisFmt, label: name + ", 30-day average" });
+    ZCHART.addTable(document.getElementById(card), table[0], R.filter((r) => r[k] != null).slice(-60).reverse().map(table[1]));
+  };
+  draw("volCard", "volChart", 6, "Transparent output value (ZEC)", "#d39500", (v) => ZFMT.int(v) + " ZEC a day", (v) => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : Math.round(v / 1000) + "K",
+    [["Date", "ZEC", "US$"], (r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[6]), M(r[7])]]);
+  set("volLast", 7, (r) => M(r[7]) + ", " + ZFMT.int(r[6]) + " ZEC");
+  draw("feeCard", "feeChart", 4, "Total fees (ZEC)", "#d39500", (v) => v.toFixed(2) + " ZEC a day", (v) => String(+v.toFixed(2)),
+    [["Date", "Fees (ZEC)"], (r) => [ZFMT.date(Date.parse(r[0])), r[4].toFixed(3)]]);
+  set("feeLast", 4, (r) => r[4].toFixed(2) + " ZEC");
+  draw("balCard", "balChart", 3, "Transparent addresses with a balance", "#8a7f78", (v) => ZFMT.int(v), (v) => Math.round(v / 1000) + "K",
+    [["Date", "Addresses with a balance"], (r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[3])]]);
+  set("balLast", 3, (r) => ZFMT.int(r[3]));
+  draw("spotCard", "spotChart", 5, "Spot trading volume (US$)", "#d39500", (v) => M(v) + " a day", (v) => v >= 1e9 ? "$" + v / 1e9 + "B" : "$" + Math.round(v / 1e6) + "M",
+    [["Date", "Spot volume (US$)"], (r) => [ZFMT.date(Date.parse(r[0])), M(r[5])]]);
+  set("spotLast", 5, (r) => M(r[5]));
+}).catch(() => { ["volCard", "feeCard", "balCard", "spotCard"].forEach((id) => { const c = document.getElementById(id); if (c) c.hidden = true; }); }));
 </script>
