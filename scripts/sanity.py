@@ -76,7 +76,9 @@ for p, d in cache.items():
 # Search index: every entry tagged with its page's real language (translated pages must not leak into English results)
 import json as _j
 for d in _j.loads((ROOT / "site" / "data" / "search.json").read_text()):
-    want = "pt-BR" if d["u"].split("#")[0] in ("pt.html", "guide-pt.html") else "es" if d["u"].split("#")[0] in ("es.html", "guide-es.html") else "tr" if d["u"].split("#")[0] in ("tr.html", "guide-tr.html") else "en"
+    pg = d["u"].split("#")[0]
+    code = pg[len("guide-"):-5] if pg.startswith("guide-") else pg[:-5]
+    want = {"pt": "pt-BR", "es": "es", "tr": "tr", "zh": "zh", "ja": "ja", "ko": "ko", "ru": "ru", "de": "de", "fr": "fr"}.get(code, "en")
     if d.get("l", "en") != want:
         fails.append(f"search.json: {d['u']} tagged {d.get('l')} (expected {want})")
         break
