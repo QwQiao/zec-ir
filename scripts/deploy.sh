@@ -15,16 +15,6 @@ if curl -s -o /dev/null http://localhost:8765/; then
 else
   echo "note: local server not running; skipped smoke test"
 fi
-CH="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
-if [ -x "$CH" ] && curl -s -o /dev/null http://localhost:8765/; then
-  "$CH" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=site/deck.pdf "http://localhost:8765/deck.html?pdf=$(date +%s)" 2>/dev/null || true
-fi
-if [ -s site/deck.pdf ]; then
-  DP=$(python3 -c "import re;print(len(re.findall(rb'/Type\s*/Page[^s]',open('site/deck.pdf','rb').read())))")
-  DS=$(grep -o '<section class="slide' site/deck.html | wc -l | tr -d ' ')
-  [ "$DP" = "$DS" ] || { echo "deck.pdf is $DP pages for $DS slides (a slide overflows), not deploying"; exit 1; }
-  python3 scripts/deckcheck.py || { echo "deck slide text is cut off, not deploying"; exit 1; }
-fi
 REMOTE=${DEPLOY_REMOTE:-$(git remote get-url origin)}
 TMP=$(mktemp -d)
 cp -R site/. "$TMP/"

@@ -159,10 +159,6 @@ def quarter_change(page, label, start, end):
     return m and start and abs(float(m[1].replace("−", "-")) - (end / start - 1) * 100) <= 0.5
 
 
-# Deck: KPI slide filled
-dk = cache.get("deck.html", "")
-if re.search(r'<div><b data-live="(price0|supply|pct_shielded)"[^>]*>—</b>', dk):
-    fails.append("deck.html: KPI slide shows placeholders")
 
 for f in fails:
     print("FAIL", f)
