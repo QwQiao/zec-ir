@@ -1390,5 +1390,17 @@
  "wiredzerocoin": {
   "t": "Wired — Zerocoin startup revives the dream of truly anonymous money (Nov 2015; $715,000 round incl. Naval Ravikant)",
   "u": "https://www.wired.com/2015/11/zerocoin-startup-revives-the-dream-of-truly-anonymous-money/"
+ },
+ "bklroadmap": {
+  "t": "Bankless — The Complete Zcash Roadmap, with Sean Bowe and Dev Ojha (26 Oct 2026)",
+  "u": "https://www.bankless.com/podcast/the-complete-zcash-roadmap"
+ },
+ "bklbull": {
+  "t": "Bankless — “Crypto Without Privacy Isn’t Crypto”: the Zcash bull case, with Tushar Jain and Mert Mumtaz (19 May 2026)",
+  "u": "https://www.bankless.com/podcast/crypto-without-privacy-isnt-crypto-the-zcash-bull-case"
+ },
+ "bklzooko": {
+  "t": "Bankless — Zcash founder on privacy, AI and how ZEC is “encrypted Bitcoin”, with Zooko Wilcox-O’Hearn (26 Jan 2026)",
+  "u": "https://www.bankless.com/podcast/zcash-founder-on-privacy-ai-and-how-zec-is-encrypted-bitcoin-zooko"
  }
 }
