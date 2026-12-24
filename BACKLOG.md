@@ -338,3 +338,5 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Sources page: live filter box (matches title, host and citing pages; ?q= prefill; hides empty groups) (23 Dec)
 
 - NOTE 23 Dec: GitHub fires the 17,47 cron only ~3x/day (02:56, 10:01, 17:18 UTC on 23 Dec); pushes trigger refreshes. Asked user about an hourly cloud task that dispatches refresh.yml.
+
+- NOTE 24 Dec: user approved an hourly cloud task (trig_01JCwx5P4ZukZqTDkLSKDePg, Haiku, :23 UTC) that dispatches refresh.yml unless a run happened <40 min ago. Verify dispatch permission after its 16:23 UTC run.
