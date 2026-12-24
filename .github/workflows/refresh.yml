@@ -37,6 +37,7 @@ jobs:
       - name: Refresh live data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COINALYZE_API_KEY: ${{ secrets.COINALYZE_API_KEY }}
         run: python3 scripts/update.py
 
       - name: Build, check and publish

@@ -782,6 +782,91 @@ def leverage():
                             "rows": [[d] + [A[d].get(k) for k in keys] for d in sorted(A)]})
 
 
+def coinalyze():
+    """ZEC perpetual futures across every exchange Coinalyze tracks (Binance, Bybit, OKX, Hyperliquid and more).
+    Needs the COINALYZE_API_KEY secret (free key; 40 calls/minute, each symbol in a request counts as one call).
+    Every run: current funding, predicted funding and open interest per market. Once a day: daily history per market
+    (open interest in USD, funding, liquidations in USD, long/short ratio, OHLCV with buy volume), kept in
+    data/archive/coinalyze.json. Published as site/data/coinalyze.json."""
+    key = os.environ.get("COINALYZE_API_KEY")
+    if not key:
+        print("  coinalyze skipped: no COINALYZE_API_KEY")
+        return
+    import urllib.parse
+    used = []
+    def call(path, **q):
+        n = max(1, len(q.get("symbols", "").split(","))) if q.get("symbols") else 1
+        while True:
+            now = time.time(); used[:] = [t for t in used if now - t < 61]
+            if len(used) + n <= 36:
+                break
+            time.sleep(61 - (now - used[0]) + 0.5)
+        used.extend([time.time()] * n)
+        url = "https://api.coinalyze.net/v1" + path + ("?" + urllib.parse.urlencode(q, safe=",") if q else "")
+        for attempt in range(3):
+            req = urllib.request.Request(url, headers={"api_key": key, "User-Agent": UA})
+            try:
+                with urllib.request.urlopen(req, timeout=40) as r:
+                    return json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt < 2:
+                    time.sleep(int(e.headers.get("Retry-After") or 30) + 1); continue
+                raise
+    def batched(path, syms, **q):
+        out = []
+        for i in range(0, len(syms), 20):
+            out += call(path, symbols=",".join(syms[i:i + 20]), **q) or []
+        return out
+    ex = {e["code"]: e["name"] for e in call("/exchanges")}
+    mk = [m for m in call("/future-markets") if m.get("base_asset") == "ZEC" and m.get("is_perpetual")]
+    syms = [m["symbol"] for m in mk]
+    fr = {x["symbol"]: x for x in batched("/funding-rate", syms)}
+    pf = {x["symbol"]: x for x in batched("/predicted-funding-rate", syms)}
+    oi = {x["symbol"]: x for x in batched("/open-interest", syms, convert_to_usd="true")}
+    arch = ARCH / "coinalyze.json"
+    A = json.loads(arch.read_text()) if arch.exists() else {}
+    D = A.setdefault("daily", {})
+    last = A.get("t_hist")
+    if not last or (NOW - dt.datetime.fromisoformat(last)).total_seconds() > 20 * 3600:
+        to = int(NOW.timestamp())
+        def since(sym):
+            have = sorted(D.get(sym, {}))
+            return int(dt.datetime.fromisoformat(have[-5] + "T00:00:00+00:00").timestamp()) if len(have) > 5 else int(dt.datetime(2023, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+        groups = {}
+        for s_ in syms:
+            groups.setdefault(since(s_), []).append(s_)
+        day = lambda t: dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d")
+        def hist(path, field_fn, only=None, **q):
+            for frm, ss in groups.items():
+                ss = [x for x in ss if only is None or only(x)]
+                if not ss:
+                    continue
+                for r in batched(path, ss, interval="daily", **{"from": frm, "to": to}, **q):
+                    for h in r.get("history", []):
+                        D.setdefault(r["symbol"], {}).setdefault(day(h["t"]), {}).update(field_fn(h))
+        meta = {m["symbol"]: m for m in mk}
+        hist("/open-interest-history", lambda h: {"oi": round(h["c"])}, convert_to_usd="true")
+        hist("/funding-rate-history", lambda h: {"fr": h["c"]})
+        hist("/liquidation-history", lambda h: {"ll": round(h["l"]), "ls": round(h["s"])}, convert_to_usd="true")
+        hist("/long-short-ratio-history", lambda h: {"lsr": h["r"]}, only=lambda x: meta[x].get("has_long_short_ratio_data"))
+        hist("/ohlcv-history", lambda h: {"c": h["c"], "v": h["v"], "bv": h.get("bv")}, only=lambda x: meta[x].get("has_ohlcv_data"))
+        A["t_hist"] = NOW.isoformat(timespec="seconds")
+    today = NOW.strftime("%Y-%m-%d")
+    for s_ in D:
+        D[s_].pop(today, None)  # partial day
+    A["markets"] = mk
+    arch.write_text(json.dumps(A, separators=(",", ":")))
+    markets = []
+    for m in mk:
+        s_ = m["symbol"]
+        markets.append({"s": s_, "ex": ex.get(m["exchange"], m["exchange"]), "pair": m.get("symbol_on_exchange"), "margin": m.get("margined"),
+                        "quote": m.get("quote_asset"), "denom": m.get("oi_lq_vol_denominated_in"),
+                        "oi_usd": oi.get(s_, {}).get("value"), "fr": fr.get(s_, {}).get("value"), "pfr": pf.get(s_, {}).get("value"),
+                        "fr_t": fr.get(s_, {}).get("update")})
+    write("coinalyze.json", {"t": NOW.isoformat(timespec="seconds"), "t_hist": A.get("t_hist"), "source": "Coinalyze", "markets": markets,
+                             "daily": {s_: [[d, v.get("oi"), v.get("fr"), v.get("ll"), v.get("ls"), v.get("lsr"), v.get("c"), v.get("v"), v.get("bv")] for d, v in sorted(D[s_].items())] for s_ in D}})
+
+
 WALLETS_IOS = [("Zodl", 1672392439), ("Zkool", 6736854027), ("Zingo", 1668209531), ("Edge", 1344400091),
                ("Unstoppable", 1447619907), ("Vizor", 6776591245)]
 
@@ -838,6 +923,7 @@ if __name__ == "__main__":
     if not only or "derivs" in only:
         step("derivs", derivs)
         step("leverage", leverage)
+        step("coinalyze", coinalyze)
     if not only or "markets" in only:
         step("markets", markets)
     if not only or "miners" in only:
