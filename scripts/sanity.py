@@ -159,27 +159,6 @@ def quarter_change(page, label, start, end):
     return m and start and abs(float(m[1].replace("−", "-")) - (end / start - 1) * 100) <= 0.5
 
 
-data = ROOT / "site" / "data"
-jan, apr, jul, oct1 = [int(dt.datetime(2026, m, 1, tzinfo=dt.timezone.utc).timestamp() * 1000)
-                       for m in (1, 4, 7, 10)]
-prices = dict(_j.loads((data / "price.json").read_text()))
-q1 = text(dom("report.html#2026-Q1"))
-if "Quarter ended 31 Mar 2026" not in q1:
-    fails.append("report.html#2026-Q1: wrong quarter label")
-if prices.get(jan) and apr in prices and not quarter_change(q1, "ZEC price", prices[jan], prices[apr]):
-    fails.append("report.html#2026-Q1: price comparison should start on 1 Jan")
-
-# The middle balance in a ZecHub row is a grant fund, outside the lockbox KPI.
-balances = {t: (deferred + legal, grants) for t, deferred, grants, legal in
-            _j.loads((data / "history.json").read_text()).get("lockbox", [])}
-if jul in balances and oct1 in balances:
-    q3 = text(dom("report.html#2026-Q3"))
-    locked, grants = balances[oct1]
-    if (f"Development lockboxes {locked / 1000:.1f}K ZEC" not in q3 or
-            f"grant fund held {int(grants + 0.5):,} ZEC" not in q3 or
-            not quarter_change(q3, "Development lockboxes", balances[jul][0], locked)):
-        fails.append("report.html#2026-Q3: check protocol lockboxes and separate coinholder grant fund")
-
 # Deck: KPI slide filled
 dk = cache.get("deck.html", "")
 if re.search(r'<div><b data-live="(price0|supply|pct_shielded)"[^>]*>—</b>', dk):

@@ -162,7 +162,7 @@ def events_html():
 
 CX_NAMES = {"index": "Overview", "faq": "FAQ", "es": "Español", "pt": "Português", "tr": "Türkçe", "guide-es": "Guía (ES)",
             "guide-pt": "Guia (PT)", "guide-tr": "Rehber (TR)", "debate": "Bull vs bear", "invest": "Invest", "guide": "Holding ZEC safely",
-            "report": "Quarterly report", "updates": "Holder updates", "factsheet": "Fact sheet", "network": "Network data"}
+            "updates": "Holder updates", "network": "Network data"}
 
 
 def corrections_html(limit=None):
@@ -220,25 +220,6 @@ def latest_update_html():
     return (f'<a class="card link" href="updates.html#u-{u["id"]}"><span class="arrow">→</span><span class="k">Holder update · {fmt_date(u["date"])}</span>'
             f'<h3>{u["title"]}</h3><p class="small muted">{re.sub(r"\{\{src:[^}]*\}\}", "", u["summary"])}</p></a>')  # no <a> inside the card link; sources are on the update itself
 
-
-def latest_results_html():
-    """Etsy/Unilever-style 'latest results' hub: this quarter's report, the holder letter, the one-page factsheet, the data."""
-    today = dt.date.today()
-    q = (today.month - 1) // 3 + 1
-    qend = dt.date(today.year, 3 * q, [31, 30, 30, 31][q - 1])
-    u = updates[0] if updates else None
-    # December and January: the annual review leads (report.html#YYYY must exist in report.html's Q table)
-    yr = today.year if today.month == 12 else today.year - 1 if today.month == 1 else None
-    first = (f"report.html#{yr}", f"{yr} annual review", "Year to date · closes 31 Dec" if today.month == 12 else "Full year", "The year against 1 January: price, shielded supply, hashrate and usage, with the year's key events.") if yr and f'"{yr}": {{ year: true' in (SRC / "pages" / "report.html").read_text() else None
-    tiles = [
-        first or ("report.html", f"Q{q} {today.year} report", f"Quarter to date · closes {qend.day} {qend.strftime('%b')}", "Supply, shielded share, price and network metrics against last quarter, with the quarter's events."),
-        (f"updates.html#u-{u['id']}" if u else "updates.html", "Holder update", fmt_date(u["date"]) if u else "", u["title"] if u else "Monthly letter"),
-        ("factsheet.pdf", "Factsheet (PDF)", "One page · updated with the site", "Key figures, supply schedule, access and risks on a single page to save or print."),
-        ("deck.html", "Investor presentation", "10 slides · PDF", "The overview deck: supply, adoption, 2026 upgrades, access, governance, security, risks."),
-        ("history.html", "Data and history", "CSV · any day since launch", "Look up any date against today, or download the daily price and pool datasets."),
-    ]
-    cells = "".join(f'<a class="card link lr-c" href="{h}"><span class="arrow">→</span><span class="k">{k}</span><b class="lr-m">{m}</b><p class="small muted">{d}</p></a>' for h, k, m, d in tiles)
-    return f'<div class="lr"><div class="up-h"><span class="up-k">Latest results and reports</span><a class="textlink" href="research.html">Third-party research</a></div><div class="grid g4 lr-g swipe" tabindex="0" role="region" aria-label="Latest results and reports">{cells}</div></div>'
 
 
 def write_rss():
@@ -504,8 +485,6 @@ def render(text, ctx, cited):
         text = text.replace("{{corrections}}", corrections_html())
     if "{{changelog}}" in text:
         text = text.replace("{{changelog}}", changelog_html())
-    if "{{latest_results}}" in text:
-        text = text.replace("{{latest_results}}", latest_results_html())
     if "{{latest_update}}" in text:
         text = text.replace("{{latest_update}}", latest_update_html())
 
@@ -838,6 +817,9 @@ def build():
                 tid = re.search(r'\sid="([\w-]+)"', attrs)
                 idx.append({"u": f.name + ("#" + tid.group(1) if tid else ""), "p": title, "h": clean(th), "t": clean(td)[:400], "l": lang})
     (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
+    # removed pages (owner, 24 Dec 2026: quarterly report and fact sheet don't fit a crypto asset): keep old links working
+    for old, new in (("report.html", "updates.html"), ("factsheet.html", "index.html")):
+        (OUT / old).write_text(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="https://casezcash.com/{new}"><p>This page was retired. <a href="{new}">Continue</a>.</p>')
     # internal links to page anchors that no longer exist (e.g. after a section was merged or renamed)
     _ids = {f.name: set(re.findall(r'\sid="([^"]+)"', f.read_text())) for f in OUT.glob("*.html")}
     _bad = set()

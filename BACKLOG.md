@@ -343,3 +343,5 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 - NOTE 24 Dec: user approved an hourly cloud task (trig_01JCwx5P4ZukZqTDkLSKDePg, Haiku, :23 UTC) that dispatches refresh.yml unless a run happened <40 min ago. Verify dispatch permission after its 16:23 UTC run.
 - NOTE 24 Dec: owner lifted the home-page PR hold ("no" to keeping it). Home-page PRs get the normal review and merge.
+
+- [x] (24 Dec, owner) Removed the quarterly report and fact sheet (stock-market formats that do not fit a crypto asset); old URLs redirect (report → updates, factsheet → home). News & reports menu is one list: Holder updates, News and voices, Calendar, Research coverage, Filings and documents (owner: keep), Investor presentation. Report/factsheet backlog items are obsolete.
