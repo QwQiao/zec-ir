@@ -1486,3 +1486,56 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .fl-t tr.fl-m td.n { text-align: right; }
 #flStats .v.pos { color: #1f7a3f; } #flStats .v.neg { color: #b3261e; }
 .hl-pre button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* Leverage page (24 Dec 2026): funding cards, exchange table, heatmap */
+.lv-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.lv-card { background: var(--card); border: 1px solid var(--line); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lv-card .k { font: 500 .72rem/1.2 var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.lv-card b { font: 700 1.6rem/1.05 var(--sans); color: var(--ink); }
+.lv-card .s { font: 400 .84rem/1.3 var(--sans); color: var(--muted); overflow-wrap: anywhere; }
+.lv-card b.pos, .lv-t td.pos, #lvStats .v.pos { color: #1f7a3f; } .lv-card b.neg, .lv-t td.neg, #lvStats .v.neg { color: #b3261e; }
+.lv-t td, .lv-t th { white-space: nowrap; }
+.lv-t tfoot td { border-top: 2px solid var(--line); background: var(--bg); }
+.lv-tw { background: var(--card); }
+.lv-hmw { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#heat .hm-l { font: 600 12px/1 var(--sans); fill: var(--ink); }
+#heat .hm-d { font: 400 10.5px/1 var(--sans); fill: var(--muted); }
+.lv-hml { display: flex; align-items: center; gap: 4px; margin-top: 10px; font: 500 .8rem/1 var(--sans); color: var(--muted); }
+.lv-hml i { width: 22px; height: 12px; display: inline-block; }
+.lv-hml span:first-child { margin-right: 6px; } .lv-hml span:last-child { margin-left: 6px; }
+#lqChart, #fhBars, #oiChart { min-height: 200px; }
+@media (max-width: 760px) {
+  .lv-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lv-card { padding: 12px 14px; } .lv-card b { font-size: 1.3rem; }
+  .fl-head { align-items: flex-start; }
+  .fl-tog button { padding: 10px 12px; min-height: 40px; }
+}
+/* Phones (24 Dec 2026): long words (German, Russian, French…) hyphenate instead of widening grids */
+:lang(de) :is(p, li, h1, h2, h3, h4, dd, dt, summary, .l, .k, .d, .s), :lang(ru) :is(p, li, h1, h2, h3, h4, dd, dt, summary, .l, .k, .d, .s),
+:lang(fr) :is(p, li, h1, h2, h3, h4, dd, summary, .l, .k), :lang(tr) :is(p, li, h1, h2, h3, h4, .l, .k), :lang(pt) :is(p, li, h1, h2, h3, .l, .k), :lang(es) :is(p, li, h1, h2, h3, .l, .k) { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 760px) {
+  .statstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .statstrip .stat { padding: 22px 10px 20px; min-width: 0; }
+  .stat .l { letter-spacing: .06em; overflow-wrap: anywhere; }
+  li, p, dd, summary { overflow-wrap: break-word; }
+  .grid > *, li > * { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .lv-t .lv-x { display: none; }
+  table.data.lv-t td, table.data.lv-t th { padding-left: 6px; padding-right: 6px; font-size: .86rem; }
+  table.data.lv-t th { font-size: .66rem; }
+  table.data.lv-t td:first-child, table.data.lv-t th:first-child { padding-left: 10px; }
+}
+@media (max-width: 440px) {
+  .lv-t .lv-f { display: none; }
+  .chart-card { padding: 18px 12px 12px; }
+}
+@media (max-width: 600px) {
+  table.data.lv-t th { white-space: normal; letter-spacing: .03em; vertical-align: bottom; }
+  .lv-t td { white-space: nowrap; }
+}
+#heat svg { max-width: none; }
+@media (max-width: 760px) { /* comfortable tap targets on phones */
+  .clp-btn, button.tt, .fold-btn, #flMore, .range button, .wk-all { min-height: 40px; }
+}
+@media (max-width: 440px) { table.data.wv-t th { white-space: normal; } table.data.wv-t th, table.data.wv-t td { padding-left: 8px; padding-right: 8px; } }

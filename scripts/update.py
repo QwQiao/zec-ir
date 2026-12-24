@@ -782,6 +782,93 @@ def leverage():
                             "rows": [[d] + [A[d].get(k) for k in keys] for d in sorted(A)]})
 
 
+def perps_direct():
+    """ZEC perpetuals on exchanges Coinalyze does not cover (or covers without open interest), from each exchange's
+    free public API: current funding, interval, next funding time and open interest; daily funding history kept in
+    data/archive/perps_direct.json (end-of-day rate, as for Coinalyze). Published inside site/data/coinalyze.json."""
+    now_ms = int(NOW.timestamp() * 1000)
+    out, hist = [], {}
+    def add(ex, pair, fr, ih, nxt, oi_zec=None, oi_usd=None, px=None):
+        out.append({"ex": ex, "pair": pair, "fr": fr, "ih": ih, "next": nxt,
+                    "oi_usd": round(oi_usd if oi_usd is not None else (oi_zec * px if oi_zec is not None and px else 0)) or None, "src": "direct"})
+    tries = []
+    def gate():
+        c = get("https://api.gateio.ws/api/v4/futures/usdt/contracts/ZEC_USDT")
+        add("Gate", "ZEC_USDT", float(c["funding_rate"]) * 100, c["funding_interval"] / 3600, c["funding_next_apply"] * 1000,
+            oi_zec=c["position_size"] * float(c["quanto_multiplier"]), px=float(c["mark_price"]))
+        hist["Gate"] = [(r["t"] * 1000, float(r["r"]) * 100) for r in get("https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=ZEC_USDT&limit=1000")]
+    def bitget():
+        t = get("https://api.bitget.com/api/v2/mix/market/ticker?symbol=ZECUSDT&productType=usdt-futures")["data"][0]
+        f = get("https://api.bitget.com/api/v2/mix/market/current-fund-rate?symbol=ZECUSDT&productType=usdt-futures")["data"][0]
+        add("Bitget", "ZECUSDT", float(f["fundingRate"]) * 100, float(f["fundingRateInterval"]), int(f["nextUpdate"]),
+            oi_zec=float(t["holdingAmount"]), px=float(t["markPrice"]))
+        h = []
+        for pg in range(1, 6):
+            rs = get(f"https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=ZECUSDT&productType=usdt-futures&pageSize=100&pageNo={pg}")["data"]
+            h += [(int(r["fundingTime"]), float(r["fundingRate"]) * 100) for r in rs]
+            if len(rs) < 100:
+                break
+        hist["Bitget"] = h
+    def kucoin():
+        c = get("https://api-futures.kucoin.com/api/v1/contracts/ZECUSDTM")["data"]
+        add("KuCoin", "ZECUSDTM", c["fundingFeeRate"] * 100, c["currentFundingRateGranularity"] / 3.6e6, c["nextFundingRateDateTime"],
+            oi_zec=float(c["openInterest"]) * c["multiplier"], px=c["markPrice"])
+        h, to = [], now_ms
+        for _ in range(5):
+            rs = get(f"https://api-futures.kucoin.com/api/v1/contract/funding-rates?symbol=ZECUSDTM&from={to - 100 * 8 * 3600 * 1000}&to={to}")["data"]
+            if not rs:
+                break
+            h += [(r["timepoint"], r["fundingRate"] * 100) for r in rs]
+            to = min(r["timepoint"] for r in rs) - 1
+        hist["KuCoin"] = h
+    def mexc():
+        t = get("https://contract.mexc.com/api/v1/contract/ticker?symbol=ZEC_USDT")["data"]
+        f = get("https://contract.mexc.com/api/v1/contract/funding_rate/ZEC_USDT")["data"]
+        cs = get("https://contract.mexc.com/api/v1/contract/detail?symbol=ZEC_USDT")["data"]["contractSize"]
+        add("MEXC", "ZEC_USDT", f["fundingRate"] * 100, f["collectCycle"], f["nextSettleTime"], oi_zec=t["holdVol"] * cs, px=t["fairPrice"])
+        h = []
+        for pg in range(1, 6):
+            rs = get(f"https://contract.mexc.com/api/v1/contract/funding_rate/history?symbol=ZEC_USDT&page_num={pg}&page_size=100")["data"]["resultList"]
+            h += [(r["settleTime"], r["fundingRate"] * 100) for r in rs]
+            if len(rs) < 100:
+                break
+        hist["MEXC"] = h
+    def bingx():
+        f = get("https://open-api.bingx.com/openApi/swap/v2/quote/premiumIndex?symbol=ZEC-USDT")["data"]
+        o = get("https://open-api.bingx.com/openApi/swap/v2/quote/openInterest?symbol=ZEC-USDT")["data"]
+        add("BingX", "ZEC-USDT", float(f["lastFundingRate"]) * 100, f.get("fundingIntervalHours") or 8, f["nextFundingTime"], oi_usd=float(o["openInterest"]))
+        hist["BingX"] = [(r["fundingTime"], float(r["fundingRate"]) * 100) for r in get("https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol=ZEC-USDT&limit=1000")["data"]]
+    def bitunix():
+        f = get("https://fapi.bitunix.com/api/v1/futures/market/funding_rate?symbol=ZECUSDT")["data"]
+        add("Bitunix", "ZECUSDT", float(f["fundingRate"]), f["fundingInterval"], int(f["nextFundingTime"]))
+    def aster():
+        f = get("https://fapi.asterdex.com/fapi/v1/premiumIndex?symbol=ZECUSDT")
+        o = get("https://fapi.asterdex.com/fapi/v1/openInterest?symbol=ZECUSDT")
+        add("Aster", "ZECUSDT", float(f["lastFundingRate"]) * 100, 8, f["nextFundingTime"], oi_zec=float(o["openInterest"]), px=float(f["markPrice"]))
+    def lighter():
+        d = get("https://mainnet.zklighter.elliot.ai/api/v1/orderBookDetails?market_id=90")["order_book_details"][0]
+        assert d["symbol"] == "ZEC"
+        fr = [x for x in get("https://mainnet.zklighter.elliot.ai/api/v1/funding-rates")["funding_rates"] if x["symbol"] == "ZEC" and x["exchange"] == "lighter"]
+        # Lighter publishes an 8-hour-equivalent rate and settles hourly: convert to the hourly rate it charges
+        add("Lighter", "ZEC", fr[0]["rate"] * 100 / 8 if fr else None, 1, (now_ms // 3600000 + 1) * 3600000, oi_usd=float(d["open_interest_usd"]))
+    for name, f in (("Gate", gate), ("Bitget", bitget), ("KuCoin", kucoin), ("MEXC", mexc), ("BingX", bingx), ("Bitunix", bitunix), ("Aster", aster), ("Lighter", lighter)):
+        try:
+            f()
+        except Exception as e:
+            print(f"  perps_direct {name} failed: {e}")
+    arch = ARCH / "perps_direct.json"
+    A = json.loads(arch.read_text()) if arch.exists() else {}
+    today = NOW.strftime("%Y-%m-%d")
+    for ex, h in hist.items():
+        D = A.setdefault(ex, {})
+        for t, r in sorted(h):
+            d = dt.datetime.fromtimestamp(t / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+            if d < today:
+                D[d] = r  # sorted ascending, so the last settlement of the day wins
+    arch.write_text(json.dumps(A, separators=(",", ":")))
+    return out, {ex: sorted(D.items()) for ex, D in A.items()}
+
+
 def coinalyze():
     """ZEC perpetual futures across every exchange Coinalyze tracks (Binance, Bybit, OKX, Hyperliquid and more).
     Needs the COINALYZE_API_KEY secret (free key; 40 calls/minute, each symbol in a request counts as one call).
@@ -863,7 +950,9 @@ def coinalyze():
                         "quote": m.get("quote_asset"), "denom": m.get("oi_lq_vol_denominated_in"),
                         "oi_usd": oi.get(s_, {}).get("value"), "fr": fr.get(s_, {}).get("value"), "pfr": pf.get(s_, {}).get("value"),
                         "fr_t": fr.get(s_, {}).get("update")})
+    direct, direct_daily = perps_direct()
     write("coinalyze.json", {"t": NOW.isoformat(timespec="seconds"), "t_hist": A.get("t_hist"), "source": "Coinalyze", "markets": markets,
+                             "direct": direct, "direct_daily": direct_daily,
                              "daily": {s_: [[d, v.get("oi"), v.get("fr"), v.get("ll"), v.get("ls"), v.get("lsr"), v.get("c"), v.get("v"), v.get("bv")] for d, v in sorted(D[s_].items())] for s_ in D}})
 
 

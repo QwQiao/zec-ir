@@ -567,6 +567,11 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     let y0 = opts.yMin ?? Math.min(0, ...ys), y1 = Math.max(...ys) * 1.06;
     const log = !!opts.logY; if (log) { y0 = Math.max(opts.yMin || 1, Math.min(...ys) * 0.8); }
     const ty = log ? (v) => Math.log10(v) : (v) => v;
+    if (opts.left == null) { // widen the left margin for long axis labels so none is cut off on phones
+      const tk = log ? [1, 10, 100, 1000, 10000].filter((v) => v >= y0 && v <= y1) : niceTicks(y0, y1, 4);
+      const len = Math.max(0, ...tk.map((v) => String((opts.axisFmt || fmt.axis)(v)).length));
+      m.l = Math.max(54, Math.round(len * 9.2 + 16));
+    }
     const X = (v) => m.l + ((v - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
     const vis = (opts.marks || []).filter((mk) => mk.x >= x0 && mk.x <= x1).sort((a, b) => a.x - b.x);
     // On a dense timeline reserve a lane for each group of adjacent dates.
@@ -588,6 +593,10 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
       const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.axisFmt || fmt.axis)(v);
     });
+    if (opts.left == null && !opts._fit) { // measured: if an axis label would be cut off, redraw with a wider left margin
+      let wmax = 0; ax.querySelectorAll("text").forEach((t) => { try { wmax = Math.max(wmax, t.getComputedTextLength()); } catch (_) {} });
+      if (wmax && wmax + 14 > m.l) return lineChart(box, series, Object.assign({}, opts, { left: Math.ceil(wmax + 16), _fit: true }));
+    }
     const plotW = W - m.l - m.r, maxT = Math.max(2, Math.floor(plotW / 78)), spanD = (x1 - x0) / 864e5;
     let stepM = [1, 2, 3, 6, 12, 24, 48, 96].find((k) => spanD / 30.4 / k <= maxT) || 96;
     const xt = opts.xTicks ? opts.xTicks(x0, x1) : (() => {
@@ -635,7 +644,10 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     ends.sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
     for (let i = ends.length - 1; i >= 0; i--) { const lim = (i === ends.length - 1 ? H - m.b + 4 : ends[i + 1].y - 13); if (ends[i].y > lim) ends[i].y = lim; }
-    ends.forEach((e) => { const t = el("text", { x: e.x, y: e.y, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(e.v); });
+    ends.forEach((e) => { const t = el("text", { x: e.x, y: e.y, class: "lbl" }, svg); t.textContent = (opts.endFmt || opts.yFmt || fmt.compact)(e.v);
+      // narrow screens: keep the label inside the chart (move it above the end point, right-aligned)
+      let w = 0; try { w = t.getComputedTextLength(); } catch (_) {}
+      if (w && e.x + w > W - 2) { t.setAttribute("text-anchor", "end"); t.setAttribute("x", W - 2); t.setAttribute("y", Math.max(12, e.y - 14)); } });
     // hover crosshair
     const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "#271219", "stroke-width": 1, opacity: 0 }, svg);
     const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: "#fff", "stroke-width": 2, opacity: 0 }, svg));

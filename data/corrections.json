@@ -41,7 +41,7 @@
  },
  {
   "d": "2026-12-23",
-  "page": "valuation.html#evmoves",
+  "page": "leverage.html#evmoves",
   "was": "Anthropic publishes post-quantum research notes on Zcash",
   "now": "Anthropic research note uses Zcash as a post-quantum case study",
   "why": "Only one note in Anthropic's set is about Zcash, and it states it is not a proposal for Zcash (independent review)",
@@ -57,7 +57,7 @@
  },
  {
   "d": "2026-12-23",
-  "page": "valuation.html#lev",
+  "page": "leverage.html#lev",
   "was": "OKX funding from the predicted rate for the current period",
   "now": "OKX funding from the last settled rate",
   "why": "OKX's fundingRate field is a live prediction; settFundingRate is what was paid (independent review)",
@@ -169,7 +169,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html",
+  "page": "leverage.html",
   "was": "2025: ZEC +843% (year measured to CoinGecko's 31 Dec 00:00 UTC price, in effect the 30 Dec close)",
   "now": "Years measured from 1 Jan 00:00 UTC (the 31 Dec close) to the next 1 Jan; 2025 +779%",
   "why": "Independent check: the 31 Dec 00:00 point is the start of 31 December, not the year's last close (also fixed on the factsheet)",
@@ -313,7 +313,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html#risk-stats",
+  "page": "leverage.html#risk-stats",
   "was": "For a few hours after the price history was extended to 2016: 'Worst fall from a high −99% (29 Oct 2016 to 5 Jul 2024)' and '185 days up >10%, 148 down' labelled as the past year.",
   "now": "Past year only: worst fall −64% (30 Dec 2025 to 8 Mar 2026); 24 days up >10%, 16 down.",
   "why": "The calculations used the whole series once older prices were added; the section says 'past year'.",
@@ -321,7 +321,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html",
+  "page": "leverage.html",
   "was": "'1-year range' of ZEC/BTC computed over the full history since 2016 (after the price backfill).",
   "now": "Computed over the last 365 days.",
   "why": "Range card mislabelled its own window once older prices were added.",
@@ -441,7 +441,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html",
+  "page": "leverage.html",
   "was": "One fifth of new ZEC goes to lockboxes that coinholders control.",
   "now": "It goes to on-chain lockboxes that cannot currently pay out.",
   "why": "ZIP 271/1018: no withdrawal mechanism for accrued lockbox funds (independent fact-check).",

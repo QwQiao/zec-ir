@@ -84,12 +84,11 @@ for d in _j.loads((ROOT / "site" / "data" / "search.json").read_text()):
         break
 
 # Valuation: past-year statistics
-v = cache.get("valuation.html", "")
-within_year("valuation.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))
-within_year("valuation.html", "1-year ZEC/BTC range (rbRangeS)", by_id(v, "rbRangeS"))
+v = cache.get("leverage.html", "")
+within_year("leverage.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))
 dd = by_id(v, "rsDD")
 if dd and re.search(r"\d", dd) and float(re.sub(r"[^\d.]", "", dd)) >= 99:
-    fails.append(f"valuation.html: worst fall {dd} is implausible for one year")
+    fails.append(f"leverage.html: worst fall {dd} is implausible for one year")
 
 # Homepage: price inside its 52-week range; pool shares add up
 i = cache.get("index.html", "")

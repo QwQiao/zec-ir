@@ -1418,5 +1418,41 @@
  "okxfundhist": {
   "t": "OKX API — ZEC-USDT perpetual funding rate history",
   "u": "https://www.okx.com/api/v5/public/funding-rate-history?instId=ZEC-USDT-SWAP"
+ },
+ "coinalyze": {
+  "t": "Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)",
+  "u": "https://coinalyze.net/zcash/funding-rate/"
+ },
+ "gateapi": {
+  "t": "Gate API — ZEC_USDT perpetual: funding rate, interval, next funding time, open interest; funding history",
+  "u": "https://www.gate.com/docs/developers/apiv4/en/#futures"
+ },
+ "bitgetapi": {
+  "t": "Bitget API — ZECUSDT perpetual: funding rate and interval, open interest (holding amount); funding history",
+  "u": "https://www.bitget.com/api-doc/contract/market/Get-Current-Funding-Rate"
+ },
+ "kucoinapi": {
+  "t": "KuCoin Futures API — ZECUSDTM: funding rate, interval, open interest; funding history",
+  "u": "https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-symbol"
+ },
+ "mexcapi": {
+  "t": "MEXC Futures API — ZEC_USDT: funding rate, cycle, open interest; funding history",
+  "u": "https://mexcdevelop.github.io/apidocs/contract_v1_en/"
+ },
+ "bingxapi": {
+  "t": "BingX API — ZEC-USDT perpetual: funding rate, interval, open interest; funding history",
+  "u": "https://bingx-api.github.io/docs/#/en-us/swapV2/market-api.html"
+ },
+ "bitunixapi": {
+  "t": "Bitunix Futures API — ZECUSDT: funding rate and interval",
+  "u": "https://openapidoc.bitunix.com/doc/market/get_funding_rate.html"
+ },
+ "asterapi": {
+  "t": "Aster API — ZECUSDT perpetual: funding rate, open interest",
+  "u": "https://github.com/asterdex/api-docs"
+ },
+ "lighterapi": {
+  "t": "Lighter API — ZEC perpetual: open interest and funding rate",
+  "u": "https://apidocs.lighter.xyz/"
  }
 }

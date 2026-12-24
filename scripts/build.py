@@ -849,7 +849,7 @@ def build():
                 idx.append({"u": f.name + ("#" + tid.group(1) if tid else ""), "p": title, "h": clean(th), "t": clean(td)[:400], "l": lang})
     (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
     # removed pages (owner, 24 Dec 2026: quarterly report and fact sheet don't fit a crypto asset): keep old links working
-    for old, new in (("report.html", "updates.html"), ("factsheet.html", "index.html"), ("deck.html", "index.html"), ("verify.html", "network.html")):
+    for old, new in (("report.html", "updates.html"), ("factsheet.html", "index.html"), ("deck.html", "index.html"), ("verify.html", "network.html"), ("valuation.html", "leverage.html")):
         (OUT / old).write_text(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="https://casezcash.com/{new}"><p>This page was retired. <a href="{new}">Continue</a>.</p>')
     # internal links to page anchors that no longer exist (e.g. after a section was merged or renamed)
     _ids = {f.name: set(re.findall(r'\sid="([^"]+)"', f.read_text())) for f in OUT.glob("*.html")}
