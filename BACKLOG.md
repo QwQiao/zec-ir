@@ -259,6 +259,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Site changelog (About → #changelog, generated from git log at build)
 
 ## Shipped earlier
+- [x] (24 Dec) Build fills every live-data span it can compute, not only "—" placeholders: ~40 figures typed into pages when written (FAQ/risks/deck '63%/57% below peak' → 53%, debate fund/runway/hashrate/rank, guide/faq Sapling balance, factsheet fee, roadmap Ironwood share) now stay current for print, previews, no-JS readers and deck.pdf
 
 - [x] Apply fact-check results (corrections to data/facts.json and page claims)
 - [x] Price section on Overview: 1Y chart, returns (7d/30d/1y), drawdown from ATH, 2026 range

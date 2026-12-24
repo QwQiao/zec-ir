@@ -614,6 +614,7 @@ def live_fallback(doc):
         "lockbox_c": lambda: compact(P["lockbox"]), "lockbox_i": lambda: grp(round(P["lockbox"])),
         "lockbox_usd": lambda: compact(P["lockbox"] * pr, "$"), "fdldf_c": lambda: grp(round(P["fdldf"])),
         "fdldf_usd": lambda: compact(P["fdldf"] * pr, "$"), "lockboxes_all": lambda: grp(round(P["lockbox"] + P["fdldf"])),
+        "pct_ironwood_sh": lambda: f"{round(P['ironwood'] / sh * 100)}%" if P.get("ironwood") and sh else None,
         "zcg_runway": lambda: f"about {6 * pr / 1300:.1f} years" if lang == "en" else None,
     }
     def sub(m):
@@ -625,7 +626,8 @@ def live_fallback(doc):
         except Exception:
             return m.group(0)
         return m.group(1) + html.escape(v) + m.group(3) if v else m.group(0)
-    return re.sub(r'(<[a-z0-9]+ [^>]*data-live="(\w+)"[^>]*>)—(</)', sub, doc)
+    # fill every span we can compute, not just "—" placeholders: a figure typed into the page when it was written goes stale for print, previews and no-JS readers
+    return re.sub(r'(<[a-z0-9]+ [^>]*data-live="(\w+)"[^>]*>)[^<]*(</)', sub, doc)
 
 
 def faq_ld(doc, url):
