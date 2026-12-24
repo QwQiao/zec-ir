@@ -1,0 +1,110 @@
+<!--meta
+title: Как безопасно хранить ZEC
+description: Руководство простым языком о безопасном хранении Zcash (ZEC): выбор между ETF, биржей и самостоятельным хранением, выбор экранированного кошелька, резервное копирование, вывод с бирж, перенос старых средств, ключи просмотра и защита от мошенников.
+nav: invest
+lang: ru
+search: мошенничество, мошенники, фишинг, фальшивая поддержка, выдача себя за другого, кошелёк, аппаратный кошелёк, самостоятельное хранение, сид-фраза, фраза восстановления, резервная копия, миграция, nu8, что мне делать, безопасность, версии кошельков, последняя версия, app store, iphone, android, zodl, zkool, zingo, edge, unstoppable, vizor, из sapling в ironwood, перенести sapling
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Руководство</p>
+    <h1>Как безопасно хранить ZEC.</h1>
+    <p class="lede">Семь шагов от «хочу экспозицию» до «мои ZEC конфиденциальны, сохранены в резервной копии и принадлежат мне». Пропустите то, что к вам не относится. Это общая информация, а не финансовая рекомендация или совет по безопасности для вашей ситуации.</p>
+    <p class="small" style="margin-top:14px"><!--langlinks--></p>
+    <p class="asof">Последнее обновление: <b>{{page_updated}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">После NU8 (17 декабря 2026 г.)</span>
+      <h3>Что мне делать? Зависит от того, где находятся ваши ZEC.</h3>
+      <div class="nu8-tabs" role="tablist" aria-label="Где находятся ваши ZEC"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">На бирже</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">В ETF или ETP</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">Прозрачный адрес, свой кошелёк</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Sapling (старый экранированный)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">Не уверен</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>Пока они там, ничего не меняется. При выводе отправляйте их на адрес Ironwood или прозрачный адрес, но никогда не на адрес Sapling: после NU8 в Sapling ничего нового поступить не может.{{src:zechubnu8}} <a href="invest.html#exchanges" hreflang="en">Заметки о биржах (на английском) →</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>Ничего делать не нужно. ZEC хранит кастодиан фонда, поэтому обновления — его забота. Для участия в голосованиях держателей требовались ZEC в вашем собственном кошельке Ironwood на момент снимка, поэтому держатели паёв фонда участвовать не могут.{{src:nu7vote}}</p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>Два варианта. Экранируйте их в Ironwood ради конфиденциальности и права голоса в будущих голосованиях держателей,{{src:nu7vote}} или, если вы держите их на прозрачном адресе долгосрочно, переведите их на постквантовый адрес (Bonsai): Zodl 3.23 это поддерживает, и ZODL рекомендует это для старых прозрачных средств.{{src:zodlnu8,pqblock}} Защиту получают только перемещённые монеты.</p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>Ваши средства не заморожены и остаются доступными для расходования, но в Sapling ничего нового поступить не может. Сейчас в Sapling всё ещё находится <b data-live="sapling">около 245 000</b> ZEC (<span data-live="sapling_usd">live</span>).{{src:node}} Протокол позволяет вывести их, в том числе в Ironwood; в Zodl 3.24.0 для Android и iPhone появилась миграция из Sapling в Ironwood в один шаг (22 декабря 2026 г.), а ZODL сообщает, что готовится более конфиденциальный способ.{{src:zodl3240,zodlios3240}} <b>О конфиденциальности:</b> чистая сумма, которую каждая транзакция выводит из Sapling, публична (именно так любой может подсчитать объём пула), поэтому вывод всего одним переводом раскрывает этот баланс в блокчейне.{{src:zip209,zodl3240}}{{src:zechubnu8,zodlnu8}} ZEC в Sapling не могут голосовать.{{src:nu7vote}} Черновик ZIP (добавлен 20 декабря 2026 г.) позволил бы сети заморозить экранированные пулы, если квантовая атака станет неизбежной; предложение от 22 декабря планирует восстановление для Sapling и Orchard в NU9, но нестандартные ключи могут быть не охвачены, поэтому вывести средства раньше — более безопасный выбор.{{src:freezezippr,freezedraft}} <b>Новое предложение, 22 декабря 2026 г.:</b> десять групп, включая Zcash Foundation, ZODL, Shielded Labs, Zcash Labs и Valar Group, предлагают софтфорк 12 января 2027 года, который приостановит все выводы из Sapling, пока не заработает постквантовый метод восстановления (запланирован для NU9 в январе или для более позднего обновления). Приостановленные средства нельзя будет перемещать; ожидается, что средства из стандартных кошельков с сид-фразой можно будет восстановить, когда выводы снова откроются. Решение не принято: опрос сообщества (ZCAP) открылся 23 декабря, и, по словам Zcash Foundation, в те же даты проходит необязывающий опрос держателей; оба закрываются 5 января в 23:59 UTC, и согласиться должны также майнеры.{{src:zfsappoll}} Авторы предложения советуют перевести ZEC из Sapling в Ironwood или на постквантовый прозрачный адрес до 12 января; средства из нестандартных конфигураций, например ключей, экспортированных из zcashd, могут оказаться невосстановимыми.{{src:saplingpause}} 24 декабря разработчик str4d назвал экспорт ключей Sapling из zcashd серьёзной проблемой для схемы восстановления, которая всё ещё разрабатывается; резервные копии в виде сид-фразы работают во всех современных кошельках.{{src:str4dkeys}} <b>Как вывести средства уже сегодня:</b> Zkool умеет переводить средства из Sapling в Ironwood (как это сделать, показано в видео Shielded Labs, ссылка на которое есть в ветке обсуждения предложения), а спасательный кошелёк Argos от Sovright восстанавливает старые сид-фразы ZecWallet Lite, файлы wallet.dat от zcashd и отдельные ключи Sapling и переводит средства на современный адрес Zcash.{{src:zkoolsapvid,argos}} Если ваш ключ был экспортирован из zcashd или не опирается на сид-фразу, которая у вас сохранилась, авторы предложения советуют переводить средства сейчас, а также проверить старые кошельки, экземпляры zcashd и резервные копии на предмет забытых балансов в Sapling.{{src:saplingpause}} Один из разработчиков протокола Zcash перечисляет наиболее уязвимые случаи: «голые» ключи расходования, экспортированные из кошельков, ключи из генераторов красивых адресов, не следовавших спецификации, и ключи мультиподписи FROST. 23 декабря Zcash Foundation попросил всех, кто держит ZEC в мультиподписи FROST, сейчас же перевести их на обычный аккаунт Ironwood или на постквантовый прозрачный адрес (что сделает средства публичными): первый запланированный метод восстановления не будет поддерживать ключи FROST (поддержка может появиться позже, но к нужному сроку не планируется).{{src:frostqsk}} Это почти никого не касается: FROST когда-либо предлагали лишь несколько кошельков, в основном тестовые программы.{{src:zffrost}} Konclave, один из кошельков с FROST, 24 декабря выпустил версию 0.27.3: она запрещает создание новых хранилищ и позволяет существующим вывести средства обычным платежом, одобренным привычным порогом подписей, на обычный экранированный кошелёк с одной подписью; хранилища, которые приложение помечает как Open, в этой версии не могут подписать платёж, поэтому их владельцам следует связаться с разработчиком.{{src:konclave0273}}{{src:dairasap}} <b>Остерегайтесь мошенников:</b> никому не нужны ваша сид-фраза или ключи, чтобы вам помочь, и никто не может разблокировать средства за вас; считайте любое такое предложение мошенничеством.{{src:saplingpause}}</p></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>Переведите их в Ironwood с помощью пошагового переноса в Zodl; в голосованиях держателей учитывались только ZEC в Ironwood.{{src:zodlios,zodlandroid,nu7vote}} Если можете подождать, выберите “Migrate with privacy”: немедленный вариант отправляет весь баланс одной транзакцией, что менее конфиденциально. Кроме того, по умолчанию Zodl оставляет небольшой остаток неперенесённым.{{src:zodlios,zodlandroid}}</p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>Для ZEC, уже находящихся в Ironwood, перевод не ожидается. План — обновить пул на месте. Один из вариантов позволил бы обновлённому кошельку расходовать существующие ноты с теми же ключами и адресами. Окончательный дизайн не определён.{{src:saplingpause,iwtransfer,nu10choice}}</p><p>Для восстановления всё равно потребуется обновление сети. Работа над NU9 также нацелена на конфиденциальность новых платежей. Jack Grigg оценил появление защиты от подделки монет первым кварталом 2027 года. Дата активации не назначена.{{src:zip2005,nu9priv,gspq}} В прошлых голосованиях держателей учитывались балансы в Ironwood на определённой высоте блока (снимок).{{src:nu7vote}} <a href="roadmap.html#pq" hreflang="en">Предлагаемая дорожная карта (на английском) →</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>Сначала обновите приложение кошелька. Кошельки вроде Zodl предлагают перенести средства из Orchard.{{src:zodlios,zodlandroid}} Никогда не переходите по ссылке на «миграцию», которую вам кто-то прислал: см. <a href="#scams">шаг 7</a>.</p></div>
+    </div>
+    <div class="card" id="addrcheck" style="margin-top:20px">
+      <span class="k">Проверка адреса</span>
+      <h3>Не знаете, какой у вас тип адреса?</h3>
+      <p class="small">Вставьте адрес для получения (никогда не вставляйте сид-фразу или закрытый ключ). Проверка выполняется только в вашем браузере; никуда ничего не отправляется. Адрес показывает, куда поступят новые средства, а не где лежат уже имеющиеся: окончательный ответ даёт экран баланса вашего кошелька.</p>
+      <label for="addrIn" class="small muted">Адрес Zcash</label>
+      <input id="addrIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">Префиксы взяты из спецификации протокола, ZIP 316 и ZIP 320.{{src:protospec,zip316,zip320}}</p>
+    </div>
+  </div>
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));});</script>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Как вы храните</th><th>Ключи у вас</th><th>Конфиденциальность</th><th>Можно голосовать</th><th>Главный риск</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> на брокерском счёте (ZCSH, ZCASH, Valour)</td><td>Нет</td><td>Нет</td><td>Нет</td><td>Комиссии (2,5 % в год у ZCSH) и ошибка слежения{{src:zcsh424}}</td></tr>
+        <tr><td><b>Счёт на бирже</b></td><td>Нет</td><td>Нет, пока средства на бирже</td><td>Нет</td><td>Банкротство биржи, заморозка или делистинг{{src:krakenindia}}</td></tr>
+        <tr><td><b>Экранированный кошелёк</b> под вашим контролем</td><td>Да</td><td>Полная, при экранировании</td><td>Да (Ironwood)</td><td>Потеря фразы восстановления</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Решите, как вы хотите их хранить</h2>
+        <p>Если вам нужна только ценовая экспозиция на пенсионном или брокерском счёте, проще всего биржевой продукт; при этом вы не будете владеть настоящими ZEC и пользоваться их конфиденциальностью. Если вы хотите пользоваться Zcash или голосовать в опросах держателей, вам нужен кошелёк под вашим контролем. Многие делают и то, и другое.</p>
+        <p class="small"><a href="invest.html" hreflang="en">Все способы получить экспозицию (на английском) →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Выберите экранированный кошелёк</h2>
+        <p>Используйте актуальный кошелёк, который экранирует по умолчанию, например <b>Zodl</b> (от бывшей команды ECC). Среди других кошельков Zcash — Zingo, Edge, Unstoppable и Vizor; сначала проверьте в примечаниях к выпуску, поддерживает ли кошелёк Ironwood, потому что теперь Ironwood — единственный экранированный пул, принимающий депозиты.{{src:nu63z,zip280}} Для крупных сумм аппаратный кошелёк хранит ключи офлайн: <b>Ledger</b> (экранированные средства на компьютере; мобильная версия скоро) и <b>Keystone</b> поддерживают экранированные ZEC в Ironwood; Trezor поддерживает только прозрачные ZEC.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Последние версии для iPhone</h3>
+          <table class="data wv-t"><thead><tr><th>Кошелёк</th><th>Версия</th><th>Выпущена</th><th>После NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 активирован 17 декабря 2026 года. Кошелёк без выпусков с тех пор может по-прежнему работать, но перед перемещением средств проверьте его примечания к выпуску. Проверяется ежедневно по страницам в App Store.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("ru-RU", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "Да" : '<b>Нет</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>Проверьте:</b> скачивайте кошельки только с собственного сайта разработчика или с официальной страницы в магазине приложений. Поддельные приложения-кошельки — распространённый вид мошенничества.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Сохраните фразу восстановления офлайн</h2>
+        <p>Кошелёк показывает фразу восстановления (обычно 24 слова) один раз. Запишите её на бумаге или металле, храните в надёжном месте и никогда не вводите её на сайтах, в чатах и не фотографируйте. Тот, у кого есть фраза, контролирует средства; без неё потеря телефона означает потерю ZEC. Запишите также <b>высоту создания</b> (birthday height) вашего кошелька, чтобы восстановление прошло быстро.</p>
+        <div class="gs-tip"><b>Проверьте её:</b> прежде чем отправлять крупную сумму, восстановите кошелёк из фразы на втором устройстве с небольшим балансом, а затем удалите его с этого устройства, чтобы осталась только ваша резервная копия.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Выведите средства с биржи, затем экранируйте</h2>
+        <p>Биржи различаются. Gemini поддерживает экранированные выводы, а с ноября 2026 года — и экранированные депозиты. Coinbase выводит только на прозрачные адреса, поэтому выводите на прозрачный адрес своего кошелька, а затем используйте в кошельке функцию <b>экранирования</b> (shield), чтобы переместить средства в экранированный пул.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>Совет:</b> сначала отправьте небольшую тестовую сумму и дождитесь её поступления, прежде чем отправлять остальное.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Перенесите старые средства</h2>
+        <p>Если вы держите ZEC в старом кошельке, обновите его. После NU8 (декабрь 2026 года) пул Sapling больше не принимает депозиты; существующие средства в Sapling остаются доступными для расходования. Zodl рекомендует их вывести: его инструмент переноса из Orchard в Ironwood уже работает, а в Zodl 3.24.0 для Android и iPhone (22 декабря 2026 г.) появилась миграция из Sapling в Ironwood в один шаг.{{src:zodl3240,zodlios3240}} В голосованиях держателей учитываются только ZEC в Ironwood.{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
+        <p class="small">Держите прозрачные ZEC долгосрочно? После NU8 их можно перевести на постквантовый (Bonsai) прозрачный адрес; Zodl 3.23 это поддерживает, и ZODL рекомендует это для старых прозрачных средств. Перевод туда экранированных ZEC сделал бы их публичными.{{src:zodlnu8,pqblock}} <a href="network.html#pq" hreflang="en">Трекер миграции (на английском) →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Знайте, как показать свою историю</h2>
+        <p>Экранированность не означает неподотчётность. <b>Ключ просмотра</b> (viewing key) позволяет предоставить бухгалтеру, аудитору или налоговому органу доступ к вашим транзакциям только для чтения, не давая никому возможности тратить средства.{{src:zdocsaddr}} Передачу ключа нельзя отменить: тот, у кого он есть, сможет и дальше видеть активность этого кошелька, поэтому подумайте об отдельном кошельке для средств, которые вам нужно раскрывать. Сохраняйте записи о покупках и переводах для налоговых целей, как и для любого другого актива.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Игнорируйте всех, кто связывается с вами первым</h2>
+        <p>Ни одна организация Zcash не будет писать вам о ваших средствах, просить вашу фразу восстановления или предлагать «аирдроп» или «миграцию», для которых нужно подключить кошелёк. Обновления происходят в том кошельке, которым вы уже пользуетесь. Если сомневаетесь, загляните на <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">форум сообщества</a> или в <a href="signal.html" hreflang="en">последние новости (на английском)</a>.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">Поддержка в кошельках и на биржах часто меняется. Перед перемещением средств проверяйте актуальную документацию каждого провайдера. См. также (на английском): <a href="invest.html#where" hreflang="en">где доступ ограничен</a> и <a href="risks.html" hreflang="en">факторы риска</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Источники</h3>{{sources}}</div></section>

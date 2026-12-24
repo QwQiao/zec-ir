@@ -25,7 +25,7 @@ cd site && python3 -m http.server 8765   # open http://localhost:8765
 1. Every factual claim carries a citation: `{{src:key}}` with `key` in `data/sources.json` (`{"t": title, "u": url}`).
    Verify against the primary source (ZIPs, SEC filings, official posts, chain data) before writing. Never invent or estimate figures.
 2. Live numbers come from data, not prose: use `data-live` / `{{f:key}}` facts instead of hard-coding values that change.
-3. Fixing a wrong claim: correct it everywhere (grep all pages incl. es/pt/tr), add an entry to `data/corrections.json`,
+3. Fixing a wrong claim: correct it everywhere (grep all pages incl. the translations: es/pt/tr/zh/ja/ko/ru/de/fr overviews and guide-*.html), add an entry to `data/corrections.json`,
    and add a regex to `data/guard.json` so the build fails if it comes back. Optional keys: `skip` (page names to ignore, e.g. dated letters) and `while_tentative` (only enforced while an events.json event whose title contains that text has `"tentative": true`).
 4. Link to research; never repeat price targets, ratings or advice. "Not investment advice" stays.
 5. Dates in en-GB ("22 Dec 2026"), times in UTC with the label.
@@ -48,3 +48,4 @@ Search: a page's `<!--meta` block may carry `search: term, term` (what people ty
 
 - Agents without access to the Zcash forum or other GitHub repos (e.g. cloud sessions) can read what the hourly job fetched from the `gh-pages` branch: `gh api -H 'Accept: application/vnd.github.raw' 'repos/QwQiao/zec-ir/contents/data/<file>?ref=gh-pages'`. Useful files: `news.json` (forum topics, ZIP merges, node and wallet releases, org blogs), `watch.json` (the latest 5 posts of key forum threads, e.g. t/60414 Sapling-pause proposal and polls; edit `WATCH_TOPICS` in scripts/update.py to add threads), `wallets.json`, `live.json`, `status.json`.
 - Home-page PRs (owner, 24 Dec 2026): no special hold any more. Review them like any other PR (sources, figures, no trackers or third-party scripts) and merge if accurate and safe.
+- Languages: the overview and holding guide exist in English plus es, pt, tr, zh, ja, ko, ru, de, fr (list in `LANGS` in scripts/build.py, which also generates the hreflang tags and the `<!--langlinks-->` / `<!--footerlangs-->` links). Interface strings for each language live in assets/js/site.js (LOC, QL, address checker, stale-data banner, POOL_T).

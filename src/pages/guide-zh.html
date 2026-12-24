@@ -1,0 +1,111 @@
+<!--meta
+title: 安全持有 ZEC
+description: 一份通俗易懂的 Zcash (ZEC) 安全持有指南：在 ETF、交易所和自托管之间做选择，挑选屏蔽钱包，备份，从交易所提现，转移旧资金，查看密钥（viewing key），以及防范诈骗。
+nav: invest
+lang: zh
+search: 诈骗, 骗局, 钓鱼, 假冒客服, 冒充, 钱包, 硬件钱包, 自托管, 助记词, 恢复短语, 备份, 迁移, nu8, 我该怎么做, 安全, 钱包版本, 最新版本, 应用商店, iphone, android, zodl, zkool, zingo, edge, unstoppable, vizor, sapling 转 ironwood, 转移 sapling
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">指南</p>
+    <h1>安全持有 ZEC。</h1>
+    <p class="lede">七个步骤，从“我想要敞口”到“我的 ZEC 是私密的、已备份的、完全属于我”。不适用的步骤可以跳过。本文为一般性信息，不构成针对你个人情况的财务或安全建议。</p>
+    <p class="small" style="margin-top:14px"><!--langlinks--></p>
+    <p class="small">此处链接的详细页面为英文。</p>
+    <p class="asof">最后更新：<b>{{page_updated}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">自 NU8 起（2026 年 12 月 17 日）</span>
+      <h3>我该怎么做？取决于你的 ZEC 在哪里。</h3>
+      <div class="nu8-tabs" role="tablist" aria-label="你的 ZEC 在哪里"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">在交易所</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">在 ETF 或 ETP 中</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">透明地址，自己的钱包</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Sapling（较早的屏蔽池）</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">不确定</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>只要留在交易所，就没有任何变化。提现时，请发送到 Ironwood 地址或透明地址，切勿发送到 Sapling 地址：自 NU8 起，新资金无法再进入 Sapling。{{src:zechubnu8}} <a href="invest.html#exchanges" hreflang="en">交易所说明（英文）→</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>无需任何操作。ZEC 由基金托管方持有，升级是托管方的事。以往的持币者投票要求在快照时 ZEC 位于你自己的 Ironwood 钱包中，因此基金持有者无法参与。{{src:nu7vote}}</p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>有两种选择。将其屏蔽转入 Ironwood，以获得隐私并在未来的持币者投票中拥有发言权；{{src:nu7vote}} 或者，如果你打算长期以透明方式持有，就将其转入后量子（Bonsai）地址：Zodl 3.23 支持此功能，ZODL 也建议旧的透明资金这样做。{{src:zodlnu8,pqblock}} 只有被转移的币才能获得这种保护。</p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>你的资金没有被冻结，仍然可以花费，但新资金无法再进入 Sapling。目前仍有 <b data-live="sapling">约 245,000</b> 枚 ZEC 留在 Sapling 中（<span data-live="sapling_usd">live</span>）。{{src:node}} 协议允许你将其转出，包括转入 Ironwood；Android 和 iPhone 版 Zodl 3.24.0 新增了一步完成的 Sapling 转 Ironwood 迁移功能（2026 年 12 月 22 日），ZODL 表示更私密的方法即将推出。{{src:zodl3240,zodlios3240}} <b>隐私提示：</b>每笔交易从 Sapling 转出的净金额是公开的（任何人正是借此统计该池总量），因此一次性全部转出会在链上暴露这笔余额。{{src:zip209,zodl3240}}{{src:zechubnu8,zodlnu8}} Sapling 中的 ZEC 不能投票。{{src:nu7vote}} 一份 ZIP 草案（2026 年 12 月 20 日加入）将允许网络在量子攻击迫在眉睫时冻结屏蔽池；12 月 22 日的提案计划在 NU9 中为 Sapling 和 Orchard 提供恢复，但非标准密钥可能不在覆盖范围内，因此尽早转出是更安全的选择。{{src:freezezippr,freezedraft}} <b>新提案，2026 年 12 月 22 日：</b>包括 Zcash Foundation、ZODL、Shielded Labs、Zcash Labs 和 Valar Group 在内的十个团体提议于 2027 年 1 月 12 日进行一次软分叉，暂停所有 Sapling 转出，直到后量子恢复方法上线（计划在 1 月的 NU9 或之后的升级中）。被暂停的资金将无法转移；来自标准助记词钱包的资金预计在恢复转出后可以找回。此事尚未决定：社区（ZCAP）民意调查已于 12 月 23 日开启，Zcash Foundation 表示，一项不具约束力的持币者民意调查也在同一时段进行；两者均于 1 月 5 日 23:59 UTC 截止，并且还需要矿工同意。{{src:zfsappoll}} 提案方建议在 1 月 12 日之前将 Sapling 中的 ZEC 转入 Ironwood 或后量子透明地址；来自非标准设置的资金（例如从 zcashd 导出的密钥）可能无法找回。{{src:saplingpause}} 12 月 24 日，开发者 str4d 称，zcashd 的 Sapling 密钥导出对仍在设计中的恢复方案而言是一个重大问题；助记词备份在所有现代钱包中都可以使用。{{src:str4dkeys}} <b>现在就转出：</b>Zkool 可以将 Sapling 资金转入 Ironwood（提案讨论帖中链接的一段 Shielded Labs 视频演示了操作方法），Sovright 的 Argos 救援钱包可以恢复旧的 ZecWallet Lite 助记词、zcashd wallet.dat 文件和独立的 Sapling 密钥，并将资金归集到一个现代 Zcash 地址。{{src:zkoolsapvid,argos}} 提案方表示，如果你的密钥是从 zcashd 导出的，或没有你仍持有的助记词作为备份，就应立即转出，并检查旧钱包、zcashd 实例和备份中是否有被遗忘的 Sapling 余额。{{src:saplingpause}} Zcash 的一位协议设计者列出了风险最高的情况：从钱包导出的单独花费密钥、未遵循规范的靓号地址生成器所生成的密钥，以及 FROST 多签密钥。12 月 23 日，Zcash Foundation 要求所有在 FROST 多签中持有 ZEC 的人立即将其转入普通 Ironwood 账户或后量子透明地址（这会使资金公开）：首个计划中的恢复方法将不支持 FROST 密钥（之后可能会支持，但并未计划及时推出）。{{src:frostqsk}} 几乎没有人受到影响；只有少数钱包（大多是测试软件）曾提供 FROST。{{src:zffrost}} FROST 钱包之一 Konclave 于 12 月 24 日发布了 0.27.3 版本：它停止创建新金库，并允许现有金库通过一笔普通付款（经通常的阈值批准）将资金转出到普通的单签屏蔽钱包；被该应用标记为 Open 的金库在此版本中无法签署付款，持有此类金库的用户应联系开发者。{{src:konclave0273}}{{src:dairasap}} <b>谨防诈骗：</b>任何人帮助你都不需要你的助记词或密钥，也没有人能为你解除资金暂停；任何此类提议都应视为诈骗。{{src:saplingpause}}</p></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>使用 Zodl 的引导式转移将其转入 Ironwood；只有 Ironwood 中的 ZEC 计入过持币者投票。{{src:zodlios,zodlandroid,nu7vote}} 如果可以等待，请选择“Migrate with privacy”（隐私迁移）：立即迁移选项会在一笔交易中发送全部余额，隐私性较差。Zodl 默认还会留下一小笔余额不转移。{{src:zodlios,zodlandroid}}</p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>已在 Ironwood 中的 ZEC 预计无需转移。计划是原地升级该池。其中一个候选方案将允许更新后的钱包使用相同的密钥和地址花费现有票据。最终设计尚未确定。{{src:saplingpause,iwtransfer,nu10choice}}</p><p>恢复仍需要一次网络升级。NU9 的工作也以新付款的隐私为目标。Jack Grigg 估计防伪造保护将在 2027 年第一季度推出。尚未确定激活日期。{{src:zip2005,nu9priv,gspq}} 以往的持币者投票按快照高度时的 Ironwood 余额计票。{{src:nu7vote}} <a href="roadmap.html#pq" hreflang="en">提议的路线图（英文）→</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>先更新你的钱包应用。Zodl 等钱包会提示你转移 Orchard 资金。{{src:zodlios,zodlandroid}} 切勿点击别人发给你的任何“迁移”链接：见<a href="#scams">第 7 步</a>。</p></div>
+    </div>
+    <div class="card" id="addrcheck" style="margin-top:20px">
+      <span class="k">地址检查器</span>
+      <h3>不确定自己的地址是哪种类型？</h3>
+      <p class="small">粘贴一个收款地址（切勿粘贴助记词或私钥）。检查只在你的浏览器中运行，不会向任何地方发送数据。地址显示的是新资金将去往哪里，而不是你现有资金所在的位置：以钱包余额页面为准。</p>
+      <label for="addrIn" class="small muted">Zcash 地址</label>
+      <input id="addrIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">前缀来自协议规范、ZIP 316 和 ZIP 320。{{src:protospec,zip316,zip320}}</p>
+    </div>
+  </div>
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));});</script>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>持有方式</th><th>你掌控密钥</th><th>隐私</th><th>可投票</th><th>主要风险</th></tr></thead>
+      <tbody>
+        <tr><td>券商账户中的 <b>ETF / ETP</b>（ZCSH、ZCASH、Valour）</td><td>否</td><td>无</td><td>否</td><td>费用（ZCSH 每年 2.5%）和跟踪误差{{src:zcsh424}}</td></tr>
+        <tr><td><b>交易所账户</b></td><td>否</td><td>留在交易所期间没有</td><td>否</td><td>交易所倒闭、冻结或下架{{src:krakenindia}}</td></tr>
+        <tr><td>你掌控的<b>屏蔽钱包</b></td><td>是</td><td>屏蔽时完全私密</td><td>是（Ironwood）</td><td>丢失恢复短语</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>决定持有方式</h2>
+        <p>如果你只想在退休账户或券商账户中获得价格敞口，交易所交易产品最简单；但你不会持有真正的 ZEC，也无法使用其隐私功能。如果你想使用 Zcash，或参与持币者投票，就需要一个由你掌控的钱包。很多人两者兼有。</p>
+        <p class="small"><a href="invest.html" hreflang="en">获得敞口的所有方式（英文）→</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>选择屏蔽钱包</h2>
+        <p>使用默认屏蔽的最新钱包，例如 <b>Zodl</b>（来自前 ECC 团队）。其他 Zcash 钱包包括 Zingo、Edge、Unstoppable 和 Vizor；请先查看钱包的版本说明确认支持 Ironwood，因为 Ironwood 现在是唯一接受存入的屏蔽池。{{src:nu63z,zip280}} 对于较大金额，硬件钱包可让密钥保持离线：<b>Ledger</b>（桌面端支持屏蔽；移动端即将推出）和 <b>Keystone</b> 支持屏蔽的 Ironwood ZEC；Trezor 仅支持透明 ZEC。{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">iPhone 最新版本</h3>
+          <table class="data wv-t"><thead><tr><th>钱包</th><th>版本</th><th>发布日期</th><th>NU8 之后？</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 于 2026 年 12 月 17 日激活。此后没有发布新版本的钱包可能仍然可用，但转移资金前请查看其版本说明。每日根据 App Store 页面检查。{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("zh-CN", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "是" : '<b>否</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>注意：</b>只从开发者官网或官方应用商店页面下载钱包。假冒钱包应用是一种常见骗局。</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>离线备份恢复短语</h2>
+        <p>你的钱包只会显示一次恢复短语（通常为 24 个单词）。把它写在纸上或金属上，存放在安全的地方，切勿输入到任何网站、聊天中，也不要拍照。任何拥有该短语的人都能控制资金；没有它，手机丢失就意味着 ZEC 丢失。同时记下钱包的<b>生日高度</b>（birthday height），这样恢复会更快。</p>
+        <div class="gs-tip"><b>测试一下：</b>在发送大额资金之前，先在第二台设备上用该短语恢复一个只有少量余额的钱包，然后从该设备上删除它，只保留你的备份。</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>从交易所提现，然后屏蔽</h2>
+        <p>各交易所情况不同。Gemini 支持屏蔽提现，并自 2026 年 11 月起支持屏蔽充值。Coinbase 只能提现到透明地址，因此请提现到你钱包的透明地址，再使用钱包的<b>屏蔽</b>（shield）选项将资金转入屏蔽池。{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>提示：</b>先发送一小笔测试金额，等到账后再发送其余部分。</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>把旧资金转向新池</h2>
+        <p>如果你在旧钱包中持有 ZEC，请更新它。自 NU8（2026 年 12 月）起，Sapling 池不再接受存入；现有的 Sapling 资金仍可花费。Zodl 建议将其转出：其 Orchard 转 Ironwood 工具已上线，Android 和 iPhone 版 Zodl 3.24.0（2026 年 12 月 22 日）新增了一步完成的 Sapling 转 Ironwood 迁移功能。{{src:zodl3240,zodlios3240}} 只有 Ironwood 中的 ZEC 计入持币者投票。{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
+        <p class="small">长期持有透明 ZEC？自 NU8 起，它可以转入后量子（Bonsai）透明地址；Zodl 3.23 支持此功能，ZODL 也建议旧的透明资金这样做。将屏蔽 ZEC 转到那里会使其公开。{{src:zodlnu8,pqblock}} <a href="network.html#pq" hreflang="en">迁移追踪（英文）→</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>了解如何出示交易记录</h2>
+        <p>屏蔽并不意味着无法问责。<b>查看密钥</b>（viewing key）可让你向会计师、审计师或税务机关共享交易的只读访问权限，而不赋予任何人花费资金的能力。{{src:zdocsaddr}} 共享后无法撤回：持有该密钥的人可以持续看到该钱包的活动，因此可以考虑为需要披露的资金单独使用一个钱包。与任何资产一样，请保留购买和转账记录以备报税。</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>不理会任何主动联系你的人</h2>
+        <p>任何 Zcash 组织都不会就你的资金给你发消息、索要你的恢复短语，或提供需要你连接钱包的“空投”或“迁移”。升级是在你已在使用的钱包软件中进行的。如有疑问，请查看<a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">社区论坛</a>或<a href="signal.html" hreflang="en">近期新闻（英文）</a>。</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">钱包和交易所的支持情况经常变化。转移资金前，请查阅各服务商的最新文档。另请参阅（英文）：<a href="invest.html#where" hreflang="en">访问受限的地区</a>和<a href="risks.html" hreflang="en">风险因素</a>。</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">来源</h3>{{sources}}</div></section>

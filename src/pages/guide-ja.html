@@ -1,0 +1,111 @@
+<!--meta
+title: ZECを安全に保有する方法
+description: Zcash（ZEC）を安全に保有するためのわかりやすいガイド：ETF・取引所・セルフカストディの選び方、シールドウォレットの選択、バックアップ、取引所からの出金、古い資金の移動、閲覧キー、詐欺の避け方。
+nav: invest
+lang: ja
+search: 詐欺, スキャム, フィッシング, 偽サポート, なりすまし, ウォレット, ハードウェアウォレット, セルフカストディ, シードフレーズ, リカバリーフレーズ, バックアップ, 移行, nu8, どうすればいい, 安全, ウォレットのバージョン, 最新バージョン, App Store, iPhone, Android, zodl, zkool, zingo, edge, unstoppable, vizor, SaplingからIronwoodへ, Saplingの移動
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">ガイド</p>
+    <h1>ZECを安全に保有する方法。</h1>
+    <p class="lede">「エクスポージャーが欲しい」から「自分のZECはプライベートで、バックアップがあり、自分のものだ」までの7つのステップ。当てはまらないものは飛ばしてください。これは一般的な情報であり、あなたの状況に合わせた金融上・セキュリティ上の助言ではありません。</p>
+    <p class="small">ここからリンクしている詳細ページは英語です。</p>
+    <p class="small" style="margin-top:14px"><!--langlinks--></p>
+    <p class="asof">最終更新：<b>{{page_updated}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">NU8（2026年12月17日）以降</span>
+      <h3>どうすればいい？ ZECがどこにあるかによります。</h3>
+      <div class="nu8-tabs" role="tablist" aria-label="ZECの保管場所"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">取引所</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">ETFまたはETP</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">透明アドレス（自分のウォレット）</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Sapling（旧シールド）</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">わからない</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>取引所に置いている間は何も変わりません。出金するときは、Ironwoodアドレスか透明アドレスに送り、Saplingアドレスには決して送らないでください。NU8以降、Saplingには新たに何も入れられません。{{src:zechubnu8}} <a href="invest.html#exchanges" hreflang="en">取引所に関する注意（英語）→</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>何もする必要はありません。ZECはファンドのカストディアンが保管しているので、アップグレードへの対応はカストディアンの役割です。保有者投票ではこれまで、スナップショット時点で自分のIronwoodウォレットにZECがあることが条件だったため、ファンドの保有者は参加できません。{{src:nu7vote}}</p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>選択肢は2つです。プライバシーと今後の保有者投票での発言権のためにIronwoodへシールドするか、{{src:nu7vote}} 長期的に透明のまま持つなら、ポスト量子（Bonsai）アドレスへ移します。Zodl 3.23はこれに対応しており、ZODLは従来の透明アドレスの資金についてこれを推奨しています。{{src:zodlnu8,pqblock}} 保護を得られるのは、移動させたコインだけです。</p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>資金は凍結されておらず引き続き使えますが、Saplingには新たに何も入れられません。現在、<b data-live="sapling">約245,000</b> ZECがまだSaplingにあります（<span data-live="sapling_usd">リアルタイム</span>）。{{src:node}} プロトコル上、Ironwoodを含めて資金を移し出すことができます。AndroidとiPhone向けのZodl 3.24.0は、SaplingからIronwoodへの1ステップ移行を追加しました（2026年12月22日）。ZODLは、よりプライベートな方法も準備中だとしています。{{src:zodl3240,zodlios3240}} <b>プライバシーに関する注意：</b>各トランザクションがSaplingから移し出す正味の金額は公開されます（誰でもプールの合計を算出できるのはこのためです）。そのため、一度の送金ですべてを移すと、その残高がチェーン上で明らかになります。{{src:zip209,zodl3240}}{{src:zechubnu8,zodlnu8}} SaplingのZECは投票できません。{{src:nu7vote}} ZIPの草案（2026年12月20日に追加）は、量子攻撃が差し迫った場合にネットワークがシールドプールを凍結できるようにするものです。12月22日の提案ではNU9でSaplingとOrchardのリカバリーを計画していますが、非標準の鍵は対象外となる可能性があるため、早めに移し出すほうが安全です。{{src:freezezippr,freezedraft}} <b>新しい提案（2026年12月22日）：</b>Zcash Foundation、ZODL、Shielded Labs、Zcash Labs、Valar Groupを含む10団体が、2027年1月12日にソフトフォークを行い、ポスト量子リカバリーの方法が稼働するまで（1月のNU9、またはそれ以降のアップグレードで予定）Saplingからのすべての引き出しを一時停止することを提案しています。一時停止された資金は動かせなくなります。標準的なシードフレーズのウォレットの資金は、引き出しが再開されれば回復できる見込みです。まだ決定していません。コミュニティ（ZCAP）の意見調査が12月23日に始まり、Zcash Foundationによると、拘束力のない保有者投票も同じ期間に実施されます。どちらも1月5日 23:59（UTC）に締め切られ、マイナーの同意も必要です。{{src:zfsappoll}} 提案者は、1月12日までにSaplingのZECをIronwoodかポスト量子の透明アドレスへ移すよう勧めています。zcashdからエクスポートした鍵など、非標準の構成の資金は回復できない可能性があります。{{src:saplingpause}} 12月24日、開発者のstr4dは、zcashdのSapling鍵エクスポートが、まだ検討中のリカバリー設計にとって大きな問題だと述べました。シードフレーズのバックアップは、最新のすべてのウォレットで使えます。{{src:str4dkeys}} <b>今すぐ移し出すには：</b>ZkoolはSaplingの資金をIronwoodへ移すことができます（提案スレッドにリンクされたShielded Labsの動画で方法が紹介されています）。また、SovrightのArgosレスキューウォレットは、古いZecWallet Liteのシード、zcashdのwallet.datファイル、単体のSapling鍵を復元し、最新のZcashアドレスへ移します。{{src:zkoolsapvid,argos}} 鍵をzcashdからエクスポートした場合や、今も手元にあるシードフレーズで裏付けられていない場合、提案者は今すぐ移すこと、そして古いウォレット、zcashdのインスタンス、バックアップに忘れられたSaplingの残高がないか確認することを勧めています。{{src:saplingpause}} Zcashのプロトコル設計者の一人は、最もリスクの高いケースとして、ウォレットからエクスポートした単体の支払い鍵、仕様に従っていないバニティアドレス生成ツールの鍵、FROSTマルチシグの鍵を挙げています。12月23日、Zcash Foundationは、FROSTマルチシグでZECを保有している人に対し、今すぐ通常のIronwoodアカウントかポスト量子の透明アドレス（資金が公開されます）へ移すよう呼びかけました。最初に予定されているリカバリー方法はFROSTの鍵に対応しません（将来対応する可能性はありますが、間に合う予定はありません）。{{src:frostqsk}} 影響を受ける人はほとんどいません。FROSTを提供したことのあるウォレットはごく少数で、そのほとんどはテスト用ソフトウェアです。{{src:zffrost}} FROSTウォレットの一つであるKonclaveは、12月24日にバージョン0.27.3を公開しました。新しいボールトの作成を停止し、既存のボールトから、通常のしきい値による承認を経た通常の支払いで、一般的なシングルシグのシールドウォレットへ資金を移し出せるようにしています。アプリで「Open」と表示されるボールトはこのバージョンでは支払いに署名できないため、該当する保有者は開発者に連絡してください。{{src:konclave0273}}{{src:dairasap}} <b>詐欺に注意：</b>あなたを助けるためにシードフレーズや鍵が必要な人はいません。また、誰もあなたの代わりに資金の一時停止を解除することはできません。そのような申し出はすべて詐欺として扱ってください。{{src:saplingpause}}</p></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>Zodlのガイド付き移行でIronwoodへ移してください。保有者投票でこれまでカウントされたのはIronwoodのZECだけです。{{src:zodlios,zodlandroid,nu7vote}} 待てるなら「Migrate with privacy」を選んでください。即時のオプションは全残高を1回のトランザクションで送るため、プライバシーが低くなります。また、Zodlはデフォルトでわずかな残りを移さずに残します。{{src:zodlios,zodlandroid}}</p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>すでにIronwoodにあるZECについては、送金は必要ない見込みです。プールそのものをアップグレードする計画です。候補案の一つでは、更新したウォレットで既存のノートを同じ鍵とアドレスのまま使えるようになります。最終的な設計は未定です。{{src:saplingpause,iwtransfer,nu10choice}}</p><p>リカバリーにはやはりネットワークアップグレードが必要です。NU9の作業では、新しい支払いのプライバシーも目標としています。Jack Griggは、偽造からの保護を2027年第1四半期と見積もりました。有効化の日付は決まっていません。{{src:zip2005,nu9priv,gspq}} 過去の保有者投票では、スナップショットのブロック高におけるIronwoodの残高がカウントされました。{{src:nu7vote}} <a href="roadmap.html#pq" hreflang="en">提案中のロードマップ（英語）→</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>まずウォレットアプリを更新してください。Zodlなどのウォレットは、Orchardの資金を移すよう促します。{{src:zodlios,zodlandroid}} 誰かから送られてきた「移行」リンクには決して従わないでください。<a href="#scams">ステップ7</a>を参照してください。</p></div>
+    </div>
+    <div class="card" id="addrcheck" style="margin-top:20px">
+      <span class="k">アドレスチェッカー</span>
+      <h3>自分のアドレスの種類がわからない？</h3>
+      <p class="small">受信用アドレスを貼り付けてください（シードフレーズや秘密鍵は絶対に貼り付けないでください）。チェックはブラウザ内だけで行われ、どこにも送信されません。アドレスが示すのは新しい資金の送り先であり、既存の資金がどこにあるかではありません。最終的な判断はウォレットの残高画面で行ってください。</p>
+      <label for="addrIn" class="small muted">Zcashアドレス</label>
+      <input id="addrIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">プレフィックスはプロトコル仕様、ZIP 316、ZIP 320に基づきます。{{src:protospec,zip316,zip320}}</p>
+    </div>
+  </div>
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));});</script>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>保有方法</th><th>鍵を自分で管理</th><th>プライバシー</th><th>投票</th><th>主なリスク</th></tr></thead>
+      <tbody>
+        <tr><td>証券口座での<b>ETF / ETP</b>（ZCSH、ZCASH、Valour）</td><td>いいえ</td><td>なし</td><td>不可</td><td>手数料（ZCSHは年2.5%）とトラッキングエラー{{src:zcsh424}}</td></tr>
+        <tr><td><b>取引所の口座</b></td><td>いいえ</td><td>取引所にある間はなし</td><td>不可</td><td>取引所の破綻、凍結、上場廃止{{src:krakenindia}}</td></tr>
+        <tr><td>自分で管理する<b>シールドウォレット</b></td><td>はい</td><td>シールド時は完全</td><td>可（Ironwood）</td><td>リカバリーフレーズの紛失</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>どう保有するかを決める</h2>
+        <p>退職口座や証券口座で価格へのエクスポージャーだけが欲しいなら、上場投資商品が最も簡単です。ただし実際のZECを保有することも、そのプライバシーを使うこともありません。Zcashを使いたい、または保有者投票に参加したいなら、自分で管理するウォレットが必要です。両方を利用する人も多くいます。</p>
+        <p class="small"><a href="invest.html" hreflang="en">エクスポージャーを得るすべての方法（英語）→</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>シールドウォレットを選ぶ</h2>
+        <p><b>Zodl</b>（旧ECCチームによる）のように、デフォルトでシールドする最新のウォレットを使いましょう。ほかのZcashウォレットにはZingo、Edge、Unstoppable、Vizorがあります。現在、入金を受け付けるシールドプールはIronwoodだけなので、まずウォレットのリリースノートでIronwood対応を確認してください。{{src:nu63z,zip280}} 金額が大きい場合は、ハードウェアウォレットで鍵をオフラインに保てます。<b>Ledger</b>（デスクトップでシールド対応、モバイルは今後対応）と<b>Keystone</b>はIronwoodのシールドZECに対応しています。Trezorは透明ZECのみに対応しています。{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">iPhone版の最新バージョン</h3>
+          <table class="data wv-t"><thead><tr><th>ウォレット</th><th>バージョン</th><th>公開日</th><th>NU8以降？</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8は2026年12月17日に有効化されました。それ以降リリースのないウォレットも動作する可能性はありますが、資金を移す前にリリースノートを確認してください。App Storeの掲載情報から毎日確認しています。{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("ja-JP", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "はい" : '<b>いいえ</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>確認：</b>ウォレットは開発者自身のサイトか、公式のアプリストア掲載ページからのみダウンロードしてください。偽のウォレットアプリはよくある詐欺です。</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>リカバリーフレーズをオフラインでバックアップする</h2>
+        <p>ウォレットはリカバリーフレーズ（通常24単語）を一度だけ表示します。紙か金属に書き留めて安全な場所に保管し、ウェブサイトやチャットに入力したり、写真に撮ったりしないでください。フレーズを持っている人は誰でも資金を管理できます。フレーズがなければ、スマートフォンを失うことはZECを失うことを意味します。復元を速くするため、ウォレットの<b>バースデー高</b>（birthday height）も控えておきましょう。</p>
+        <div class="gs-tip"><b>テストする：</b>大きな金額を送る前に、少額の残高で2台目の端末にフレーズからウォレットを復元し、その後その端末から削除して、バックアップだけが残るようにしてください。</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>取引所から出金し、シールドする</h2>
+        <p>取引所によって対応が異なります。Geminiはシールドでの出金に対応し、2026年11月からはシールドでの入金にも対応しています。Coinbaseは透明アドレスへの出金のみなので、ウォレットの透明アドレスへ出金し、その後ウォレットの<b>シールド</b>（shield）機能で資金をシールドプールへ移してください。{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>ヒント：</b>まず少額をテスト送金し、それが届いてから残りを送ってください。</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>古い資金を移す</h2>
+        <p>古いウォレットにZECがある場合は、ウォレットを更新してください。NU8（2026年12月）以降、Saplingプールは入金を受け付けなくなりました。既存のSaplingの資金は引き続き使えます。Zodlは資金を移し出すことを推奨しています。OrchardからIronwoodへの移行ツールはすでに稼働しており、AndroidとiPhone向けのZodl 3.24.0（2026年12月22日）はSaplingからIronwoodへの1ステップ移行を追加しました。{{src:zodl3240,zodlios3240}} 保有者投票でカウントされるのはIronwoodのZECだけです。{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
+        <p class="small">透明ZECを長期保有していますか？ NU8以降、ポスト量子（Bonsai）透明アドレスへ移せるようになりました。Zodl 3.23はこれに対応しており、ZODLは従来の透明アドレスの資金についてこれを推奨しています。シールドされたZECをそこへ移すと公開されてしまいます。{{src:zodlnu8,pqblock}} <a href="network.html#pq" hreflang="en">移行の進捗（英語）→</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>履歴を開示する方法を知っておく</h2>
+        <p>シールドされているからといって、説明責任を果たせないわけではありません。<b>閲覧キー</b>（viewing key）を使えば、誰にも支出する権限を与えずに、会計士、監査人、税務当局と取引履歴への読み取り専用アクセスを共有できます。{{src:zdocsaddr}} 共有は取り消せません。キーを持つ人はそのウォレットの動きを見続けられるため、開示が必要な資金には別のウォレットを使うことを検討してください。他の資産と同様に、税務のために購入や送金の記録を残しておきましょう。</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>向こうから連絡してくる相手は無視する</h2>
+        <p>Zcashの組織があなたの資金についてメッセージを送ったり、リカバリーフレーズを求めたり、ウォレットの接続が必要な「エアドロップ」や「移行」を持ちかけたりすることはありません。アップグレードは、すでに使っているウォレットソフトウェアの中で行われます。迷ったときは<a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">コミュニティフォーラム</a>や<a href="signal.html" hreflang="en">最近のニュース（英語）</a>を確認してください。</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">ウォレットや取引所の対応状況は頻繁に変わります。資金を移す前に、各提供元の最新のドキュメントを確認してください。関連ページ（英語）：<a href="invest.html#where" hreflang="en">アクセスが制限されている地域</a>、<a href="risks.html" hreflang="en">リスク要因</a>。</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">出典</h3>{{sources}}</div></section>

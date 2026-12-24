@@ -1,0 +1,110 @@
+<!--meta
+title: Détenir des ZEC en toute sécurité
+description: Un guide en langage simple pour détenir des Zcash (ZEC) en toute sécurité : choisir entre un ETF, une plateforme d'échange et l'auto-conservation, choisir un portefeuille blindé, faire une sauvegarde, retirer depuis une plateforme d'échange, déplacer d'anciens fonds, utiliser les clés de visualisation et éviter les arnaques.
+nav: invest
+lang: fr
+search: arnaque, arnaques, hameçonnage, phishing, faux support, usurpation d'identité, portefeuille, portefeuille matériel, auto-conservation, phrase secrète, phrase de récupération, sauvegarde, migrer, nu8, que dois-je faire, sécurité, versions des portefeuilles, dernière version, app store, iphone, android, zodl, zkool, zingo, edge, unstoppable, vizor, sapling vers ironwood, déplacer sapling
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1>Détenir des ZEC en toute sécurité.</h1>
+    <p class="lede">Sept étapes pour passer de « je veux une exposition » à « mes ZEC sont privés, sauvegardés et à moi ». Ignorez ce qui ne vous concerne pas. Il s'agit d'informations générales, pas de conseils financiers ou de sécurité adaptés à votre situation.</p>
+    <p class="small" style="margin-top:14px"><!--langlinks--></p>
+    <p class="asof">Dernière mise à jour : <b>{{page_updated}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">Depuis NU8 (17 déc. 2026)</span>
+      <h3>Que dois-je faire ? Cela dépend de l'endroit où se trouvent vos ZEC.</h3>
+      <div class="nu8-tabs" role="tablist" aria-label="Où se trouvent vos ZEC"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">Sur une plateforme d'échange</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">Dans un ETF ou un ETP</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">Adresse transparente, propre portefeuille</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Sapling (ancien pool blindé)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">Je ne sais pas</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>Rien ne change tant qu'ils y restent. Lors d'un retrait, envoyez-les vers une adresse Ironwood ou transparente, jamais vers une adresse Sapling : plus rien de nouveau ne peut entrer dans Sapling depuis NU8.{{src:zechubnu8}} <a href="invest.html#exchanges">Notes sur les plateformes d'échange →</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>Rien à faire. Le dépositaire du fonds détient les ZEC, les mises à niveau sont donc de son ressort. Les votes des détenteurs ont exigé des ZEC dans votre propre portefeuille Ironwood à la date d'un instantané, les porteurs de parts de fonds ne peuvent donc pas y participer.{{src:nu7vote}}</p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>Deux options. Les blinder dans Ironwood pour la confidentialité et une voix dans les futurs votes des détenteurs,{{src:nu7vote}} ou, si vous les gardez en transparent à long terme, les déplacer vers une adresse post-quantique (Bonsai) : Zodl 3.23 le permet et ZODL le recommande pour les anciens fonds transparents.{{src:zodlnu8,pqblock}} Seuls les fonds déplacés bénéficient de la protection.</p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>Vos fonds ne sont pas gelés et restent dépensables, mais plus rien de nouveau ne peut entrer dans Sapling. En ce moment, <b data-live="sapling">environ 245 000</b> ZEC se trouvent encore dans Sapling (<span data-live="sapling_usd">en direct</span>).{{src:node}} Le protocole vous permet de les en sortir, y compris vers Ironwood ; Zodl 3.24.0 pour Android et iPhone a ajouté une migration de Sapling vers Ironwood en une seule étape (22 décembre 2026), et ZODL annonce une méthode plus confidentielle à venir.{{src:zodl3240,zodlios3240}} <b>Remarque sur la confidentialité :</b> le montant net que chaque transaction fait sortir de Sapling est public (c'est ainsi que n'importe qui peut calculer le total du pool), donc tout déplacer en un seul transfert révèle ce solde sur la chaîne.{{src:zip209,zodl3240}}{{src:zechubnu8,zodlnu8}} Les ZEC dans Sapling ne peuvent pas voter.{{src:nu7vote}} Un projet de ZIP (ajouté le 20 décembre 2026) permettrait au réseau de geler les pools blindés si une attaque quantique devenait imminente ; la proposition du 22 décembre prévoit une récupération pour Sapling et Orchard dans NU9, mais les clés non standard pourraient ne pas être couvertes, donc sortir plus tôt est le choix le plus sûr.{{src:freezezippr,freezedraft}} <b>Nouvelle proposition, 22 déc. 2026 :</b> dix groupes, dont la Zcash Foundation, ZODL, Shielded Labs, Zcash Labs et Valar Group, proposent un soft fork le 12 janvier 2027 qui suspendrait tous les retraits de Sapling jusqu'à la mise en service d'une méthode de récupération post-quantique (prévue pour NU9 en janvier ou une mise à niveau ultérieure). Les fonds suspendus ne pourraient pas être déplacés ; les fonds provenant de portefeuilles standard à phrase de récupération devraient pouvoir être récupérés une fois les retraits rouverts. Rien n'est décidé : un sondage communautaire (ZCAP) a ouvert le 23 décembre, et la Zcash Foundation indique qu'un sondage non contraignant des détenteurs se déroule aux mêmes dates ; les deux se terminent à 23:59 UTC le 5 janvier, et les mineurs doivent aussi donner leur accord.{{src:zfsappoll}} Les auteurs de la proposition conseillent de déplacer les ZEC de Sapling vers Ironwood ou vers une adresse transparente post-quantique avant le 12 janvier ; les fonds issus de configurations non standard, comme des clés exportées depuis zcashd, pourraient ne pas être récupérables.{{src:saplingpause}} Le 24 décembre, le développeur str4d a qualifié les exportations de clés Sapling de zcashd de problème majeur pour la conception de la récupération, qui est encore en cours d'élaboration ; les sauvegardes par phrase de récupération fonctionnent dans tous les portefeuilles modernes.{{src:str4dkeys}} <b>Sortir dès aujourd'hui :</b> Zkool peut déplacer des fonds Sapling vers Ironwood (une vidéo de Shielded Labs, liée dans le fil de la proposition, montre comment), et le portefeuille de secours Argos de Sovright récupère les anciennes phrases ZecWallet Lite, les fichiers wallet.dat de zcashd et les clés Sapling autonomes, puis les transfère vers une adresse Zcash moderne.{{src:zkoolsapvid,argos}} Si votre clé a été exportée depuis zcashd ou n'est pas adossée à une phrase de récupération que vous possédez encore, les auteurs de la proposition conseillent de déplacer vos fonds maintenant, et de vérifier les anciens portefeuilles, instances zcashd et sauvegardes à la recherche de soldes Sapling oubliés.{{src:saplingpause}} L'un des concepteurs du protocole Zcash énumère les cas les plus à risque : les clés de dépense brutes exportées depuis des portefeuilles, les clés issues de générateurs d'adresses personnalisées (vanity) qui n'ont pas respecté la spécification, et les clés multisig FROST. Le 23 décembre, la Zcash Foundation a demandé à toute personne détenant des ZEC dans un multisig FROST de les déplacer dès maintenant vers un compte Ironwood ordinaire ou vers une adresse transparente post-quantique (ce qui rend les fonds publics) : la première méthode de récupération prévue ne prendra pas en charge les clés FROST (une prise en charge pourrait venir plus tard, mais n'est pas prévue à temps).{{src:frostqsk}} Presque personne n'est concerné ; seuls quelques portefeuilles, pour la plupart des logiciels de test, ont proposé FROST.{{src:zffrost}} Konclave, l'un des portefeuilles FROST, a publié la version 0.27.3 le 24 décembre : elle bloque la création de nouveaux coffres et permet aux coffres existants de sortir leurs fonds par un paiement normal, approuvé par le seuil habituel, vers un portefeuille blindé ordinaire à signature unique ; les coffres que l'application marque comme Open ne peuvent pas signer de paiement dans cette version, leurs détenteurs doivent donc contacter le développeur.{{src:konclave0273}}{{src:dairasap}} <b>Attention aux arnaques :</b> personne n'a besoin de votre phrase de récupération ni de vos clés pour vous aider, et personne ne peut débloquer des fonds suspendus pour vous ; considérez toute offre de ce type comme une arnaque.{{src:saplingpause}}</p></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>Déplacez-les vers Ironwood avec le transfert guidé de Zodl ; seuls les ZEC dans Ironwood ont compté dans les votes des détenteurs.{{src:zodlios,zodlandroid,nu7vote}} Choisissez “Migrate with privacy” (migrer en préservant la confidentialité) si vous pouvez attendre : l'option immédiate envoie la totalité du solde en une seule transaction, ce qui est moins confidentiel. Par défaut, Zodl laisse aussi un petit reliquat sur place.{{src:zodlios,zodlandroid}}</p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>Aucun transfert n'est prévu pour les ZEC déjà dans Ironwood. Le plan consiste à mettre à niveau le pool sur place. L'une des options permettrait à un portefeuille mis à jour de dépenser les notes existantes avec les mêmes clés et adresses. La conception finale n'est pas arrêtée.{{src:saplingpause,iwtransfer,nu10choice}}</p><p>La récupération nécessite encore une mise à niveau du réseau. Les travaux sur NU9 visent aussi la confidentialité des nouveaux paiements. Jack Grigg a estimé la protection contre la contrefaçon au premier trimestre 2027. Aucune date d'activation n'est fixée.{{src:zip2005,nu9priv,gspq}} Les votes passés des détenteurs ont pris en compte les soldes Ironwood à une hauteur de bloc d'instantané.{{src:nu7vote}} <a href="roadmap.html#pq">Feuille de route proposée →</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>Mettez d'abord à jour votre application de portefeuille. Les portefeuilles comme Zodl vous invitent à déplacer les fonds Orchard.{{src:zodlios,zodlandroid}} Ne suivez jamais un lien de « migration » que quelqu'un vous envoie : voir l'<a href="#scams">étape 7</a>.</p></div>
+    </div>
+    <div class="card" id="addrcheck" style="margin-top:20px">
+      <span class="k">Vérificateur d'adresse</span>
+      <h3>Vous ne savez pas quel type d'adresse vous avez ?</h3>
+      <p class="small">Collez une adresse de réception (jamais une phrase de récupération ni une clé privée). La vérification s'exécute uniquement dans votre navigateur ; rien n'est envoyé nulle part. Une adresse indique où iraient de nouveaux fonds, pas où se trouvent vos fonds actuels : l'écran de solde de votre portefeuille fait foi.</p>
+      <label for="addrIn" class="small muted">Adresse Zcash</label>
+      <input id="addrIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">Préfixes selon la spécification du protocole, ZIP 316 et ZIP 320.{{src:protospec,zip316,zip320}}</p>
+    </div>
+  </div>
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));});</script>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Mode de détention</th><th>Vous contrôlez les clés</th><th>Confidentialité</th><th>Peut voter</th><th>Risque principal</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> sur un compte-titres (ZCSH, ZCASH, Valour)</td><td>Non</td><td>Aucune</td><td>Non</td><td>Frais (2,5 % par an pour ZCSH) et écart de suivi{{src:zcsh424}}</td></tr>
+        <tr><td><b>Compte sur une plateforme d'échange</b></td><td>Non</td><td>Aucune tant que les fonds restent sur la plateforme</td><td>Non</td><td>Défaillance de la plateforme, gels ou retrait de la cotation{{src:krakenindia}}</td></tr>
+        <tr><td><b>Portefeuille blindé</b> que vous contrôlez</td><td>Oui</td><td>Totale, une fois blindé</td><td>Oui (Ironwood)</td><td>Perte de votre phrase de récupération</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Décidez comment vous voulez les détenir</h2>
+        <p>Si vous voulez seulement une exposition au prix dans un compte de retraite ou un compte-titres, un produit coté en bourse est le plus simple ; vous ne détiendrez pas de vrais ZEC et n'utiliserez pas leur confidentialité. Si vous voulez utiliser Zcash, ou voter dans les sondages des détenteurs, il vous faut un portefeuille que vous contrôlez. Beaucoup de gens font les deux.</p>
+        <p class="small"><a href="invest.html">Toutes les façons d'obtenir une exposition →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Choisissez un portefeuille blindé</h2>
+        <p>Utilisez un portefeuille à jour qui blinde par défaut, comme <b>Zodl</b> (de l'ancienne équipe d'ECC). Parmi les autres portefeuilles Zcash figurent Zingo, Edge, Unstoppable et Vizor ; vérifiez d'abord dans les notes de version d'un portefeuille qu'il prend en charge Ironwood, car Ironwood est désormais le seul pool blindé qui accepte les dépôts.{{src:nu63z,zip280}} Pour des montants plus importants, un portefeuille matériel garde vos clés hors ligne : <b>Ledger</b> (blindé sur ordinateur ; mobile à venir) et <b>Keystone</b> prennent en charge les ZEC blindés dans Ironwood ; Trezor ne prend en charge que les ZEC transparents.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Dernières versions pour iPhone</h3>
+          <table class="data wv-t"><thead><tr><th>Portefeuille</th><th>Version</th><th>Publiée le</th><th>Depuis NU8 ?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 a été activé le 17 décembre 2026. Un portefeuille sans nouvelle version depuis peut encore fonctionner, mais consultez ses notes de version avant de déplacer des fonds. Vérifié chaque jour à partir des fiches de l'App Store.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("fr-FR", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "Oui" : '<b>Non</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>Vérifiez :</b> ne téléchargez des portefeuilles que depuis le site du développeur lui-même ou sa fiche officielle dans la boutique d'applications. Les fausses applications de portefeuille sont une arnaque courante.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Sauvegardez votre phrase de récupération, hors ligne</h2>
+        <p>Votre portefeuille affiche une seule fois une phrase de récupération (généralement 24 mots). Écrivez-la sur papier ou sur métal, rangez-la en lieu sûr, et ne la saisissez jamais sur un site web, dans une messagerie ni dans une photo. Quiconque possède la phrase contrôle les fonds ; sans elle, un téléphone perdu signifie des ZEC perdus. Notez aussi la <b>hauteur de naissance</b> (birthday height) de votre portefeuille, pour qu'une restauration soit rapide.</p>
+        <div class="gs-tip"><b>Testez-la :</b> avant d'envoyer un montant important, restaurez le portefeuille à partir de la phrase sur un second appareil avec un petit solde, puis supprimez-le de cet appareil pour que seule votre sauvegarde subsiste.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Retirez depuis la plateforme d'échange, puis blindez</h2>
+        <p>Les plateformes d'échange diffèrent. Gemini prend en charge les retraits blindés et, depuis novembre 2026, les dépôts blindés. Coinbase ne retire que vers des adresses transparentes : retirez donc vers l'adresse transparente de votre portefeuille, puis utilisez l'option de <b>blindage</b> (shield) du portefeuille pour déplacer les fonds dans le pool blindé.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>Astuce :</b> envoyez d'abord un petit montant de test, et attendez qu'il arrive avant d'envoyer le reste.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Faites migrer vos anciens fonds</h2>
+        <p>Si vous détenez des ZEC dans un ancien portefeuille, mettez-le à jour. Depuis NU8 (décembre 2026), le pool Sapling n'accepte plus de dépôts ; les fonds Sapling existants restent dépensables. Zodl recommande de les en sortir : son outil de transfert d'Orchard vers Ironwood est disponible, et Zodl 3.24.0 pour Android et iPhone (22 déc. 2026) a ajouté une migration de Sapling vers Ironwood en une seule étape.{{src:zodl3240,zodlios3240}} Seuls les ZEC dans Ironwood comptent dans les votes des détenteurs.{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
+        <p class="small">Vous détenez des ZEC transparents à long terme ? Depuis NU8, ils peuvent être déplacés vers une adresse transparente post-quantique (Bonsai) ; Zodl 3.23 le permet, et ZODL le recommande pour les anciens fonds transparents. Y déplacer des ZEC blindés les rendrait publics.{{src:zodlnu8,pqblock}} <a href="network.html#pq">Suivi de la migration →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Sachez comment montrer votre historique</h2>
+        <p>Blindé ne veut pas dire hors de tout contrôle. Une <b>clé de visualisation</b> (viewing key) vous permet de partager un accès en lecture seule à vos transactions avec un comptable, un auditeur ou l'administration fiscale, sans donner à quiconque le pouvoir de dépenser.{{src:zdocsaddr}} Ce partage est irréversible : la personne qui détient la clé peut continuer à voir l'activité de ce portefeuille, envisagez donc un portefeuille distinct pour les fonds que vous devez divulguer. Conservez une trace de vos achats et transferts à des fins fiscales, comme pour tout autre actif.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Ignorez quiconque vous contacte en premier</h2>
+        <p>Aucune organisation Zcash ne vous enverra de message au sujet de vos fonds, ne vous demandera votre phrase de récupération, ni ne vous proposera un « airdrop » ou une « migration » pour lequel vous devriez connecter un portefeuille. Les mises à niveau se font dans le logiciel de portefeuille que vous utilisez déjà. En cas de doute, consultez le <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">forum de la communauté</a> ou l'<a href="signal.html">actualité récente (en anglais)</a>.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">La prise en charge par les portefeuilles et les plateformes d'échange change souvent. Consultez la documentation actuelle de chaque fournisseur avant de déplacer des fonds. Voir aussi (en anglais) : <a href="invest.html#where">où l'accès est restreint</a> et <a href="risks.html">facteurs de risque</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>

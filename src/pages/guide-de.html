@@ -1,0 +1,111 @@
+<!--meta
+title: ZEC sicher halten
+description: Ein Leitfaden in einfacher Sprache, um Zcash (ZEC) sicher zu halten: die Wahl zwischen ETF, Börse und Selbstverwahrung, die Auswahl einer abgeschirmten Wallet, Backups, Abhebungen von Börsen, das Verschieben alter Guthaben, Viewing Keys und wie man Betrug vermeidet.
+nav: invest
+lang: de
+search: Betrug, Betrugsmaschen, Phishing, falscher Support, Identitätsbetrug, Wallet, Hardware-Wallet, Selbstverwahrung, Seed-Phrase, Wiederherstellungsphrase, Backup, Migration, nu8, was soll ich tun, Sicherheit, Wallet-Versionen, neueste Version, App Store, iphone, android, zodl, zkool, zingo, edge, unstoppable, vizor, Sapling zu Ironwood, Sapling verschieben
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Leitfaden</p>
+    <h1>ZEC sicher halten.</h1>
+    <p class="lede">Sieben Schritte von „Ich möchte investiert sein“ bis „Meine ZEC sind privat, gesichert und gehören mir“. Überspringen Sie, was nicht zutrifft. Dies sind allgemeine Informationen, keine Finanz- oder Sicherheitsberatung für Ihre Situation.</p>
+    <p class="small">Die von hier verlinkten Detailseiten sind auf Englisch.</p>
+    <p class="small" style="margin-top:14px"><!--langlinks--></p>
+    <p class="asof">Zuletzt aktualisiert: <b>{{page_updated}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">Seit NU8 (17. Dez. 2026)</span>
+      <h3>Was soll ich tun? Das hängt davon ab, wo Ihre ZEC liegen.</h3>
+      <div class="nu8-tabs" role="tablist" aria-label="Wo Ihre ZEC liegen"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">Auf einer Börse</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">In einem ETF oder ETP</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">Transparente Adresse, eigene Wallet</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Sapling (älterer abgeschirmter Pool)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">Nicht sicher</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>Solange sie dort liegen, ändert sich nichts. Wenn Sie abheben, senden Sie sie an eine Ironwood- oder eine transparente Adresse, niemals an eine Sapling-Adresse: Seit NU8 kann nichts Neues mehr in Sapling eingehen.{{src:zechubnu8}} <a href="invest.html#exchanges">Hinweise zu Börsen →</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>Nichts zu tun. Die ZEC hält die Verwahrstelle des Fonds, daher sind Upgrades ihre Aufgabe. Für Abstimmungen der Coin-Halter waren bisher ZEC in Ihrer eigenen Ironwood-Wallet zu einem Snapshot erforderlich, daher können Fondsanleger nicht teilnehmen.{{src:nu7vote}}</p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>Zwei Möglichkeiten. Schirmen Sie sie nach Ironwood ab, für Privatsphäre und ein Mitspracherecht bei künftigen Abstimmungen der Coin-Halter,{{src:nu7vote}} oder verschieben Sie sie, falls Sie sie langfristig transparent halten, auf eine post-quantensichere (Bonsai-)Adresse: Zodl 3.23 unterstützt das, und ZODL empfiehlt es für ältere transparente Guthaben.{{src:zodlnu8,pqblock}} Nur Coins, die bewegt werden, erhalten diesen Schutz.</p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>Ihre Guthaben sind nicht eingefroren und bleiben ausgebbar, aber nichts Neues kann mehr in Sapling eingehen. Derzeit liegen noch <b data-live="sapling">rund 245.000</b> ZEC in Sapling (<span data-live="sapling_usd">live</span>).{{src:node}} Das Protokoll erlaubt es, sie herauszubewegen, auch nach Ironwood; Zodl 3.24.0 für Android und iPhone hat eine Sapling-zu-Ironwood-Migration in einem Schritt hinzugefügt (22. Dezember 2026), und ZODL kündigt eine privatere Methode an.{{src:zodl3240,zodlios3240}} <b>Hinweis zur Privatsphäre:</b> Der Nettobetrag, den jede Transaktion aus Sapling herausbewegt, ist öffentlich (so kann jeder die Summe des Pools ermitteln); wer also alles in einer einzigen Überweisung verschiebt, legt diesen Saldo auf der Chain offen.{{src:zip209,zodl3240}}{{src:zechubnu8,zodlnu8}} Sapling-ZEC können nicht abstimmen.{{src:nu7vote}} Ein ZIP-Entwurf (hinzugefügt am 20. Dezember 2026) würde es dem Netzwerk erlauben, abgeschirmte Pools einzufrieren, falls ein Quantenangriff unmittelbar bevorstünde; der Vorschlag vom 22. Dezember plant die Wiederherstellung für Sapling und Orchard in NU9, aber nicht standardmäßige Schlüssel sind möglicherweise nicht abgedeckt, daher ist ein früheres Herausbewegen die sicherere Wahl.{{src:freezezippr,freezedraft}} <b>Neuer Vorschlag, 22. Dez. 2026:</b> Zehn Gruppen, darunter die Zcash Foundation, ZODL, Shielded Labs, Zcash Labs und Valar Group, schlagen für den 12. Januar 2027 einen Soft Fork vor, der alle Abhebungen aus Sapling aussetzen würde, bis eine post-quantensichere Wiederherstellungsmethode in Betrieb geht (geplant für NU9 im Januar oder ein späteres Upgrade). Ausgesetzte Guthaben könnten nicht bewegt werden; Guthaben aus Standard-Wallets mit Seed-Phrase sollen voraussichtlich wiederherstellbar sein, sobald Abhebungen wieder möglich sind. Entschieden ist das nicht: Eine Community-Umfrage (ZCAP) wurde am 23. Dezember eröffnet, und laut Zcash Foundation läuft im selben Zeitraum eine unverbindliche Umfrage unter den Coin-Haltern; beide enden am 5. Januar um 23:59 UTC, und auch die Miner müssen zustimmen.{{src:zfsappoll}} Die Initiatoren raten, Sapling-ZEC vor dem 12. Januar nach Ironwood oder auf eine post-quantensichere transparente Adresse zu verschieben; Guthaben aus nicht standardmäßigen Konfigurationen, etwa aus zcashd exportierte Schlüssel, sind möglicherweise nicht wiederherstellbar.{{src:saplingpause}} Am 24. Dezember bezeichnete der Entwickler str4d die Sapling-Schlüsselexporte von zcashd als großes Problem für das noch in Arbeit befindliche Wiederherstellungsdesign; Seed-Phrase-Backups funktionieren in allen modernen Wallets.{{src:str4dkeys}} <b>Heute herausbewegen:</b> Zkool kann Sapling-Guthaben nach Ironwood verschieben (ein im Vorschlags-Thread verlinktes Video von Shielded Labs zeigt, wie), und die Rettungs-Wallet Argos von Sovright stellt alte ZecWallet-Lite-Seeds, zcashd-wallet.dat-Dateien und einzelne Sapling-Schlüssel wieder her und überträgt die Guthaben an eine moderne Zcash-Adresse.{{src:zkoolsapvid,argos}} Wenn Ihr Schlüssel aus zcashd exportiert wurde oder nicht durch eine Seed-Phrase gesichert ist, die Sie noch besitzen, raten die Initiatoren, die Guthaben jetzt zu verschieben und alte Wallets, zcashd-Instanzen und Backups auf vergessene Sapling-Guthaben zu prüfen.{{src:saplingpause}} Einer der Protokolldesigner von Zcash nennt die am stärksten gefährdeten Fälle: aus Wallets exportierte reine Spending Keys, Schlüssel aus Vanity-Adressgeneratoren, die sich nicht an die Spezifikation gehalten haben, und FROST-Multisig-Schlüssel. Am 23. Dezember bat die Zcash Foundation alle, die ZEC in einem FROST-Multisig halten, diese jetzt auf ein reguläres Ironwood-Konto oder eine post-quantensichere transparente Adresse zu verschieben (wodurch die Guthaben öffentlich werden): Die erste geplante Wiederherstellungsmethode wird FROST-Schlüssel nicht unterstützen (eine Unterstützung könnte später kommen, ist aber nicht rechtzeitig geplant).{{src:frostqsk}} Fast niemand ist betroffen; nur wenige Wallets, überwiegend Testsoftware, haben FROST je angeboten.{{src:zffrost}} Konclave, eine der FROST-Wallets, veröffentlichte am 24. Dezember Version 0.27.3: Sie lässt keine neuen Vaults mehr zu und lässt bestehende ihre Guthaben mit einer normalen Zahlung, freigegeben über die übliche Schwelle, an eine gewöhnliche abgeschirmte Single-Signature-Wallet übertragen; Vaults, die die App als „Open“ kennzeichnet, können in dieser Version keine Zahlung signieren, daher sollten deren Halter den Entwickler kontaktieren.{{src:konclave0273}}{{src:dairasap}} <b>Vorsicht vor Betrug:</b> Niemand braucht Ihre Seed-Phrase oder Ihre Schlüssel, um Ihnen zu helfen, und niemand kann ausgesetzte Guthaben für Sie freischalten; behandeln Sie jedes solche Angebot als Betrug.{{src:saplingpause}}</p></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>Verschieben Sie sie mit der geführten Umzugsfunktion von Zodl nach Ironwood; bei Abstimmungen der Coin-Halter haben bisher nur Ironwood-ZEC gezählt.{{src:zodlios,zodlandroid,nu7vote}} Wählen Sie „Migrate with privacy“ (Migration mit Privatsphäre), wenn Sie warten können: Die sofortige Option sendet den gesamten Saldo in einer Transaktion, was weniger privat ist. Zodl lässt zudem standardmäßig einen kleinen Restbetrag zurück.{{src:zodlios,zodlandroid}}</p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>Für ZEC, die bereits in Ironwood liegen, wird keine Übertragung erwartet. Geplant ist, den Pool an Ort und Stelle zu aktualisieren. Ein Kandidat würde es einer aktualisierten Wallet erlauben, bestehende Notes mit denselben Schlüsseln und Adressen auszugeben. Das endgültige Design ist offen.{{src:saplingpause,iwtransfer,nu10choice}}</p><p>Die Wiederherstellung erfordert weiterhin ein Netzwerk-Upgrade. Die Arbeit an NU9 zielt auch auf Privatsphäre für neue Zahlungen. Jack Grigg schätzte das erste Quartal 2027 für den Schutz vor Fälschung. Ein Aktivierungsdatum steht nicht fest.{{src:zip2005,nu9priv,gspq}} Bisherige Abstimmungen der Coin-Halter zählten Ironwood-Salden bei einer Snapshot-Blockhöhe.{{src:nu7vote}} <a href="roadmap.html#pq">Vorgeschlagene Roadmap →</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>Aktualisieren Sie zuerst Ihre Wallet-App. Wallets wie Zodl fordern Sie auf, Orchard-Guthaben zu verschieben.{{src:zodlios,zodlandroid}} Folgen Sie niemals einem „Migrations“-Link, den Ihnen jemand schickt: siehe <a href="#scams">Schritt 7</a>.</p></div>
+    </div>
+    <div class="card" id="addrcheck" style="margin-top:20px">
+      <span class="k">Adressprüfung</span>
+      <h3>Nicht sicher, welche Art von Adresse Sie haben?</h3>
+      <p class="small">Fügen Sie eine Empfangsadresse ein (niemals eine Seed-Phrase oder einen privaten Schlüssel). Die Prüfung läuft nur in Ihrem Browser; nichts wird irgendwohin gesendet. Eine Adresse zeigt, wohin neue Guthaben gehen würden, nicht, wo Ihre bestehenden Guthaben liegen: Maßgeblich ist die Saldoanzeige Ihrer Wallet.</p>
+      <label for="addrIn" class="small muted">Zcash-Adresse</label>
+      <input id="addrIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">Präfixe aus der Protokollspezifikation, ZIP 316 und ZIP 320.{{src:protospec,zip316,zip320}}</p>
+    </div>
+  </div>
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));});</script>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Wie Sie sie halten</th><th>Sie kontrollieren die Schlüssel</th><th>Privatsphäre</th><th>Abstimmen möglich</th><th>Hauptrisiko</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> in einem Depot (ZCSH, ZCASH, Valour)</td><td>Nein</td><td>Keine</td><td>Nein</td><td>Gebühren (2,5 % pro Jahr bei ZCSH) und Tracking-Abweichung{{src:zcsh424}}</td></tr>
+        <tr><td><b>Börsenkonto</b></td><td>Nein</td><td>Keine, solange auf der Börse</td><td>Nein</td><td>Ausfall der Börse, Sperrungen oder Delisting{{src:krakenindia}}</td></tr>
+        <tr><td><b>Abgeschirmte Wallet</b>, die Sie kontrollieren</td><td>Ja</td><td>Vollständig, wenn abgeschirmt</td><td>Ja (Ironwood)</td><td>Verlust Ihrer Wiederherstellungsphrase</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Entscheiden Sie, wie Sie sie halten möchten</h2>
+        <p>Wenn Sie nur Preis-Exposure in einem Altersvorsorge- oder Wertpapierdepot möchten, ist ein börsengehandeltes Produkt am einfachsten; Sie halten dann keine echten ZEC und nutzen auch nicht deren Privatsphäre. Wenn Sie Zcash nutzen oder bei Umfragen der Coin-Halter abstimmen möchten, brauchen Sie eine Wallet, die Sie selbst kontrollieren. Viele machen beides.</p>
+        <p class="small"><a href="invest.html">Alle Wege zum Investieren →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Wählen Sie eine abgeschirmte Wallet</h2>
+        <p>Nutzen Sie eine aktuelle Wallet, die standardmäßig abschirmt, etwa <b>Zodl</b> (vom ehemaligen ECC-Team). Weitere Zcash-Wallets sind Zingo, Edge, Unstoppable und Vizor; prüfen Sie zuerst in den Release Notes einer Wallet, ob sie Ironwood unterstützt, denn Ironwood ist jetzt der einzige abgeschirmte Pool, der Einzahlungen annimmt.{{src:nu63z,zip280}} Für größere Beträge hält eine Hardware-Wallet Ihre Schlüssel offline: <b>Ledger</b> (abgeschirmt auf dem Desktop; mobil folgt) und <b>Keystone</b> unterstützen abgeschirmte Ironwood-ZEC; Trezor unterstützt nur transparente ZEC.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Neueste iPhone-Versionen</h3>
+          <table class="data wv-t"><thead><tr><th>Wallet</th><th>Version</th><th>Veröffentlicht</th><th>Seit NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 wurde am 17. Dezember 2026 aktiviert. Eine Wallet ohne neue Version seitdem kann weiterhin funktionieren, aber prüfen Sie ihre Release Notes, bevor Sie Guthaben bewegen. Täglich anhand der App-Store-Einträge geprüft.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("de-DE", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "Ja" : '<b>Nein</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>Prüfen:</b> Laden Sie Wallets nur von der Website des Entwicklers selbst oder aus dem offiziellen App-Store-Eintrag herunter. Gefälschte Wallet-Apps sind eine verbreitete Betrugsmasche.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Sichern Sie Ihre Wiederherstellungsphrase offline</h2>
+        <p>Ihre Wallet zeigt eine Wiederherstellungsphrase (meist 24 Wörter) einmal an. Schreiben Sie sie auf Papier oder Metall, bewahren Sie sie an einem sicheren Ort auf und geben Sie sie niemals in eine Website, einen Chat oder ein Foto ein. Wer die Phrase hat, kontrolliert die Guthaben; ohne sie bedeutet ein verlorenes Telefon verlorene ZEC. Notieren Sie auch die <b>Birthday Height</b> (Startblockhöhe) Ihrer Wallet, damit eine Wiederherstellung schnell geht.</p>
+        <div class="gs-tip"><b>Testen Sie sie:</b> Bevor Sie einen großen Betrag senden, stellen Sie die Wallet mit einem kleinen Guthaben aus der Phrase auf einem zweiten Gerät wieder her und löschen Sie sie dann von diesem Gerät, sodass nur Ihr Backup bleibt.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Von der Börse abheben, dann abschirmen</h2>
+        <p>Börsen unterscheiden sich. Gemini unterstützt abgeschirmte Abhebungen und seit November 2026 auch abgeschirmte Einzahlungen. Coinbase zahlt nur an transparente Adressen aus; heben Sie daher auf die transparente Adresse Ihrer Wallet ab und nutzen Sie dann die Option <b>Abschirmen</b> (shield) der Wallet, um die Guthaben in den abgeschirmten Pool zu verschieben.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>Tipp:</b> Senden Sie zuerst einen kleinen Testbetrag und warten Sie, bis er angekommen ist, bevor Sie den Rest senden.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Alte Guthaben nachziehen</h2>
+        <p>Wenn Sie ZEC in einer alten Wallet halten, aktualisieren Sie sie. Seit NU8 (Dezember 2026) nimmt der Sapling-Pool keine Einzahlungen mehr an; bestehende Sapling-Guthaben bleiben ausgebbar. Zodl empfiehlt, sie herauszubewegen: Das Orchard-zu-Ironwood-Werkzeug ist verfügbar, und Zodl 3.24.0 für Android und iPhone (22. Dez. 2026) hat eine Sapling-zu-Ironwood-Migration in einem Schritt hinzugefügt.{{src:zodl3240,zodlios3240}} Nur ZEC in Ironwood zählen bei Abstimmungen der Coin-Halter.{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
+        <p class="small">Halten Sie transparente ZEC langfristig? Seit NU8 können sie auf eine post-quantensichere (Bonsai-)transparente Adresse umziehen; Zodl 3.23 unterstützt das, und ZODL empfiehlt es für ältere transparente Guthaben. Abgeschirmte ZEC dorthin zu verschieben, würde sie öffentlich machen.{{src:zodlnu8,pqblock}} <a href="network.html#pq">Migrations-Tracker →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Wissen, wie Sie Ihre Historie offenlegen</h2>
+        <p>Abgeschirmt heißt nicht, dass Sie nichts nachweisen können. Mit einem <b>Viewing Key</b> (Einsichtsschlüssel) können Sie einem Steuerberater, Prüfer oder einer Steuerbehörde Lesezugriff auf Ihre Transaktionen geben, ohne jemandem die Möglichkeit zum Ausgeben zu verschaffen.{{src:zdocsaddr}} Das Teilen lässt sich nicht rückgängig machen: Wer ihn besitzt, kann die Aktivität dieser Wallet weiterhin sehen; erwägen Sie daher eine separate Wallet für Guthaben, die Sie offenlegen müssen. Dokumentieren Sie Käufe und Überweisungen für steuerliche Zwecke, wie bei jedem anderen Vermögenswert.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Ignorieren Sie jeden, der Sie zuerst kontaktiert</h2>
+        <p>Keine Zcash-Organisation wird Ihnen wegen Ihrer Guthaben schreiben, nach Ihrer Wiederherstellungsphrase fragen oder einen „Airdrop“ oder eine „Migration“ anbieten, für die Sie eine Wallet verbinden müssen. Upgrades erfolgen in der Wallet-Software, die Sie bereits nutzen. Im Zweifel schauen Sie im <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">Community-Forum</a> oder in den <a href="signal.html">aktuellen Nachrichten</a> nach.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">Die Unterstützung durch Wallets und Börsen ändert sich häufig. Prüfen Sie vor dem Bewegen von Guthaben die aktuelle Dokumentation des jeweiligen Anbieters. Siehe auch: <a href="invest.html#where">wo der Zugang eingeschränkt ist</a> und <a href="risks.html">Risikofaktoren</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Quellen</h3>{{sources}}</div></section>

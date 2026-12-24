@@ -46,7 +46,16 @@ MONTHS = {
     "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
     "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split(),
     "tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split(),
+    "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
+    "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
 }
+# site languages: code, native name, overview page, guide page, hreflang
+LANGS = [("en", "English", "index.html", "guide.html", "en"), ("es", "Español", "es.html", "guide-es.html", "es"),
+         ("pt", "Português", "pt.html", "guide-pt.html", "pt-BR"), ("tr", "Türkçe", "tr.html", "guide-tr.html", "tr"),
+         ("zh", "简体中文", "zh.html", "guide-zh.html", "zh-Hans"), ("ja", "日本語", "ja.html", "guide-ja.html", "ja"),
+         ("ko", "한국어", "ko.html", "guide-ko.html", "ko"), ("ru", "Русский", "ru.html", "guide-ru.html", "ru"),
+         ("de", "Deutsch", "de.html", "guide-de.html", "de"), ("fr", "Français", "fr.html", "guide-fr.html", "fr")]
 
 
 def page_updated(page, lang="en"):
@@ -59,8 +68,14 @@ def page_updated(page, lang="en"):
         d = now.date()
     if lang in ("es", "pt"):
         return f"{d.day} de {MONTHS[lang][d.month - 1]} de {d.year}"
-    if lang == "tr":
-        return f"{d.day} {MONTHS['tr'][d.month - 1]} {d.year}"
+    if lang in ("tr", "ru", "fr"):
+        return f"{d.day} {MONTHS[lang][d.month - 1]} {d.year}"
+    if lang == "de":
+        return f"{d.day}. {MONTHS['de'][d.month - 1]} {d.year}"
+    if lang in ("zh", "ja"):
+        return f"{d.year}年{d.month}月{d.day}日"
+    if lang == "ko":
+        return f"{d.year}년 {d.month}월 {d.day}일"
     return d.strftime("%-d %B %Y")
 
 
@@ -161,7 +176,8 @@ def events_html():
 
 
 CX_NAMES = {"index": "Overview", "faq": "FAQ", "es": "Español", "pt": "Português", "tr": "Türkçe", "guide-es": "Guía (ES)",
-            "guide-pt": "Guia (PT)", "guide-tr": "Rehber (TR)", "debate": "Bull vs bear", "invest": "Invest", "guide": "Holding ZEC safely",
+            "guide-pt": "Guia (PT)", "guide-tr": "Rehber (TR)", "zh": "简体中文", "ja": "日本語", "ko": "한국어", "ru": "Русский", "de": "Deutsch", "fr": "Français",
+            "guide-zh": "指南 (ZH)", "guide-ja": "ガイド (JA)", "guide-ko": "가이드 (KO)", "guide-ru": "Руководство (RU)", "guide-de": "Leitfaden (DE)", "guide-fr": "Guide (FR)", "debate": "Bull vs bear", "invest": "Invest", "guide": "Holding ZEC safely",
             "updates": "Holder updates", "network": "Network data"}
 
 
@@ -550,13 +566,13 @@ def live_fallback(doc):
         return doc
     m = re.search(r'<html[^>]*lang="(\w\w)', doc)
     lang = m.group(1) if m else "en"
-    sep = "," if lang == "en" else "."
+    sep = "," if lang in ("en", "zh", "ja", "ko") else "\u202f" if lang in ("ru", "fr") else "."
     def grp(n):
         t = f"{n:,}"
         if lang == "es" and abs(n) < 10000:
             t = str(n)
         return t.replace(",", sep)
-    dec = (lambda t: t) if lang == "en" else (lambda t: t.replace(".", ","))
+    dec = (lambda t: t) if lang in ("en", "zh", "ja", "ko") else (lambda t: t.replace(".", ","))
     def compact(v, pre=""):
         a = abs(v)
         for k, d, u in ((1e12, 2, "T"), (1e9, 2, "B"), (1e6, 2, "M")):
@@ -739,10 +755,14 @@ def build():
         if meta.get("search"):  # extra search terms for this page (what people type, not on-page wording)
             doc = doc.replace("</title>", '</title>\n<meta name="zsearch" content="' + html.escape(meta["search"]) + '">', 1)
         doc = live_fallback(doc)
-        HL = {"": ["index.html", "es.html", "pt.html", "tr.html"], "guide": ["guide.html", "guide-es.html", "guide-pt.html", "guide-tr.html"]}
-        grp = next((g for g in HL.values() if page.name in g), None)
+        have = {f.name for f in (SRC / "pages").glob("*.html")}
+        grp = next(([(c, nm, (o if k == 2 else g), hl) for c, nm, o, g, hl in LANGS if (o if k == 2 else g) in have]
+                    for k in (2, 3) if page.name in [x[k] for x in LANGS]), None)
         url = lambda fn: "https://casezcash.com/" + ("" if fn == "index.html" else fn)
-        doc = doc.replace("<!--hreflang-->", "\n".join(f'<link rel="alternate" hreflang="{l}" href="{url(fn)}">' for l, fn in zip(["en", "es", "pt-BR", "tr"], grp)) + f'\n<link rel="alternate" hreflang="x-default" href="{url(grp[0])}">' if grp else "", 1)
+        doc = doc.replace("<!--hreflang-->", "\n".join(f'<link rel="alternate" hreflang="{hl}" href="{url(fn)}">' for c, nm, fn, hl in grp) + f'\n<link rel="alternate" hreflang="x-default" href="{url(grp[0][2])}">' if grp else "", 1)
+        if grp:  # links to the same page in every other language
+            doc = doc.replace("<!--langlinks-->", " · ".join(f'<a href="{fn}" hreflang="{hl}" lang="{hl}">{nm}</a>' for c, nm, fn, hl in grp if fn != page.name))
+        doc = doc.replace("<!--footerlangs-->", " · ".join(f'<a href="{o}" hreflang="{hl}" lang="{hl}">{nm}</a>' for c, nm, o, g, hl in LANGS[1:] if o in have))
         if page.name == "index.html":
             doc = doc.replace('<link rel="canonical" href="https://casezcash.com/index.html">', '<link rel="canonical" href="https://casezcash.com/">', 1)
         if 'class="qa"' in doc:
