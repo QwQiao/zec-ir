@@ -237,10 +237,10 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 ## Dated follow-ups
 - [ ] 23 Dec: Sapling-pause coinholder poll and ZCAP poll open → add how-to-vote (wallets, snapshot) to governance#sapling-poll and the home alert
 - [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → rename the governance#votes tab "Open now: Q4 round" to "Q4 round: results"; governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
-- [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, factsheet, debate, FAQ
+- [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
 - [ ] When Quorint publishes the Zakura and shielded-voting reports (quorint.xyz audits page; forum t/60369): add the links and the fix status to risks#technical and the holder update
-- [ ] 1 Jan: DIFC rules in force; finalize the 2026 annual review (report.html#2026: drop the year-start watch items that resolved); close Q4 in report.html (quarter-end metrics), start Q1 2027
+- [ ] 1 Jan: DIFC rules in force; (report.html removed 24 Dec: nothing to close there)
 
 ## Upkeep
 - [ ] After each page's independent re-check, update its date in data/factchecks.json (shown in the page footer; build warns after 30 days)
@@ -329,7 +329,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - [x] Glossary: hashprice, order-book depth, bid-ask spread, premium/discount to NAV (tooltips site-wide) (23 Dec)
 - [ ] Watch forum t/60424 (23 Dec, individual researcher): Bonsai signer counter-reuse risk (ZIP 274 "smallest counter" rule not enforced by verifiers; all 10 mainnet Bonsai signatures checked clean). Add to risks#quantum only if core teams confirm or a wallet is affected
 - [x] Section headings: hover "Copy link" copies the section URL (desktop; hidden on touch and print) (23 Dec)
-- [ ] Early Jan: Cypherpunk (CYPH) monthly holdings update for 31 Dec (site shows 349,261 ZEC at 30 Nov) → invest#treasury, tokenomics holders, factsheet, deck
+- [ ] Early Jan: Cypherpunk (CYPH) monthly holdings update for 31 Dec (site shows 349,261 ZEC at 30 Nov) → invest#treasury, tokenomics holders, deck
 - [x] News feed: forum spam filter (scam phone numbers, WhatsApp, customer-service spam) after a Shopee scam post reached the feed (23 Dec)
 - [x] News feed: fixed duplicate-merge bug (ms vs s window), near-identical title matching, official post leads, no growing also-lists (23 Dec)
 - [x] Pool history: daily node readings archived (data/archive/pools.json) and appended after ZecHub's latest point, so 24h/7d pool changes and the Sapling tracker stay current (23 Dec)
