@@ -42,6 +42,12 @@
   "status": "ok"
  },
  {
+  "url": "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/",
+  "where": "source:nsapqc",
+  "code": 500,
+  "status": "error"
+ },
+ {
   "url": "https://cdn.21shares.com/uploads/current-documents/factsheets/all/Factsheet_ZCASH.pdf",
   "where": "source:21sharesfs",
   "code": 200,
@@ -236,7 +242,7 @@
  {
   "url": "https://eur-lex.europa.eu/eli/reg/2024/1624/oj/eng",
   "where": "source:amlr",
-  "code": 202,
+  "code": 200,
   "status": "ok"
  },
  {
@@ -300,8 +306,32 @@
   "status": "ok"
  },
  {
+  "url": "https://forum.zcashcommunity.com/t/60414/19",
+  "where": "source:str4dkeys",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://forum.zcashcommunity.com/t/60477",
   "where": "source:zfsappoll",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/60477/6",
+  "where": "source:str4dpoll",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/60479",
+  "where": "source:zffrost",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://forum.zcashcommunity.com/t/60479/4",
+  "where": "source:frostqsk",
   "code": 200,
   "status": "ok"
  },
@@ -594,6 +624,12 @@
   "status": "ok"
  },
  {
+  "url": "https://github.com/deegalabs/konclave/releases/tag/v0.27.3",
+  "where": "source:konclave0273",
+  "code": 200,
+  "status": "ok"
+ },
+ {
   "url": "https://github.com/zakura-core/zakura",
   "where": "source:zakuragh",
   "code": 200,
@@ -740,6 +776,12 @@
  {
   "url": "https://mudrex.com/blog/delisting-of-privacy-tokens-on-mudrex/",
   "where": "source:india",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://news.clearancejobs.com/2026/12/04/nsa-says-frontier-ai-advances-are-accelerating-the-push-to-post-quantum-cryptography/",
+  "where": "source:nsapqccj",
   "code": 200,
   "status": "ok"
  },
@@ -1562,6 +1604,12 @@
  {
   "url": "https://zips.z.cash/zip-0000",
   "where": "source:zip0",
+  "code": 200,
+  "status": "ok"
+ },
+ {
+  "url": "https://zips.z.cash/zip-0209",
+  "where": "source:zip209",
   "code": 200,
   "status": "ok"
  },
