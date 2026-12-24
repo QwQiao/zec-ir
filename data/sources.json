@@ -1162,5 +1162,10 @@
   "t": "str4d (Zcash developer) on the Sapling pause poll choices, forum, 23 Dec 2026",
   "u": "https://forum.zcashcommunity.com/t/60477/6",
   "d": "Says voting for choice 3 is in practice equivalent to choice 2: a demonstrable imminent threat would trigger a security-incident pause, as with the Orchard circuit in June"
+ },
+ "frostqsk": {
+  "t": "Forum reply on FROST and post-quantum recovery (use_qsk), 23 Dec 2026",
+  "u": "https://forum.zcashcommunity.com/t/60479/4",
+  "d": "The recovery circuit must ship as soon as possible and there is no time to make it work for use_qsk = true (the setting FROST requires); it could possibly be supported eventually"
  }
 }

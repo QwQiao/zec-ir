@@ -726,5 +726,13 @@
   "now": "They would recommend pausing immediately on a demonstrated attack under the stated cost, and may recommend pausing sooner on other evidence.",
   "why": "The proposal says 'will' for the attack threshold but 'may' for other evidence.",
   "src": "saplingpause"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "risks.html",
+  "was": "The planned post-quantum recovery cannot work for FROST keys.",
+  "now": "The first planned recovery will not support FROST keys; later support is possible but not scheduled.",
+  "why": "A developer reply in the Foundation's FROST thread says the limit is engineering time, not design; ZIP 2005 describes a FROST path.",
+  "src": "frostqsk"
  }
 ]
