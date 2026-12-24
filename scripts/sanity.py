@@ -91,7 +91,39 @@ if dd and re.search(r"\d", dd) and float(re.sub(r"[^\d.]", "", dd)) >= 99:
 
 # Homepage: price inside its 52-week range; pool shares add up
 i = cache.get("index.html", "")
-r52, px = money(by_id(i, "range52")), money(re.search(r'data-live="price0"[^>]*>(.*?)<', i).group(1) if re.search(r'data-live="price0"[^>]*>(.*?)<', i) else "")
+def metric(key):
+    match = re.search(r'data-live="' + key + r'"[^>]*>([^<]+)<', i)
+    return match[1] if match else ""
+
+
+# The unit switch and the no-JavaScript version must agree on every scenario.
+scenarios = re.findall(r'<tr data-billions="(\d+)">(.*?)</tr>', i, re.S)
+if len(scenarios) != 4:
+    fails.append("index.html: missing market scenarios")
+for size, row in scenarios:
+    cells = re.findall(r'data-share="(\d+)">\$([\d.]+)([BT])</td>', row)
+    if [c[0] for c in cells] != ["1", "5", "10"]:
+        fails.append("index.html: missing market share")
+    for share, value, unit in cells:
+        if abs(float(value) * (1000 if unit == "T" else 1) - int(size) * int(share) / 100) > 0.001:
+            fails.append(f"index.html: incorrect {share}% of {size} billion")
+
+r52, px = money(by_id(i, "range52")), money(metric("price"))
+snapshot = _j.loads((ROOT / "site/data/live.json").read_text())
+if snapshot.get("rank_1y") and metric("rank_1y") != "#" + str(snapshot["rank_1y"]):
+    fails.append("index.html: wrong historical rank")
+for key, limit in (("btc_share", 100), ("inflation_1y", 10)):
+    value = metric(key)
+    if value == "—" and key == "btc_share":
+        continue  # the denominator can expire
+    if not re.fullmatch(r"\d+(?:\.\d+)?%", value) or not 0 <= float(value[:-1]) < limit:
+        fails.append(f"index.html: check {key}: {value}")
+shielded = metric("shielded")
+dollars = metric("shielded_usd")
+if px and shielded.endswith("M") and dollars.endswith("B"):
+    expected = px[0] * float(shielded[:-1]) / 1000
+    if not dollars.startswith("$") or abs(float(dollars[1:-1]) - expected) > .02:
+        fails.append("index.html: shielded USD inconsistent with ZEC balance and price")
 if len(r52) == 2 and px and not (r52[0] * 0.97 <= px[0] <= r52[1] * 1.03):
     fails.append(f"index.html: price {px[0]} outside its 52-week range {r52}")
 m = re.search(r'class="ps-meta">Transparent <b>([\d.]+)%</b> · Shielded <b>([\d.]+)%</b> · Lockboxes <b>([\d.]+)%</b>', i)

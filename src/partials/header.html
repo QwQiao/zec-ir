@@ -1,5 +1,14 @@
 <div class="banner"><div class="bn-in">
+{{#overview}}
+  <div class="zec-quotes" role="group" aria-label="Zcash market snapshot">
+    <a href="#market"><b>ZEC</b> <span data-live="price">—</span> <span data-live="chg24">—</span> <small>24h</small></a>
+    <a href="valuation.html"><b>Market cap</b> <span data-live="mcap">—</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share">—</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd">—</span></a>
+  </div>
+{{else}}
   <a class="chain" href="network.html" aria-label="Live network status"><span class="cdot" aria-hidden="true"></span><span class="ck">Block</span> <span data-live="height">—</span><span class="cm"><span class="cs">/</span><span class="ck">NU8</span> active</span><span class="cs cx">/</span><span class="cx"><span class="ck">Block time</span> <span data-live="blocktime">—</span></span><span class="cs">/</span><span class="ck">Shielded</span> <span data-live="pct_shielded">—</span></a>
+{{/overview}}
   <span class="bn-t">Community-run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a></span>
 </div></div>
 <header class="site-head">
@@ -46,7 +55,14 @@
       </div></div>
       <a href="faq.html" data-nav="faq">FAQ</a>
     </nav>
+{{#overview}}
+    <button class="zec-alert-btn" type="button" aria-label="Holder alerts" aria-haspopup="dialog" title="Holder alerts">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-2.5 6.5-2.5 8h17C20.5 15.5 18 15 18 9M10 20a2.3 2.3 0 0 0 4 0"/><circle cx="18.5" cy="5" r="4.5" fill="#f3b724" stroke="#f3f1ef" stroke-width="1.5"/></svg>
+      <span>Alerts</span>
+    </button>
+{{else}}
     <div class="ticker" aria-live="polite"><span>ZEC</span><b data-live="price">—</b><span class="chg" data-live="chg24">&nbsp;</span></div>
+{{/overview}}
     <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
