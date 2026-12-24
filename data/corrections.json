@@ -169,7 +169,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html#yearly",
+  "page": "valuation.html",
   "was": "2025: ZEC +843% (year measured to CoinGecko's 31 Dec 00:00 UTC price, in effect the 30 Dec close)",
   "now": "Years measured from 1 Jan 00:00 UTC (the 31 Dec close) to the next 1 Jan; 2025 +779%",
   "why": "Independent check: the 31 Dec 00:00 point is the start of 31 December, not the year's last close (also fixed on the factsheet)",
@@ -321,7 +321,7 @@
  },
  {
   "d": "2026-12-22",
-  "page": "valuation.html#vs-btc",
+  "page": "valuation.html",
   "was": "'1-year range' of ZEC/BTC computed over the full history since 2016 (after the price backfill).",
   "now": "Computed over the last 365 days.",
   "why": "Range card mislabelled its own window once older prices were added.",

@@ -705,6 +705,83 @@ def activity():
     write("activity.json", {"t": NOW.isoformat(timespec="seconds"), "source": "Coin Metrics Community; Blockchair", "bc_t": bt, "rows": rows})
 
 
+def leverage():
+    """Daily derivatives history for the Leverage page, archived in data/archive/leverage.json (date -> fields) and
+    published as site/data/leverage.json. Sources with open APIs reachable from CI: OKX (rubik statistics, open-interest
+    history, funding history) and Hyperliquid (hourly funding and premium, daily candles). Binance and Bybit refuse
+    requests from the runner's location. Each run refetches only recent windows; the first run backfills."""
+    import urllib.request as ur
+    arch = ARCH / "leverage.json"
+    A = json.loads(arch.read_text()) if arch.exists() else {}
+    day = lambda ms: dt.datetime.fromtimestamp(int(ms) / 1000, dt.timezone.utc).strftime("%Y-%m-%d")
+    put = lambda d, k, v: A.setdefault(d, {}).__setitem__(k, v)
+    okx = lambda path: get("https://www.okx.com/api/v5/" + path)["data"]
+    for t, oi, vol in okx("rubik/stat/contracts/open-interest-volume?ccy=ZEC&period=1D"):  # all ZEC contracts on OKX, USD
+        put(day(t), "okx_oi_usd", round(float(oi))); put(day(t), "okx_vol_usd", round(float(vol)))
+    for t, r in okx("rubik/stat/contracts/long-short-account-ratio?ccy=ZEC&period=1D"):
+        put(day(t), "okx_ls", float(r))
+    for t, sell, buy in okx("rubik/stat/taker-volume?ccy=ZEC&instType=CONTRACTS&period=1D"):
+        put(day(t), "okx_taker_sell", round(float(sell))); put(day(t), "okx_taker_buy", round(float(buy)))
+    end, pages = None, 0  # USDT perpetual open interest in ZEC, paging back until known or exhausted
+    while pages < 12:
+        q = "rubik/stat/contracts/open-interest-history?instId=ZEC-USDT-SWAP&period=1D&limit=100" + (f"&end={end}" if end else "")
+        rows = okx(q); pages += 1
+        if not rows:
+            break
+        for t, _, oiccy, oiusd in rows:
+            put(day(t), "okx_swap_oi_zec", round(float(oiccy)))
+        end = rows[-1][0]
+        if len(rows) < 100 or ("okx_swap_oi_zec" in A.get(day(rows[-1][0]), {}) and pages > 1 and A and min(A) < day(rows[-1][0])):
+            break
+    fr, after, pages = {}, None, 0  # OKX funding (3 settlements a day), as long as OKX keeps it (~3 months)
+    while pages < 5:
+        rows = okx("public/funding-rate-history?instId=ZEC-USDT-SWAP&limit=100" + (f"&after={after}" if after else "")); pages += 1
+        if not rows:
+            break
+        for x in rows:
+            fr.setdefault(day(x["fundingTime"]), []).append(float(x.get("realizedRate") or x["fundingRate"]))
+        after = rows[-1]["fundingTime"]
+    for d, v in fr.items():
+        if len(v) >= 3:
+            put(d, "okx_fund_apr", round(sum(v) / len(v) * 3 * 365 * 100, 2))
+    def hl(body):
+        req = ur.Request("https://api.hyperliquid.xyz/info", data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": UA})
+        with ur.urlopen(req, timeout=25) as r:
+            return json.loads(r.read())
+    known = sorted(d for d, v in A.items() if "hl_fund_apr" in v)
+    start = int(dt.datetime.fromisoformat((known[-3] if len(known) > 3 else "2023-01-01") + "T00:00:00+00:00").timestamp() * 1000)
+    hf = {}
+    for _ in range(80):  # hourly funding and premium, 500 records a call
+        rows = hl({"type": "fundingHistory", "coin": "ZEC", "startTime": start})
+        if not rows:
+            break
+        for x in rows:
+            hf.setdefault(day(x["time"]), []).append((float(x["fundingRate"]), float(x["premium"])))
+        if len(rows) < 500:
+            break
+        start = rows[-1]["time"] + 1
+    today = NOW.strftime("%Y-%m-%d")
+    for d, v in hf.items():
+        if d < today and len(v) >= 20:
+            put(d, "hl_fund_apr", round(sum(f for f, _ in v) / len(v) * 24 * 365 * 100, 2))
+            put(d, "hl_prem_bps", round(sum(p for _, p in v) / len(v) * 1e4, 1))
+    for c in hl({"type": "candleSnapshot", "req": {"coin": "ZEC", "interval": "1d", "startTime": int((NOW - dt.timedelta(days=1500)).timestamp() * 1000)}}):
+        d = day(c["t"])
+        if d < today:
+            put(d, "hl_vol_usd", round(float(c["v"]) * (float(c["o"]) + float(c["c"])) / 2))
+    dv = ARCH / "derivs.json"  # our own hourly snapshot archive: OKX + Hyperliquid open interest, ZEC
+    if dv.exists():
+        for d, v in json.loads(dv.read_text()).items():
+            if v:
+                put(d, "okx_hl_oi_zec", sum(v))
+    for d in [d for d in A if d >= today]:  # partial days are dropped
+        A.pop(d)
+    arch.write_text(json.dumps(dict(sorted(A.items())), separators=(",", ":"), indent=0))
+    keys = ["okx_oi_usd", "okx_swap_oi_zec", "okx_hl_oi_zec", "okx_vol_usd", "hl_vol_usd", "okx_ls", "okx_taker_buy", "okx_taker_sell", "okx_fund_apr", "hl_fund_apr", "hl_prem_bps"]
+    write("leverage.json", {"t": NOW.isoformat(timespec="seconds"), "keys": ["date"] + keys,
+                            "rows": [[d] + [A[d].get(k) for k in keys] for d in sorted(A)]})
+
+
 WALLETS_IOS = [("Zodl", 1672392439), ("Zkool", 6736854027), ("Zingo", 1668209531), ("Edge", 1344400091),
                ("Unstoppable", 1447619907), ("Vizor", 6776591245)]
 
@@ -760,6 +837,7 @@ if __name__ == "__main__":
         step("richlist", richlist)
     if not only or "derivs" in only:
         step("derivs", derivs)
+        step("leverage", leverage)
     if not only or "markets" in only:
         step("markets", markets)
     if not only or "miners" in only:

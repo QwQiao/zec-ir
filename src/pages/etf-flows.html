@@ -39,6 +39,12 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
       <div class="chart-foot"><span>Dollar values are estimates: each day's ZEC flow times the ZEC price at the end of that day (00:00 UTC, CoinGecko).{{src:cg}} Press reports may differ, because they use other prices or methods. The Block, for example, cited about $46M of net outflows in October;{{src:gsadblitz}} this page's estimate for October is in the monthly table below.</span></div>
     </div>
 
+    <div class="chart-card" id="cumCard" style="margin-top:24px">
+      <h3 id="cumTitle">Cumulative net flows since listing, US$</h3>
+      <p class="sub">The running total of the daily flows above, starting from zero on 25 Aug 2026. In dollars, each day's flow keeps the price of that day, so the line shows money put in, not what those coins are worth now. Switch to ZEC with the buttons above.</p>
+      <div id="cumChart"></div>
+    </div>
+
     <h3 style="margin:34px 0 8px">Every trading day</h3>
     <p class="small muted" style="margin:0 0 10px">Newest first, with a total for each month. Positive numbers are inflows.</p>
     <div class="tbl-wrap"><table class="data wk fl-t" id="flDaily">
@@ -146,6 +152,11 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/etf-flows.json").
       hit.addEventListener("mouseleave", () => tip.classList.remove("on"));
     });
     mk("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#8a817b" }, svg);
+    let run = 0; const cum = [[Date.parse(F.first + "T00:00:00Z"), 0], ...R.map((r) => [Date.parse(r.d + "T00:00:00Z"), run += unit === "usd" ? (r.u || 0) / 1e6 : r.z])];
+    const cf = unit === "usd" ? (v) => (v < 0 ? "−$" : "$") + Math.abs(v).toFixed(1) + "M" : (v) => (v < 0 ? "−" : "") + ZFMT.int(Math.abs(v)) + " ZEC";
+    const ca = unit === "usd" ? (v) => (v < 0 ? "−$" : "$") + Math.abs(v) + "M" : (v) => (v < 0 ? "−" : "") + Math.abs(v) / 1000 + "K";
+    document.getElementById("cumTitle").textContent = "Cumulative net flows since listing, " + (unit === "usd" ? "US$" : "ZEC");
+    ZCHART.lineChart(document.getElementById("cumChart"), [{ name: "Cumulative net flow", color: "#d39500", points: cum }], { area: true, height: 260, yMin: 0, left: 64, right: 84, tipY: cf, axisFmt: ca, endFmt: cf, label: "ZCSH cumulative net flows since listing" });
   };
   chart();
   document.querySelectorAll(".fl-tog button").forEach((b) => b.addEventListener("click", () => {

@@ -1,105 +1,110 @@
 <!--meta
-title: Valuation
-description: How to think about ZEC's valuation: market cap and fully diluted value, the yearly value of new supply, the mining security budget, the value of the shielded pool and how these compare with Bitcoin, Monero and Litecoin. Live figures, no price targets.
-nav: tokenomics
-search: market cap, price, valuation, compare monero, zec btc, volatility, correlation, futures
+title: Leverage and derivatives
+description: ZEC leverage in one place: perpetual-futures open interest, funding rates, perp premium, long/short ratios, taker buy/sell volume and futures vs spot volume, as daily time series, plus volatility. Free public data from OKX, Hyperliquid and Coin Metrics.
+nav: valuation
+search: leverage, derivatives, futures, perpetuals, perps, open interest, funding rate, long short ratio, taker volume, basis, premium, liquidations, volatility, coinglass
 -->
 <section class="page-hero">
   <div class="burst" data-lines="110" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="eyebrow">Valuation</p>
-    <h1>What the market is paying for.</h1>
-    <p class="lede">With no earnings to value, it comes down to a few ratios: new supply the market must absorb, spending on security, and value kept private. Computed live for ZEC and its peers. No price targets.</p>
-    <p class="asof">Market data live from CoinGecko · <span data-live="sources">loading</span></p>
+    <p class="eyebrow">Leverage and derivatives</p>
+    <h1>How much of the ZEC market is borrowed money.</h1>
+    <p class="lede">Perpetual futures let traders bet on ZEC with leverage. When positions pile up, forced selling or buying can move the price more than spot trading alone would. These are the daily series traders watch, from the exchanges that publish them openly.</p>
+    <p class="asof" id="lvAsof">Updated hourly · loading</p>
   </div>
 </section>
 
 <div class="wrap">
   <div class="statstrip">
-    <div class="stat"><div class="v" id="vMcap">—</div><div class="l">Market cap</div><div class="d">Rank <span data-live="rank">—</span></div></div>
-    <div class="stat"><div class="v" id="vFdv">—</div><div class="l">Fully diluted (21M)</div><div class="d" id="vFdvGap">—</div></div>
-    <div class="stat"><div class="v" id="vIss">—</div><div class="l">New supply per year</div><div class="d" id="vIssPct">—</div></div>
-    <div class="stat"><div class="v" id="vShv">—</div><div class="l">Value kept shielded</div><div class="d" id="vShvPct">—</div></div>
+    <div class="stat"><div class="v" id="sOi">—</div><div class="l">Open interest, 3 venues</div><div class="d" id="sOiS">—</div></div>
+    <div class="stat"><div class="v" id="sFund">—</div><div class="l">Funding, annualized</div><div class="d" id="sFundS">weighted by open interest</div></div>
+    <div class="stat"><div class="v" id="sLs">—</div><div class="l">Long/short accounts (OKX)</div><div class="d" id="sLsS">—</div></div>
+    <div class="stat"><div class="v" id="sFs">—</div><div class="l">Futures vs spot volume</div><div class="d" id="sFsS">30-day average</div></div>
   </div>
 </div>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#peers">Supply &amp; security</a><a href="#privacy-value">Privacy premium</a><a href="#vs-btc">vs Bitcoin</a><a href="#risk-stats">Volatility &amp; leverage</a><a href="#caveats">Caveats</a>
+  <a href="#oi">Open interest</a><a href="#funding">Funding &amp; premium</a><a href="#positioning">Positioning</a><a href="#volume">Volume</a><a href="#risk-stats">Volatility</a><a href="#coverage">Coverage</a>
 </div></nav>
-<section id="peers">
+
+<section id="oi">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Peers</p><h2>Supply pressure and security budget</h2></div><p>Two ratios that matter for any proof-of-work coin. <b>New supply per year</b> is the value of coins miners create, which the market has to absorb. <b>Security budget</b> is what miners are paid to secure the chain, as a share of what they secure. Fees are excluded for all four coins; they are usually small next to block rewards.</p></div>
-    <div class="tabset" data-label="Peer comparison">
-    <div data-tab="Supply and security" id="peerTab">
-    <div class="tbl-wrap"><table class="data" id="peerTable">
-      <thead><tr><th>Coin</th><th class="n">Market cap</th><th class="n">New coins per day</th><th class="n">New supply per year</th><th class="n">As % of market cap</th><th class="n">Paid to miners per year</th></tr></thead>
-      <tbody>
-        <tr data-id="zcash"><td><b>ZEC</b></td><td class="n">—</td><td class="n">1,800</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-        <tr data-id="bitcoin"><td>BTC</td><td class="n">—</td><td class="n">450</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-        <tr data-id="monero"><td>XMR</td><td class="n">—</td><td class="n">432</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-        <tr data-id="litecoin"><td>LTC</td><td class="n">—</td><td class="n">3,600</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-      </tbody>
-    </table></div>
-    <p class="small muted" style="margin-top:14px">New coins per day from each protocol's rules: ZEC 1,800 (0.52083 ZEC per 25-second block; 80% to miners, 20% to development lockboxes), BTC 450 (3.125 per block, 144 blocks), XMR 432 (0.6 per block, 720 blocks), LTC 3,600 (6.25 per block, 576 blocks).{{src:zip237,zip1018,btcsupply,xmrtail,ltchalving}}</p>
-    <div class="grid g2" style="margin-top:30px">
-      <div class="card"><span class="k">How to read it</span><p class="small"><span id="peerRead">ZEC has the highest ratio of the four: new supply worth about 3.8% of its market cap each year, roughly twice Litecoin's and over four times Bitcoin's or Monero's.</span> That is a real headwind for price, and it also pays for more security per dollar of market cap. The ratio doesn't depend on price; it falls by about half at the November 2028 halving.{{src:zip237}}</p></div>
-      <div class="card"><span class="k">What's different about ZEC</span><p class="small">One fifth of new ZEC doesn't go to miners. It goes to on-chain lockboxes that cannot currently pay out, so it is not sold straight away: counting only the 80% paid to miners, new supply that can reach the market is about four-fifths of ZEC's figure (≈3.0% a year at today's rate), while Bitcoin, Litecoin and Monero pay all new coins to miners. Some may sit unspent for years.{{src:zip1018}}</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Open interest</p><h2>Open futures positions</h2></div><p>Open interest is the value of futures contracts still open, each long-short pair counted once. Rising open interest means more leveraged positions; a sharp fall usually means positions were closed or liquidated. Some positions are hedges, such as basis trades against spot or ETF holdings, so not all of it is a directional bet.</p></div>
+    <div class="migr" id="lev">
+      <div class="migr-h"><span class="up-k">Right now, by venue</span><span class="small muted" id="levAsOf"></span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">Open interest, 3 venues</span><b id="levOi">—</b><span class="small muted" id="levOiS"></span></div>
+        <div><span class="k">As a share of all ZEC</span><b id="levPct">—</b><span class="small muted">open futures positions ÷ issued supply</span></div>
+        <div><span class="k">Funding, annualized</span><b id="levFund">—</b><span class="small muted" id="levFundS"></span></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:14px"><table class="data" id="levTable"><thead><tr><th>Venue</th><th class="n">Open interest (ZEC)</th><th class="n">USD</th><th class="n">Funding, annualized</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" id="levDepth" style="margin:12px 0 0" hidden></p>
+      <p class="small" style="margin:12px 0 0">Open interest is the notional value of futures contracts still open (each long-short pair counted once): a rough gauge of leveraged positioning, though some positions are hedges, such as basis trades against spot or ETF holdings. Forced closing of leveraged positions can amplify moves. Positive funding means longs pay shorts, which usually signals bullish positioning; Hyperliquid builds in a small positive interest component (about 11% a year), so its funding is positive even when positioning is neutral.{{src:hlfunding}} Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
+    <div class="tabset" data-label="Open interest history" style="margin-top:28px">
+    <div class="chart-card" id="oiZecCard" data-tab="OKX perpetual, in ZEC">
+      <h3>OKX ZEC-USDT perpetual: open interest in ZEC</h3>
+      <p class="sub">Counted in ZEC, so price moves don't change it: this is the clearest read on whether positions are growing. Daily, since Nov 2025.{{src:okxrubik}}</p>
+      <div id="oiZecChart"></div>
     </div>
-    </div>
-    <div data-tab="Price performance" id="retTab">
-    <h3 style="margin:0 0 6px" id="peer-returns">Price performance against the same peers</h3>
-    <p class="small muted" style="margin:0 0 14px">Change in US-dollar price, live from CoinGecko.{{src:cg}} Past returns do not predict future ones.</p>
-    <div class="tbl-wrap"><table class="data" id="retTable">
-      <thead><tr><th>Coin</th><th class="n">7 days</th><th class="n">30 days</th><th class="n">1 year</th><th class="n">Below all-time high</th></tr></thead>
-      <tbody>
-        <tr data-id="zcash"><td><b>ZEC</b></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-        <tr data-id="bitcoin"><td>BTC</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-        <tr data-id="monero"><td>XMR</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-        <tr data-id="litecoin"><td>LTC</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-      </tbody>
-    </table></div>
-    </div>
-    <div data-tab="Year by year" id="yrTab">
-    <h3 style="margin:0 0 6px" id="yearly">Year by year: ZEC and Bitcoin</h3>
-    <p class="small muted" style="margin:0 0 14px">Change in US-dollar price over each calendar year: from CoinGecko's 1 January 00:00 UTC price (the close of 31 December) to the same point a year later. The current year runs to the latest daily price. Our calculation; past returns do not predict future ones.{{src:cg}}</p>
-    <div class="tbl-wrap"><table class="data wk" id="yrTable"><thead><tr><th>Year</th><th class="n">ZEC</th><th class="n">Bitcoin</th><th class="n">ZEC in BTC</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+    <div class="chart-card" id="oiUsdCard" data-tab="OKX, all contracts, in US$">
+      <h3>OKX: open interest across all ZEC contracts, US$</h3>
+      <p class="sub">Every ZEC futures contract on OKX, valued in dollars. Daily, last 180 days.{{src:okxrubik}}</p>
+      <div id="oiUsdChart"></div>
     </div>
     </div>
   </div>
 </section>
 
-<section class="white" id="privacy-value">
+<section class="white" id="funding">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">The privacy premium</p><h2>How much value is kept private</h2></div><p>Monero is private by default, so its whole market cap is "private value". On Zcash, privacy is optional, so the useful number is the value held in shielded pools.</p></div>
-    <div class="chart-card" id="pvCard" style="background:var(--bg)">
-      <h3>Private value: ZEC shielded pools vs all of Monero</h3>
-      <p class="sub">US dollars, live. ZEC shielded supply from a public Zebra node; prices from CoinGecko.</p>
-      <div id="pvBars"></div>
+    <div class="sec-head"><div><p class="eyebrow">Funding &amp; premium</p><h2>What longs pay shorts</h2></div><p>Perpetual futures never expire. To keep their price near spot, one side pays the other every few hours. Positive funding means longs pay shorts: traders are paying up to stay long. Both venues charge a small built-in rate, about 11% a year, when positioning is neutral, so only moves away from that line are a signal.{{src:hlfunding,okxfundhist}}</p></div>
+    <div class="tabset" data-label="Funding and premium">
+    <div class="chart-card" id="fundCard" data-tab="Funding rate" style="background:var(--bg)">
+      <h3>Funding rate, annualized, 7-day average</h3>
+      <div class="legend"><span><i style="background:#d39500"></i>Hyperliquid</span><span><i style="background:#5a4f8c"></i>OKX</span></div>
+      <div id="fundChart"></div>
+      <div class="chart-foot"><span>Daily averages of each venue's settled rates (Hyperliquid hourly, OKX every 8 hours), annualized. Hyperliquid since Oct 2025; OKX keeps about three months.{{src:hlfunding,okxfundhist}}</span></div>
     </div>
-    <p class="small muted" style="margin-top:14px">This is one lens, not a fair value. Private value only counts what is shielded today. Supporters argue ZEC's optional design lets regulated products hold it, while Monero has been delisted more widely; critics argue that optional privacy is weaker privacy.{{src:node,cg}}</p>
+    <div class="chart-card" id="premCard" data-tab="Perp premium" style="background:var(--bg)">
+      <h3>Hyperliquid perpetual premium to spot, 7-day average</h3>
+      <p class="sub">How far the perpetual traded above (positive) or below (negative) the spot price, in basis points (1 bp = 0.01%). A persistent premium means buyers of leverage are pushing the futures price up.{{src:hlfunding}}</p>
+      <div id="premChart"></div>
+    </div>
+    </div>
   </div>
 </section>
 
-<section id="vs-btc">
+<section id="positioning">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Relative performance</p><h2>ZEC priced in bitcoin</h2></div><p>Most crypto moves with bitcoin. Pricing ZEC in BTC strips that out and shows whether ZEC is gaining or losing ground on its own merits. A rising line means ZEC outperformed BTC.{{src:cg}}</p></div>
-    <div tabindex="0" role="region" aria-label="ZEC in bitcoin figures" class="grid g3 swipe" style="margin-bottom:22px">
-      <div class="card"><span class="k">Now</span><div class="kpi-inline" id="rbNow">—</div><p class="small muted" id="rbNowS">BTC per ZEC</p></div>
-      <div class="card"><span class="k">Change over 1 year</span><div class="kpi-inline" id="rb1y">—</div><p class="small muted" id="rb1yS">ZEC vs BTC</p></div>
-      <div class="card"><span class="k">1-year range</span><div class="kpi-inline" id="rbRange" style="font-size:clamp(1.5rem,2.4vw,2rem);white-space:nowrap">—</div><p class="small muted" id="rbRangeS">low – high</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Positioning</p><h2>Who is long, who is buying</h2></div><p>Two ways to see which way traders lean. Both come from OKX alone, so they describe one exchange's customers, not the whole market.{{src:okxrubik}}</p></div>
+    <div class="tabset" data-label="Positioning">
+    <div class="chart-card" id="lsCard" data-tab="Long/short accounts">
+      <h3>OKX: accounts net long ÷ accounts net short</h3>
+      <p class="sub">Above 1, more accounts hold long positions than short. It counts accounts, not money: many small longs can face a few large shorts. Daily, last 180 days.</p>
+      <div id="lsChart"></div>
     </div>
-    <div class="chart-card" id="rbCard">
-      <h3>ZEC/BTC, daily</h3>
-      <p class="sub">BTC per 1 ZEC, daily close: CoinGecko for the last year, Coin Metrics before that. Refreshed hourly.</p>
-      <div class="range" role="group" aria-label="Time range" id="rbRangeBtns" style="margin:0 0 10px"><button aria-pressed="true" data-d="365">1Y</button><button aria-pressed="false" data-d="1826">5Y</button><button aria-pressed="false" data-d="99999">Since 2017</button></div>
-      <p class="small muted" style="margin:0 0 8px">Launch weeks (Oct–Dec 2016) are left out of the chart: ZEC traded above 1 BTC in its first weeks (2.85 BTC on 29 Oct 2016), which would flatten everything after.{{src:coinmetrics}}</p>
-      <div id="rbChart"></div>
+    <div class="chart-card" id="tkCard" data-tab="Taker buy/sell">
+      <h3>OKX: taker buy volume ÷ taker sell volume, 7-day average</h3>
+      <p class="sub">Takers are traders who cross the spread to trade immediately. Above 1, aggressive buyers outweighed aggressive sellers. Daily, since Oct 2026.</p>
+      <div id="tkChart"></div>
     </div>
-    <p class="small muted" style="margin-top:14px">Past relative performance says nothing about the future. A ratio chart also hides whether both assets rose or fell in dollars; see the <a href="index.html#market">USD price chart</a> for that.</p>
+    </div>
   </div>
 </section>
 
-<section class="white" id="risk-stats">
+<section class="white" id="volume">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Volume</p><h2>Futures trading vs spot trading</h2></div><p>When futures volume runs far above spot volume, price discovery is happening in leveraged markets. Futures here covers only OKX and Hyperliquid; Binance, usually the largest ZEC futures venue, doesn't share its history with us (see coverage below), so the real ratio is higher.</p></div>
+    <div class="chart-card" id="fvCard" style="background:var(--bg)">
+      <h3>Daily volume, US$, 30-day average</h3>
+      <div class="legend"><span><i style="background:#d39500"></i>Futures: OKX + Hyperliquid</span><span><i style="background:#8a7f78"></i>Spot: all exchanges tracked by Coin Metrics</span></div>
+      <div id="fvChart"></div>
+      <div class="chart-foot"><span>Futures volume from OKX (all ZEC contracts) and Hyperliquid daily candles; spot volume is Coin Metrics' reported spot volume. Exchange-reported volume can include wash trading.{{src:okxrubik,hlfunding,cmseries}}</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="risk-stats">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Risk statistics</p><h2>How much ZEC moves</h2></div><p>Computed from daily closing prices (CoinGecko) for the past year, updated hourly.{{src:cg}} Bitcoin's price is derived from the same feed, so both use identical days. Past volatility says nothing certain about the future.</p></div>
     <div class="tabset" data-label="Risk statistics">
@@ -117,111 +122,26 @@ search: market cap, price, valuation, compare monero, zec btc, volatility, corre
       <div class="tbl-wrap"><table class="data" id="evTable"><thead><tr><th class="ev-dt">Date</th><th>Event</th><th class="n">ZEC</th><th class="n">Bitcoin</th></tr></thead><tbody></tbody></table></div>
       <p class="small" style="margin:12px 0 0">Change from the 00:00 UTC price on the event day to the same time seven days later; Bitcoin over the same days for context. Other news moved prices in the same weeks, so the table shows timing, not cause.{{src:eccquit,secclosed,orchardpost,orchardtheblock,ironwoodct,zcsh424,zip259,pqblock,anthpqz,theblockanth,cg}}</p>
     </div>
-    <div class="migr" id="lev" data-tab="Leverage">
-      <div class="migr-h"><span class="up-k">Leverage: ZEC perpetual futures</span><span class="small muted" id="levAsOf"></span></div>
-      <div class="grid g3 migr-k">
-        <div><span class="k">Open interest, 3 venues</span><b id="levOi">—</b><span class="small muted" id="levOiS"></span></div>
-        <div><span class="k">As a share of all ZEC</span><b id="levPct">—</b><span class="small muted">open futures positions ÷ issued supply</span></div>
-        <div><span class="k">Funding, annualized</span><b id="levFund">—</b><span class="small muted" id="levFundS"></span></div>
-      </div>
-      <div class="tbl-wrap" style="margin-top:14px"><table class="data" id="levTable"><thead><tr><th>Venue</th><th class="n">Open interest (ZEC)</th><th class="n">USD</th><th class="n">Funding, annualized</th></tr></thead><tbody></tbody></table></div>
-      <p class="small" id="levDepth" style="margin:12px 0 0" hidden></p>
-      <p class="small" style="margin:12px 0 0">Open interest is the notional value of futures contracts still open (each long-short pair counted once): a rough gauge of leveraged positioning, though some positions are hedges, such as basis trades against spot or ETF holdings. Forced closing of leveraged positions can amplify moves. Positive funding means longs pay shorts, which usually signals bullish positioning; Hyperliquid builds in a small positive interest component (about 11% a year), so its funding is positive even when positioning is neutral.{{src:hlfunding}} Covers Binance, OKX and Hyperliquid only; other exchanges also list ZEC futures, so the true total is higher. Binance's figure is republished by CoinGecko because Binance's own API is region-restricted.{{src:okxapi,hlapi,cgderiv}}</p>
     </div>
     </div>
   </div>
 </section>
 
-<section id="caveats">
+<section class="white" id="coverage">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Caveats</p><h2>What these numbers can't tell you</h2></div><p>Read these before leaning on any ratio above.</p></div>
-    <div tabindex="0" role="region" aria-label="Limits of these numbers" class="grid g3 swipe">
-      <div class="card line"><span class="k">No cash flows</span><p class="small">ZEC has no earnings or dividends. These ratios describe supply and security, not intrinsic value.</p></div>
-      <div class="card line"><span class="k">Market cap overstates liquidity</span><p class="small">Market cap is price × all circulating coins. Far fewer trade on any day, and large holders (ETFs, treasury companies) hold about 5.4% of supply.{{src:zcsh10q,cyphq3}} Order books are thinner still: the dollars resting within 2% of the price, across all exchanges, are tracked hourly on <a class="textlink" href="invest.html#mktCard">where ZEC trades</a>.</p></div>
-      <div class="card line"><span class="k">Peers differ</span><p class="small">Bitcoin's scale, Monero's delistings and Litecoin's payments focus all affect their prices. No peer is a clean comparison.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Coverage</p><h2>What's included, and what isn't</h2></div><p>This site only uses data it can fetch for free, without an account, every hour.</p></div>
+    <div tabindex="0" role="region" aria-label="Data coverage" class="grid g3 swipe">
+      <div class="card line"><span class="k">Included</span><p class="small">OKX and Hyperliquid: open interest, funding, premium, long/short and taker volume, and futures volume. Binance's current open interest, republished by CoinGecko.{{src:okxrubik,hlfunding}}</p></div>
+      <div class="card line"><span class="k">Missing: Binance and Bybit history</span><p class="small">Both refuse requests from where this site's data job runs, so their funding, history and ratios are absent. Binance alone holds about half of ZEC open interest (see the table above), so totals here understate the market.</p></div>
+      <div class="card line"><span class="k">Missing: liquidations</span><p class="small">No free source publishes ZEC liquidation history. OKX shows only its last few minutes of liquidations, too little to build a daily series.</p></div>
     </div>
-    <p class="note" style="margin-top:22px">Not investment advice. See the <a href="debate.html">bull vs bear case</a> and the <a href="risks.html">risk factors</a>.</p>
+    <p class="note" style="margin-top:22px">Not investment advice. Leverage cuts both ways. See the <a href="risks.html">risk factors</a>.</p>
   </div>
 </section>
 
 <section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
 
 <script>
-document.addEventListener("DOMContentLoaded", async () => {
-  let LIVE = null, drawn = null;
-  document.addEventListener("zlive", e => { LIVE = e.detail; if (drawn) drawn(LIVE); });
-  const DAILY = { zcash: 1800, bitcoin: 450, monero: 432, litecoin: 3600 }, MINER = { zcash: 0.8, bitcoin: 1, monero: 1, litecoin: 1 };
-  const rows = await ZGET("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=zcash,bitcoin,monero,litecoin&price_change_percentage=7d,30d,1y").catch(() => null);
-  const by = {}; (rows || []).forEach(c => by[c.id] = c);
-  if (rows) Object.keys(DAILY).forEach(id => {
-    const c = by[id], tr = document.querySelector(`#peerTable tr[data-id="${id}"]`); if (!c || !tr) return;
-    const td = tr.querySelectorAll("td"), yr = DAILY[id] * 365 * c.current_price;
-    td[1].textContent = ZFMT.compact(c.market_cap, "$");
-    td[3].textContent = ZFMT.compact(yr, "$");
-    td[4].textContent = (yr / c.market_cap * 100).toFixed(2) + "%";
-    td[5].textContent = ZFMT.compact(yr * MINER[id], "$");
-  });
-  if (rows && Object.keys(DAILY).every(id => by[id] && by[id].market_cap)) {
-    const r = {}; Object.keys(DAILY).forEach(id => r[id] = DAILY[id] * 365 * by[id].current_price / by[id].market_cap * 100);
-    const others = ["bitcoin", "monero", "litecoin"], top = Object.keys(r).every(k => r.zcash >= r[k]);
-    const x = (id) => { const m = r.zcash / r[id]; return m >= 1.2 ? m.toFixed(1) + "×" : "close to"; };
-    const nm = { bitcoin: "Bitcoin's", monero: "Monero's", litecoin: "Litecoin's" };
-    document.getElementById("peerRead").textContent = `${top ? "ZEC has the highest ratio of the four" : "Today's ratios"}: new supply worth about ${r.zcash.toFixed(1)}% of its market cap each year: ${others.map(id => x(id) + " " + nm[id] + " (" + r[id].toFixed(1) + "%)").join(", ")}.`;
-  }
-  if (rows) Object.keys(DAILY).forEach(id => {
-    const c = by[id], tr = document.querySelector(`#retTable tr[data-id="${id}"]`); if (!c || !tr) return;
-    const td = tr.querySelectorAll("td");
-    const pc = (v) => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(Math.abs(v) < 10 ? 1 : 0) + "%";
-    [c.price_change_percentage_7d_in_currency, c.price_change_percentage_30d_in_currency, c.price_change_percentage_1y_in_currency].forEach((v, i) => {
-      td[i + 1].textContent = pc(v); td[i + 1].className = "n " + (v == null ? "" : v >= 0 ? "up" : "down"); });
-    td[4].textContent = c.ath_change_percentage == null ? "—" : pc(c.ath_change_percentage) + " (" + new Date(c.ath_date).getUTCFullYear() + ")";
-  });
-  const draw = (L) => {
-    const z = by.zcash, price = (z && z.current_price) || L.price, mcap = (z && z.market_cap) || L.mcap;
-    if (!price) return;
-    document.getElementById("vMcap").textContent = ZFMT.compact(mcap, "$");
-    document.getElementById("vFdv").textContent = ZFMT.compact(21e6 * price, "$");
-    document.getElementById("vFdvGap").textContent = mcap ? ((21e6 * price / mcap - 1) * 100).toFixed(0) + "% above market cap" : "";
-    const iss = 1800 * 365 * price;
-    document.getElementById("vIss").textContent = ZFMT.compact(iss, "$");
-    document.getElementById("vIssPct").textContent = (iss / mcap * 100).toFixed(1) + "% of market cap";
-    const sh = L.shielded || null;
-    if (sh) {
-      const shv = sh * price;
-      document.getElementById("vShv").textContent = ZFMT.compact(shv, "$");
-      document.getElementById("vShvPct").textContent = (sh / L.supply * 100).toFixed(1) + "% of supply";
-      const xmr = by.monero ? by.monero.market_cap : null, items = [["ZEC in shielded pools", shv, "#d39500"]];
-      if (xmr) items.push(["Monero, entire market cap", xmr, "#c9c1bb"]);
-      const max = Math.max(...items.map(i => i[1]));
-      document.getElementById("pvBars").innerHTML = items.map(r => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b></div><div class="hb-t"><div style="width:${r[1] / max * 100}%;background:${r[2]}"></div></div><div class="hb-v num">${ZFMT.compact(r[1], "$")}</div></div>`).join("");
-      ZCHART.addTable(document.getElementById("pvCard"), ["Measure", "USD"], items.map(r => [r[0], ZFMT.usd(r[1])]));
-    }
-  };
-  drawn = draw; LIVE = LIVE || window.ZLAST || null; if (LIVE) draw(LIVE);
-});
-
-document.addEventListener("DOMContentLoaded", async () => {
-  const P = await ZGET("data/price_btc.json").catch(() => null);
-  if (!P || P.length < 30) { document.getElementById("vs-btc").remove(); return; }
-  const last = P[P.length - 1], yr = P.find((p) => p[0] >= last[0] - 365 * 864e5) || P[0];
-  const P1 = P.filter((p) => p[0] >= last[0] - 365 * 864e5);
-  const lo = P1.reduce((a, b) => (b[1] < a[1] ? b : a)), hi = P1.reduce((a, b) => (b[1] > a[1] ? b : a));
-  const f = (v) => v.toFixed(v < .01 ? 5 : 4);
-  const c = (last[1] / yr[1] - 1) * 100;
-  document.getElementById("rbNow").textContent = f(last[1]) + " BTC";
-  document.getElementById("rbNowS").textContent = "BTC per ZEC · " + ZFMT.date(last[0]);
-  const el = document.getElementById("rb1y"); el.textContent = (c >= 0 ? "+" : "−") + Math.abs(c).toFixed(0) + "%"; el.className = "kpi-inline " + (c >= 0 ? "up" : "down");
-  document.getElementById("rb1yS").textContent = "since " + ZFMT.date(yr[0]);
-  document.getElementById("rbRange").textContent = f(lo[1]) + " – " + f(hi[1]);
-  document.getElementById("rbRangeS").textContent = "low " + ZFMT.date(lo[0]) + " · high " + ZFMT.date(hi[0]);
-  const box = document.getElementById("rbChart"), from2017 = Date.UTC(2017, 0, 1);
-  const draw = (d) => { const pts = P.filter((p) => p[0] >= Math.max(from2017, last[0] - d * 864e5));
-    ZCHART.lineChart(box, [{ name: "ZEC/BTC", color: "#d39500", points: pts }], { area: true, height: 280, yMin: 0, yFmt: (v) => f(v) + " BTC", axisFmt: (v) => v.toFixed(3), label: "ZEC price in BTC" }); };
-  draw(365);
-  document.querySelectorAll("#rbRangeBtns button").forEach((b) => b.onclick = () => { document.querySelectorAll("#rbRangeBtns button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });
-  ZCHART.addTable(document.getElementById("rbCard"), ["Date", "BTC per ZEC"], P.filter((p, i) => i % 7 === 0 || i === P.length - 1).map((p) => [ZFMT.date(p[0]), f(p[1])]));
-});
-
 /* Perpetual-futures leverage (data/derivs.json, hourly) */
 document.addEventListener("DOMContentLoaded", async () => {
   const D = await ZGET("data/derivs.json").catch(() => null), box = document.getElementById("lev");
@@ -266,24 +186,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("rsDays").innerHTML = `In the past year ZEC closed <b>up more than 10%</b> in a day ${up} times and <b>down more than 10%</b> ${dn} times. Bitcoin did so ${br.filter((x) => Math.abs(x) > Math.log(1.1)).length} times in total.`;
 });
 
-/* Calendar-year returns */
-document.addEventListener("DOMContentLoaded", async () => {
-  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
-  const tb = document.querySelector("#yrTable tbody");
-  if (!Z || !R) { document.getElementById("yrTable").closest(".tbl-wrap").hidden = true; return; }
-  const day = (t) => Math.floor(t / 864e5), rm = new Map(R.map(([t, r]) => [day(t), r]));
-  const ye = new Map();
-  for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const dt = new Date(t), y = dt.getUTCFullYear() - 1; if (dt.getUTCMonth() === 0 && dt.getUTCDate() <= 2 && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
-  { const [t, v] = Z.at(-1), r = rm.get(day(t)); const y = new Date(t).getUTCFullYear(); if (r && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
-  const ys = [...ye.keys()].sort((a, b) => b - a), lastY = ys[0];
-  const cell = (v) => { const r = Math.round(v); return `<td class="n ${r < 0 ? "neg" : r > 0 ? "pos" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${ZFMT.int ? ZFMT.int(Math.abs(r)) : Math.abs(r).toLocaleString("en-US")}%</td>`; };
-  tb.innerHTML = ys.filter((y) => ye.has(y - 1)).map((y) => {
-    const a = ye.get(y - 1), b = ye.get(y), z = (b.z / a.z - 1) * 100, bt = (b.b / a.b - 1) * 100, rel = ((b.z / b.b) / (a.z / a.b) - 1) * 100;
-    const lab = y === lastY ? `${y}<br><span class="muted small">to ${new Date(b.t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</span>` : y;
-    return `<tr><td>${lab}</td>${cell(z)}${cell(bt)}${cell(rel)}</tr>`;
-  }).join("");
-});
-
 /* Moves after dated events (same daily closes as the risk statistics) */
 document.addEventListener("DOMContentLoaded", async () => {
   const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
@@ -308,5 +210,54 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (b > last) { const n = last - a; return `<tr><td class="ev-dt">${dt}</td><td>${t}<span class="ev-d">${dt}</span></td><td class="n" colspan="2"><span class="muted">${n > 0 ? `so far, ${n} of 7 days: ZEC ${cell(pct(zm, a, last))}, Bitcoin ${cell(pct(bm, a, last))}` : "pending"}</span></td></tr>`; }
     return `<tr><td class="ev-dt">${dt}</td><td>${t}<span class="ev-d">${dt}</span></td><td class="n">${cell(pct(zm, a, b))}</td><td class="n">${cell(pct(bm, a, b))}</td></tr>`;
   }).join("");
+});
+
+/* Leverage time series (data/leverage.json, daily; data/activity.json for spot volume) */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [L, A, D] = await Promise.all([ZGET("data/leverage.json").catch(() => null), ZGET("data/activity.json").catch(() => null), ZGET("data/derivs.json").catch(() => null)]);
+  if (!L || !L.rows) { ["oi", "funding", "positioning", "volume"].forEach((id) => { const s = document.getElementById(id); if (s) s.querySelectorAll(".tabset, .chart-card").forEach((c) => c.hidden = true); }); return; }
+  const K = Object.fromEntries(L.keys.map((k, i) => [k, i])), R = L.rows, T = (r) => Date.parse(r[0] + "T00:00:00Z");
+  const ser = (k) => R.filter((r) => r[K[k]] != null).map((r) => [T(r), r[K[k]]]);
+  const avg = (P, n) => P.map((p, i) => i < n - 1 ? null : [p[0], P.slice(i - n + 1, i + 1).reduce((a, x) => a + x[1], 0) / n]).filter(Boolean);
+  const M = (v) => "$" + (Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + "B" : Math.round(v / 1e6) + "M");
+  const Mx = (v) => "$" + (Math.abs(v) >= 1e9 ? +(v / 1e9).toFixed(1) + "B" : Math.round(v / 1e6) + "M");
+  const pc = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+  const tbl = (card, head, P, f) => ZCHART.addTable(document.getElementById(card), head, P.slice(-60).reverse().map((p) => [ZFMT.date(p[0]), ...f(p)]));
+  const line = (id, series, o) => ZCHART.lineChart(document.getElementById(id), series, Object.assign({ height: 260 }, o));
+  document.getElementById("lvAsof").textContent = "Daily series through " + ZFMT.date(T(R[R.length - 1])) + " · snapshot updated hourly";
+
+  const oz = ser("okx_swap_oi_zec");
+  line("oiZecChart", [{ name: "Open interest", color: "#d39500", points: oz }], { yMin: 0, area: true, tipY: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => Math.round(v / 1000) + "K", endFmt: (v) => Math.round(v / 1000) + "K", label: "OKX ZEC-USDT perpetual open interest in ZEC" });
+  tbl("oiZecCard", ["Date", "Open interest (ZEC)"], oz, (p) => [ZFMT.int(p[1])]);
+  const ou = ser("okx_oi_usd");
+  line("oiUsdChart", [{ name: "Open interest", color: "#d39500", points: ou }], { yMin: 0, area: true, tipY: M, axisFmt: Mx, endFmt: Mx, label: "OKX ZEC open interest, all contracts, US dollars" });
+  tbl("oiUsdCard", ["Date", "Open interest (US$)"], ou, (p) => [M(p[1])]);
+
+  const hf = ser("hl_fund_apr"), of = ser("okx_fund_apr");
+  line("fundChart", [{ name: "Hyperliquid", color: "#d39500", points: avg(hf, 7) }, { name: "OKX", color: "#5a4f8c", points: avg(of, 7) }], { yMin: Math.min(0, ...hf.map((p) => p[1])), left: 64, tipY: (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "% a year", axisFmt: (v) => (v < 0 ? "−" : "") + Math.abs(v) + "%", endFmt: (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%", refs: [{ y: 10.95, label: "neutral ≈11%" }], label: "Annualized funding rate, 7-day average" });
+  const fm = new Map(of.map((p) => [p[0], p[1]]));
+  tbl("fundCard", ["Date", "Hyperliquid", "OKX"], hf, (p) => [pc(p[1]), fm.has(p[0]) ? pc(fm.get(p[0])) : "—"]);
+  const pr = ser("hl_prem_bps");
+  line("premChart", [{ name: "Premium", color: "#d39500", points: avg(pr, 7) }], { left: 64, tipY: (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " bp", axisFmt: (v) => (v < 0 ? "−" : "") + Math.abs(v) + " bp", endFmt: (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " bp", refs: [{ y: 0, label: "spot" }], label: "Hyperliquid perpetual premium to spot, basis points, 7-day average" });
+  tbl("premCard", ["Date", "Premium (bp)"], pr, (p) => [p[1].toFixed(1)]);
+
+  const ls = ser("okx_ls");
+  line("lsChart", [{ name: "Long/short", color: "#d39500", points: ls }], { yMin: 0, tipY: (v) => v.toFixed(2), axisFmt: (v) => v.toFixed(1), endFmt: (v) => v.toFixed(2), refs: [{ y: 1, label: "even" }], label: "OKX long/short account ratio" });
+  tbl("lsCard", ["Date", "Long/short accounts"], ls, (p) => [p[1].toFixed(2)]);
+  const tk = R.filter((r) => r[K.okx_taker_buy] && r[K.okx_taker_sell]).map((r) => [T(r), r[K.okx_taker_buy] / r[K.okx_taker_sell], r[K.okx_taker_buy], r[K.okx_taker_sell]]);
+  line("tkChart", [{ name: "Buy/sell", color: "#d39500", points: avg(tk.map((p) => [p[0], p[1]]), 7) }], { tipY: (v) => v.toFixed(3), axisFmt: (v) => v.toFixed(2), endFmt: (v) => v.toFixed(2), refs: [{ y: 1, label: "even" }], label: "OKX taker buy/sell volume ratio, 7-day average" });
+  tbl("tkCard", ["Date", "Buy ÷ sell", "Taker buys", "Taker sells"], tk, (p) => [p[1].toFixed(3), M(p[2]), M(p[3])]);
+
+  const spot = new Map(((A && A.rows) || []).filter((r) => r[5] != null).map((r) => [Date.parse(r[0] + "T00:00:00Z"), r[5]]));
+  const fut = R.filter((r) => r[K.hl_vol_usd] != null && r[K.okx_vol_usd] != null && spot.has(T(r))).map((r) => [T(r), r[K.hl_vol_usd] + r[K.okx_vol_usd], spot.get(T(r))]);
+  const f30 = avg(fut.map((p) => [p[0], p[1]]), 30), s30 = avg(fut.map((p) => [p[0], p[2]]), 30);
+  line("fvChart", [{ name: "Futures (OKX + Hyperliquid)", color: "#d39500", points: f30 }, { name: "Spot (all tracked exchanges)", color: "#8a7f78", points: s30 }], { yMin: 0, tipY: M, axisFmt: Mx, endFmt: Mx, label: "Futures vs spot daily volume, 30-day average" });
+  tbl("fvCard", ["Date", "Futures (OKX + HL)", "Spot", "Futures ÷ spot"], fut, (p) => [M(p[1]), M(p[2]), (p[1] / p[2]).toFixed(1) + "×"]);
+
+  if (D && D.venues) { const usd = D.venues.reduce((a, v) => a + v.oi_usd, 0), f = D.venues.filter((v) => v.funding_apr != null), fw = f.reduce((a, v) => a + v.funding_apr * v.oi_zec, 0) / f.reduce((a, v) => a + v.oi_zec, 0);
+    document.getElementById("sOi").textContent = M(usd); document.getElementById("sOiS").textContent = ZFMT.int(D.oi_zec) + " ZEC";
+    if (f.length) document.getElementById("sFund").textContent = pc(fw); }
+  if (ls.length) { const x = ls[ls.length - 1]; document.getElementById("sLs").textContent = x[1].toFixed(2); document.getElementById("sLsS").textContent = ZFMT.date(x[0]); }
+  if (f30.length) { const a = f30[f30.length - 1][1], b = s30[s30.length - 1][1]; document.getElementById("sFs").textContent = (a / b).toFixed(1) + "×"; document.getElementById("sFsS").textContent = "OKX + Hyperliquid vs spot, 30-day average"; }
 });
 </script>

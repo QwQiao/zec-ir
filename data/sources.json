@@ -1410,5 +1410,13 @@
  "bcvolume": {
   "t": "Blockchair API — Zcash daily sum of transparent transaction outputs (ZEC and USD)",
   "u": "https://api.blockchair.com/zcash/transactions?a=date,sum(output_total),sum(output_total_usd)&q=time(2026-12-01..)"
+ },
+ "okxrubik": {
+  "t": "OKX API — ZEC trading statistics: open interest and volume, long/short account ratio, taker volume, open-interest history (daily)",
+  "u": "https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-volume?ccy=ZEC&period=1D"
+ },
+ "okxfundhist": {
+  "t": "OKX API — ZEC-USDT perpetual funding rate history",
+  "u": "https://www.okx.com/api/v5/public/funding-rate-history?instId=ZEC-USDT-SWAP"
  }
 }
