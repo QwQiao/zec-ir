@@ -362,6 +362,11 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     chg24: (L) => fmt.signed(L.chg24), chg7: (L) => fmt.signed(L.chg7), chg30: (L) => fmt.signed(L.chg30), chg1y: (L) => fmt.signed(L.chg1y),
     mcap: (L) => fmt.compact(L.mcap, "$"), fdv: (L) => fmt.compact(L.fdv, "$"), vol24: (L) => fmt.compact(L.vol24, "$"),
     rank: (L) => (L.rank ? "#" + L.rank : "—"),
+    rank_1y: (L) => (L.rank_1y > 0 ? "#" + L.rank_1y : "—"),
+    inflation_1y: (L) => (L.issuance_1y != null && L.supply > 0 ? fmt.pct(100 * L.issuance_1y / L.supply, 2) : "—"),
+    shielded_usd: (L) => (L.shielded != null && L.price > 0 ? fmt.compact(L.shielded * L.price, "$") : "—"),
+    btc_share: (L) => (L.mcap > 0 && L.btc_mcap > 0 && Math.abs(Date.now() - Date.parse(L.btc_time)) < 6 * 36e5
+      ? fmt.pct(L.mcap / L.btc_mcap * 100, 2) : "—"),
     ath: (L) => fmt.usd(L.ath), ath_chg: (L) => fmt.signed(L.ath_chg, 0), ath_chg_abs: (L) => (L.ath_chg != null ? Math.abs(L.ath_chg).toFixed(0) + "%" : "—"),
     below_peak26: (L) => (L.price ? Math.round((1 - L.price / 1650) * 100) + "%" : "—"), /* vs the ≈$1,650 daily-close peak of 27 Sep 2026 */
     supply: (L) => fmt.compact(L.supply), supply_full: (L) => fmt.zec(L.supply), circ: (L) => fmt.compact(L.circ),
@@ -545,6 +550,18 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const log = !!opts.logY; if (log) { y0 = Math.max(opts.yMin || 1, Math.min(...ys) * 0.8); }
     const ty = log ? (v) => Math.log10(v) : (v) => v;
     const X = (v) => m.l + ((v - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
+    const vis = (opts.marks || []).filter((mk) => mk.x >= x0 && mk.x <= x1).sort((a, b) => a.x - b.x);
+    // On a dense timeline reserve a lane for each group of adjacent dates.
+    // Keep the circles over the event dates, even at narrow phone widths.
+    const lanes = [];
+    const positions = opts.stackMarks && vis.map(mk => {
+      const x = X(mk.x);
+      let i = lanes.findIndex(last => x - last >= 20);
+      if (i < 0) i = lanes.length;
+      lanes[i] = x;
+      return 14 + i * 20;
+    });
+    if (lanes.length) m.t = 10 + 20 * lanes.length;
     const Y = (v) => H - m.b - ((ty(v) - ty(y0)) / (ty(y1) - ty(y0) || 1)) * (H - m.t - m.b);
     const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "chart" }, box);
     const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
@@ -575,11 +592,10 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
       el("line", { x1: m.l, x2: W - m.r, y1: Y(r.y), y2: Y(r.y), stroke: "#6b6667", "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg);
       const t = el("text", { x: m.l + 6, y: Y(r.y) - 6, class: "lbl-m" }, svg); t.textContent = r.label;
     });
-    const vis = (opts.marks || []).filter((mk) => mk.x >= x0 && mk.x <= x1).sort((a, b) => a.x - b.x);
     let lastBx = -99, row = 0;
     vis.forEach((mk, i) => {
       const bx = X(mk.x); row = bx - lastBx < 22 ? (row + 1) % 2 : 0; lastBx = bx;
-      const by = m.t + 8 + row * 20;
+      const by = positions ? positions[i] : m.t + 8 + row * 20;
       el("line", { x1: bx, x2: bx, y1: by + 8, y2: H - m.b, stroke: "#b8afa8", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
       el("circle", { cx: bx, cy: by, r: 8.5, fill: "#271219", stroke: "#fff", "stroke-width": 1.5 }, svg);
       const t = el("text", { x: bx, y: by + 3.5, "text-anchor": "middle", fill: "#fff", "font-size": "10", "font-weight": "600", style: "font-family:var(--sans)" }, svg); t.textContent = i + 1;

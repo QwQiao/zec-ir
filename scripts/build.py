@@ -489,6 +489,10 @@ def render(text, ctx, cited):
     # includes first (allow nesting a few levels)
     for _ in range(4):
         text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: partial(m.group(1)), text)
+    # The overview has its own quotes and holder controls in the shared header.
+    if "{{#overview}}" in text:
+        text = re.sub(r"\{\{#overview\}\}(.*?)\{\{else\}\}(.*?)\{\{/overview\}\}",
+                      lambda m: m[1] if ctx["stem"] == "index" else m[2], text, flags=re.S)
     if "{{updates}}" in text:
         text = text.replace("{{updates}}", updates_html())
     if "{{bibliography}}" in text:
@@ -588,6 +592,11 @@ def live_fallback(doc):
     pr, sup, sh = L.get("price"), L.get("supply"), L.get("shielded")
     R = {
         "price": lambda: "$" + grp(int(pr)) + dec(f"{pr % 1:.2f}")[1:],
+        "btc_share": lambda: dec(f"{100 * L['mcap'] / L['btc_mcap']:.2f}") + "%" if L.get("btc_mcap") else None,
+        "rank_1y": lambda: "#" + str(L["rank_1y"]) if L.get("rank_1y") else None,
+        "chg24": lambda: sgn(L["chg24"]),
+        "shielded_usd": lambda: compact(sh * pr, "$"),
+        "inflation_1y": lambda: dec(f"{100 * L['issuance_1y'] / sup:.2f}") + "%",
         "price0": lambda: usd(pr), "mcap": lambda: compact(L["mcap"], "$"), "fdv": lambda: compact(pr * 21e6, "$"),
         "vol24": lambda: compact(L["vol24"], "$"), "rank": lambda: "#" + str(L["rank"]),
         "chg7": lambda: sgn(L["chg7"]), "chg30": lambda: sgn(L["chg30"]), "chg1y": lambda: sgn(L["chg1y"]),

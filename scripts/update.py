@@ -65,6 +65,62 @@ def write(name, obj):
     (OUT / name).write_text(json.dumps(obj, separators=(",", ":")))
 
 
+def projected_issuance(height):
+    """Gross issuance for 365 days at ZIP 218's target cadence, including a halving if crossed."""
+    blocks = 365 * 86400 // 25
+    halving, daily = 6132390, 1800
+    while height >= halving:
+        halving += 5040000
+        daily /= 2
+    full = min(blocks, halving - height - 1)
+    return (full + (blocks - full) / 2) * daily * 25 / 86400
+
+
+def prior_rank(date):
+    """Supply a dated fallback until we have a full year of our own CoinGecko ranks."""
+    url = f"https://coinmarketcap.com/historical/{date:%Y%m%d}/"
+    page = get(url, raw=True, timeout=10).decode()
+    payload = re.search(r'<script [^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
+    if not payload:
+        raise ValueError("historical listing unavailable")
+    props = json.loads(payload[1])["props"]
+    if props["pageProps"]["dateWithHyphens"] != date.isoformat():
+        raise ValueError("unexpected date on historical listing")
+    state = json.loads(props["initialState"])
+    rows = state["cryptocurrency"]["listingHistorical"]["data"]
+    rank = next((r.get("cmcRank") for r in rows if r.get("id") == 1437 and r.get("symbol") == "ZEC"), None)
+    if not isinstance(rank, int) or rank <= 0:
+        raise ValueError("ZEC missing from historical listing")
+    return rank
+
+
+def market_context(L, old):
+    # Fetch the BTC denominator once per refresh, never per visitor.
+    btc = step("bitcoin-market-cap", lambda: get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_market_cap=true")["bitcoin"]["usd_market_cap"])
+    if btc and btc > 0:
+        L.update(btc_mcap=btc, btc_time=L["snapshot_time"])
+    today = NOW.date()
+    try:
+        year_ago = today.replace(year=today.year - 1)
+    except ValueError:  # 29 February
+        year_ago = today.replace(year=today.year - 1, day=28)
+    day = year_ago.isoformat()
+    archive = ARCH / "rank.json"
+    ranks = json.loads(archive.read_text()) if archive.exists() else {}
+    if L.get("rank") and (L.get("market_time") or "")[:10] == today.isoformat():
+        ranks[today.isoformat()] = L["rank"]
+        archive.write_text(json.dumps(ranks, indent=0, sort_keys=True))
+    # Never label a stale or adjacent day's rank as the year-ago observation.
+    rank, provider = ranks.get(day), "CoinGecko"
+    if not rank:
+        provider = "CoinMarketCap"
+        if old.get("rank_1y_date") == day and old.get("rank_1y_source") == provider:
+            rank = old.get("rank_1y")
+        if not rank:
+            rank = step("rank-year-ago", lambda: prior_rank(year_ago))
+    L.update(rank_1y=rank, rank_1y_date=day, rank_1y_source=provider)
+
+
 # ---------- live snapshot ----------
 def live():
     L = {"snapshot_time": NOW.isoformat(timespec="seconds")}
@@ -120,10 +176,13 @@ def live():
         h[NOW.strftime("%Y-%m-%d")] = [int(NOW.timestamp() * 1000), round(L["pools"]["lockbox"], 2), round(L["ccf_bal"], 2), round(L["pools"].get("fdldf", 0), 2)]
         arch.write_text(json.dumps(dict(sorted(h.items())), indent=0))
     prev = OUT / "live.json"
-    if prev.exists():  # never regress to emptier data
-        old = json.loads(prev.read_text())
-        for k, v in old.items():
+    old = json.loads(prev.read_text()) if prev.exists() else {}
+    step("market-context", lambda: market_context(L, old))
+    for k, v in old.items():  # never regress to emptier data
+        if not k.startswith("rank_1y"):
             L.setdefault(k, v)
+    if L.get("height"):
+        L["issuance_1y"] = projected_issuance(L["height"])
     write("live.json", L)
     return L
 

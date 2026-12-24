@@ -733,6 +733,118 @@
   "t": "z.cash — Network upgrade: NU5",
   "u": "https://z.cash/upgrade/nu5/"
  },
+ "zechalo": {
+  "t": "Z.cash — What is Halo for Zcash?",
+  "u": "https://z.cash/learn/what-is-halo-for-zcash/"
+ },
+ "zecuse": {
+  "t": "Z.cash — How to use Zcash",
+  "u": "https://z.cash/learn/how-to-use-zcash/"
+ },
+ "iwengineering": {
+  "t": "ZODL — The engineering behind Ironwood and beyond",
+  "u": "https://zodl.com/engineering-behind-ironwood-and-beyond/"
+ },
+ "zfsales20": {
+  "t": "Zcash Foundation — Audited financial statements for 2019 and 2020, Note 5, ZEC sales",
+  "u": "https://zfnd.org/wp-content/uploads/2022/06/Zcash-20-FS-Final_merged.pdf"
+ },
+ "spendearly": {
+  "t": "Electric Coin Co. — Spend Before Sync and wallet performance (2023)",
+  "u": "https://zodl.com/wallet-performance-issues-resolved-ecc-exiting-emergency-mode/"
+ },
+ "zlaunch": {
+  "t": "Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016",
+  "u": "https://zodl.com/zcash-sprout-launch/"
+ },
+ "looprollup": {
+  "t": "Loopring — First zkRollup exchange on Ethereum, Dec 2019",
+  "u": "https://www.publish0x.com/loopring/loopring-bi-weekly-update-12222019-xkrlyk"
+ },
+ "ambpause": {
+  "t": "Zcash Community Grants — Global Ambassador Program suspension, 9 Jan 2024",
+  "u": "https://forum.zcashcommunity.com/t/the-global-ambassador-program/41070/197"
+ },
+ "ambwork": {
+  "t": "Artkor — Former ambassadors kept making wallet videos in 2024",
+  "u": "https://forum.zcashcommunity.com/t/zcash-how-it-lost-rank-and-value/50023/53"
+ },
+ "ambstory": {
+  "t": "Artkor — First-hand account of community work after funding ended, post 8",
+  "u": "https://forum.zcashcommunity.com/t/zcash-community-grants-meeting-minutes-8-17-2026/57119/1"
+ },
+ "zfsales21": {
+  "t": "Zcash Foundation — Audited financial statements for 2021, Note 5, ZEC sales",
+  "u": "https://zfnd.org/wp-content/uploads/2023/01/ZCash-21-FS-Final.pdf"
+ },
+ "zfsales23": {
+  "t": "Zcash Foundation — Audited financial statements for 2022 and 2023, Note 6, ZEC sales",
+  "u": "https://zfnd.org/wp-content/uploads/2024/11/ZCash-23-FS-Final.pdf"
+ },
+ "zfsales25": {
+  "t": "Zcash Foundation — Audited financial statements for 2024 and 2025, Note 10, ZEC sales",
+  "u": "https://zfnd.org/images/blog/ZCash-25-FS-Final.pdf"
+ },
+ "frdisclosure": {
+  "t": "Grayscale Zcash Trust — SEC correspondence on secondary sales of founder rewards, question 6",
+  "u": "https://www.sec.gov/Archives/edgar/data/1720265/000119312522184151/filename1.htm"
+ },
+ "sliptest": {
+  "t": "Unstoppable Wallet — iPhone 17 Pro benchmark of Slipstream wallet recovery",
+  "u": "https://forum.zcashcommunity.com/t/zodls-slipstream-makes-zcash-wallet-sync-21x-faster-in-unstoppable-wallet/59281"
+ },
+ "chainrapid": {
+  "t": "Chainalysis — Rapid, AI-assisted analysis of wallet ownership and payment histories",
+  "u": "https://www.chainalysis.com/product/rapid/"
+ },
+ "capitalcontrols": {
+  "t": "IMF — Greece, restrictions on withdrawals and transfers abroad, 2018 country report",
+  "u": "https://www.imf.org/-/media/Files/Publications/CR/2018/cr18248.ashx#page=45"
+ },
+ "carbonpolicy": {
+  "t": "UK House of Commons Environmental Audit Committee — Personal Carbon Trading, a policy proposal, 2008",
+  "u": "https://publications.parliament.uk/pa/cm200708/cmselect/cmenvaud/565/565.pdf#page=27"
+ },
+ "zecprivacy": {
+  "t": "Z.cash — Shielded and transparent Zcash",
+  "u": "https://z.cash/learn/what-is-the-difference-between-shielded-and-transparent-zcash/"
+ },
+ "zechold": {
+  "t": "Placeholder — Zcash thesis, Chris Burniske (2020, investor perspective)",
+  "u": "https://www.placeholder.vc/blog/2020/9/15/zcash-thesis"
+ },
+ "zecorigins": {
+  "t": "Z.cash — What is Zcash?",
+  "u": "https://z.cash/learn/what-is-zcash/"
+ },
+ "chaum82": {
+  "t": "David Chaum — Blind Signatures for Untraceable Payments and the history of eCash",
+  "u": "https://chaum.com/ecash/"
+ },
+ "zookobio": {
+  "t": "Electric Coin Co. — Zooko and a new focus for Zcash resilience",
+  "u": "https://zodl.com/zooko-and-a-new-focus-for-zcash-resilience/"
+ },
+ "zecstart": {
+  "t": "Electric Coin Co. — Zcash begins (28 Oct 2016)",
+  "u": "https://zodl.com/zcash-begins/"
+ },
+ "zecaward": {
+  "t": "MIT Digital Currency Initiative — IEEE Symposium on Security and Privacy Test of Time Award for Zerocash",
+  "u": "https://www.dci.mit.edu/posts/special-announcement-madars-virza-awarded-at-ieee-symposium"
+ },
+ "zec10": {
+  "t": "Zooko Wilcox — A decade of Zcash, remarks on the original team (28 Oct 2026)",
+  "u": "https://forum.zcashcommunity.com/t/happy-birthday-zcashers-one-and-all/58561"
+ },
+ "zashistart": {
+  "t": "Electric Coin Co. — Meet Zashi, a new mobile wallet for Zcash (2024)",
+  "u": "https://zodl.com/meet-zashi-eccs-new-mobile-wallet-for-zcash/"
+ },
+ "zashiswaps": {
+  "t": "Electric Coin Co. — Zashi 2.4 adds swaps and shielding in one wallet (2025)",
+  "u": "https://zodl.com/zashi-swaps-decentralized-on-ramp-is-live/"
+ },
  "zksnark": {
   "t": "z.cash — What are zk-SNARKs?",
   "u": "https://z.cash/learn/what-are-zk-snarks/"
@@ -1182,5 +1294,73 @@
   "t": "Konclave v0.27.3 release notes (FROST multisig wallet), 24 Dec 2026",
   "u": "https://github.com/deegalabs/konclave/releases/tag/v0.27.3",
   "d": "Closes creation of new vaults; existing vaults can move funds out with a normal payment to a single-signature shielded wallet; vaults marked Open cannot sign a payment in this version"
+ },
+ "offshore23": {
+  "t": "EU Tax Observatory — Global Offshore Wealth, 2001–2023, §3.1 (household financial assets)",
+  "u": "https://www.taxobservatory.eu/www-site/uploads/2025/12/Global-Offshore-Wealth-20012023.pdf"
+ },
+ "biscash": {
+  "t": "BIS Red Book — CT2, banknotes and coins in circulation, USD billions (2024)",
+  "u": "https://data.bis.org/topics/CPMI_CT/tables-and-dashboards/BIS,CPMI_CT2_M1,1.0"
+ },
+ "goldbars": {
+  "t": "World Gold Council — Gold Market Primer, physical bars and coins at end-2025",
+  "u": "https://www.gold.org/goldhub/research/market-primer/gold-market-primer-market-size-and-structure"
+ },
+ "stablebis": {
+  "t": "BIS Annual Economic Report 2026 — Chapter III, Graph 2.A, stablecoins outstanding at end-May",
+  "u": "https://www.bis.org/publications/iii-anchoring-trust-money-innovation-beyond-stablecoins"
+ },
+ "may88": {
+  "t": "Timothy C. May — The Crypto Anarchist Manifesto (1988)",
+  "u": "https://nakamotoinstitute.org/library/crypto-anarchist-manifesto/"
+ },
+ "weidai": {
+  "t": "Wei Dai — b-money (November 1998)",
+  "u": "https://nakamotoinstitute.org/library/b-money/"
+ },
+ "btcfirst": {
+  "t": "Satoshi Nakamoto — Bitcoin v0.1 released (January 2009)",
+  "u": "https://satoshi.nakamotoinstitute.org/emails/cryptography/16/"
+ },
+ "btcpublic": {
+  "t": "Bitcoin.org — Protect your privacy, public Bitcoin transactions",
+  "u": "https://bitcoin.org/en/protect-your-privacy"
+ },
+ "satoshi10": {
+  "t": "Satoshi Nakamoto — BitcoinTalk discussion of double spending and zero-knowledge proofs (11 Aug 2010)",
+  "u": "https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/174/?view=satoshi"
+ },
+ "xmrorigin": {
+  "t": "Monero — Project history and April 2014 launch",
+  "u": "https://www.getmonero.org/resources/about/"
+ },
+ "xmrring": {
+  "t": "Moneropedia — Ring signatures and possible signers",
+  "u": "https://www.getmonero.org/resources/moneropedia/ringsignatures.html"
+ },
+ "xmramount": {
+  "t": "Moneropedia — RingCT and the introduction of confidential amounts (2017)",
+  "u": "https://www.getmonero.org/resources/moneropedia/ringCT.html"
+ },
+ "firstsnarks": {
+  "t": "Zcash Foundation — The first production-scale deployment of zk-SNARKs",
+  "u": "https://zfnd.org/a-new-network-stack-for-zcash/"
+ },
+ "crosspay": {
+  "t": "Zodl Support — Using CrossPay to spend shielded ZEC through NEAR Intents",
+  "u": "https://support.zodl.com/article/24-using-crosspay-to-spend-zec"
+ },
+ "crosslaunch": {
+  "t": "Electric Coin Co. — Private cross-chain payments with Zashi CrossPay (16 Sep 2025)",
+  "u": "https://zodl.com/private-cross-chain-payments-with-zashi-crosspay/"
+ },
+ "cbprivacy25": {
+  "t": "Coinbase Institutional — Zcash, Demand for Privacy (18 Oct 2025)",
+  "u": "https://www.coinbase.com/institutional/research-insights/research/tokenomics-review/privacy_coins_zcash"
+ },
+ "frwealth25": {
+  "t": "French Senate — Proposed 2% minimum tax on very large fortunes, vote of 12 Jun 2025",
+  "u": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-instaurant-un-impot-plancher-de-2-sur-le-patrimoine-des-ultrariches.html"
  }
 }
