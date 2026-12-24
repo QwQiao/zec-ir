@@ -70,6 +70,7 @@ nav: data
 document.addEventListener("DOMContentLoaded", async () => {
   const get = (f) => ZGET(f).catch(() => null);
   const [L, H, BX, DV, MK, AC, RL, MN, N, DEV, WL, WT] = await Promise.all(["data/live.json", "data/history.json", "data/price_btc.json", "data/derivs.json", "data/markets.json", "data/activity.json", "data/richlist.json", "data/miners.json", "data/news.json", "data/dev.json", "data/wallets.json", "data/watch.json"].map(get));
+  const LV = await get("data/leverage.json");
   const etf = await fetch("data/zcsh-zec-daily.csv").then(r => r.ok ? r.text() : "").catch(() => "");
   const ts = (v) => v == null ? null : typeof v === "number" ? (v < 1e11 ? v * 1000 : v) : Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + "T00:00:00Z" : v);
   const lastT = (ser) => ser && ser.length ? ts(ser[ser.length - 1][0]) : null;
@@ -87,6 +88,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     ["Active addresses, transactions", "Coin Metrics", AC && AC.rows && AC.rows.length ? ts(AC.rows[AC.rows.length - 1][0]) : null, 1],
     ["ZEC priced in bitcoin", "CoinGecko daily close", lastT(BX), 1],
     ["Futures open interest, funding", "OKX, Hyperliquid", ts(DV && DV.t), 1],
+    ["Derivatives history (daily)", "OKX, Hyperliquid", LV && LV.rows && LV.rows.length ? ts(LV.rows[LV.rows.length - 1][0]) : null, 1],
+    ["Transparent output value (daily)", "Blockchair", AC && AC.rows ? ts((AC.rows.filter((r) => r[6] != null).slice(-1)[0] || [])[0]) : null, 1],
     ["Exchange volume, order-book depth", "CoinGecko tickers", ts(MK && MK.t), 1],
     ["Largest transparent addresses", "Public chain data", ts(RL && RL.t), 1],
     ["Mining-pool shares", "Public chain data", ts(MN && MN.t), 1],
