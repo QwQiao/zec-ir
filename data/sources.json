@@ -1362,5 +1362,33 @@
  "frwealth25": {
   "t": "French Senate — Proposed 2% minimum tax on very large fortunes, vote of 12 Jun 2025",
   "u": "https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-instaurant-un-impot-plancher-de-2-sur-le-patrimoine-des-ultrariches.html"
+ },
+ "balajiacc": {
+  "t": "Accelerate with Mert, ep. 1.8 — “Balaji Srinivasan: The Future of Crypto Is Private” (12 Nov 2025, 37 min)",
+  "u": "https://podscan.fm/podcasts/accelerate-with-mert/episodes/balaji-srinivasan-the-future-of-crypto-is-private-acc-18"
+ },
+ "balajibtcnist": {
+  "t": "Bitcoinist — ETH and Zcash are crypto’s true innovations post Bitcoin: Balaji (Nov 2025)",
+  "u": "https://bitcoinist.com/ethereum-zcash-crypto-post-bitcoin-balaji/"
+ },
+ "mert1000x": {
+  "t": "Mert Mumtaz on X — “The Last 1000x: A Privacy Thesis” (4 Nov 2025)",
+  "u": "https://x.com/mert/status/1985831835809825260"
+ },
+ "mert1000xcov": {
+  "t": "Bitget News — From Bitcoin to Zcash: why privacy is called the “last thousandfold opportunity” (Nov 2025)",
+  "u": "https://www.bitget.com/news/detail/12560605048601"
+ },
+ "navalpost": {
+  "t": "Naval Ravikant on X — “ZCash is insurance against Bitcoin” (1 Oct 2025)",
+  "u": "https://x.com/naval/status/1973254136394293708"
+ },
+ "protosnaval": {
+  "t": "Protos — Zcash vs Bitcoin debate exposes Naval Ravikant’s conflicts of interest (3 Oct 2025)",
+  "u": "https://protos.com/zcash-vs-bitcoin-debate-exposes-naval-ravikants-conflicts-of-interest"
+ },
+ "wiredzerocoin": {
+  "t": "Wired — Zerocoin startup revives the dream of truly anonymous money (Nov 2015; $715,000 round incl. Naval Ravikant)",
+  "u": "https://www.wired.com/2015/11/zerocoin-startup-revives-the-dream-of-truly-anonymous-money/"
  }
 }

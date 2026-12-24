@@ -345,3 +345,5 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 - NOTE 24 Dec: owner lifted the home-page PR hold ("no" to keeping it). Home-page PRs get the normal review and merge.
 
 - [x] (24 Dec, owner) Removed the quarterly report and fact sheet (stock-market formats that do not fit a crypto asset); old URLs redirect (report → updates, factsheet → home). News & reports menu is one list: Holder updates, News and voices, Calendar, Research coverage, Filings and documents (owner: keep), Investor presentation. Report/factsheet backlog items are obsolete.
+
+- [ ] research#voices (owner, 24 Dec: wants long-form posts, thought-leader tweets, quality podcasts/clips by individuals). Shipped 24 Dec: Balaji (ACC 1.8), Mert (Last 1000x), Naval (insurance post). TODO: Arthur Hayes essays (find primary cryptohayes.substack.com URLs; his stated position has changed, date it carefully), other long-form essays/podcasts; always list documented stakes, never price calls.
