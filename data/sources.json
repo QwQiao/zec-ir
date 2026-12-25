@@ -1458,5 +1458,165 @@
  "zfminerpoll": {
   "t": "Zcash Foundation (forum, 24 Dec 2026): Miner sentiment poll on pausing Sapling withdrawals — on-chain coinbase ballots, blocks 3,722,500–3,753,600 (≈28 Dec – 5 Jan); tally at miner-poll.zfnd.org",
   "u": "https://forum.zcashcommunity.com/t/miner-sentiment-poll-pausing-sapling-withdrawals/60513"
+ },
+ "cqpool": {
+  "t": "Case Zcash — Weekly ZEC balances by pool, CSV",
+  "u": "https://casezcash.com/data/zec-pools.csv",
+  "d": "Historical rows as of 20 Dec 2026"
+ },
+ "cqprice": {
+  "t": "Case Zcash — Daily ZEC prices in dollars and bitcoin, CSV",
+  "u": "https://casezcash.com/data/zec-price-daily.csv",
+  "d": "Coin Metrics and CoinGecko"
+ },
+ "cqpress": {
+  "t": "Freedom of the Press Foundation — Cryptocurrency donations",
+  "u": "https://freedom.press/donate/cryptocurrency/",
+  "d": ""
+ },
+ "cqmica": {
+  "t": "EUR-Lex — Markets in Crypto-Assets Regulation, Article 76(3)",
+  "u": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng",
+  "d": "Regulation (EU) 2023/1114"
+ },
+ "cqsec": {
+  "t": "Zcash Foundation — Notice concluding SEC investigation",
+  "u": "https://zfnd.org/notice-concluding-sec-investigation/",
+  "d": "14 Jan 2026"
+ },
+ "cqirs": {
+  "t": "US Internal Revenue Service — Digital assets and reporting obligations",
+  "u": "https://www.irs.gov/filing/digital-assets",
+  "d": ""
+ },
+ "cqbackup": {
+  "t": "Zodl — Backing up a recovery phrase",
+  "u": "https://support.zodl.com/article/12-backing-up-zodl",
+  "d": ""
+ },
+ "cqexport": {
+  "t": "Zodl — Exporting and viewing private data",
+  "u": "https://support.zodl.com/article/67-exporting-and-viewing-private-data",
+  "d": ""
+ },
+ "cqslip": {
+  "t": "Coinbase — What is slippage?",
+  "u": "https://help.coinbase.com/en/coinbase/trading-and-funding/advanced-trade/slippage",
+  "d": ""
+ },
+ "cqdepth": {
+  "t": "CoinGecko — Trading pair trust score and market depth",
+  "u": "https://support.coingecko.com/articles/8147192550-trading-pair-trust-score",
+  "d": ""
+ },
+ "cq2018": {
+  "t": "Z.cash — Disclosure of the vulnerability fixed with Sapling",
+  "u": "https://z.cash/zcash-counterfeiting-vulnerability-successfully-remediated/",
+  "d": "5 Feb 2019"
+ },
+ "cqwrapped": {
+  "t": "Coinbase — How wrapped assets work, including cbZEC",
+  "u": "https://help.coinbase.com/en/coinbase/trading-and-funding/sending-or-receiving-cryptocurrency/coinbase-wrapped-btc",
+  "d": ""
+ },
+ "cqbasescan": {
+  "t": "BaseScan — Public transfers of Coinbase Wrapped ZEC on Base",
+  "u": "https://basescan.org/token/0xb2000000000000000000008501b13360000cb2ec",
+  "d": ""
+ },
+ "privchain": {
+  "t": "Chainalysis — Privacy Blockchains Explained for Compliance, section on Zcash",
+  "u": "https://www.chainalysis.com/blog/privacy-blockchain-compliance/",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privstudy": {
+  "t": "Kappos, Yousaf, Maller and Meiklejohn — An Empirical Analysis of Anonymity in Zcash, USENIX Security 2018",
+  "u": "https://www.usenix.org/conference/usenixsecurity18/presentation/kappos",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privbest": {
+  "t": "Zcash documentation — Privacy recommendations, public fees and metadata",
+  "u": "https://zcash.readthedocs.io/en/latest/rtd_pages/privacy_recommendations_best_practices.html",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privshield": {
+  "t": "Zodl Support — Shielding transparent ZEC and the limits of privacy at entry and exit",
+  "u": "https://support.zodl.com/article/36-shielding-transparent-zec",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privtor": {
+  "t": "Zodl Support — Tor protection, IP addresses and sync speed",
+  "u": "https://support.zodl.com/article/17-enabling-tor-protection",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privbackdoor": {
+  "t": "Z.cash — Does Zcash contain a backdoor?",
+  "u": "https://z.cash/learn/does-zcash-contain-a-backdoor/",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privlight": {
+  "t": "ZIP 307 — Light Client Protocol for Payment Detection",
+  "u": "https://zips.z.cash/zip-0307",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privrestore": {
+  "t": "Zodl Support — Recovering your Zodl wallet",
+  "u": "https://support.zodl.com/article/13-recovering-your-zodl-wallet",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privtrezor": {
+  "t": "Trezor — Zcash address types and hardware wallet support",
+  "u": "https://trezor.io/learn/supported-assets/other-cryptocurrencies/zcash-what-it-is-and-how-it-works-with-trezor",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privmonero": {
+  "t": "Monero Project — Default transaction privacy",
+  "u": "https://www.getmonero.org/get-started/faq/index.html",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privxmr": {
+  "t": "Monero Docs — Technical specifications for sender, recipient and amount privacy",
+  "u": "https://docs.getmonero.org/technical-specs/",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privcoinjoin": {
+  "t": "Wasabi Wallet — How CoinJoin combines Bitcoin inputs and outputs",
+  "u": "https://docs.wasabiwallet.io/using-wasabi/CoinJoin.html",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privlightning": {
+  "t": "Lightning Labs — Payment channels and the visibility of channel balances",
+  "u": "https://docs.lightning.engineering/the-lightning-network/payment-channels/etymology",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privliquidity": {
+  "t": "Lightning Labs — Understanding liquidity on the Lightning Network",
+  "u": "https://docs.lightning.engineering/the-lightning-network/liquidity/understanding-liquidity",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privusdc": {
+  "t": "Circle — USDC terms, redemption and blocklisting",
+  "u": "https://www.circle.com/legal/usdc-terms",
+  "d": "Checked 24 Dec 2026"
+ },
+ "privrailgun": {
+  "t": "RAILGUN developer guide — Shielding ERC-20 tokens in a smart contract",
+  "u": "https://docs.railgun.org/developer-guide/wallet/transactions/shielding",
+  "d": "Checked 24 Dec 2026"
+ },
+ "cbpoolpsa": {
+  "t": "Coinbase Blockchain Security Team — Observed risks in Zcash mining pool distribution",
+  "u": "https://www.coinbase.com/en-au/blog/security-psa-observed-risks-in-zcash-mining-pool-distribution",
+  "d": "15 Sep 2023"
+ },
+ "zecminingcosts": {
+  "t": "Z.cash — Can I make money mining Zcash? Hardware and operating costs",
+  "u": "https://z.cash/learn/can-i-make-money-mining-zcash/",
+  "d": "Historical mining guide. Block rewards have since changed."
+ },
+ "zodlseed": {
+  "t": "Zcash Open Development Lab — Seed funding and the transition from ECC",
+  "u": "https://zodl.com/zodl-raises-25m-in-seed-funding/",
+  "d": "9 Mar 2026"
  }
 }

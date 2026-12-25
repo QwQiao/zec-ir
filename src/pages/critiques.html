@@ -1,0 +1,1176 @@
+<!--meta
+title: Critiques & Misconceptions
+description: The case against Zcash, point by point. Read the objections, rebuttals and original sources on privacy, supply integrity, adoption, governance and the investment case for ZEC.
+nav: critiques
+search: critique, critiques, criticisms, objections, rebuttals, misconceptions, myths
+-->
+<div class="wrap cq">
+  <div class="cq-intro" id="common">
+    <div>
+      <p class="eyebrow">Zcash <span>⁄</span> Ten quick answers</p>
+      <h1>Common critiques <em>and misconceptions</em></h1>
+      <a href="#all" class="cq-jump">Browse all 100 critiques <span aria-hidden="true">↓</span></a>
+    </div>
+    <svg class="cq-art" viewBox="0 0 320 174" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="cq-lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V5" stroke="currentColor" stroke-width="1.3"/></pattern>
+        <path id="cq-bubble" d="M96 2C148 2 190 30 190 66S148 130 96 130Q83 130 70 128L25 147L35 115C14 103 2 86 2 66C2 30 44 2 96 2Z"/>
+        <path id="cq-mark" d="M31 0C11 8 0 23 0 39C0 50 6 57 16 57A15 15 0 1 0 15 27Q18 14 34 5Z"/>
+      </defs>
+      <g color="#271219">
+        <use href="#cq-bubble" x="8" y="5" fill="url(#cq-lines)"/>
+        <use href="#cq-bubble" fill="#271219"/>
+        <g fill="#f3f1ef" transform="translate(54 36)"><use href="#cq-mark"/><use href="#cq-mark" x="40"/></g>
+      </g>
+      <g transform="translate(320 22) scale(-1 1)">
+        <use href="#cq-bubble" fill="#f3b724" stroke="#f3f1ef" stroke-width="5"/>
+        <path d="M187 55C191 95 150 125 95 125Q82 125 69 123L32 138L37 123Q155 140 187 55" fill="url(#cq-lines)"/>
+      </g>
+      <g fill="#271219" transform="translate(269 115) rotate(180)"><use href="#cq-mark"/><use href="#cq-mark" x="40"/></g>
+    </svg>
+
+  </div>
+    <ol class="cq-short">
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">01</span><span class="cq-label" data-rating="misleading">Misleading</span></div>
+          <h2>“Hidden balances mean someone could print unlimited ZEC.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>Issuance is public, and a shielded pool can’t pay out more ZEC than it received. <strong>Ironwood’s formal verification dramatically reduces the risk of hidden inflation.</strong> Under the proof’s assumptions, the kind of bug that could have silently created ZEC in Sprout and Orchard is impossible within Ironwood’s verified rules. The software must still implement those rules correctly.</p>
+          <div class="cq-more"><a href="#hidden-supply">How supply is audited</a> <a href="#turnstile">Withdrawal limits</a> <span class="cq-refs">Sources {{src:zip209,iwturn,iwbalance,iwscope,iwcheck}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">02</span><span class="cq-label" data-rating="misleading">Misleading</span></div>
+          <h2>“Hardly anyone uses the privacy.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>In January 2025, shielded pools held about 12% of issued ZEC. Today, they hold <strong><span data-live="shielded">4.9M</span> ZEC, or <span data-live="pct_shielded">28.7%</span> of supply.</strong> That tells us people are willing to hold substantial sums privately. It can’t tell us how many people own those coins.</p>
+          <div class="cq-more"><a href="#nobody-uses-it">What the data shows</a> <span class="cq-refs">Sources {{src:cqpool,zeczpools}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">03</span><span class="cq-label" data-rating="partly-true">Partly true</span></div>
+          <h2>“Choosing privacy makes you stand out.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>An exchange can see that you withdrew to a shielded address. <strong>It can’t follow your next shielded payment</strong> from that fact alone. Wallets such as Zodl routinely shield funds, so the choice also reveals less about your intentions.</p>
+          <div class="cq-more"><a href="#optional-privacy">What an observer can see</a> <span class="cq-refs">Sources {{src:gemini,privshield,zecprivacy}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">04</span><span class="cq-label" data-rating="partly-true">Partly true</span></div>
+          <h2>“Monero is more private because privacy is mandatory.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>Monero’s default protects users from accidentally sending a public payment. Its ring signatures identify a set of possible inputs. A fully shielded Zcash payment proves the sender owns spendable funds <strong>without publishing a shortlist of possible inputs.</strong></p>
+          <div class="cq-more"><a href="#monero">Compare the privacy models</a> <span class="cq-refs">Sources {{src:privmonero,privxmr,protospec}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">05</span><span class="cq-label" data-rating="outdated">Outdated</span></div>
+          <h2>“Zcash still depends on a trusted setup.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p><strong>New shielded deposits require no setup ceremony.</strong> Orchard removed that requirement in 2022, and Ironwood uses the same approach. The distinction still matters for older funds. Withdrawals from Sapling depend on its original setup.</p>
+          <div class="cq-more"><a href="#trusted-setup">What changed for each pool</a> <span class="cq-refs">Sources {{src:upnu5,iwengineering,zip280}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">06</span><span class="cq-label" data-rating="outdated">Outdated</span></div>
+          <h2>“The founders still take 20% of every block.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p><strong>The Founders’ Reward ended in 2020.</strong> The 20% figure survived. Since December 2026 that share has gone to two on-chain lockboxes. No company receives it automatically, and spending those funds requires a future network upgrade.</p>
+          <div class="cq-more"><a href="#developer-tax">Where the rewards go</a> <span class="cq-refs">Sources {{src:eccfr,zip214,zip1018}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">07</span><span class="cq-label" data-rating="false">False</span></div>
+          <h2>“One company controls Zcash.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>A few teams have considerable influence over which upgrades get built. But <strong>no company can impose new rules on its own.</strong> Developers publish software, coinholders signal preferences and the network changes when miners and node operators adopt compatible releases.</p>
+          <div class="cq-more"><a href="#who-decides">Who makes decisions</a> <span class="cq-refs">Sources {{src:zip0,nu71,zakuragh}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">08</span><span class="cq-label" data-rating="false">False</span></div>
+          <h2>“Regulators are making it illegal to own ZEC.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>The EU’s 2027 rule restricts accounts offered by covered financial providers. <strong>It doesn’t ban holding ZEC in your own wallet.</strong> Losing access to a local exchange is a real risk. Kraken has already delisted ZEC for customers in India.</p>
+          <div class="cq-more"><a href="#eu-ban">What the EU rule covers</a> <span class="cq-refs">Sources {{src:amlr,krakenindia}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">09</span><span class="cq-label" data-rating="false">False</span></div>
+          <h2>“Only criminals need private money.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>A freelancer can accept payment without showing one client what another paid. A reader can support a newsroom without publishing their financial history. <strong>Freedom of the Press Foundation accepts ZEC</strong> for donations.</p>
+          <div class="cq-more"><a href="#criminals">Everyday uses for privacy</a> <span class="cq-refs">Sources {{src:cqpress,zecprivacy}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">10</span><span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></div>
+          <h2>“Privacy could take off without making ZEC valuable.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p><strong>That’s the central investment risk.</strong> Other networks can adopt the technology. Even high payment volume could require little ZEC if users convert immediately. The case for holding ZEC depends on people keeping savings or working capital in it between payments.</p>
+          <div class="cq-more"><a href="#privacy-without-zec">What could drive demand for ZEC</a> <span class="cq-refs">Sources {{src:zecorigins,zecprivacy,crosspay}}</span></div>
+        </div>
+      </li>
+    </ol>
+  <div class="cq-directory" id="all">
+    <div>
+      <p class="eyebrow">11 topics</p>
+      <h2>All 100 critiques</h2>
+    </div>
+    <a href="#common">Back to the top <span aria-hidden="true">↑</span></a>
+  </div>
+  <div class="cq-layout">
+    <nav class="cq-index" aria-label="Filter by topic">
+      <p class="cq-kicker">Browse by topic</p>
+      <a href="#all" aria-current="true">All critiques <span>100</span></a>
+      <a href="#topic-security">Supply integrity <span>10</span></a>
+      <a href="#topic-privacy">Privacy in practice <span>15</span></a>
+      <a href="#topic-adoption">Adoption &amp; usage <span>7</span></a>
+      <a href="#topic-value">Investment case <span>11</span></a>
+      <a href="#topic-alternatives">Alternatives <span>8</span></a>
+      <a href="#topic-supply">Issuance &amp; rewards <span>8</span></a>
+      <a href="#topic-governance">Governance <span>8</span></a>
+      <a href="#topic-mining">Mining &amp; consensus <span>7</span></a>
+      <a href="#topic-upgrades">Network upgrades <span>10</span></a>
+      <a href="#topic-access">Regulation &amp; access <span>9</span></a>
+      <a href="#topic-markets">Funds &amp; markets <span>7</span></a>
+    </nav>
+    <div class="cq-main" id="myths">
+      <div class="cq-tools">
+      <div class="cq-bar" hidden>
+        <label class="cq-find">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+          <input type="search" placeholder="Search critiques" aria-label="Search critiques and rebuttals" autocomplete="off">
+        </label>
+        <select class="cq-choose" aria-label="Filter by topic"></select>
+        <select class="cq-assess" aria-label="Filter by assessment">
+          <option value="">All assessments</option>
+          <option value="false">False</option>
+          <option value="outdated">Outdated</option>
+          <option value="misleading">Misleading</option>
+          <option value="partly-true">Partly true</option>
+          <option value="legitimate-concern">Legitimate concern</option>
+        </select>
+        <button type="button" class="cq-toggle">Expand all</button>
+      </div>
+      <div class="cq-ratings" hidden role="group" aria-label="Filter by assessment"></div>
+      <button type="button" class="cq-help" aria-expanded="false" aria-controls="cq-guide" hidden>How we assess claims</button>
+      </div>
+      <div class="cq-guide" id="cq-guide">
+        <dl>
+          <div><dt class="cq-label" data-rating="false">False</dt><dd>The available evidence directly contradicts the claim.</dd></div>
+          <div><dt class="cq-label" data-rating="outdated">Outdated</dt><dd>The claim once described Zcash accurately. The rules or tools have since changed.</dd></div>
+          <div><dt class="cq-label" data-rating="misleading">Misleading</dt><dd>The claim leaves out important context or draws a conclusion the evidence cannot support.</dd></div>
+          <div><dt class="cq-label" data-rating="partly-true">Partly true</dt><dd>A meaningful part of the claim holds up, but its reach depends on the circumstances.</dd></div>
+          <div><dt class="cq-label" data-rating="legitimate-concern">Legitimate concern</dt><dd>The risk or tradeoff remains material even after considering the counterargument.</dd></div>
+        </dl>
+      </div>
+      <div class="cq-state" hidden>
+        <span role="status"></span>
+        <button type="button">Clear filters</button>
+      </div>
+      <p class="cq-empty" hidden>Try a broader term or clear the filters to see every critique.</p>
+
+      <section class="cq-group" id="topic-security">
+        <h3>Supply integrity</h3>
+        <details class="cq-item" id="hidden-supply" data-terms="total circulating supply inflation private audit cap verification money printing soundness proof hidden inflation 21m auditability infinite mint infinite inflation money printer supply auditability undetectable counterfeiting Sprout Orchard formal verification"><summary><span class="cq-claim">Hidden balances make Zcash’s supply impossible to audit.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A full node checks issuance against the 21 million ZEC cap and tracks the net balance of every shielded pool. Anyone can repeat those checks. Individual balances stay private. Could the people holding ZEC inside the pool collectively claim more than the public balance?</p>
+            <p>Ironwood’s formal verification sharply reduces that risk. Researchers proved that, under the model’s assumptions, no sequence of transactions that follows the rules can create those extra claims. That rules out the entire class of design flaws behind the Sprout and Orchard counterfeiting bugs. The software implementing those rules still needs independent checks. <a class="cq-related" href="#turnstile">How much could a counterfeiter withdraw?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip209,zebrasnap,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#hidden-supply">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="turnstile" data-terms="counterfeit hidden inflation deposits withdrawals theft limit pool insolvency soundness bug unbounded infinite money printing infinite mint infinite inflation money printer supply auditability undetectable counterfeiting Sprout Orchard formal verification"><summary><span class="cq-claim">One bug in a shielded pool could put unlimited counterfeit ZEC on exchanges.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Suppose a pool holds 100 ZEC and a bug creates an extra private claim for 10. The public withdrawal limit, called the turnstile, still lets only 100 ZEC leave unless more enters. If the bad claim gets paid first, honest owners could be left 10 ZEC short.</p>
+            <p>Ironwood addresses the extra claim itself. Formal verification sharply reduces the risk of hidden inflation by ruling out the class of design errors found in Sprout and Orchard. Under the proof’s assumptions, creating that extra 10 ZEC is impossible within the verified rules. The turnstile remains a separate safeguard. <a class="cq-related" href="#formal-verification">What does formal verification change?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip209,iwturn,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#turnstile">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="orchard-bug" data-terms="CVE exploit hack fake notes AI vulnerability June 2026 emergency fork"><summary><span class="cq-claim">The Orchard disclosure proves somebody counterfeited ZEC.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Taylor Hornby reported a flaw on 29 May 2026 that could have allowed counterfeiting or theft. The network suspended Orchard transactions and restored them with corrected rules on 3 Jun. Investigators found no evidence of exploitation.</p>
+            <p>The risk changed materially with Ironwood. Its formal proof rules out undetectable inflation from design flaws of the kind found in Sprout and Orchard, subject to its assumptions. That assurance applies to Ironwood. It cannot settle what happened in Orchard before the fix. <a class="cq-related" href="#orchard-exits">How much exposure remains in Orchard?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip257,orchardzf,orchardpost,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#orchard-bug">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="orchard-exits" data-terms="Orchard migration Ironwood audit solvency historical supply deposits turnstile NU6.3"><summary><span class="cq-claim">Moving to Ironwood just buried the evidence about Orchard.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Orchard has been spend-only since July 2026. Every exit reduces its public balance. New deposits can’t replenish it. That puts a shrinking ceiling on what can still leave, although the balance alone cannot establish whether any past withdrawal was improper.</p>
+            <p>Ironwood also reduces the risk of a repeat. Its formally verified rules preclude the class of hidden-inflation flaws found in Sprout and Orchard, assuming the model’s conditions hold. That is a safeguard for new activity, separate from the accounting for old funds.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:nu63,iwturn,zip209,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#orchard-exits">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="formal-verification" data-terms="Lean proofs model code soundness assumptions counterfeit risk zero knowledge verification infinite mint infinite inflation money printer supply auditability undetectable counterfeiting Sprout Orchard formal verification"><summary><span class="cq-claim">Ironwood’s formal verification is just another audit.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>An audit asks reviewers to find mistakes. Formal verification asks a different question. Is there any sequence of transactions that obeys Ironwood’s rules yet creates unbacked ZEC?</p>
+            <p>Researchers used Lean to check a proof covering every history in their model. Under its stated assumptions, the answer is no. This rules out the class of design mistakes behind the 2018 Sprout and 2026 Orchard counterfeiting vulnerabilities. It dramatically reduces the risk of undetectable inflation.</p>
+            <p>The proof covers balance integrity. A mistake in the model, a failed assumption or software that diverges from the rules can still put funds at risk. New proof systems require their own review. <a class="cq-related" href="#rechecking-history">Could a software error be detected later?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:iwbalance,iwscope,iwcheck,cq2018,orchardpost}}</span><a class="cq-copy" href="#formal-verification">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="rechecking-history" data-terms="historical replay revalidation implementation bugs hidden fraud detection audit"><summary><span class="cq-claim">Once a node accepts an invalid private payment, it can be impossible to detect.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>It depends on what failed. When software accepts a payment that the rules reject, the recorded transaction and proof can be checked again with corrected software. A mistake in the rules themselves can leave a bad payment that passes every check.</p>
+            <p>Formal verification sharply narrows that second risk. Within Ironwood’s verified model, the type of undetectable counterfeiting flaw found in Sprout and Orchard is impossible under the proof’s assumptions. Detecting a software error after the fact still cannot guarantee reimbursement.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:iwcheck,iwscope,iwbalance}}</span><a class="cq-copy" href="#rechecking-history">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="trusted-setup" data-terms="toxic waste ceremony Sprout Sapling Halo 2 SNARKs backdoor zcash depends on a trusted setup" data-common><summary><span class="cq-claim">Shielding ZEC today still requires a trusted setup.</span> <span class="cq-label" data-rating="outdated">Outdated</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The original pools required setup ceremonies. Orchard removed that requirement in 2022, and Ironwood uses the same approach. Since NU8 closed Sapling to deposits in Dec 2026, no new deposits depend on a ceremony. The old setup still matters for withdrawals from Sapling, which held about 247,000 ZEC on 20 Dec 2026. Sprout funds can no longer move.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:upnu5,iwengineering,zip259,zip280,cqpool,sproutfreeze,sapling41}}</span><a class="cq-copy" href="#trusted-setup">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="audit-findings" data-terms="security reviews critical findings Valar Group node governance voting Quorint disclosure"><summary><span class="cq-claim">An audit found 70 vulnerabilities in the Zcash payment network.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Quorint reported 35 findings in Zakura, a node implementation, and 35 in separate voting software. The count includes informational findings. One node finding and four voting findings were critical. The December 2026 summary alone cannot tell holders which problems remain open or which software releases need attention.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:quorint,quorintblog}}</span><a class="cq-copy" href="#audit-findings">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="freeze-power" data-terms="kill switch admin keys blacklisting censorship freeze confiscation self custody"><summary><span class="cq-claim">Developers have a switch that can freeze my wallet.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The emergency proposal concerns an entire shielded pool. It gives developers no control for picking out one person’s coins. Operators and miners have to enforce a restriction for it to take effect across the network. Orchard’s temporary halt in June 2026 shows the real tradeoff. An emergency response can interrupt access even for holders who control their own keys.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:freezedraft,zip257,orchardzf}}</span><a class="cq-copy" href="#freeze-power">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="repeat-bugs" data-terms="money printing 2018 2019 2026 repeated bugs counterfeit inflation soundness infinite mint infinite inflation money printer supply auditability undetectable counterfeiting Sprout Orchard formal verification"><summary><span class="cq-claim">A second counterfeiting scare makes it hard to trust any fix.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The 2018 Sprout and 2026 Orchard flaws both put the integrity of the supply at risk. Fixing two specific mistakes would give little comfort about the next one.</p>
+            <p>Ironwood changed the standard of evidence. Its developers formally verified that every permitted sequence of transactions conserves value under the model’s assumptions. That rules out the entire class of design errors that could silently create ZEC in those earlier pools, dramatically reducing the risk of a repeat. Independent review still matters for the assumptions and the deployed code. <a class="cq-related" href="#formal-verification">What does Ironwood prove?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cq2018,orchardzf,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#repeat-bugs">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-privacy">
+        <h3>Privacy in practice</h3>
+        <details class="cq-item" id="optional-privacy" data-terms="opt-in anonymity set transparent default stigma"><summary><span class="cq-claim">Choosing privacy can make a Zcash user stand out.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>An exchange can see that a customer requested a shielded withdrawal. It cannot use that fact alone to read the customer’s next shielded payment. The choice is visible to the exchange, while the spending history can remain private. A wallet that routinely shields funds also makes that choice less revealing about any one user’s intentions. <a class="cq-related" href="#monero">How does this compare with Monero?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:gemini,zecprivacy,privshield}}</span><a class="cq-copy" href="#optional-privacy">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="wallet-defaults" data-terms="default privacy optional Zashi t-address z-address private by default"><summary><span class="cq-claim">Most people will never turn privacy on.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>In Zodl, someone receiving transparent ZEC has to shield it before spending it. The wallet prompts them to do so. That makes private storage part of the ordinary payment flow, even for someone who never went looking for a privacy setting. Other wallets can still operate entirely in public, and a transparent recipient still exposes their side.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privshield,zdocsaddr}}</span><a class="cq-copy" href="#wallet-defaults">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="nothing-to-hide" data-terms="legitimate privacy salaries clients payroll crime criminals business donations"><summary><span class="cq-claim">Ordinary people have nothing to hide.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A freelancer can give two clients a shielded payment address without either client being able to look up what the other paid. Each can still record its own invoice and payment. Keeping negotiated rates confidential is a reason to want privacy even when everyone uses their real name and keeps complete records.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecprivacy,privbest,zdocsaddr}}</span><a class="cq-copy" href="#nothing-to-hide">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="chainalysis" data-terms="blockchain analytics tracking traceable surveillance decryption forensics"><summary><span class="cq-claim">Chainalysis supports Zcash, so it can trace shielded payments.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Chainalysis itself draws a line between transparent transfers, which it can follow much as it follows Bitcoin, and activity inside a shielded pool. An investigator might establish who made a payment from an exchange record or an invoice. That evidence can be compelling without giving the investigator a readable history of everyone else’s payments.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privchain,privbest}}</span><a class="cq-copy" href="#chainalysis">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="anonymity-study" data-terms="2018 Kappos Meiklejohn academic research heuristics Sprout anonymity set"><summary><span class="cq-claim">Researchers already showed that Zcash anonymity fails.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A 2018 USENIX study showed how recognizable patterns of use could narrow the set of plausible participants in early Zcash. That finding matters whenever public records give an observer extra clues. The paper predates both the Sapling and Ironwood upgrades, and its results cannot tell us what fraction of present-day shielded payments someone can identify.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privstudy,upsap,nu63}}</span><a class="cq-copy" href="#anonymity-study">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="public-amounts" data-terms="round trip correlation timing amounts pass through shielding deshielding"><summary><span class="cq-claim">Matching amounts prove who paid whom through a shielded pool.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A distinctive public deposit followed by a similar withdrawal can be a persuasive clue. But suppose the money changes hands twice inside one shielded pool. The amounts at the boundary do not show either internal payment or establish that the person who withdrew the funds was the original depositor. The distinction matters most for money that stays in circulation privately.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privshield,zdocsaddr,protospec}}</span><a class="cq-copy" href="#public-amounts">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="transaction-metadata" data-terms="fees timestamp memo explorer visible metadata amount"><summary><span class="cq-claim">A shielded transfer still leaves public clues about when I paid.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>It shows when the transaction was mined and the fee it paid. For a fully shielded payment within one pool, the public record leaves out both addresses, the payment amount and the memo. That lets the network record a transfer without giving an observer the details on a receipt. Timing can still matter if other records identify the parties.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zdocsaddr,privbest,protospec}}</span><a class="cq-copy" href="#transaction-metadata">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="network-privacy" data-terms="metadata IP address lightwalletd network observer wallet server Tor"><summary><span class="cq-claim">A wallet server can sometimes identify me through my IP address.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A server may learn which network connection a wallet uses. That is a real exposure, especially if the connection identifies a household. It gives the server different information from a list of the wallet’s payees and balances. Zodl offers Tor for network privacy, with a possible cost in synchronization speed.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privbest,privtor,privlight}}</span><a class="cq-copy" href="#network-privacy">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="viewing-keys" data-terms="master key government law enforcement surveillance back door read only key"><summary><span class="cq-claim">Viewing keys are a backdoor for governments and developers.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A viewing key covers the corresponding account or addresses. The protocol gives neither developers nor governments a master key to everyone’s funds. Someone who obtains your viewing key can learn information within its scope and may keep learning it as new payments arrive. They cannot spend your ZEC with that key alone.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip316,zdocsaddr,privbackdoor}}</span><a class="cq-copy" href="#viewing-keys">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="auditability" data-terms="view keys reporting tax records accounting disclosure merchant auditor compliance"><summary><span class="cq-claim">A business can’t audit a wallet whose payments are hidden.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A business can give an accountant read access while keeping control of spending. An incoming viewing key can help reconcile receipts, while a full viewing key can cover outgoing activity too. The accountant still has to establish which accounts belong to the business and match transactions to invoices. One disclosed wallet cannot prove that no others exist.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip316,zdocsaddr}}</span><a class="cq-copy" href="#auditability">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="exchange-records" data-terms="KYC identity exchange deposit bank privacy fiat onramp off ramp surveillance"><summary><span class="cq-claim">A verified exchange account defeats the point of private money.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The exchange knows its customer and can retain records of the transfer. A customer may still want to keep later payments private from the exchange, or keep their exchange activity private from a supplier. Gemini supports shielded deposits and withdrawals, so a transfer can appear on an account statement without exposing those details on a public block explorer.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:gemini,zecprivacy,privbest}}</span><a class="cq-copy" href="#exchange-records">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="wallet-restore" data-terms="sync scanning birthday restore rescan performance phone bandwidth mobile wallet usability"><summary><span class="cq-claim">Restoring a private wallet takes too long.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A shielded wallet has to find the payments it can read. Light wallets can scan compact block data instead of downloading a full copy of the blockchain. When restoring a wallet, Zodl can start near the block where the wallet was created. Catching up after a long absence can still take time, especially on a slow connection.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privlight,privrestore}}</span><a class="cq-copy" href="#wallet-restore">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="hardware-wallets" data-terms="self custody hardware cold storage offline wallet Trezor Ledger device Ironwood"><summary><span class="cq-claim">Ledger users have to give up shielded payments to keep their keys offline.</span> <span class="cq-label" data-rating="outdated">Outdated</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Ledger Wallet supports shielded ZEC in Ironwood with a hardware signer. That separates authorization of spending from the phone or computer displaying the balance. Support still varies by product. Trezor’s documentation lists only transparent Zcash addresses, so a device that advertises support for ZEC may offer no shielded transactions at all.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:ledger,privtrezor}}</span><a class="cq-copy" href="#hardware-wallets">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="public-history" data-terms="retroactive transparency erase address t address history"><summary><span class="cq-claim">Shielding my coins today can’t erase yesterday’s history.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A public transfer stays public. The gain comes from what happens next. A client who has paid a public address may still see the amount that went into a shielded pool. The client loses the ability to follow the coins from that address straight to a supplier, a landlord or a second client through a chain of public payments.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privbest,privshield,zecprivacy}}</span><a class="cq-copy" href="#public-history">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="unified-addresses" data-terms="UA unified addresses u1 zu1 transparent fallback receiver"><summary><span class="cq-claim">A single Zcash address can hide a transparent payment option. I can’t tell what I’m getting.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A Unified Address can bundle several ways to receive a payment. Some include a transparent option. A sender who wants a private payment can check which option the wallet has selected before confirming. A receiver can also share a shielded-only address where supported. An incompatible sender may then be unable to pay, but cannot select a public destination from that address.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip316,zecprivacy}}</span><a class="cq-copy" href="#unified-addresses">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-adoption">
+        <h3>Adoption &amp; usage</h3>
+        <details class="cq-item" id="nobody-uses-it" data-terms="nobody uses it adoption users number growth wallets nobody actually uses the privacy" data-common><summary><span class="cq-claim">Hardly anyone uses Zcash for privacy.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The public ledger shows how much ZEC is shielded, but it can’t count the owners. On 5 Jan 2025, shielded pools held 1.96 million ZEC, about 12% of issued coins. Today they hold <span data-live="shielded">4.9M</span> ZEC, or <span data-live="pct_shielded">28.7%</span> of the supply. Wallets such as Zodl make shielding part of everyday use. A few large holders could still account for much of the increase. <a class="cq-related" href="#stalled-adoption">How much did adoption slow in 2026?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zechubdata,cqpool,privshield,zeczpools}}</span><a class="cq-copy" href="#nobody-uses-it">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="stalled-adoption" data-terms="stagnant plateau dead flat shielded share"><summary><span class="cq-claim">Shielded adoption stalled after the 2025 rally.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Growth slowed sharply. From 21 Dec 2025 to 20 Dec 2026, shielded balances rose from 4.83 million to 4.92 million ZEC. Supply grew faster, so the shielded share slipped from 29.4% to 28.7%. The encouraging part is how much of the 2025 increase stuck. Anyone arguing that adoption is accelerating needs fresh evidence.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zechubdata,cqpool}}</span><a class="cq-copy" href="#stalled-adoption">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="private-volume" data-terms="real economic activity tx spam fake volume commerce"><summary><span class="cq-claim">With shielded payments, even the level of transaction activity is unknowable.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A fully shielded transaction leaves a public record that it occurred while concealing the participants and amount. That lets researchers count transactions. It also leaves a payment to a vendor indistinguishable in many cases from someone rearranging their own savings. Claims about retail spending need evidence from merchants or payment processors too.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecprivacy,zechubweekly,protospec}}</span><a class="cq-copy" href="#private-volume">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="active-addresses" data-terms="daily users metrics DAU adoption wallets"><summary><span class="cq-claim">Low active-address counts prove the network is dead.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Imagine a hundred customers paying a store through shielded addresses. A public ledger observer can see transactions without being able to list those customers’ addresses. An address-based comparison with a transparent chain misses exactly the activity Zcash tries to attract. Follow shielded transactions and balances together, and be wary of converting either into a user count.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cmactivity,zecprivacy,zechubweekly}}</span><a class="cq-copy" href="#active-addresses">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="migration-growth" data-terms="double counting pool migration old coins"><summary><span class="cq-claim">The Ironwood growth chart is just people moving their own coins.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Much of it can be. Move ten ZEC from Orchard into Ironwood and the new pool grows by ten while total shielded holdings stay flat, ignoring fees. Adding up all the pools removes that particular distortion. Migration still tells us whether wallets and holders can move to a new system without abandoning privacy.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zodlandroid,zechubdata,cqpool}}</span><a class="cq-copy" href="#migration-growth">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="locked-supply" data-terms="float liquidity supply squeeze supply shock sell locked up"><summary><span class="cq-claim">Shielded ZEC could return to exchanges faster than investors expect.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A shielded balance carries no automatic lockup. The owner can keep it private, spend it, or send it to a compatible exchange. So subtracting the entire shielded pool from circulating supply overstates scarcity. The interesting signal is how much value people choose to keep shielded even when they have the option to sell.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecuse,gemini,zecprivacy}}</span><a class="cq-copy" href="#locked-supply">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="criminals" data-terms="crime illegal terrorism laundering criminals donations"><summary><span class="cq-claim">The only real customers for private money are criminals.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Freedom of the Press Foundation accepts Zcash donations. A reader may want to support journalism without linking a public wallet to a political cause. That is a concrete reason for lawful privacy. Criminals can use the same technology, and the ledger’s confidentiality limits what anyone can credibly claim about the split between lawful and illicit use.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqpress,zecprivacy}}</span><a class="cq-copy" href="#criminals">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-value">
+        <h3>Investment case</h3>
+        <details class="cq-item" id="privacy-without-zec" data-terms="token value capture zk proofs useful technology bad investment money"><summary><span class="cq-claim">Privacy can win while ZEC goes to zero.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>This is the central investment objection. Using Zcash’s proof technology elsewhere creates no obligation to buy ZEC. Holding a private balance on Zcash today does require holding ZEC. A merchant who converts immediately may need very little. The stronger case depends on people keeping savings or working capital in ZEC between payments. <a class="cq-related" href="#velocity">How much ZEC would payments actually require?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecorigins,zecprivacy,crosspay}}</span><a class="cq-copy" href="#privacy-without-zec">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="no-cash-flow" data-terms="yield revenue intrinsic value dcf equity returns"><summary><span class="cq-claim">ZEC produces no cash flow. There’s nothing to value.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>ZEC pays no dividend and gives holders no claim on a company’s earnings. Its economic service is letting someone keep and transfer a balance under their own control, privately. People already hold cash despite its lack of yield. The harder question is how large a balance anyone will keep in a volatile currency to get that service.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecuse,zecprivacy,zcsh424}}</span><a class="cq-copy" href="#no-cash-flow">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="velocity" data-terms="value capture velocity throughput fees"><summary><span class="cq-claim">A million payments could pass through a tiny stock of ZEC.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Yes. A single coin changing hands ten times can settle ten coins’ worth of payments. Now compare a business that buys ZEC moments before payroll with one that holds three months of payroll in ZEC. The payment volume can be identical. The second business creates much more demand to hold the asset.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecuse,zechold}}</span><a class="cq-copy" href="#velocity">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="volatile-money" data-terms="drawdown volatility store value hedge crash price"><summary><span class="cq-claim">A currency that can lose half its value is useless as money.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>ZEC fell from about $1,653 on 27 Sep 2026 to $680 on 20 Dec. That makes it a poor match for next month’s fixed dollar bills. A person who needs to make a confidential payment can use it for minutes. A long-term saver has to accept the full price risk. Those are different markets.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqprice,cg}}</span><a class="cq-copy" href="#volatile-money">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="bitcoin-returns" data-terms="underperformance bagholders bitcoin opportunity cost all time high chart"><summary><span class="cq-claim">ZEC has been a terrible trade against Bitcoin.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>From 1 Jan 2018 to 1 Jan 2026, ZEC lost about 85% of its value against Bitcoin. That includes a ninefold gain in 2025 alone, from 0.00062 BTC to 0.00584 BTC per ZEC. A buyer at the start of 2025 beat Bitcoin handily. A buyer at the start of 2018 was still far behind after the rally.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqprice,coinmetrics,cg}}</span><a class="cq-copy" href="#bitcoin-returns">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="offshore-market" data-terms="TAM market size share addressable penetration offshore gold 1%"><summary><span class="cq-claim">Using all offshore wealth as Zcash’s potential market overstates demand.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Offshore wealth includes securities that pay dividends, accounts with legal protections and assets held abroad for reasons unrelated to privacy. A Zcash wallet cannot replace all of that. The useful comparison is the part of a portfolio an owner wants to keep liquid, portable and confidential. The size of that slice is unknown.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:offshore23,zecprivacy}}</span><a class="cq-copy" href="#offshore-market">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="ai-demand" data-terms="artificial intelligence analytics privacy narrative future"><summary><span class="cq-claim">Better AI surveillance might never translate into demand for ZEC.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A public transaction record can be reinterpreted years later as better tools and new identity data arrive. That gives privacy at the time of payment a value you cannot recreate by switching wallets next year. AI could raise that value. It still takes evidence of sustained private balances to connect the story to demand for ZEC.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:btcpublic,zecprivacy,chainrapid}}</span><a class="cq-copy" href="#ai-demand">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="hype-cycle" data-terms="pump manipulation catalysts why now speculation price 2025 2025 rally"><summary><span class="cq-claim">The 2025 rally was pure speculation.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The price is the weakest evidence for the thesis. Before the sharpest part of the rally, shielded holdings had already risen from 1.96 million ZEC on 5 Jan 2025 to 3.80 million on 7 Sep. Over those dates, ZEC fell from about $59 to $48. That gives the adoption story independent support without establishing what drove the rally. <a class="cq-related" href="#bitcoin-returns">How did ZEC perform against Bitcoin?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqpool,cqprice,zechubdata,coinmetrics}}</span><a class="cq-copy" href="#hype-cycle">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="fee-revenue" data-terms="discounted cash flow revenue fees valuation multiple"><summary><span class="cq-claim">Fees are too low for Zcash to be worth much.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Low fees cut two ways. They reduce what a user gives up to make a small private payment. They also leave less revenue to pay for network security as block subsidies fall. Valuing ZEC like a payment processor misses demand to hold balances. Ignoring the cost of securing those balances would be just as misleading.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip317,zip235,zip237}}</span><a class="cq-copy" href="#fee-revenue">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="no-moat" data-terms="fork competitive advantage network effect open source moat"><summary><span class="cq-claim">Open source lets a competitor clone everything valuable about Zcash.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A rival can copy software. It cannot copy the decisions of exchanges to list the asset, wallet teams to maintain it, or users to keep balances there. Those relationships can give an established network an advantage. They are also reversible, particularly if a competitor brings comparable privacy to a currency people already hold.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zakuragh,gemini,zechubdata}}</span><a class="cq-copy" href="#no-moat">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="staking-yield" data-terms="yield interest passive income opportunity cost inflation staking proof of stake"><summary><span class="cq-claim">Holding ZEC earns nothing while other coins pay staking rewards.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>There is no native staking income for ZEC holders today. Compare what a reward buys after fees, lockups and dilution. If every balance grows by 5% and the supply grows by 5%, nobody gains a larger share of the network. A genuine return funded by user fees would be a stronger reason to prefer the competing asset.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:crosslinkfaq,zip237}}</span><a class="cq-copy" href="#staking-yield">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-alternatives">
+        <h3>Alternatives</h3>
+        <details class="cq-item" id="monero" data-terms="XMR default mandatory privacy ring signatures anonymity set decoys zero knowledge"><summary><span class="cq-claim">Monero’s private default makes it the stronger choice for every payment.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Monero avoids a real problem. Its users cannot accidentally make a fully public transfer. Monero’s ring signatures present a group of possible sources for a payment, while a shielded Zcash spend proves that the funds exist in a pool without publishing a shortlist of possible sources. The strongest default and the strongest protection for an individual transaction are different questions.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privmonero,privxmr,protospec,privbest}}</span><a class="cq-copy" href="#monero">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="bitcoin-addresses" data-terms="BTC pseudonymity new address reuse UTXO public chain"><summary><span class="cq-claim">A fresh Bitcoin address gives me the same privacy.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A new address helps prevent two people from recognizing that they paid the same recipient. The amount received at each address and the later movement of those coins remain on the public ledger. A fully shielded Zcash payment also hides the amount and the link to the earlier payment that funded it.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:btcpublic,zecprivacy,protospec}}</span><a class="cq-copy" href="#bitcoin-addresses">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="coinjoin" data-terms="mixers mixing BTC coordinator Bitcoin collaborative transaction Wasabi"><summary><span class="cq-claim">Bitcoin’s CoinJoin makes a separate privacy coin redundant.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>CoinJoin lets several people combine payments into one Bitcoin transaction, making the ownership links harder to infer. The amounts remain visible and future payments still use Bitcoin’s public ledger. Zcash lets two people settle privately without coordinating a joint transaction with strangers. The price of that independence is exposure to a different asset.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privcoinjoin,btcpublic,zecprivacy}}</span><a class="cq-copy" href="#coinjoin">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="lightning" data-terms="BTC Lightning Network channel capacity off chain L2 liquidity payments"><summary><span class="cq-claim">Lightning already keeps Bitcoin payments off the public ledger.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Lightning can keep individual payments off-chain while the user holds bitcoin. Sending and receiving depend on available liquidity in payment channels. A shielded Zcash payment can settle directly on its blockchain without finding a route or opening a channel. Someone satisfied with Lightning’s payment privacy may have little reason to take on ZEC price risk.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privlightning,privliquidity,protospec}}</span><a class="cq-copy" href="#lightning">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="stablecoins" data-terms="USDC USDT stablecoin volatility dollars freeze issuer redemption peg"><summary><span class="cq-claim">A private dollar beats a volatile coin for everyday payments.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>For a bill due in dollars next week, a stablecoin has an obvious advantage. Shielding an issued token does not remove its dependence on the issuer. Circle, for example, sets USDC redemption conditions and can block addresses. Native ZEC requires no promise of dollar redemption, leaving its owner to bear the full change in market price.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privusdc,privrailgun,zecorigins}}</span><a class="cq-copy" href="#stablecoins">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="privacy-layers" data-terms="Ethereum ETH DeFi smart contracts privacy pools rollups L2 separate blockchain moat token value"><summary><span class="cq-claim">Ethereum already has private transfers. A separate currency is redundant.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>RAILGUN already lets people move Ethereum tokens into a smart contract for private transfers. That is a strong option for someone who wants to keep the underlying asset. With ZEC, the asset and the rules for shielded settlement belong to the same network. The investment question is whether enough people prefer to keep savings there between payments.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:privrailgun,protospec,zecorigins}}</span><a class="cq-copy" href="#privacy-layers">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="crosspay" data-terms="swaps cross-chain merchant acceptance stablecoins NEAR Intents USDC payments slippage near intents stablecoins USDC Zashi"><summary><span class="cq-claim">Paying a merchant who wants USDC means swapping ZEC in a separate app first.</span> <span class="cq-label" data-rating="outdated">Outdated</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Zodl’s CrossPay can spend shielded ZEC through NEAR Intents and deliver USDC on a supported network. The merchant receives the requested asset without seeing the customer’s remaining ZEC balance. The swap adds costs and depends on available quotes. On a public destination chain the payout is visible, even though the source balance stays private.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:crosspay,crosslaunch}}</span><a class="cq-copy" href="#crosspay">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="physical-cash" data-terms="banknotes distance cross border offline remittance cash"><summary><span class="cq-claim">Banknotes already give me all the privacy I need.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>For two people standing in the same shop, cash works offline and settles on the spot. Try paying an overseas contractor that way. A shielded payment can cross that distance without publishing an account history or requiring both parties to use the same bank. It does require connectivity, compatible wallets and a way to manage exchange-rate risk.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecuse,zecprivacy}}</span><a class="cq-copy" href="#physical-cash">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-supply">
+        <h3>Issuance &amp; rewards</h3>
+        <details class="cq-item" id="premine" data-terms="launch ICO token sale venture capital unfair distribution founders reward team allocation"><summary><span class="cq-claim">The founders premined 20% of all ZEC.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Zcash launched without a premine. The Founders’ Reward directed 20% of each new block subsidy to early stakeholders during the first four years, when miners produced half the eventual supply. That works out to 2.1 million ZEC, or 10% of the cap. The arrangement gave insiders a substantial advantage, paid over time as blocks were mined.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:eccfr,protospec}}</span><a class="cq-copy" href="#premine">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="developer-tax" data-terms="founder tax founders rewards dev fund company payments ECC Bootstrap ZCG NU8 founders take 20% of every block private company" data-common><summary><span class="cq-claim">The Founders’ Reward still takes 20% of every block subsidy.</span> <span class="cq-label" data-rating="outdated">Outdated</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The Founders’ Reward ended in 2020. The 20% figure survived, but the recipients changed. Since NU8 in Dec 2026, miners receive 80% of new issuance. The remaining 20% goes into two on-chain lockboxes, split 12% and 8%. No company receives those coins automatically. Spending them requires a future change to the network rules. <a class="cq-related" href="#lockbox-unlocks">When can those coins be spent?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip1014,zip214,zip271,zip1018,eccfr}}</span><a class="cq-copy" href="#developer-tax">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="founder-selling" data-terms="dump insider selling historic overhang sales early recipients unlocks"><summary><span class="cq-claim">The entire founders’ allocation is still waiting to hit the market.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>That assumes every recipient held every coin since 2016. One early recipient, the Zcash Foundation, reported selling 73,073 ZEC from its treasury in 2025 alone. Its accounts mix funding from several periods, and individual founders’ sales aren’t tracked. Treating the original allocation as today’s potential sell order is as speculative as assuming everyone has sold.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:eccfr,zfsales25,frdisclosure}}</span><a class="cq-copy" href="#founder-selling">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="issuance-pressure" data-terms="inflation dilution miners selling supply pressure bitcoin halvings emissions"><summary><span class="cq-claim">Zcash still issues about 7,200 new ZEC every day.</span> <span class="cq-label" data-rating="outdated">Outdated</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Two halvings brought the scheduled daily subsidy down from roughly 7,200 to 3,600 and then 1,800 ZEC. Of that, about 1,440 ZEC a day currently goes to miners who can sell it. Some will need to cover electricity bills. Actual selling depends on their costs and cash reserves, and existing holders can sell too.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip218,zip237,zip214,zip1018}}</span><a class="cq-copy" href="#issuance-pressure">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="faster-blocks" data-terms="NU7 block time 75 seconds fast blocks block reward issuance monetary policy faster blocks mean more inflation" data-common><summary><span class="cq-claim">Faster blocks tripled Zcash’s inflation rate.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>NU7 cut the target time between blocks from 75 seconds to 25 seconds. It also cut the subsidy per block to one third of its previous size. Three times as many blocks at one third of the reward leaves expected daily issuance unchanged. Halvings are still roughly four years apart.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip218,zip237}}</span><a class="cq-copy" href="#faster-blocks">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="supply-cap" data-terms="21m fixed cap hard money supply limit inflation hard fork monetary credibility"><summary><span class="cq-claim">Developers can raise the 21 million cap whenever they want.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A developer can publish a version with a higher limit. Nodes enforcing today’s rules would reject blocks paying more than those rules allow. For a higher cap to matter economically, miners, exchanges and users would have to adopt the changed rules. The community has revised who gets paid several times while retaining the cap.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:protospec,zip237,zip214,zodlpos}}</span><a class="cq-copy" href="#supply-cap">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="fee-reissuance" data-terms="NSM network sustainability mechanism burn fees deflation tail emission recycled reissued"><summary><span class="cq-claim">Reissuing transaction fees sneaks permanent inflation into Zcash.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Zcash sets aside 60% of each block’s transaction fees and leaves 40% for the miner. The protocol schedules a gradual return of reserved funds through future block rewards, starting at block 8,939,664. This can lift issuance above the basic halving curve for a time. The reserve is finite at any given point and the 21 million ceiling still applies.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip235,zip237}}</span><a class="cq-copy" href="#fee-reissuance">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="lockbox-unlocks" data-terms="2028 cliff token unlocks vesting grants deferred development fund overhang circulation"><summary><span class="cq-claim">The next halving unlocks a huge pile of developer coins.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Block 6,132,390 ends the two current funding streams. It doesn’t release the accumulated coins. The previous transfer of 78,750 ZEC from a lockbox to a grant fund took a specific network upgrade. Another distribution could create selling pressure, but the timing and size depend on new rules that the network would have to adopt.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip214,zip271,zip1018}}</span><a class="cq-copy" href="#lockbox-unlocks">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-governance">
+        <h3>Governance</h3>
+        <details class="cq-item" id="who-decides" data-terms="centralized decentralization cartel insiders protocol control ZIP consensus voting governance zcash is run by one company centralization" data-common><summary><span class="cq-claim">One company runs Zcash and can change the rules on its own.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Different teams maintain Zebra and its fork Zakura. Coinholders vote on grants and signal preferences on upgrades. In the NU7.1 process, five organizations declared rough consensus after polling. Those organizations have real influence over what gets built, but a declaration changes nothing on its own. Miners and node operators still have to adopt compatible software. <a class="cq-related" href="#node-diversity">How much code do Zebra and Zakura share?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:nu71,zip0,zodlpos,zakuragh,zakura1110,ccfq4}}</span><a class="cq-copy" href="#who-decides">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="ecc-departure" data-terms="ECC resignation exodus Bootstrap board split abandoned team Zashi Zodl"><summary><span class="cq-claim">The entire development team quit Zcash.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The team left Electric Coin Company in January 2026 after a board dispute. The engineers continued developing Zcash at Zcash Open Development Lab, or ZODL, and the wallet they built as Zashi became Zodl. A corporate split can disrupt funding and coordination. In this case the engineers and their work stayed with the network.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:eccquit,zodlabout,zodlrename,zodlseed}}</span><a class="cq-copy" href="#ecc-departure">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="venture-capital" data-terms="VC Paradigm a16z Coinbase Ventures ZODL investors equity capture conflict"><summary><span class="cq-claim">Venture investors bought control of Zcash.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The financing went to a company that builds a major wallet and contributes to the protocol. Its investors have an interest in the company’s commercial success, which may diverge from what ZEC holders want. Funding that company grants no protocol authority to change issuance, approve blocks or dictate which software the Zcash Foundation maintains.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zodlseed,zodlabout,zfq2,zodlpos}}</span><a class="cq-copy" href="#venture-capital">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="whale-votes" data-terms="plutocracy concentration governance wealthy voters one coin one vote quorum grants"><summary><span class="cq-claim">Whales can buy any change they want in a coinholder vote.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Wealthy holders have an advantage when turnout is thin. In the Q4 2026 grant round, explicit abstentions count toward the 420,000 ZEC quorum. Approval requires more yes votes than no votes. A poll on network rules has a different role. It signals support, but the vote alone cannot activate a protocol change.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:ccfq4,nu7vote,nu71,zodlpos}}</span><a class="cq-copy" href="#whale-votes">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="grant-veto" data-terms="veto legal obligations 2 of 3 multisig key custody CCF ZODL Shielded Labs foundation"><summary><span class="cq-claim">Grant signers can freely overrule the results of a coinholder vote.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Two of three organizations must sign to pay a grant. A legal objection from one or a principled objection from two can stop a payment under the grant rules. Those rules give the signers no authority to fund a proposal voters rejected. The distinction matters because holders still rely on signers to follow the mandate.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip1016,zip271,ccfq4review}}</span><a class="cq-copy" href="#grant-veto">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="funding-cliff" data-terms="runway grants developers funding gap legal defense 2028 halving revenue"><summary><span class="cq-claim">Development stops when the funding streams expire in 2028.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Ending new deposits into a lockbox leaves existing treasuries, approved grants and outside financing in place. ZODL raised more than $25 million privately in 2026, and coinholders have funded work by several independent teams. The harder question is who will pay for less commercial work, especially long-term maintenance, if ZEC falls and treasury budgets shrink.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip214,zip1018,zodlseed,ccfq3res}}</span><a class="cq-copy" href="#funding-cliff">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="node-diversity" data-terms="client monoculture zcashd nodes Zebra Zakura centralization implementation diversity"><summary><span class="cq-claim">One software team still has a monopoly on validating Zcash.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Node operators can run Zebra or Zakura. Separate maintainers can review changes independently, ship fixes on different schedules and disagree about which features to support. Zakura started as a fork of Zebra, so the two clients share code. A defect inherited from that common base could still affect both.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zakuragh,zakura1110,zebra800}}</span><a class="cq-copy" href="#node-diversity">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="investor-overlap" data-terms="Winklevoss twins influence Gemini control conflicts of interest mining custody concentration"><summary><span class="cq-claim">The same investors have ties to a major miner, a wallet, an exchange and a proposed ETF.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The links are real. Winklevoss Capital backed Cypherpunk and invested in wallet developer ZODL. The proposed Winklevoss ETF names Gemini as custodian. Those ties could influence which products get funded and which services they use. None of those investments gives its owner authority to change the rules enforced by independent Zcash nodes. <a class="cq-related" href="#treasuries">How concentrated are holdings?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cyphdip,zodlraise,winks1,protospec}}</span><a class="cq-copy" href="#investor-overlap">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-mining">
+        <h3>Mining &amp; consensus</h3>
+        <details class="cq-item" id="asic-mining" data-terms="ASIC resistance Equihash GPU CPU hardware home miner validator full node"><summary><span class="cq-claim">You need an expensive mining rig to verify Zcash yourself.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Specialized machines called ASICs dominate the competition to produce blocks. A full node can independently check those blocks on general-purpose hardware without earning mining rewards or joining a pool. Expensive equipment and cheap electricity give industrial miners an advantage in block production. They don’t determine who can check the rules.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zecminingcosts,protospec,zakuragh}}</span><a class="cq-copy" href="#asic-mining">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="mining-pools" data-terms="ViaBTC Foundry pool concentration mining centralization hashrate 51 percent"><summary><span class="cq-claim">One mining pool controls half the network, so it owns Zcash.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Coinbase saw ViaBTC exceed half of Zcash’s mining power in 2023 and increased its confirmation requirement. A pool coordinates miners who can direct their machines elsewhere. Foundry later launched a competing pool with several institutional miners. Control over which transactions enter blocks can concentrate quickly even when ownership of the machines is dispersed.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cbpoolpsa,foundrypr}}</span><a class="cq-copy" href="#mining-pools">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="majority-power" data-terms="51% attack double spend censorship reorganization chain rollback miner theft"><summary><span class="cq-claim">A miner with 51% can take coins from any wallet.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A mining majority can delay payments and reorganize recent blocks, potentially reversing its own payments. The majority still has to produce blocks that full nodes accept. Mining power gives it no authority to sign a spend from your wallet. Exchanges and merchants face real settlement risk even if customers retain control of their keys.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cbpoolpsa,protospec}}</span><a class="cq-copy" href="#majority-power">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="mining-energy" data-terms="proof of work PoW energy climate environment waste carbon power per transaction carbon environment climate"><summary><span class="cq-claim">Every extra Zcash payment consumes a huge amount of electricity.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Miners compete to produce blocks even when those blocks contain very few payments. Dividing annual electricity use by the payment count gives an average that can fall sharply as usage rises. Mining still has a real energy cost. An August 2026 disclosure estimated about 322 GWh per year for Zcash, a modelled figure that can age quickly as equipment changes.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:okxmica,zecminingcosts,zechubdata}}</span><a class="cq-copy" href="#mining-energy">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="security-budget" data-terms="hashrate long term low fees incentives proof of work security budget 2028"><summary><span class="cq-claim">Every halving cuts the network’s security in half.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The halving cuts the scheduled subsidy in ZEC. Miners pay bills in local currency, so price, fees, hardware efficiency and their share of the subsidy all matter. For example, the current 20% funding allocation expires at the next halving unless renewed. Even so, with low fees and a flat ZEC price, some miners could become unprofitable and leave.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip237,zip214,zip1018,zecminingcosts}}</span><a class="cq-copy" href="#security-budget">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="crosslink" data-terms="PoS PoW hybrid finality validators staking yield rewards miner replacement"><summary><span class="cq-claim">Zcash is abandoning mining for proof of stake.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The proposed Crosslink design keeps proof-of-work miners producing blocks. A separate set of participants would put ZEC at stake to help make settled blocks harder to reverse. That could reduce rollback risk, while adding reliance on the new participants and reopening the debate over rewards. Crosslink still needs network approval and deployment.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:crosslinkfaq,crosslinkzips}}</span><a class="cq-copy" href="#crosslink">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="settlement" data-terms="reorg double spend confirmation finality speed checkout settlement"><summary><span class="cq-claim">A merchant still can’t count on a payment being final after 25 seconds.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>One confirmation means a miner included the payment in a block. A different chain of blocks can still replace it. A merchant can choose how many confirmations to wait for based on the value at risk. Shorter block intervals reduce the expected wait for each confirmation. Stronger guarantees from the proposed Crosslink upgrade remain a future possibility.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip218,protospec,crosslinkfaq}}</span><a class="cq-copy" href="#settlement">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-upgrades">
+        <h3>Network upgrades</h3>
+        <details class="cq-item" id="nu8-protection" data-terms="Bonsai t-address opt-in transparent addresses quantum safe migration Q day"><summary><span class="cq-claim">NU8 did nothing for the ZEC people already hold.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>NU8 gave existing holders a way to move transparent ZEC to addresses with post-quantum signatures. Holders must opt in by moving their coins. Those addresses are public, so transferring shielded funds to one reveals the amount. The work to preserve privacy and strengthen protection inside Ironwood is a separate project.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip280,zip274,zodlnu8}}</span><a class="cq-copy" href="#nu8-protection">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="bonsai-review" data-terms="audit report post quantum signature security scrutiny rollout NU8"><summary><span class="cq-claim">NU8 went live before holders could read the external Bonsai audit.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Before NU8 went live on 17 Dec 2026, an external audit of Bonsai was reportedly underway. The report was still unpublished at activation, leaving outsiders unable to check the findings. The rollout limited direct exposure by making the new signature type optional for transparent addresses. The open question is what reviewers found and what changed before release.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:bonsaiaudit,nu8bankless,zip274,zebra800}}</span><a class="cq-copy" href="#bonsai-review">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="ironwood-migration" data-terms="post quantum in-place upgrade migration new pool PQAI NU10 note pqai post quantum in-place"><summary><span class="cq-claim">Everyone in Ironwood will have to move their coins yet again.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The plan is to upgrade Ironwood in place. In one proposed design, nodes build a second index of the same private coins. An updated wallet could spend an existing coin under the new rules and return change in the same transaction. That would spare holders a separate migration payment. The final design and activation date remain open. <a class="cq-related" href="#quantum-recovery">What protection do existing holders have?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:saplingpause,iwtree,iwtransfer,nu10choice}}</span><a class="cq-copy" href="#ironwood-migration">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="quantum-recovery" data-terms="recoverable quantum ready soundness privacy PQAI NU9 NU10 spending fund safety"><summary><span class="cq-claim">Quantum recovery is just a promise to invent a fix later.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Ironwood already creates private coins with recovery in mind. ZIP 2005 describes how eligible holders could establish ownership under new rules. A future upgrade is still needed to exercise that option.</p>
+            <p>Supply protection is a separate question. Formal verification rules out the Sprout and Orchard class of hidden-inflation errors in Ironwood’s modeled rules under current assumptions. A future post-quantum system will need its own verification.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip2005,nu9priv,nu10goals,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#quantum-recovery">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="past-privacy" data-terms="harvest now decrypt later historical privacy quantum addresses shielding PQAI"><summary><span class="cq-claim">It’s too late to upgrade privacy once the blockchain is public.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A new encryption standard cannot replace the payment data already recorded on a public ledger. It can change what gets recorded tomorrow. The NU9 privacy proposal targets new Ironwood payments, including their private amounts and memos. That would protect future activity while leaving the confidentiality of older records dependent on their original encryption.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:nu9priv,nu9choice,pqprivzip}}</span><a class="cq-copy" href="#past-privacy">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="sapling-pause" data-terms="withdrawals deposits freeze vote January 12 old pool migration wallets"><summary><span class="cq-claim">Zcash already froze everyone’s Sapling balance.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>NU8 stopped new deposits into Sapling. Withdrawals still work as of 24 December 2026. A separate proposal would pause them on 12 January 2027 pending a recovery upgrade. That decision remains open, and recovery could take longer than planned. Zodl has already released a one-step transfer from Sapling to Ironwood on Android and iPhone.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip280,zfsappoll,saplingpause,zodl3240,zodlios3240}}</span><a class="cq-copy" href="#sapling-pause">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="wallet-sync" data-terms="mobile wallet synchronization spam attack recovery restoration performance latency"><summary><span class="cq-claim">Zcash wallets became unusable under load. It could happen again.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Some mobile wallets once had to finish scanning the blockchain before users could spend. The 2023 Spend Before Sync release let supported wallets scan sections out of order and make funds available sooner. That removed a specific bottleneck. Restoring an old wallet or handling a sustained increase in traffic can still demand time, bandwidth and storage.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:spendearly,cdtachyon}}</span><a class="cq-copy" href="#wallet-sync">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="throughput" data-terms="TPS scale speed settlement instant payments latency storage sync transaction capacity"><summary><span class="cq-claim">Faster blocks alone won’t make Zcash scale to global payments.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>They solve a narrower problem. NU7 cut the target wait for a first confirmation from 75 seconds to 25. Project Tachyon tackles a different constraint, how much data nodes must retain and wallets must scan as usage grows. Its core cryptography entered review in 2026. Its throughput goals still need to be demonstrated under real network conditions.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip218,zip259,cdtachyon,cddec}}</span><a class="cq-copy" href="#throughput">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="roadmap-delays" data-terms="delivery dates promises missed deadlines NU6.2 NU6.3 NU7 NU8 track record"><summary><span class="cq-claim">Zcash keeps promising upgrades and missing the dates.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>An early estimate put NU7 in October 2025. It arrived in November 2026 with a different scope. The network activated four upgrades in 2026, including Ironwood and the first post-quantum addresses. A public target carries more weight when node operators have a software release specifying the exact block at which the rules change.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:nu7oct25,zip257,nu63,zebra700,zebra800}}</span><a class="cq-copy" href="#roadmap-delays">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="legacy-funds" data-terms="lost sprout coins freeze frozen stranded cold storage long term"><summary><span class="cq-claim">An owner can back up a wallet perfectly and still lose access.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>That happened to coins left in Sprout when NU7 made them unspendable. A recovery phrase proves control of keys, but the rules still have to permit a spend. Moving to a supported pool while the old one allows withdrawals can preserve access. The risk falls particularly hard on long-term holders who rarely open their wallets.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:sproutfreeze,zodl3240,zodlnu8}}</span><a class="cq-copy" href="#legacy-funds">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-access">
+        <h3>Regulation &amp; access</h3>
+        <details class="cq-item" id="eu-ban" data-terms="europe AMLR ban regulation legality privacy coins 2027 self custody privacy coins are being banned" data-common><summary><span class="cq-claim">The EU’s 2027 rules on privacy coins will make it illegal to own ZEC.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Article 79 of the EU’s anti-money-laundering regulation applies from 10 Jul 2027. It restricts covered providers from maintaining accounts that enable anonymity or greater transaction obfuscation, including through privacy coins. It imposes no general ban on an individual holding ZEC in a personal wallet. The practical risk is losing convenient access to regulated exchanges. <a class="cq-related" href="#delistings">Where has exchange access already narrowed?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:amlr}}</span><a class="cq-copy" href="#eu-ban">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="mica" data-terms="EU regulation delisting Europe exchange AML"><summary><span class="cq-claim">European exchanges are already required to drop every privacy coin.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>MiCA sets a test for trading platforms. Article 76(3) permits admission of assets with built-in anonymity features only where the provider can identify holders and their transaction history. Optional transparency gives a platform something to assess. It guarantees neither a compliant listing nor an exemption from the separate rules taking effect in 2027. <a class="cq-related" href="#eu-ban">What changes in 2027?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqmica,amlr}}</span><a class="cq-copy" href="#mica">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="delistings" data-terms="banned Binance trading access delisting kraken liquidity privacy coins are being banned ban delisted every exchange"><summary><span class="cq-claim">Restrictions on privacy coins could leave me without a convenient way to sell ZEC.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Kraken removed ZEC for customers in India and the UAE in 2026. Elsewhere, access expanded. Gemini added shielded deposits, Grayscale’s Zcash ETF listed in the US, and 21Shares offers a European exchange-traded product. A brokerage product gives investors price exposure, but it won’t convert coins from a personal wallet into local currency. Losing a local exchange still matters. <a class="cq-related" href="#eu-ban">What does the EU rule mean for ownership?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:krakenindia,krakenuae,gemini,zcsh8k,21sharespg}}</span><a class="cq-copy" href="#delistings">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="shielded-deposits" data-terms="compliance KYC AML Gemini transparent withdrawal"><summary><span class="cq-claim">Exchanges can’t accept shielded deposits and still know their customers.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Gemini introduced shielded deposits on 24 Nov 2026. The exchange can credit an identified customer while the public cannot inspect the shielded transfer. That distinction matters for ordinary account privacy. The provider can still keep records, ask for documentation or refuse activity under its own rules. Other venues support fewer address types.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:gemini,krakenaddr}}</span><a class="cq-copy" href="#shielded-deposits">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="exit-risk" data-terms="forced sale frozen withdrawals exit risk delist"><summary><span class="cq-claim">If an exchange drops ZEC, my coins become worthless.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A venue can cancel a trading pair without changing a self-custodied balance on the network. Coins held by that venue are a different matter. Kraken’s India notice set deadlines for trading and withdrawals and described how it would handle remaining balances. Timing, access elsewhere and conversion terms can all affect what a customer recovers.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:krakenindia,zecuse}}</span><a class="cq-copy" href="#exit-risk">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="sec" data-terms="security securities SEC enforcement lawsuit US commodity classification"><summary><span class="cq-claim">The SEC investigation means ZEC is an unregistered security.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>On 14 Jan 2026 the Zcash Foundation reported that the SEC had closed its inquiry without intending to recommend enforcement action against the Foundation. An inquiry alone establishes no violation. Closing it also leaves the broader legal question open. The Foundation’s notice concerns a specific matter and gives no blanket clearance for every ZEC transaction.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqsec,zcsh424}}</span><a class="cq-copy" href="#sec">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="tax" data-terms="taxes IRS audit export reporting accounting compliance"><summary><span class="cq-claim">Private transactions make tax reporting impossible.</span> <span class="cq-label" data-rating="false">False</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A hidden public history still leaves the wallet owner with records. Zodl documents how to export wallet data. In the US, spending or selling digital assets can create reporting obligations even when the recipient never sees your other transactions. Reconstructing cost basis across wallets and exchanges can take work, especially if old records are missing.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqirs,cqexport}}</span><a class="cq-copy" href="#tax">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="custody" data-terms="wallet seed phrase lost keys inheritance recover theft"><summary><span class="cq-claim">One broken phone and you lose everything.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>A wallet’s recovery phrase can restore access on a replacement device. The harder problem is whether the owner has a usable backup, knows which wallet it belongs to and has kept it private. Losing the only copy or exposing it to someone else can be irreversible. Self-custody moves that responsibility to the holder.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqbackup,privrestore}}</span><a class="cq-copy" href="#custody">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="wrapped-zec" data-terms="cbZEC Base wrapped coinbase bridge defi"><summary><span class="cq-claim">Every transaction in cbZEC on Base is public. So much for Zcash privacy.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Coinbase Wrapped ZEC is a separate token representing ZEC held by Coinbase. A transfer on Base follows that network’s rules and can be visible in a block explorer. Native ZEC sent between shielded addresses follows the Zcash protocol. Converting between the two can leave a record with the provider and adds reliance on its custody.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqwrapped,cqbasescan,zecprivacy}}</span><a class="cq-copy" href="#wrapped-zec">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+
+      <section class="cq-group" id="topic-markets">
+        <h3>Funds &amp; markets</h3>
+        <details class="cq-item" id="etf-privacy" data-terms="ETF ZCSH Grayscale custody institutional"><summary><span class="cq-claim">A brokerage product defeats the entire purpose of Zcash.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>An ETF shareholder gets price exposure through a broker and cannot spend the underlying ZEC privately. That makes the product a poor substitute for a wallet. It can still meet demand from investors who cannot hold keys or use crypto exchanges. Fund inflows are evidence of investment demand, with little to say about private payments.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zcsh424,zcsh10q,zecuse}}</span><a class="cq-copy" href="#etf-privacy">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="etf-flows" data-terms="ZCSH DCG related party in kind buy demand ETF AUM"><summary><span class="cq-claim">ETF inflows are just insiders passing coins around.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>There is a real example. On 8 Sep 2026, Digital Currency Group exchanged about 85,705 existing ZEC for shares in an in-kind order. Counting that entire creation as fresh spot buying would be wrong. The fund also accepts cash creations. The distinction matters whenever someone uses a large inflow to explain a price move.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zcsh10q,zcshdcg}}</span><a class="cq-copy" href="#etf-flows">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="etf-fees" data-terms="ZCSH fee dilution NAV tracking error expense ratio"><summary><span class="cq-claim">Grayscale’s sponsor fee reduces the amount of ZEC behind each share.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>The trust reported a 2.5% annual sponsor fee in its September 2026 filing. Paying expenses in ZEC reduces the coins represented by a share over time. A buyer may value brokerage access and outsourced custody enough to pay it. That cost belongs in a comparison with direct ownership, especially over several years.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zcsh10q,zcsh424}}</span><a class="cq-copy" href="#etf-fees">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="treasuries" data-terms="whales CYPH liquidation corporate treasury concentration"><summary><span class="cq-claim">A couple of large holders could crash the market.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Grayscale’s ETF held about 567,000 ZEC on 22 Dec 2026. Cypherpunk reported 349,261 ZEC on 30 Nov. A company can decide to sell its treasury in one meeting. An ETF serves many shareholders, and an in-kind redemption can transfer coins without selling them. A rush to exit still matters, and hidden balances make other large positions difficult to measure.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zcshfund,cyphnov,zcsh424,bitwises1}}</span><a class="cq-copy" href="#treasuries">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="leverage" data-terms="perps shorts long derivatives funding rate liquidation futures"><summary><span class="cq-claim">The entire move is a leveraged short squeeze.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>For every open futures contract there is a long and a short. Open interest tells you how many positions remain outstanding. It cannot tell you which side will be forced out first. Falling open interest during a rally can fit short covering. To judge whether buying lasted, compare spot prices and fund holdings after leverage subsides.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:coinalyze,cgderiv,zcshxls}}</span><a class="cq-copy" href="#leverage">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="thin-market" data-terms="slippage liquidity depth thin order books exit volume"><summary><span class="cq-claim">A large market cap can hide how hard it is to sell a sizeable position.</span> <span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Market cap applies a reference price to the whole supply. A large sale actually trades through successive bids, often at worse prices. This criticism applies even to widely traded assets. A fair comparison asks how far the same size order moves the price across accessible venues, including on a bad day. Yesterday’s volume cannot answer that alone.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:cqslip,cqdepth,cg}}</span><a class="cq-copy" href="#thin-market">Direct link</a></div>
+          </div>
+        </details>
+        <details class="cq-item" id="no-vote" data-terms="governance ETF voting power ZCSH custodian"><summary><span class="cq-claim">An ETF sponsor can vote with every ZEC in the fund.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
+          <div class="cq-reply">
+            <p class="cq-kicker">Rebuttal</p>
+            <p>Recent coinholder votes required control of shielded Ironwood ZEC at a specified block height. The proposed Winklevoss ETF says in its filing that it does not expect to vote. Another fund could have different arrangements. To assess voting power, check which coins qualify and who can actually exercise the vote.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:nu7vote,winks1}}</span><a class="cq-copy" href="#no-vote">Direct link</a></div>
+          </div>
+        </details>
+        <a class="cq-back" href="#all">↑ All topics</a>
+      </section>
+      <p class="cq-further">As of 24 Dec 2026. See also <a href="risks.html">Risk factors</a>, <a href="debate.html">Bull vs bear</a> and <a href="faq.html">FAQ</a>.</p>
+    </div>
+  </div>
+</div>
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3>{{sources}}</div></section>
+<script>
+(() => {
+  const root = document.querySelector('.cq');
+  const bar = root.querySelector('.cq-bar');
+  const search = bar.querySelector('input');
+  const select = bar.querySelector('.cq-choose');
+  const toggle = bar.querySelector('.cq-toggle');
+  const state = root.querySelector('.cq-state');
+  const links = [...root.querySelectorAll('.cq-index a')];
+  const groups = [...root.querySelectorAll('.cq-group')];
+  const items = [...root.querySelectorAll('.cq-item')];
+  const normalize = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const index = items.map(d => normalize([d.parentNode.querySelector('h3').textContent,
+    d.querySelector('.cq-claim').textContent, ...Array.from(d.querySelectorAll('.cq-reply p + p'), p => p.textContent), d.dataset.terms].join(' ')));
+  for (const a of links) select.add(new Option(a.firstChild.textContent.trim(), a.hash.slice(1)));
+  bar.hidden = false;
+
+  // Preserve the site's numbered citations without JS, show the original documents inline with JS.
+  for (const refs of root.querySelectorAll('.cq-refs')) {
+    const documents = [...refs.querySelectorAll('a')].map(a => document.querySelector(a.hash + ' > a'));
+    if (!documents.every(Boolean)) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = documents.length === 1 ? '1 source' : documents.length + ' sources';
+    button.setAttribute('aria-expanded', 'false');
+    const list = document.createElement('ul');
+    list.className = 'cq-docs';
+    list.hidden = true;
+    for (const doc of documents) {
+      const li = document.createElement('li');
+      li.append(doc.cloneNode(true));
+      list.append(li);
+    }
+    button.onclick = () => {
+      list.hidden = !list.hidden;
+      button.setAttribute('aria-expanded', String(!list.hidden));
+    };
+    refs.replaceChildren(button);
+    refs.parentNode.after(list);
+  }
+
+  const assessment = bar.querySelector('.cq-assess');
+  const buttons = root.querySelector('.cq-ratings');
+  const help = root.querySelector('.cq-help');
+  const guide = root.querySelector('.cq-guide');
+  const ratings = items.map(d => d.querySelector('.cq-label').dataset.rating);
+  const choices = [...assessment.options].map(option => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.rating = option.value;
+    button.textContent = option.value ? option.text : 'All';
+    const count = document.createElement('span');
+    button.append(' ', count);
+    buttons.append(button);
+    button.addEventListener('click', () => chooseRating(option.value));
+    return {button, count, option};
+  });
+  select.options[0].text = 'All topics';
+  help.hidden = buttons.hidden = false;
+  guide.hidden = true;
+  help.onclick = () => {
+    guide.hidden = !guide.hidden;
+    help.setAttribute('aria-expanded', String(!guide.hidden));
+  };
+
+  let visible = items;
+  function updateToggle() {
+    toggle.disabled = !visible.length;
+    toggle.textContent = visible.length && visible.every(d => d.open) ? 'Collapse all' : 'Expand all';
+  }
+  function filter() {
+    const words = normalize(search.value).split(' ').filter(Boolean);
+    const topic = select.value;
+    const rating = assessment.value;
+    const common = location.hash === '#myths';
+    const byTopic = new Map();
+    const byRating = new Map();
+    function increment(map, key) { map.set(key, (map.get(key) || 0) + 1); }
+
+    // Each count reflects the other filters, so choosing a new label gives the advertised result.
+    visible = items.filter((d, i) => {
+      const group = d.parentNode.id;
+      const matches = words.every(w => index[i].includes(w));
+      const included = matches && (!common || d.hasAttribute('data-common'));
+      const inTopic = topic === 'all' || topic === group;
+      const rated = !rating || rating === ratings[i];
+      if (included && inTopic) {
+        increment(byRating, '');
+        increment(byRating, ratings[i]);
+      }
+      if (matches && rated) {
+        increment(byTopic, 'all');
+        increment(byTopic, group);
+      }
+      d.hidden = !(included && inTopic && rated);
+      return !d.hidden;
+    });
+    for (const {button, count, option} of choices) {
+      const n = byRating.get(option.value) || 0;
+      count.textContent = n;
+      button.setAttribute('aria-pressed', String(rating === option.value));
+    }
+    for (const a of links) {
+      const key = a.hash.slice(1);
+      if (!common && key === topic) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+      a.querySelector('span').textContent = byTopic.get(key) || 0;
+    }
+    for (const g of groups) g.hidden = !g.querySelector('.cq-item:not([hidden])');
+    state.hidden = !common && topic === 'all' && !words.length && !rating;
+    const noun = common ? 'common misconception' : 'critique';
+    state.querySelector('span').textContent = visible.length + ' ' + noun + (visible.length === 1 ? '' : 's') +
+      (topic === 'all' ? '' : ' in ' + select.selectedOptions[0].text) +
+      (rating ? ' · ' + assessment.selectedOptions[0].text : '');
+    root.querySelector('.cq-empty').hidden = !!visible.length;
+    updateToggle();
+  }
+
+  // Keep the assessment and topic linkable. Free-text searches stay local.
+  function setView(rating, id) {
+    const url = new URL(location.href);
+    if (rating) url.searchParams.set('assessment', rating);
+    else url.searchParams.delete('assessment');
+    // Point filtered URLs at the controls so a browser fragment jump on reload
+    // doesn't hide the current selection above the topic heading.
+    if (id.startsWith('topic-')) url.searchParams.set('topic', id.slice(6));
+    else url.searchParams.delete('topic');
+    url.hash = id === 'myths' ? 'myths' : 'all';
+    if (url.href !== location.href) history.pushState(null, '', url);
+    route();
+  }
+  function chooseRating(value) {
+    const id = location.hash === '#myths' ? 'myths' : select.value;
+    setView(value, id);
+  }
+  function route() {
+    const id = location.hash.slice(1) || 'all';
+    const target = document.getElementById(id);
+    if (!target || !root.contains(target) || id === 'common') return;
+    const direct = items.includes(target);
+    if (direct && location.search) {
+      const url = new URL(location.href);
+      url.searchParams.delete('assessment');
+      url.searchParams.delete('topic');
+      history.replaceState(null, '', url);
+    }
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('assessment');
+    const selected = groups.find(group => group.id === 'topic-' + params.get('topic'));
+    assessment.value = !direct && choices.some(c => c.option.value === requested) ? requested : '';
+    if (direct) search.value = '';
+    select.value = groups.includes(target) ? id : id === 'all' && selected ? selected.id : 'all';
+    filter();
+    if (direct) {
+      target.open = true;
+      target.scrollIntoView({block: 'start', behavior: 'instant'});
+    } else if (location.hash || assessment.value || selected) {
+      document.getElementById('all').scrollIntoView({block: 'start', behavior: 'instant'});
+    }
+  }
+  for (const a of root.querySelectorAll('.cq-index a, .cq-back')) a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setView(assessment.value, a.hash.slice(1));
+  });
+  select.onchange = () => setView(assessment.value, select.value);
+  assessment.onchange = () => chooseRating(assessment.value);
+  state.querySelector('button').onclick = () => {
+    search.value = '';
+    setView('', 'all');
+    search.focus({preventScroll: true});
+  };
+  search.oninput = filter;
+  for (const d of items) d.addEventListener('toggle', updateToggle);
+  toggle.onclick = () => {
+    const expand = visible.some(d => !d.open);
+    for (const d of visible) d.open = expand;
+    updateToggle();
+  };
+  for (const a of root.querySelectorAll('.cq-copy')) {
+    a.textContent = 'Copy link';
+    a.addEventListener('click', async e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const url = new URL(a.href);
+      url.search = '';
+      try {
+        await navigator.clipboard.writeText(url.href);
+        a.textContent = 'Copied';
+        setTimeout(() => { a.textContent = 'Copy link'; }, 1800);
+      } catch {
+        // A selected URL also works in embedded previews that block clipboard access.
+        const field = document.createElement('input');
+        field.readOnly = true;
+        field.value = url.href;
+        field.setAttribute('aria-label', 'Direct link to this critique');
+        field.className = 'cq-url';
+        a.parentNode.after(field);
+        field.select();
+        field.onblur = () => field.remove();
+        field.onkeydown = e => { if (e.key === 'Escape') a.focus(); };
+      }
+    });
+  }
+  root.querySelector('.cq-jump').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    search.value = '';
+    setView('', 'all');
+  });
+  window.addEventListener('popstate', route);
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>

@@ -8,23 +8,18 @@ nav: faq
   <div class="wrap">
     <p class="eyebrow">FAQ</p>
     <h1>Questions investors ask.</h1>
-    <p class="lede">Short, sourced answers to the questions that come up most. Missing one? The <a href="https://forum.zcashcommunity.com/" rel="noopener">community forum</a> is where to ask.</p>
+    <p class="lede">Practical questions about using and holding ZEC. See <a id="myths" href="critiques.html#myths">six common misconceptions</a> in Critiques, or ask a question in the <a href="https://forum.zcashcommunity.com/" rel="noopener">community forum</a>.</p>
   </div>
 </section>
 
-<section style="padding-top:0" id="myths">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:28px"><div><p class="eyebrow">Common misconceptions</p><h2>What people get wrong</h2></div><p>Claims you'll still see repeated, and where things stand today.</p></div>
-    <div class="grid g2">
-      <div class="card"><span class="k">Myth</span><h4>“Zcash depends on a trusted setup.”</h4><p class="small"><b>Largely outdated.</b> NU5 (2022) introduced Halo 2, which needs no trusted setup, and since NU8 closed Sapling to deposits (Dec 2026) no new deposits depend on one, though withdrawals of the ≈247,000 ZEC still in Sapling rely on its setup having been sound.{{src:zip280,sapling41}} Ironwood, the pool now in use, builds on it. The original Sprout pool, which did use a ceremony, has been frozen since NU7.{{src:sproutfreeze}}</p></div>
-      <div class="card"><span class="k">Myth</span><h4>“The founders take 20% of every block.”</h4><p class="small"><b>Ended in 2020.</b> The Founders' Reward ran for four years. Since NU8 (Dec 2026), no organization receives new issuance; the 20% goes into on-chain lockboxes that can pay out only once a future network upgrade adds a mechanism.{{src:zip1018}}</p></div>
-      <div class="card"><span class="k">Myth</span><h4>“Nobody actually uses the privacy.”</h4><p class="small"><b>No longer true.</b> About <span data-live="shielded">4.9M</span> ZEC (<span data-live="pct_shielded">28.7%</span> of supply, live) is shielded, up from ≈12% at the start of 2025, and wallets such as Zodl shield by default.{{src:zeczpools,zhsupply}}</p></div>
-      <div class="card"><span class="k">Myth</span><h4>“Privacy coins are being banned.”</h4><p class="small"><b>Partly.</b> Some jurisdictions restrict exchange listings, and the EU's AMLR restricts service providers from July 2027. But ownership and self-custody are not banned, and regulated ETFs trade in the US and exchange-traded products (ETPs) in Europe.{{src:amlr,zcsh8k}}</p></div>
-      <div class="card"><span class="k">Myth</span><h4>“Zcash is run by one company.”</h4><p class="small"><b>No.</b> Several independent teams build the core software, the network runs on Zebra and the Zebra-based Zakura, and coinholders vote on funding.{{src:nu71,zakuragh,zakura}}</p></div>
-      <div class="card"><span class="k">Myth</span><h4>“Faster blocks mean more inflation.”</h4><p class="small"><b>No.</b> NU7's 25-second blocks came with a 3× smaller reward, so daily issuance and halving dates did not change.{{src:zip237}}</p></div>
-    </div>
-  </div>
-</section>
+<script>
+  // Existing shares of the old FAQ section now open its six entries in Critiques.
+  function openLegacyMyths() {
+    if (location.hash === '#myths') location.replace('critiques.html#myths');
+  }
+  openLegacyMyths();
+  window.addEventListener('hashchange', openLegacyMyths);
+</script>
 
 <section style="padding-top:0">
   <div class="wrap prose">
@@ -59,7 +54,7 @@ nav: faq
 
     <h3>Security, upgrades and 2026 events</h3>
     <details class="qa"><summary>What happened to the Electric Coin Company?</summary><div class="a"><p>In January 2026, its entire team resigned after a dispute with the board of its nonprofit parent, Bootstrap. The team's leadership said the board had changed their employment terms; the board said the dispute was over proposed outside investment in, and restructuring of, the Zashi wallet, which it argued had to comply with US nonprofit law.{{src:eccquit,bootstrapside}} They formed ZODL, raised a $25M seed round and kept building the core software and a wallet, now Zodl (formerly Zashi).{{src:eccquit,zodlraise,zodlabout,zodlrename}}</p></div></details>
-    <details class="qa"><summary>Was ZEC counterfeited in the 2026 Orchard bug?</summary><div class="a"><p>No evidence of exploitation has surfaced. The public balance tells us what went into Orchard and what left. It cannot establish that every private note inside was legitimate. Since July, Orchard can only pay out its remaining balance. If a counterfeit note had been redeemed, an honest holder could have lost the ability to withdraw.{{src:iwturn,nu63,orchardpost}}</p><p>Ironwood launched with a machine-checked proof that its modeled rules conserve value under stated assumptions. <a href="risks.html#technical">What that rules out and what remains</a>.{{src:iwbalance,iwscope}}</p></div></details>
+    <details class="qa"><summary>Was ZEC counterfeited in the 2026 Orchard bug?</summary><div class="a"><p>No evidence of exploitation has surfaced. The public balance tells us what went into Orchard and what left. It cannot establish that every private note inside was legitimate. Since July, Orchard can only pay out its remaining balance. If a counterfeit note had been redeemed, an honest holder could have lost the ability to withdraw.{{src:iwturn,nu63,orchardpost}}</p><p>Ironwood’s formal verification sharply reduces the risk of a repeat. Under the proof’s assumptions, its verified rules exclude the design flaws that could have allowed undetectable counterfeiting in Sprout and Orchard. The software still needs independent review.{{src:iwbalance,iwscope,iwcheck}} <a href="critiques.html#formal-verification">What the proof covers</a>.</p></div></details>
     <details class="qa"><summary>How much energy does Zcash use?</summary><div class="a"><p>Zcash is mined with proof of work, so it uses electricity. EU sustainability disclosures under the MiCA rules (CheckSig, December 2025; OKX, August 2026; both from the same data vendor) estimate about 322 million kWh a year, roughly 1/480 of Bitcoin's in OKX's table.{{src:checksigenv,okxmica}} The estimate barely changed between the two reports even as hashrate grew several-fold, so current use is likely higher.{{src:zechubdata}} Details and caveats: <a href="network.html#energy">network page</a>.</p></div></details>
     <details class="qa"><summary>Is Zcash quantum-safe?</summary><div class="a"><p>Protection depends on where the ZEC sits. Since NU8, holders can move transparent ZEC to a post-quantum address (<span id="pqFaq">2.64 ZEC had moved on launch day</span>, <a href="network.html#pq">live tracker</a>).{{src:pqblock}}</p><p>The Ironwood plan would upgrade funds in place. Recovery would let owners reclaim existing funds. Separate work targets privacy for new payments and protection against counterfeiting. Holding ZEC in Sapling or a FROST multisig? See <a class="textlink" href="#sapling">what Sapling holders should do</a> and <a class="textlink" href="guide.html">Holding ZEC safely</a>. Dates and designs remain open.{{src:saplingpause,zip2005,nu9priv,nu10goals}} <a href="roadmap.html#pq">See the proposed sequence</a> and the <a href="risks.html#sprout">conditions for a freeze</a>.</p></div></details>
     <details class="qa" id="vote-now"><summary>How do I vote in the current coinholder grants round?</summary><div class="a"><p>The Q4 2026 round has 55 proposals split across two polls and closes on 29 December 2026 at 20:00 UTC. You need ZEC in your own wallet: update Zodl, Vizor or Zkool, open the poll, and choose Accept, Reject, Lower Amount or Abstain for each proposal. Only ZEC held in the shielded Ironwood pool at the poll's snapshot counts, and voting never involves sending ZEC or sharing your recovery phrase. ZEC held through an ETF or on an exchange cannot vote.{{src:ccfq4,zecblockgov,nu7vote,winks1}} <a class="textlink" href="governance.html#howtovote">Step-by-step guide and countdown</a>.</p></div></details>

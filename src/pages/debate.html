@@ -76,7 +76,7 @@ nav: risks
       <header><span class="index-n">05</span><h2>Is the technology an edge or a liability?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>Zcash ships fast. In 2026 it cut block times 3×, launched Ironwood and added post-quantum transparent addresses. Ironwood’s machine-checked proof of balance integrity directly addresses the risk of counterfeiting through a flaw in the rules.{{src:iwbalance,iwscope}} Post-quantum protection against counterfeiting in the Ironwood shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}} Outside researchers take it seriously: a December 2026 Anthropic research note calls Zcash “perhaps the most sophisticated cryptography ever deployed” and uses its proposed Tachyon design as a test case for post-quantum schemes.{{src:anthpqz}}</p>
+        <p>Zcash ships fast. In 2026 it cut block times 3×, launched Ironwood and added post-quantum transparent addresses. Ironwood’s <a href="critiques.html#formal-verification">formal verification</a> sharply reduces the risk of hidden inflation. Under its stated assumptions, the proof excludes the class of design flaws found in Sprout and Orchard.{{src:iwbalance,iwscope,iwcheck}} Post-quantum protection against counterfeiting in the Ironwood shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}} Outside researchers take it seriously: a December 2026 Anthropic research note calls Zcash “perhaps the most sophisticated cryptography ever deployed” and uses its proposed Tachyon design as a test case for post-quantum schemes.{{src:anthpqz}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. It was fixed with no known exploitation, but the next bug may not be. Post-quantum protection for transparent funds applies only once holders move them (recovery for Sapling and Orchard is proposed for NU9), and only <span id="pqNowB">a few thousand</span> ZEC has moved to post-quantum addresses so far; the planned Ironwood upgrade is not expected to require a move.{{src:orchardblockhead,pqblock,saplingpause}} The same Anthropic note finds that post-quantum replacements cost far more space: its final proofs run 60 to 84 kB against 17.7 kB for Tachyon's, though shared across many payments each still costs under 1 kB. Precautions can also restrict holders, as with the proposed pause of Sapling withdrawals from 12 January 2027.{{src:anthpqz,saplingpause}}</p>
@@ -144,7 +144,7 @@ nav: risks
         <tr><td>A single mining pool holding over 50% of blocks for a long period</td><td>Ongoing</td><td>Bear</td><td id="topPool">Largest named pool in recent blocks: see <a href="network.html#minersCard">network</a></td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:22px">Our framing, not investment advice. Read the full <a href="risks.html">risk factors</a> and the <a href="faq.html#myths">common misconceptions</a>.</p>
+    <p class="note" style="margin-top:22px">Our framing, not investment advice. Read the full <a href="risks.html">risk factors</a> and the <a href="critiques.html#myths">common misconceptions</a>.</p>
   </div>
 </section>
 
