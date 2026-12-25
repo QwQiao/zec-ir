@@ -37,7 +37,7 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
           <h2>“Hidden balances mean someone could print unlimited ZEC.”</h2>
         </div>
         <div class="cq-explain">
-          <p>Issuance is public, and a shielded pool can’t pay out more ZEC than it received. <strong>Ironwood’s formal verification dramatically reduces the risk of hidden inflation.</strong> Under the proof’s assumptions, the kind of bug that could have silently created ZEC in Sprout and Orchard is impossible within Ironwood’s verified rules. The software must still implement those rules correctly.</p>
+          <p>Issuance is public, and a shielded pool can’t pay out more ZEC than it received. <strong>Ironwood’s formal verification dramatically reduces the risk of hidden inflation.</strong> Under the proof’s assumptions, the kind of bug that could have silently created ZEC in Sprout and Orchard is impossible within Ironwood’s verified rules. Software can still misapply the rules, but any resulting counterfeiting would leave permanent evidence on the blockchain.</p>
           <div class="cq-more"><a href="#hidden-supply">How supply is audited</a> <a href="#turnstile">Withdrawal limits</a> <span class="cq-refs">Sources {{src:zip209,iwturn,iwbalance,iwscope,iwcheck}}</span></div>
         </div>
       </li>
@@ -197,7 +197,8 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
           <div class="cq-reply">
             <p class="cq-kicker">Rebuttal</p>
             <p>A full node checks issuance against the 21 million ZEC cap and tracks the net balance of every shielded pool. Anyone can repeat those checks. Individual balances stay private. Could the people holding ZEC inside the pool collectively claim more than the public balance?</p>
-            <p>Ironwood’s formal verification sharply reduces that risk. Researchers proved that, in a simplified model of the ledger and under its assumptions, no sequence of transactions that follows the rules can create those extra claims. That rules out the entire class of design flaws behind the Sprout and Orchard counterfeiting bugs. The software implementing those rules still needs independent checks. <a class="cq-related" href="#turnstile">How much could a counterfeiter withdraw?</a></p>
+            <p>Ironwood’s formal verification sharply reduces that risk. Researchers proved that, in a simplified model of the ledger and under its assumptions, no sequence of transactions that follows the rules can create those extra claims. That rules out the entire class of design flaws behind the Sprout and Orchard counterfeiting bugs.</p>
+            <p>If a software bug lets an invalid transaction through, the blockchain preserves both the transaction and its proof. Anyone can replay the chain with corrected software to identify the transaction that should have been rejected. Detection can come after losses. <a class="cq-related" href="#turnstile">How much could a counterfeiter withdraw?</a></p>
             <div class="cq-links"><span class="cq-refs">Sources {{src:zip209,zebrasnap,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#hidden-supply">Direct link</a></div>
           </div>
         </details>
@@ -230,7 +231,7 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
             <p class="cq-kicker">Rebuttal</p>
             <p>An audit asks reviewers to find mistakes. Formal verification asks a different question. Is there any sequence of transactions that obeys Ironwood’s rules yet creates unbacked ZEC?</p>
             <p>Researchers used Lean to check a proof about a simplified model of the ledger, with one transparent pool and one shielded pool. Under its stated assumptions, the answer is no. This rules out the class of design mistakes behind the 2018 Sprout and 2026 Orchard counterfeiting vulnerabilities. It dramatically reduces the risk of undetectable inflation.</p>
-            <p>The proof covers balance integrity. A mistake in the model, a failed assumption or software that diverges from the rules can still put funds at risk. New proof systems require their own review. <a class="cq-related" href="#rechecking-history">Could a software error be detected later?</a></p>
+            <p>The proof covers balance integrity in that model. Researchers checked the model against the Rust verifier on specific inputs. That leaves open whether the software follows the model on every input. A modeling error or a failed assumption can also put funds at risk. New proof systems require their own review. <a class="cq-related" href="#rechecking-history">Could a software error be detected later?</a></p>
             <div class="cq-links"><span class="cq-refs">Sources {{src:iwbalance,iwscope,iwcheck,cq2018,orchardpost}}</span><a class="cq-copy" href="#formal-verification">Direct link</a></div>
           </div>
         </details>
