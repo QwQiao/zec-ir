@@ -914,7 +914,9 @@ def coinalyze():
     A = json.loads(arch.read_text()) if arch.exists() else {}
     D = A.setdefault("daily", {})
     last = A.get("t_hist")
-    if not last or (NOW - dt.datetime.fromisoformat(last)).total_seconds() > 20 * 3600:
+    # refetch daily history every 20h, and as soon as a new UTC day has closed since the last fetch (15 min grace for the bar to settle)
+    new_day = bool(last) and dt.datetime.fromisoformat(last).astimezone(dt.timezone.utc).date() < NOW.date() and NOW.hour * 60 + NOW.minute >= 15
+    if not last or new_day or (NOW - dt.datetime.fromisoformat(last)).total_seconds() > 20 * 3600:
         to = int(NOW.timestamp())
         def since(sym):
             have = sorted(D.get(sym, {}))
