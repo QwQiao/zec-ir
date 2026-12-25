@@ -88,6 +88,8 @@ p { margin: 0 0 1em; }
   .brand-name small { display: none; }
   .ticker { padding-left: 0; border-left: 0; margin-right: 4px; gap: 6px; font-size: .84rem; } .ticker > span:first-child { display: none; }
   .search-btn { margin-right: 4px; flex: none; } .menu-btn { margin-left: 4px; flex: none; }
+  /* phone tap targets: at least 40px tall */
+  .search-btn, .menu-btn { min-height: 40px; min-width: 40px; justify-content: center; } .hl-pre button { min-height: 40px; }
 }
 @media (max-width: 520px) { .banner { font-size: .75rem; padding: 6px var(--pad); } .banner .bn-l { display: none; } }
 @media (max-width: 540px) { .brand-name { display: none; } }
@@ -115,6 +117,8 @@ p { margin: 0 0 1em; }
 .page-hero { padding: clamp(48px, 7vw, 96px) 0 clamp(36px, 5vw, 64px); position: relative; overflow: hidden; }
 .page-hero h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); max-width: 14em; }
 /* Keep the rays in the outer 18% of the page, up to the original 360px. */
+/* hero followed by a stat strip: room for the strip's -56px overlap so the last hero line is not covered (phones/tablets; desktop padding is already enough) */
+@media (max-width: 1100px) { .page-hero:has(+ .wrap > .statstrip:first-child) { padding-bottom: 64px; } }
 .page-hero .burst { position: absolute; left: max(82%, calc(100% - 360px)); top: -160px; width: 620px; height: 620px; opacity: .55; pointer-events: none; }
 @media (max-width: 1180px) { .page-hero .burst { display: none; } }
 .asof { font: 400 .84rem/1.4 var(--sans); color: var(--muted); margin-top: 1.4em; }
@@ -315,6 +319,8 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li { margin-bottom: .5em; }
 .note { font-size: .84rem; color: var(--muted); }
+/* long, primary note (Sapling poll explainer): body size on phones */
+@media (max-width: 760px) { #sapling-poll.note { font-size: 1rem; line-height: 1.55; } }
 .hidden { display: none !important; }
 .skeleton { color: transparent !important; background: linear-gradient(90deg, #eee9e4, #f7f4f1, #eee9e4); background-size: 200% 100%; animation: sk 1.2s infinite; border-radius: 2px; }
 @keyframes sk { to { background-position: -200% 0; } }
