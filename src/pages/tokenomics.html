@@ -214,7 +214,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest disclosures; fund balances are live from the chain.</span></div>
     </div>
     <div data-tab="By pool" id="pools">
-    <p class="small" style="margin:0 0 12px">Every ZEC is in exactly one pool. Pool totals are public even though shielded balances and owners are not. That makes the supply auditable without breaking privacy.</p>
+    <p class="small" style="margin:0 0 12px">Anyone can audit issuance and each pool’s net balance. Individual shielded balances stay private.{{src:zip209,zebrasnap}} Ironwood’s formal verification sharply reduces the risk of hidden inflation. Under the proof’s assumptions, its verified rules exclude the kind of counterfeiting flaw found in Sprout and Orchard.{{src:iwbalance,iwscope,iwcheck}} <a href="critiques.html#hidden-supply">How the supply check works</a>.</p>
     <div class="chart-card" id="poolsCard"><div id="poolsBar"></div>
       <div class="tbl-wrap"><table class="data" id="poolsTable"><thead><tr><th>Pool</th><th>Status</th><th class="n">ZEC</th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
     </div>
