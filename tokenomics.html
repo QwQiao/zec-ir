@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenomics · ZEC Investor Relations (community-run)</title>
+<meta name="zsearch" content="max supply, supply cap, total supply, circulating supply, issuance, inflation, halving, emission, dev fund, lockbox">
+<meta name="description" content="ZEC supply, issuance schedule, halvings, the Network Sustainability Mechanism, and how Zcash development is funded, with live on-chain figures.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Tokenomics · ZEC Investor Relations">
+<meta property="og:description" content="ZEC supply, issuance schedule, halvings, the Network Sustainability Mechanism, and how Zcash development is funded, with live on-chain figures.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://casezcash.com/assets/img/og/tokenomics.png">
+<meta property="og:url" content="https://casezcash.com/tokenomics.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://casezcash.com/assets/img/og/tokenomics.png">
+<link rel="canonical" href="https://casezcash.com/tokenomics.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4de4dee541">
+<script src="assets/js/site.js?v=73ae204012" defer></script>
+</head>
+<body data-page="tokenomics" class="pg-tokenomics">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+
+  <a class="chain" href="network.html" aria-label="Live network status"><span class="cdot" aria-hidden="true"></span><span class="ck">Block</span> <span data-live="height">3,717,963</span><span class="cm"><span class="cs">/</span><span class="ck">NU8</span> active</span><span class="cs cx">/</span><span class="cx"><span class="ck">Block time</span> <span data-live="blocktime">25.0 s</span></span><span class="cs">/</span><span class="ck">Shielded</span> <span data-live="pct_shielded">28.7%</span></a>
+
+  <span class="bn-t">Community-run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Investor Relations home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name">Investor Relations<small>Community-run · for prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <a href="tokenomics.html" data-nav="tokenomics" aria-current="page"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+        <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+        <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+        <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+        <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+        <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+        <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+        <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+    </nav>
+
+    <div class="ticker" aria-live="polite"><span>ZEC</span><b data-live="price">$803.97</b><span class="chg" data-live="chg24">+1.0%</span></div>
+
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Tokenomics</p>
+    <h1>Fixed supply. Halvings. No company cut.</h1>
+    <p class="lede">A 21 million cap and an issuance rate that halves about every four years, like Bitcoin. Since December 2026, no organization receives new coins directly.</p>
+    <p class="asof">Live figures read from a public Zebra node · facts checked <b>2026-12-21</b></p>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#supply">Supply</a><a href="#schedule">Issuance schedule</a><a href="#split">Where new ZEC goes</a><a href="#nsm">Fee removal (NSM)</a><a href="#funding">Dev funding</a><a href="#holders">Holders &amp; pools</a>
+</div></nav>
+
+<section id="supply">
+  <div class="wrap">
+    <div class="statstrip" style="margin-top:0">
+      <div class="stat"><div class="v" data-live="supply">17.12M</div><div class="l">Issued</div><div class="d"><span data-live="pct_mined">81.5%</span> of 21M</div></div>
+      <div class="stat"><div class="v" data-live="remaining">3.88M</div><div class="l">Still to be issued</div><div class="d">over ≈100 years</div></div>
+      <div class="stat"><div class="v">3.8%</div><div class="l">Annual inflation</div><div class="d">≈1.8% after Nov 2028</div></div>
+      <div class="stat"><div class="v" data-live="fdv">$16.88B</div><div class="l">Fully diluted value</div><div class="d">price × 21M</div></div>
+    </div>
+    <div class="tabset" data-label="Supply rules" style="margin-top:56px">
+    <div class="split" data-tab="The rules" id="rules">
+      <div>
+        <h2>The rules</h2>
+        <p>Zcash launched on 28 October 2016 with no premine and no token sale. New ZEC is created only as a block reward. For the first four years, 20% of each reward went to the company's founders, investors and employees and to the Zcash Foundation (the Founders' Reward, 10% of the eventual 21 million).<a class="src" href="#src-eccfr" title="Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)">[9]</a><a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">[4]</a> The schedule is enforced by every node, and changing it would take a network upgrade that node operators choose to run.</p>
+        <p>In November 2026, NU7 cut the block time from 75 to 25 seconds. The per-block reward was cut to a third at the same moment, so daily issuance and the halving dates did not change.<a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">[2]</a></p>
+      </div>
+      <table class="facts">
+        <tr><th>Maximum supply</th><td>21,000,000 ZEC<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a></td></tr>
+        <tr><th>Block time</th><td>25 seconds (since NU7, Nov 2026)<a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">[2]</a></td></tr>
+        <tr><th>Reward per block</th><td>0.5208 ZEC per block<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[3]</a></td></tr>
+        <tr><th>Daily issuance</th><td>≈1,800 ZEC per day<a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">[2]</a></td></tr>
+        <tr><th>Halving interval</th><td>5,040,000 blocks (≈4 years)<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a></td></tr>
+        <tr><th>Past halvings</th><td>Nov 2020 (block <span class="mono">1,046,400</span>) and Nov 2024 (block <span class="mono">2,726,400</span>)<a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">[4]</a></td></tr>
+        <tr><th>Next halving</th><td>block <span class="mono">6,132,390</span> — about late November 2028<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a></td></tr>
+      </table>
+    </div>
+    <div data-tab="How ZEC compares" id="compare">
+      <p class="small" style="margin:0 0 12px">ZEC shares Bitcoin's supply design and competes with Monero on privacy. Market figures are live from CoinGecko; protocol parameters come from each project's own rules.</p>
+    <div class="tbl-wrap"><table class="data" id="compTable">
+      <thead><tr><th></th><th class="n">Price</th><th class="n">Market cap</th><th class="n">Max supply</th><th class="n">Issued</th><th>Block time</th><th>Privacy</th><th>Consensus</th></tr></thead>
+      <tbody>
+        <tr data-id="zcash"><td><b>Zcash (ZEC)</b></td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>25 s</td><td>Optional; zk-SNARKs; whole-pool anonymity set</td><td>PoW (Equihash); PoS finality proposed</td></tr>
+        <tr data-id="bitcoin"><td>Bitcoin (BTC)</td><td class="n">—</td><td class="n">—</td><td class="n">21M</td><td class="n">—</td><td>10 min</td><td>None (transparent)</td><td>PoW (SHA-256)</td></tr>
+        <tr data-id="monero"><td>Monero (XMR)</td><td class="n">—</td><td class="n">—</td><td class="n">No cap (tail emission)</td><td class="n">—</td><td>2 min</td><td>Mandatory; ring signatures (small decoy sets)</td><td>PoW (RandomX)</td></tr>
+        <tr data-id="litecoin"><td>Litecoin (LTC)</td><td class="n">—</td><td class="n">—</td><td class="n">84M</td><td class="n">—</td><td>2.5 min</td><td>Optional (MWEB extension blocks)</td><td>PoW (Scrypt)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">“Issued” is circulating supply as a share of max supply, where a cap exists. This comparison describes designs and is not a ranking.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Issuance schedule</p><h2>Supply over time</h2></div>
+      <p>Actual issued supply from chain data, then the protocol schedule projected forward. The curve flattens at each halving.</p>
+    </div>
+    <div class="tabset" data-label="Issuance">
+    <div data-tab="Halving schedule" id="halvings">
+    <div class="chart-card" id="supplyCard" style="padding-left:0;padding-right:0">
+      <div class="legend"><span><i style="background:#d39500"></i>Issued (chain data)</span><span><i style="background:#257de0"></i>Projected (protocol schedule)</span></div>
+      <div class="chart" id="supplyChart"></div>
+      <div class="chart-foot"><span>Projection assumes 25-second blocks (ZIP 218) and the current halving schedule (ZIP 237). It ignores re-issuance of removed fees, which is very small.</span></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:32px">
+      <table class="data">
+        <thead><tr><th>Era</th><th>Dates</th><th class="n">Block reward</th><th class="n">ZEC / day</th><th class="n">Supply at end (≈)</th></tr></thead>
+        <tbody>
+          <tr><td>Launch</td><td>Oct 2016 – Nov 2020</td><td class="n">12.5 (150 s) → 6.25 (75 s)</td><td class="n">7,200</td><td class="n">10.5M</td></tr>
+          <tr><td>1st halving</td><td>Nov 2020 – Nov 2024</td><td class="n">3.125</td><td class="n">3,600</td><td class="n">15.75M</td></tr>
+          <tr><td>2nd halving</td><td>Nov 2024 – Nov 2028</td><td class="n">1.5625 → 0.5208 (25 s, from Nov 2026)</td><td class="n">1,800</td><td class="n">18.375M</td></tr>
+          <tr><td>3rd halving</td><td>Nov 2028 – Nov 2032</td><td class="n">0.2604</td><td class="n">900</td><td class="n">19.69M</td></tr>
+          <tr><td>4th halving</td><td>Nov 2032 – Nov 2036</td><td class="n">0.1302</td><td class="n">450</td><td class="n">20.34M</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Sources: ZIP 208, ZIP 218, ZIP 237.<a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">[2]</a><a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a> End-of-era supply is calculated from the schedule and rounded.</p>
+    </div>
+    <div data-tab="Dilution calculator" id="dilTab">
+    <div class="card calc" id="dilution">
+      <span class="k">Dilution calculator</span>
+      <h3>How much ZEC will exist on a given date?</h3>
+      <div class="calc-in">
+        <label>Date <input type="date" id="dlDate" value="2030-01-01" min="2027-01-01" max="2045-12-31"></label>
+        <label>Your ZEC (optional) <input type="number" id="dlHold" min="0" step="any" placeholder="e.g. 100" inputmode="decimal"></label>
+      </div>
+      <dl class="calc-out" id="dlOut"><div><dt>Projected supply</dt><dd>—</dd></div><div><dt>New ZEC from today</dt><dd>—</dd></div><div><dt>Supply growth from today</dt><dd>—</dd></div><div><dt>Annual issuance rate then</dt><dd>—</dd></div></dl>
+      <p class="small" id="dlShare" hidden></p>
+      <p class="small muted">Starts from today's issued supply (live chain data) and applies the protocol schedule: 1,800 ZEC a day until the next halving (≈25 Nov 2028), then half that every four years.<a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">[2]</a><a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a><a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[3]</a> Halving dates are estimates, since halvings fall at fixed block heights. Until the next halving, 20% of new ZEC goes into lockboxes that cannot pay out yet, so new supply that can trade is lower; after it, all new ZEC goes to miners unless an upgrade changes that.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a><a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">[4]</a> Not modelled: the pending removal of 50,000 ZEC into the Network Sustainability Mechanism (≈0.3% of supply, due ≈16 Jan 2027) and the mechanism's slow re-issuance from ≈Feb 2031, which roughly offset each other by 2040.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a><a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a> Your holding stays on this page; nothing is sent anywhere.</p>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="split">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Where new ZEC goes</p><h2>80% to miners, 20% locked</h2></div>
+      <p>Since NU8 (17 Dec 2026), the 20% that once paid development organizations goes into two on-chain lockboxes. Neither has a spending key.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a><a class="src" href="#src-zip1016" title="ZIP 1016: Community and Coinholder Funding Model">[7]</a></p>
+    </div>
+    <div class="chart-card" id="splitCard">
+      <h3>Each block's reward, today</h3>
+      <p class="sub">Read from block data: 0.41667 + 0.0625 + 0.04167 = 0.52083 ZEC.<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[3]</a></p>
+      <div id="splitBar"></div>
+    </div>
+    <div class="grid g3 swipe" style="margin-top:24px" tabindex="0" role="region" aria-label="Where each block's reward goes">
+      <div class="card"><span class="k">80% · ≈1,440 ZEC/day</span><h3>Miners</h3><p class="small">Paid to whoever mines the block, along with the 40% of transaction fees that is not removed from circulation.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a><a class="src" href="#src-zip235" title="ZIP 235: Remove 60% of transaction fees from circulation">[5]</a></p></div>
+      <div class="card"><span class="k">12% · ≈216 ZEC/day</span><h3>Coinholder-Controlled Fund lockbox</h3><p class="small">Accumulates on-chain. At NU6.1 its balance (78,750 ZEC) was paid out once to a 2-of-3 multisig that funds the <b>Coinholder-Controlled Fund</b>, whose grants ZEC holders vote on each quarter. What has accrued since has no withdrawal mechanism yet; a future ZIP must define one.<a class="src" href="#src-zip1016" title="ZIP 1016: Community and Coinholder Funding Model">[7]</a><a class="src" href="#src-zip271" title="ZIP 271: Dev Fund Extension and One-Time Disbursement">[10]</a> After the grants paid so far, the multisig holds <b data-live="ccf_bal">70,863</b> ZEC (live).<a class="src" href="#src-ccfaddr" title="Coinholder-Controlled Fund multisig t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo — live balance (Blockchair)">[11]</a></p></div>
+      <div class="card"><span class="k">8% · ≈144 ZEC/day</span><h3>Future Dev &amp; Legal Defense Fund</h3><p class="small">New at NU8; it replaced the Zcash Community Grants stream. There is no disbursement mechanism yet, so a future ZIP has to define one.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a></p></div>
+    </div>
+    <div class="callout"><p><b>Why this matters for investors.</b> Before Nov 2024, 20% of new supply went straight to organizations, which could sell it to fund operations. From Nov 2024, 12% went to an on-chain lockbox while 8% still went to Zcash Community Grants; since NU8 (17 Dec 2026) the whole 20% accrues in lockboxes that cannot be spent until a future ZIP defines how.<a class="src" href="#src-zip1015" title="ZIP 1015: Block subsidy allocation for non-direct development funding (NU6)">[12]</a><a class="src" href="#src-zip271" title="ZIP 271: Dev Fund Extension and One-Time Disbursement">[10]</a><a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a> Both lockbox streams end at the third halving (block <span class="mono">6,132,390</span>, about Nov 2028) unless a new upgrade renews them.<a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">[4]</a></p></div>
+  </div>
+</section>
+
+<section id="nsm" class="dark">
+  <div class="codebg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Network Sustainability Mechanism</p><h2>Fees that leave circulation</h2></div>
+      <p>Since NU7, 60% of every transaction fee is removed from circulation instead of going to the miner. Since NU8, anyone can also burn ZEC to the NSM voluntarily.<a class="src" href="#src-zip233" title="ZIP 233: Network Sustainability Mechanism — removing funds from circulation (voluntary burns)">[13]</a></p>
+    </div>
+    <div tabindex="0" role="region" aria-label="Fee removal figures" class="grid g3 swipe">
+      <div class="card"><span class="k">Removed so far</span><div class="kpi-inline" style="color:#fff" data-live="removed">—</div><p class="small muted" style="margin-top:10px">Includes 368.58 ZEC of historically unclaimed value seeded at NU7.<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a></p></div>
+      <div class="card"><span class="k">How it works</span><p class="small">60% of every transaction fee is removed from circulation (the Network Sustainability Mechanism)<a class="src" href="#src-zip235" title="ZIP 235: Remove 60% of transaction fees from circulation">[5]</a>. Removed ZEC is not destroyed. Removed ZEC is re-issued to miners slowly from about February 2031 (block <span class="mono">8,939,664</span>), which spreads it over future block rewards and keeps the 21M cap intact.<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a></p></div>
+      <div class="card"><span class="k">Pending</span><p class="small">ZCG must send 50,000 ZEC to the NSM within 30 days of NU8 (≈ mid-Jan 2027)<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a>. Once that happens, the NSM balance will grow more than 100-fold.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a></p></div>
+    </div>
+    <div class="chart-card" id="nsmCard" style="margin-top:24px">
+      <h3>NSM balance since NU7</h3>
+      <p class="sub">ZEC held by the Network Sustainability Mechanism, daily. It starts from the 368.58 ZEC seeded at activation; everything above that is fees removed since.<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[1]</a> <span id="nsmGain"></span></p>
+      <div id="nsmChart" class="chart"></div>
+      <div class="chart-foot"><span>Source: ZecHub dataset, from chain data.<a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">[14]</a></span></div>
+    </div>
+    <p class="small muted" style="margin-top:24px">Context: fees are tiny (a median of about 2 cents in Dec 2026), so fee removal is not yet a big supply factor. It matters more as usage grows. Coinholders voted 98.9% to keep halvings rather than adopt issuance smoothing (ZIP 234).<a class="src" href="#src-nu7vote" title="Forum — NU7 coinholder vote">[15]</a></p>
+  </div>
+</section>
+
+<section id="funding">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Development funding</p><h2>A decade of funding models</h2></div>
+      <p>Zcash has always paid for development out of block rewards. Since 2024 that share has moved from organizations into on-chain lockboxes; coinholders vote on grants from a separate fund seeded by a one-time lockbox payout.<a class="src" href="#src-zip1015" title="ZIP 1015: Block subsidy allocation for non-direct development funding (NU6)">[12]</a><a class="src" href="#src-zip1016" title="ZIP 1016: Community and Coinholder Funding Model">[7]</a><a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a></p>
+    </div>
+    <div class="tabset" data-label="Development funding">
+    <div data-tab="Balances today" id="devTab">
+    <h3 style="margin:0 0 10px" id="devmoney">Development money today</h3>
+    <div class="tbl-wrap"><table class="data devm">
+      <thead><tr><th>Where</th><th class="n">ZEC</th><th class="n">≈ USD</th><th>Who can spend it</th></tr></thead>
+      <tbody>
+        <tr><td>Coinholder-Controlled Fund (2-of-3 multisig)</td><td class="n" data-live="ccf_bal">70,863</td><td class="n" data-live="ccf_usd">$56.97M</td><td>Key-holders, only for grants coinholders approve<a class="src" href="#src-ccfaddr" title="Coinholder-Controlled Fund multisig t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo — live balance (Blockchair)">[11]</a><a class="src" href="#src-zip271" title="ZIP 271: Dev Fund Extension and One-Time Disbursement">[10]</a></td></tr>
+        <tr><td>12% lockbox</td><td class="n" data-live="lockbox_i">85,348</td><td class="n" data-live="lockbox_usd">$68.62M</td><td>No one until a network upgrade adds a mechanism<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[3]</a><a class="src" href="#src-zip271" title="ZIP 271: Dev Fund Extension and One-Time Disbursement">[10]</a></td></tr>
+        <tr><td>Future Dev &amp; Legal Defense Fund lockbox (8%)</td><td class="n" data-live="fdldf_c">1,373</td><td class="n" data-live="fdldf_usd">$1.10M</td><td>No one until a future ZIP defines one<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[3]</a><a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a></td></tr>
+        <tr><td>Zcash Community Grants treasury</td><td class="n">≈91,453</td><td class="n">—</td><td>ZCG's committee; 50,000 ZEC of it must go to the NSM by ≈16 Jan 2027. Not live.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted" style="margin-top:8px">Fund and lockbox balances are live from the chain; USD at today's price. ZCG's funding address passes on everything it receives (its balance is zero), so ZCG's treasury cannot be read from the chain; its figure is the October 2026 snapshot cited in the draft ZIP that required the 50,000 ZEC transfer.<a class="src" href="#src-zcg50k" title="CoinDesk — Zcash holders to vote on pulling 50,000 ZEC from grants treasury">[16]</a></p>
+    <p class="small" style="margin-top:10px"><b>ZCG's runway depends on the ZEC price.</b> CoinDesk reported an estimate of about six years of grants after the transfer, assuming $1,300 per ZEC and spending at the first-half-2026 pace.<a class="src" href="#src-zcg50k" title="CoinDesk — Zcash holders to vote on pulling 50,000 ZEC from grants treasury">[16]</a> If spending stays the same in dollars, runway scales with the price: at today's <span data-live="price0">$804</span>, that is <b data-live="zcg_runway">about 3.7 years</b> (our arithmetic, not a published estimate).</p>
+    </div>
+    <div data-tab="History since 2016" id="fundHist">
+    <div class="tbl-wrap">
+      <table class="data cmp">
+        <thead><tr><th>Period</th><th>Model</th><th>Who received the 20%</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Oct 2016 – Nov 2020</td><td>Founders' Reward</td><td>Founders, early investors, employees, ECC and the Zcash Foundation (vested)</td><td><a class="src" href="#src-eccfr" title="Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)">[9]</a><a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">[4]</a></td></tr>
+          <tr><td>Nov 2020 – Nov 2024</td><td>Dev Fund (ZIP 1014)</td><td>ECC/Bootstrap 7% · Zcash Foundation 5% · Major Grants (later ZCG) 8%</td><td><a class="src" href="#src-zip1014" title="ZIP 1014: Establishing a Dev Fund for ECC, ZF and Major Grants (2020–2024)">[17]</a></td></tr>
+          <tr><td>Nov 2024 – Nov 2025</td><td>NU6 (ZIP 1015)</td><td>ZCG 8% · lockbox 12% (no spend path)</td><td><a class="src" href="#src-zip1015" title="ZIP 1015: Block subsidy allocation for non-direct development funding (NU6)">[12]</a></td></tr>
+          <tr><td>Nov 2025 – Dec 2026</td><td>NU6.1 (ZIP 1016, 271)</td><td>ZCG 8% · lockbox 12%; 78,750 ZEC released to a 2-of-3 multisig held by the Zcash Foundation, Shielded Labs and ZODL (originally ECC), which pays out grants that coinholders approve</td><td><a class="src" href="#src-zip1016" title="ZIP 1016: Community and Coinholder Funding Model">[7]</a><a class="src" href="#src-zip271" title="ZIP 271: Dev Fund Extension and One-Time Disbursement">[10]</a><a class="src" href="#src-ccfq4review" title="Forum — Q4 2026 coinholder-directed grants: review period, rules and key-holder roles (13 Nov 2026)">[18]</a></td></tr>
+          <tr><td><b>Dec 2026 – Nov 2028</b></td><td><b>NU8 (ZIP 1018)</b></td><td><b>Lockbox 12% · Future Dev &amp; Legal Defense Fund lockbox 8%. No direct recipients.</b></td><td><a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[6]</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+    <div class="grid g2" data-tab="Lockboxes and grants" id="lockTab">
+      <div class="chart-card" id="lockCard">
+        <h3>Lockbox balances</h3>
+        <p class="sub">ZEC held in each fund, daily. Source: ZecHub dataset.</p>
+        <div class="legend"><span><i style="background:#d39500"></i>Coinholder-Controlled Fund lockbox</span><span><i style="background:#257de0"></i>Coinholder-Controlled Fund (multisig)</span><span><i style="background:#e0558f"></i>Future Dev &amp; Legal Defense</span></div>
+        <div class="chart" id="lockChart"></div>
+        <div class="chart-foot"><span>Lockbox now: <b data-live="lockbox_c">85.3K</b> ZEC (≈<span data-live="lockbox_usd">$68.62M</span>)</span></div>
+      </div>
+      <div>
+        <h3>How coinholder grants work</h3>
+        <p>Teams apply publicly at least 30 days before a vote. In recent votes, voting power has come from shielded ZEC held at a snapshot. A grant passes if at least 420,000 ZEC vote and a simple majority is in favour<a class="src" href="#src-zip1016" title="ZIP 1016: Community and Coinholder Funding Model">[7]</a>. The key-holder organisations named in ZIP 271 (Zcash Foundation, Electric Coin Company and Shielded Labs; ECC's key is now held by ZODL) can veto a grant only on legal grounds, or when two or more raise a principled objection.<a class="src" href="#src-zip1016" title="ZIP 1016: Community and Coinholder Funding Model">[7]</a><a class="src" href="#src-zip271" title="ZIP 271: Dev Fund Extension and One-Time Disbursement">[10]</a></p>
+        <table class="facts">
+          <tr><th>Q3 2026 round</th><td>17 of 37 proposals approved, ≈$8.39M (Q3 2026 round)<a class="src" href="#src-ccfq3" title="crypto.news — Holders approve $8.4M in grants (Q3 2026)">[8]</a></td></tr>
+          <tr><th>Largest Q3 grants</th><td>ZODL $1.95M · Taylor Hornby (security research) $1.5M · Valar Group $1.2M<a class="src" href="#src-ccfq3res" title="Zcash Community Forum — Q3 Coinholder-Directed Retroactive Grants Program results (funded list)">[19]</a><a class="src" href="#src-fpfzodl" title="FPF grants repo — ZODL Q1 &amp; Q2 2026 core protocol development: $1,950,000 requested, approved by coinholders">[20]</a><a class="src" href="#src-fpfhornby" title="FPF grants repo — Orchard counterfeiting bug bounty ($750,000) and Taylor Hornby bonus grant ($750,000), both approved by coinholders">[21]</a><a class="src" href="#src-fpfvalar" title="FPF grants repo — Valargroup Ironwood work: $1,203,000 requested; $1,203,000 paid in ZEC on 16 Oct 2026">[22]</a><a class="src" href="#src-ccfq3" title="crypto.news — Holders approve $8.4M in grants (Q3 2026)">[8]</a></td></tr>
+          <tr><th>Q4 2026 round</th><td>55 proposals (54 retroactive grants plus the administrator's renewal); voting closes 29 Dec 2026, 20:00 UTC<a class="src" href="#src-ccfq4" title="Forum — Coinholder-Controlled Fund Q4 2026 vote">[23]</a></td></tr>
+        </table>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="holders">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Holders and pools</p><h2>Who holds ZEC, and where</h2></div><p>Holdings disclosed in filings or visible on-chain. Most ZEC is held anonymously, by design, so this list covers only what is public.<a class="src" href="#src-zcshfund" title="Grayscale — The Zcash ETF (ZCSH) fund page: total ZEC in fund 566,956.14, AUM $413.1M (as of 22 Dec 2026)">[24]</a><a class="src" href="#src-cyphnov" title="Crypto Briefing — Cypherpunk Technologies grows Zcash treasury to 349,261 ZEC (30 Nov 2026 update)">[25]</a><a class="src" href="#src-zcg50k" title="CoinDesk — Zcash holders to vote on pulling 50,000 ZEC from grants treasury">[16]</a><a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">[14]</a><a class="src" href="#src-ccfaddr" title="Coinholder-Controlled Fund multisig t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo — live balance (Blockchair)">[11]</a></p></div>
+    <div class="tabset" data-label="Holders and pools">
+    <div class="chart-card" id="holdCard" data-tab="Known large holders">
+      <div id="holdBars"></div>
+      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest disclosures; fund balances are live from the chain.</span></div>
+    </div>
+    <div data-tab="By pool" id="pools">
+    <p class="small" style="margin:0 0 12px">Anyone can audit issuance and each pool’s net balance. Individual shielded balances stay private.<a class="src" href="#src-zip209" title="ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances">[26]</a><a class="src" href="#src-zebrasnap" title="Zebra source — getblockchaininfo response snapshot (chainSupply, valuePools incl. ironwood, lockbox, fdldf; nsmValueBalance)">[27]</a> Ironwood’s formal verification sharply reduces the risk of hidden inflation. Under the proof’s assumptions, its verified rules exclude the kind of counterfeiting flaw found in Sprout and Orchard.<a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">[28]</a><a class="src" href="#src-iwscope" title="The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions">[29]</a><a class="src" href="#src-iwcheck" title="Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood">[30]</a> <a href="critiques.html#hidden-supply">How the supply check works</a>.</p>
+    <div class="chart-card" id="poolsCard"><div id="poolsBar"></div>
+      <div class="tbl-wrap"><table class="data" id="poolsTable"><thead><tr><th>Pool</th><th>Status</th><th class="n">ZEC</th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <p class="note" style="margin-top:12px">Live from a public Zebra node.<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[3]</a> Sprout became unspendable at NU7, stranding about 12,224 ZEC; no recovery path has been agreed. Orchard is spend-only since NU6.3, and Sapling closed to new deposits at NU8.<a class="src" href="#src-sproutfreeze" title="Cointelegraph — Zcash NU7 upgrade leaves ≈12,224 Sprout ZEC unspendable (Nov 2026)">[31]</a><a class="src" href="#src-nu63z" title="z.cash — NU6.3 Ironwood upgrade">[32]</a><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">[33]</a></p>
+    </div>
+    <div class="migr" id="rich" data-tab="Address concentration">
+      <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated</span><span class="small muted" id="richAsOf"></span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">Largest single address</span><b id="rk1">—</b><span class="small muted" id="rk1s"></span></div>
+        <div><span class="k">Top 10 addresses</span><b id="rk10">—</b><span class="small muted" id="rk10s"></span></div>
+        <div><span class="k">Top 100 addresses</span><b id="rk100">—</b><span class="small muted" id="rk100s"></span></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Balances of the largest public (transparent) addresses, from Blockchair, refreshed hourly.<a class="src" href="#src-blockchair" title="Blockchair — Zcash network stats">[34]</a> An address is not an owner: a large one may belong to an exchange or custodian holding many customers' coins, and one owner can use many addresses. Shielded balances cannot be ranked at all; that is the point of shielding.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight startpath"><div class="wrap"><nav class="sp" aria-label="Start here: step 3 of 4"><span class="sp-k">New to ZEC · step 3 of 4</span><ol><li><a href="index.html#thesis">The investment case</a></li><li><a href="debate.html">The other side</a></li><li aria-current="step"><a href="tokenomics.html">The numbers</a></li><li><a href="invest.html">How to hold it</a></li></ol><div class="sp-btns"><a class="btn ghost" href="debate.html">← The other side</a><a class="btn" href="invest.html">Next: How to hold it →</a></div></nav></div></section>
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-zip237"><a href="https://zips.z.cash/zip-0237" rel="noopener" target="_blank">ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance</a></li><li id="src-zip218"><a href="https://zips.z.cash/zip-0218" rel="noopener" target="_blank">ZIP 218: 25-second Block Target Spacing</a></li><li id="src-node"><a href="https://mainnet.zcashexplorer.app/api" rel="noopener" target="_blank">Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)</a> — Primary chain data, read live</li><li id="src-zip214"><a href="https://zips.z.cash/zip-0214" rel="noopener" target="_blank">ZIP 214: Consensus rules for a Zcash Development Fund</a></li><li id="src-zip235"><a href="https://zips.z.cash/zip-0235" rel="noopener" target="_blank">ZIP 235: Remove 60% of transaction fees from circulation</a></li><li id="src-zip1018"><a href="https://zips.z.cash/zip-1018" rel="noopener" target="_blank">ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism</a></li><li id="src-zip1016"><a href="https://zips.z.cash/zip-1016" rel="noopener" target="_blank">ZIP 1016: Community and Coinholder Funding Model</a></li><li id="src-ccfq3"><a href="https://crypto.news/zcash-price-holds-1400-as-holders-approve-8-4m-grants/" rel="noopener" target="_blank">crypto.news — Holders approve $8.4M in grants (Q3 2026)</a></li><li id="src-eccfr"><a href="https://electriccoin.co/blog/funding/" rel="noopener" target="_blank">Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)</a></li><li id="src-zip271"><a href="https://zips.z.cash/zip-0271" rel="noopener" target="_blank">ZIP 271: Dev Fund Extension and One-Time Disbursement</a></li><li id="src-ccfaddr"><a href="https://blockchair.com/zcash/address/t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo" rel="noopener" target="_blank">Coinholder-Controlled Fund multisig t3ev37Q2uL1sfTsiJQJiWJoFzQpDhmnUwYo — live balance (Blockchair)</a> — Live</li><li id="src-zip1015"><a href="https://zips.z.cash/zip-1015" rel="noopener" target="_blank">ZIP 1015: Block subsidy allocation for non-direct development funding (NU6)</a></li><li id="src-zip233"><a href="https://zips.z.cash/zip-0233" rel="noopener" target="_blank">ZIP 233: Network Sustainability Mechanism — removing funds from circulation (voluntary burns)</a></li><li id="src-zechubdata"><a href="https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash" rel="noopener" target="_blank">ZecHub open dataset (pool sizes, hashrate, lockbox)</a></li><li id="src-nu7vote"><a href="https://forum.zcashcommunity.com/t/nu7-coinholder-vote/56912" rel="noopener" target="_blank">Forum — NU7 coinholder vote</a></li><li id="src-zcg50k"><a href="https://www.coindesk.com/tech/2026/11/12/zcash-holders-to-vote-on-pulling-50-000-zec-from-grants-treasury" rel="noopener" target="_blank">CoinDesk — Zcash holders to vote on pulling 50,000 ZEC from grants treasury</a></li><li id="src-zip1014"><a href="https://zips.z.cash/zip-1014" rel="noopener" target="_blank">ZIP 1014: Establishing a Dev Fund for ECC, ZF and Major Grants (2020–2024)</a></li><li id="src-ccfq4review"><a href="https://forum.zcashcommunity.com/t/q4-2026-coinholder-directed-retroactive-grant-program-cdrgp-review-period/59298" rel="noopener" target="_blank">Forum — Q4 2026 coinholder-directed grants: review period, rules and key-holder roles (13 Nov 2026)</a></li><li id="src-ccfq3res"><a href="https://forum.zcashcommunity.com/t/57909" rel="noopener" target="_blank">Zcash Community Forum — Q3 Coinholder-Directed Retroactive Grants Program results (funded list)</a></li><li id="src-fpfzodl"><a href="https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/33" rel="noopener" target="_blank">FPF grants repo — ZODL Q1 &amp; Q2 2026 core protocol development: $1,950,000 requested, approved by coinholders</a></li><li id="src-fpfhornby"><a href="https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/53" rel="noopener" target="_blank">FPF grants repo — Orchard counterfeiting bug bounty ($750,000) and Taylor Hornby bonus grant ($750,000), both approved by coinholders</a></li><li id="src-fpfvalar"><a href="https://github.com/Financial-Privacy-Foundation/ZcashCoinholderGrantsProgram/issues/64" rel="noopener" target="_blank">FPF grants repo — Valargroup Ironwood work: $1,203,000 requested; $1,203,000 paid in ZEC on 16 Oct 2026</a></li><li id="src-ccfq4"><a href="https://forum.zcashcommunity.com/t/60272" rel="noopener" target="_blank">Forum — Coinholder-Controlled Fund Q4 2026 vote</a></li><li id="src-zcshfund"><a href="https://etfs.grayscale.com/zcsh" rel="noopener" target="_blank">Grayscale — The Zcash ETF (ZCSH) fund page: total ZEC in fund 566,956.14, AUM $413.1M (as of 22 Dec 2026)</a></li><li id="src-cyphnov"><a href="https://cryptobriefing.com/cypherpunk-technologies-zcash-holdings-349261-zec/" rel="noopener" target="_blank">Crypto Briefing — Cypherpunk Technologies grows Zcash treasury to 349,261 ZEC (30 Nov 2026 update)</a></li><li id="src-zip209"><a href="https://zips.z.cash/zip-0209" rel="noopener" target="_blank">ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances</a> — Defines each shielded pool&#x27;s balance as the negated sum of the per-transaction valueBalance fields (valueBalanceSapling etc.), which are public in every transaction</li><li id="src-zebrasnap"><a href="https://github.com/ZcashFoundation/zebra/blob/main/zebra-rpc/src/methods/tests/snapshots/get_blockchain_info%40mainnet_10.snap" rel="noopener" target="_blank">Zebra source — getblockchaininfo response snapshot (chainSupply, valuePools incl. ironwood, lockbox, fdldf; nsmValueBalance)</a></li><li id="src-iwbalance"><a href="https://tachyon.z.cash/blog/ironwood-verification-complete/" rel="noopener" target="_blank">Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)</a></li><li id="src-iwscope"><a href="https://zcash.github.io/ironwood/formal-verification/guide.html" rel="noopener" target="_blank">The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions</a></li><li id="src-iwcheck"><a href="https://tachyon.z.cash/blog/detecting-counterfeiting-in-zcash/" rel="noopener" target="_blank">Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood</a></li><li id="src-sproutfreeze"><a href="https://cointelegraph.com/news/zcash-nu7-upgrade-15m-sprout-funds-unspendable" rel="noopener" target="_blank">Cointelegraph — Zcash NU7 upgrade leaves ≈12,224 Sprout ZEC unspendable (Nov 2026)</a></li><li id="src-nu63z"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — NU6.3 Ironwood upgrade</a></li><li id="src-zip280"><a href="https://zips.z.cash/zip-0280" rel="noopener" target="_blank">ZIP 280: NU8 deployment</a></li><li id="src-blockchair"><a href="https://blockchair.com/zcash" rel="noopener" target="_blank">Blockchair — Zcash network stats</a> — Live</li></ol></div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  ZGET("https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=zcash,bitcoin,monero,litecoin").then(rows => {
+    rows.forEach(c => {
+      const tr = document.querySelector(`#compTable tr[data-id="${c.id}"]`); if (!tr) return;
+      const td = tr.querySelectorAll("td");
+      td[1].textContent = ZFMT.usd(c.current_price); td[2].textContent = ZFMT.compact(c.market_cap, "$") + (c.market_cap_rank ? ` (#${c.market_cap_rank})` : "");
+      td[4].textContent = c.max_supply ? (c.circulating_supply / c.max_supply * 100).toFixed(1) + "%" : ZFMT.compact(c.circulating_supply);
+    });
+  }).catch(() => {});
+  // dilution calculator: same schedule as the supply projection, from today's live supply
+  ZGET("data/live.json").then(L => {
+    if (!L || !L.supply) return;
+    const DAY = 864e5, HALV = [2028, 2032, 2036, 2040, 2044].map(y => Date.UTC(y, 10, 25)), t0 = Date.parse(L.snapshot_time);
+    const at = t => { let s = L.supply, t1 = t0, rate = 1800;
+      for (const h of [...HALV, Infinity]) { const seg = Math.min(t, h) - t1; if (seg > 0) { s += rate * seg / DAY; t1 = Math.min(t, h); } if (t <= h) break; rate /= 2; }
+      return [Math.min(s, 21e6), rate]; };
+    const d = document.getElementById("dlDate"), hEl = document.getElementById("dlHold"), dd = document.querySelectorAll("#dlOut dd"), sh = document.getElementById("dlShare");
+    const run = () => {
+      const t = Date.parse(d.value); if (!t || t <= t0) { dd.forEach(x => x.textContent = "—"); sh.hidden = true; return; }
+      const [s, rate] = at(t), add = s - L.supply;
+      dd[0].textContent = ZFMT.int(s) + " ZEC (" + (s / 21e6 * 100).toFixed(1) + "% of 21M)";
+      dd[1].textContent = "+" + ZFMT.int(add) + " ZEC";
+      dd[2].textContent = "+" + (add / L.supply * 100).toFixed(1) + "%";
+      dd[3].textContent = (rate * 365.25 / s * 100).toFixed(2) + "% a year";
+      const h = parseFloat(hEl.value);
+      if (h > 0) { sh.hidden = false; sh.textContent = `${ZFMT.int(h)} ZEC is ${(h / L.supply * 100).toPrecision(2)}% of supply today and would be ${(h / s * 100).toPrecision(2)}% on ${ZFMT.date(t)}: your share shrinks by ${((1 - L.supply / s) * 100).toFixed(1)}% unless you add ZEC.`; }
+      else sh.hidden = true;
+    };
+    d.addEventListener("input", run); hEl.addEventListener("input", run); run();
+  }).catch(() => {});
+  const H = await ZGET("data/history.json").catch(() => null);
+  // supply: actual + projection
+  if (H && H.total) {
+    const actual = H.total.filter(p => p[1] > 0);
+    const last = actual.at(-1); const proj = [[last[0], last[1]]];
+    const DAY = 864e5; let t = last[0], s = last[1];
+    const halv = [Date.UTC(2028,10,25), Date.UTC(2032,10,25), Date.UTC(2036,10,25), Date.UTC(2040,10,25), Date.UTC(2044,10,25)];
+    let rate = 1800, end = Date.UTC(2046,0,1);
+    while (t < end) { const nt = t + 30*DAY; const h = halv.find(x => x > t && x <= nt); s += rate * 30; t = nt; if (h) rate /= 2; proj.push([t, Math.min(s, 21e6)]); }
+    ZCHART.lineChart(document.getElementById("supplyChart"), [
+      { name: "Issued", color: "#d39500", points: actual, label: false },
+      { name: "Projected", color: "#257de0", points: proj.filter((_, i) => i % 3 === 0 || i === proj.length - 1) },
+    ], { height: 340, yMin: 0, refs: [{ y: 21e6, label: "21M cap" }], marks: [{ x: Date.UTC(2020,10,18), label: "Halving" }, { x: Date.UTC(2024,10,23), label: "Halving" }, { x: Date.UTC(2028,10,25), label: "Halving" }, { x: Date.UTC(2032,10,25), label: "Halving" }], tipY: v => ZFMT.zec(v), endFmt: v => ZFMT.compact(v), label: "ZEC supply over time" });
+    const yr = {}; actual.forEach(p => yr[new Date(p[0]).getUTCFullYear()] = p[1]);
+    ZCHART.addTable(document.getElementById("supplyCard"), ["Year", "Issued supply (ZEC)"], Object.entries(yr).map(([y, v]) => [y, ZFMT.int(v)]));
+  }
+  if (H && H.nsm && H.nsm.length > 2) {
+    const N = H.nsm, box = document.getElementById("nsmChart");
+    ZCHART.lineChart(box, [{ name: "NSM", color: "#d39500", points: N }], { area: true, height: 220, yMin: 0, yFmt: v => ZFMT.int(v) + " ZEC", axisFmt: v => ZFMT.int(v), label: "NSM balance in ZEC" });
+    document.getElementById("nsmGain").textContent = `So far that is ≈${(N.at(-1)[1] - 368.58).toFixed(0)} ZEC from fees.`;
+    ZCHART.addTable(document.getElementById("nsmCard"), ["Date", "NSM balance (ZEC)"], N.filter((_, i) => i % 7 === 0 || i === N.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(2)]));
+  } else document.getElementById("nsmCard").remove();
+  if (H && H.lockbox) {
+    const L = H.lockbox;
+    ZCHART.lineChart(document.getElementById("lockChart"), [
+      { name: "Deferred lockbox", color: "#d39500", points: L.map(p => [p[0], p[1]]) },
+      { name: "Coinholder fund", color: "#257de0", points: L.map(p => [p[0], p[2]]) },
+      { name: "FDLDF", color: "#e0558f", points: L.map(p => [p[0], p[3]]) },
+    ], { height: 260, yMin: 0, tipY: v => ZFMT.zec(v), label: "Lockbox balances" });
+    ZCHART.addTable(document.getElementById("lockCard"), ["Date", "Lockbox", "Coinholder fund", "FDLDF"], L.filter((_, i) => i % 30 === 0 || i === L.length - 1).map(p => [ZFMT.date(p[0]), ZFMT.int(p[1]), ZFMT.int(p[2]), ZFMT.int(p[3])]));
+  }
+  ZCHART.segBar(document.getElementById("splitBar"), [
+    { name: "Miners 80%", value: 80, color: "#d39500" },
+    { name: "Coinholder-Controlled Fund lockbox 12%", value: 12, color: "#257de0" },
+    { name: "Future Dev & Legal Defense Fund 8%", value: 8, color: "#e0558f" },
+  ], { fmt: v => v + "% of each block reward" });
+});
+document.addEventListener("zlive", (e) => {
+  const L = e.detail; if (!L.pools) return;
+  const sup = L.supply, holders = [
+    ["The Zcash ETF (ZCSH)", 566956, "fund page, 22 Dec 2026", "#d39500"],
+    ["Cypherpunk Technologies (CYPH)", 349261, "company update, 30 Nov 2026", "#d39500"],
+    ["Zcash Community Grants treasury", 91453, "Oct 2026; 50,000 ZEC due to the NSM", "#257de0"],
+    ["Deferred Dev Fund lockbox (12% stream for the Coinholder-Controlled Fund)", L.pools.lockbox || 0, "live, on-chain", "#257de0"],
+    ["Coinholder-Controlled Fund (multisig)", L.ccf_bal ?? 70863, L.ccf_bal != null ? "live, on-chain" : "ZecHub dataset, 17 Dec 2026", "#257de0"],
+    ["Future Dev & Legal Defense Fund", L.pools.fdldf || 0, "live, on-chain", "#257de0"],
+  ];
+  const max = Math.max(...holders.map(r => r[1]));
+  document.getElementById("holdBars").innerHTML = `<div class="legend"><span><i style="background:#d39500"></i>Investment vehicles</span><span><i style="background:#257de0"></i>Development funds</span></div>` + holders.map(r => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b><span class="small muted">${r[2]}</span></div><div class="hb-t"><div style="width:${Math.max(.4, r[1] / max * 100)}%;background:${r[3]}"></div></div><div class="hb-v num">${ZFMT.int(r[1])} ZEC<span class="small muted"> · ${(r[1] / sup * 100).toFixed(2)}%</span></div></div>`).join("");
+
+  const P = L.pools, N = L.pool_notes || {}, tot = L.supply;
+  const rows = [
+    ["Transparent", "transparent", "#c9c1bb", "Public, like Bitcoin"],
+    ["Ironwood (shielded)", "ironwood", "#d39500", N.ironwood || "Active"],
+    ["Sapling (shielded)", "sapling", "#257de0", "Closed to new deposits (NU8)"],
+    ["Orchard (shielded)", "orchard", "#e0558f", N.orchard || "Spend-only"],
+    ["Sprout (shielded)", "sprout", "#6a4ce2", N.sprout || "Frozen"],
+    ["Lockbox", "lockbox", "#8f8580", "Not circulating"],
+    ["Future Dev & Legal Defense Fund", "fdldf", "#8f8580", "Not circulating"],
+  ];
+  ZCHART.segBar(document.getElementById("poolsBar"), rows.filter(r => r[1] !== "fdldf" && r[1] !== "lockbox").map(r => ({ name: r[0], value: P[r[1]] || 0, color: r[2], dark: r[1] === "transparent" })));
+  document.querySelector("#poolsTable tbody").innerHTML = rows.map(r => `<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r[2]};margin-right:8px"></span>${r[0]}</td><td>${r[3]}</td><td class="n">${ZFMT.int(P[r[1]])}</td><td class="n">${((P[r[1]] || 0) / tot * 100).toFixed(2)}%</td></tr>`).join("") + `<tr><td><b>Total issued</b></td><td></td><td class="n"><b>${ZFMT.int(tot)}</b></td><td class="n">100%</td></tr>`;
+});
+
+/* Transparent-address concentration (data/richlist.json) */
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!document.getElementById("rich")) return;
+  const [R, L] = await Promise.all([ZGET("data/richlist.json").catch(() => null), window.ZLAST || new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }))]);
+  if (!R || !L || !L.supply) { document.getElementById("rich").hidden = true; return; }
+  const tr = L.pools && L.pools.transparent;
+  const k = (v) => (v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.round(v / 1e3) + "K") + " ZEC";
+  const sub = (v) => `${(v / L.supply * 100).toFixed(1)}% of all ZEC` + (tr ? ` · ${(v / tr * 100).toFixed(0)}% of transparent` : "");
+  [["rk1", R.top1], ["rk10", R.top10], ["rk100", R.top100]].forEach(([id, v]) => { document.getElementById(id).textContent = k(v); document.getElementById(id + "s").textContent = sub(v); });
+  const H = R.hist || [], wk = H.length ? H.filter((h) => Date.parse(h[0]) <= Date.now() - 7 * 864e5).at(-1) : null;
+  if (wk) [["rk1", 1], ["rk10", 2], ["rk100", 3]].forEach(([id, i]) => { const dlt = [R.top1, R.top10, R.top100][i - 1] - wk[i];
+    document.getElementById(id + "s").textContent += ` · ${dlt >= 0 ? "+" : "−"}${Math.abs(dlt).toLocaleString("en-US")} ZEC vs ${new Date(wk[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}`; });
+  else if (H.length) document.getElementById("richAsOf").dataset.since = H[0][0];
+  document.getElementById("richAsOf").textContent = "As of " + new Date(R.t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" + (document.getElementById("richAsOf").dataset.since ? " · weekly change shown from " + new Date(Date.parse(document.getElementById("richAsOf").dataset.since) + 7 * 864e5).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) : "");
+});
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">Investor Relations<small style="color:#8f8580">Community-run · for prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a> · <a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      Independent and community-run. This site is built by a ZEC holder for holders and is not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation; it is used here only to name the network described. Nothing here is investment, legal or tax advice, or an offer or solicitation to buy or sell any asset. Crypto-assets are volatile and you can lose all of the money you invest. Facts are sourced and dated, but they can be wrong or out of date: check the primary source before relying on anything. Live figures come from public APIs (CoinGecko, a public Zcash node explorer, Blockchair) and may lag or be unavailable.
+      <br>This page was fact-checked claim by claim against primary sources on <span class="num">22 December 2026</span>; <a href="about.html?page=tokenomics#corrections">6 corrections logged</a>.<br>Last built <span class="num">26 December 2026</span>. No cookies, no analytics, no third-party fonts.
+      <br><a href="https://github.com/QwQiao/zec-ir/issues/new?title=Error%20on%20tokenomics.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

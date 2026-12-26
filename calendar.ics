@@ -1,0 +1,209 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ZEC IR (community-run)//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Zcash dates (ZEC IR, community-run)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:55127ca560bc7461@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20270106
+SUMMARY:Zcash: Polls on pausing Sapling withdrawals
+DESCRIPTION:Non-binding coinholder poll and a poll of the Zcash Community
+  Advisory Panel (ZCAP) on the proposal to pause Sapling withdrawals from 
+ 12 January. The Zcash Foundation\, which runs the ZCAP poll\, said it ope
+ ned on 23 December and that both polls close at 23:59 UTC on 5 January\; 
+ there is no abstain option. We had not found a published coinholder votin
+ g link as of 23 Dec. Source and details: https://casezcash.com/calendar.h
+ tml
+END:VEVENT
+BEGIN:VEVENT
+UID:3d4a4f47bfa7abc9@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Zcash: Miner poll on the Sapling pause opens
+DESCRIPTION:Miners and pools can signal Support\, No fixed date or Do not
+  set any policy in the blocks they mine\, from block 3\,722\,500 to 3\,75
+ 3\,600 (about 5 January). Ballots are public\; the Zcash Foundation publi
+ shes a tally. Projected from block 3\,722\,500\; can drift by days. Sourc
+ e and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ff9c8b944112341c@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Zcash: Coinholder fund Q4 vote closes
+DESCRIPTION:55 proposals (54 retroactive grants plus the administrator's 
+ renewal) requesting about $5.87M\; the fund holds about 70\,863 ZEC. 20:0
+ 0 UTC.  · Source and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:92a6de6e7b3b2fa4@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Zcash: Dubai DIFC drops its explicit privacy-token ban
+DESCRIPTION:DFSA rules replace the ban with AML and suitability tests: fi
+ rms may not use tokens they cannot trace. Mainland Dubai (VARA) is unchan
+ ged. Source and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ce84aceeb32da8e8@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Zcash: Grants committee's new term begins
+DESCRIPTION:Zerodartz\, Hanh and Artkor start one-year terms on Zcash Com
+ munity Grants after re-election by the ZCAP panel. Source and details: ht
+ tps://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:4010a84238433535@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Zcash: Zakura v1.11.0 end of support
+DESCRIPTION:Block 3\,752\,904. Zakura node operators need a newer release
+ \; warnings start about three days earlier. Projected from block 3\,752\,
+ 904\; can drift by days. Source and details: https://casezcash.com/calend
+ ar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:fc0d0ddc6a30e2ce@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Zcash: Zebra 8.0.x end-of-support warning
+DESCRIPTION:Block 3\,752\,931. Node operators should be on a newer releas
+ e. Projected from block 3\,752\,931\; can drift by days. Source and detai
+ ls: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:7f3961f1f6d61fd5@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Zcash: Sapling pause polls close
+DESCRIPTION:Last moment to answer the coinholder and ZCAP polls (the mine
+ r poll ends at block 3\,753\,600\, about the same time) on pausing Saplin
+ g withdrawals from 12 January. Results of both are to be shared after the
+ y close\; the polls are advisory and miners would also have to adopt the 
+ fork. Source and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:881c6fa2febac1c3@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Zcash: Zebra 8.0.x stops
+DESCRIPTION:Block 3\,777\,123. Watch for exchange deposit pauses. Project
+ ed from block 3\,777\,123\; can drift by days. Source and details: https:
+ //casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:5f1cfbe66ed03541@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Zcash: Proposed pause of Sapling withdrawals
+DESCRIPTION:If polls and miners agree\, a soft fork would stop all Saplin
+ g withdrawals until a post-quantum recovery method goes live (planned for
+  NU9 or later). Move Sapling ZEC before this date. Source and details: ht
+ tps://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c40bb416e4636c80@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Zcash: ZCG's 50\,000 ZEC transfer to the NSM due
+DESCRIPTION:Within 30 days of NU8\, under ZIP 1018. Source and details: h
+ ttps://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:266d2eadc3ad9d19@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Zcash: Zcash Foundation transition ends
+DESCRIPTION:Alex Bornstein's transition role ends. David Campbell has bee
+ n Executive Director since 20 Oct 2026. Source and details: https://casez
+ cash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:84729f661188621e@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Zcash: Shielded Labs “Epoch” proof-system decision (target)
+DESCRIPTION:Choice of proof system for Epoch\, a separate post-quantum pr
+ ivate pool Shielded Labs is designing\; ZODL's post-quantum upgrade of Ir
+ onwood is a different project. Source and details: https://casezcash.com/
+ calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:1d33ab24e9da497c@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Zcash: Post-quantum counterfeiting protection for Ironwood
+DESCRIPTION:Earliest January\, latest end of Q1\, per ZODL. No activation
+  height yet. Source and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:c30cdbf2293b4b6e@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Zcash: Next coinholder fund round
+DESCRIPTION:Quarterly. Proposals posted at least 30 days before the vote.
+  Source and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:311fd3a4b8f2edfe@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:Zcash: EU AMLR takes effect
+DESCRIPTION:EU service providers barred from keeping accounts that allow 
+ anonymising transactions\, including through anonymity-enhancing coins. S
+ ource and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:23dee36d1804d40b@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:Zcash: Grayscale's ZCSH fee-reinvestment pledge runs out
+DESCRIPTION:Grayscale said it intends to use 100% of ZCSH's sponsor fee\,
+  for up to 12 months after its registration became effective (24 Aug 2026
+ )\, on marketing the trust and on Zcash development\, marketing and educa
+ tion. The pledge is voluntary and can be changed or ended. Source and det
+ ails: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:bd10bc39cca870eb@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20281124
+DTEND;VALUE=DATE:20281125
+SUMMARY:Zcash: Third halving · lockbox streams end
+DESCRIPTION:Block 6\,132\,390: reward to 0.2604 ZEC. Both dev-fund lockbo
+ x streams expire unless renewed. Projected from block 6\,132\,390\; can d
+ rift by days. Source and details: https://casezcash.com/calendar.html
+END:VEVENT
+BEGIN:VEVENT
+UID:d886a1caaeb95d91@zec-ir
+DTSTAMP:20261226T162640Z
+DTSTART;VALUE=DATE:20310214
+DTEND;VALUE=DATE:20310215
+SUMMARY:Zcash: NSM re-issuance begins
+DESCRIPTION:Block 8\,939\,664. Removed fees start flowing back to miners 
+ slowly. Projected from block 8\,939\,664\; can drift by days. Source and 
+ details: https://casezcash.com/calendar.html
+END:VEVENT
+END:VCALENDAR

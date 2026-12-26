@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network data · ZEC Investor Relations (community-run)</title>
+<meta name="zsearch" content="hashrate, mining, miners, pools, transactions, nodes, shielded share, on-chain data">
+<meta name="description" content="Live Zcash network metrics: block height, hashrate, transactions, fees, shielded pools, and network upgrade history, read from public chain data.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Network data · ZEC Investor Relations">
+<meta property="og:description" content="Live Zcash network metrics: block height, hashrate, transactions, fees, shielded pools, and network upgrade history, read from public chain data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://casezcash.com/assets/img/og/network.png">
+<meta property="og:url" content="https://casezcash.com/network.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://casezcash.com/assets/img/og/network.png">
+<link rel="canonical" href="https://casezcash.com/network.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4de4dee541">
+<script src="assets/js/site.js?v=73ae204012" defer></script>
+</head>
+<body data-page="network" class="pg-network">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+
+  <a class="chain" href="network.html" aria-label="Live network status"><span class="cdot" aria-hidden="true"></span><span class="ck">Block</span> <span data-live="height">3,717,963</span><span class="cm"><span class="cs">/</span><span class="ck">NU8</span> active</span><span class="cs cx">/</span><span class="cx"><span class="ck">Block time</span> <span data-live="blocktime">25.0 s</span></span><span class="cs">/</span><span class="ck">Shielded</span> <span data-live="pct_shielded">28.7%</span></a>
+
+  <span class="bn-t">Community-run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Investor Relations home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name">Investor Relations<small>Community-run · for prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+        <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+        <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+        <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+        <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+        <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+        <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+        <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network" aria-current="page"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+    </nav>
+
+    <div class="ticker" aria-live="polite"><span>ZEC</span><b data-live="price">$803.97</b><span class="chg" data-live="chg24">+1.0%</span></div>
+
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Network data · live</p>
+    <h1>The chain, in numbers.</h1>
+    <p class="lede">Live metrics read straight from public chain data. Pool totals are public on Zcash even though shielded balances, senders and receivers are not, so these numbers can be checked without trusting anyone.</p>
+    <p class="asof">Status: <b data-live="sources">loading</b> · block <b data-live="height">3,717,963</b></p>
+  </div>
+</section>
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Private activity</a><a href="#activity">Usage over time</a><a href="#pq">Quantum</a><a href="#dev">Development</a>
+</div></nav>
+
+<section class="tight" style="padding-top:0" id="live"><div class="wrap"><div class="pools-split" data-pools style="margin-top:0"></div><div class="pools-split wk" data-week></div></div></section>
+
+<section class="tight" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid g4 kpi2">
+      <div class="card"><span class="k">Block height</span><div class="kpi-inline" data-live="height">3,717,963</div><p class="small muted" style="margin-top:8px">Tip of the chain</p></div>
+      <div class="card"><span class="k">Avg block time (24h)</span><div class="kpi-inline" data-live="blocktime">25.0 s</div><p class="small muted" style="margin-top:8px">Target 25 s since NU7</p></div>
+      <div class="card"><span class="k">Transactions (24h)</span><div class="kpi-inline" data-live="tx24">8,714</div><p class="small muted" style="margin-top:8px">All pools</p></div>
+      <div class="card"><span class="k">Hashrate (24h)</span><div class="kpi-inline" data-live="hashrate">42.0 GSol/s</div><p class="small muted" style="margin-top:8px">Equihash proof of work</p></div>
+      <div class="card"><span class="k">Median fee (24h)</span><div class="kpi-inline" data-live="fee_med_usd">$0.024</div><p class="small muted" style="margin-top:8px">60% removed by the NSM</p></div>
+      <div class="card"><span class="k">Reachable nodes</span><div class="kpi-inline" data-live="nodes">978</div><p class="small muted" style="margin-top:8px">Blockchair estimate</p></div>
+      <div class="card"><span class="k">Shielded ZEC</span><div class="kpi-inline" data-live="shielded">4.91M</div><p class="small muted" style="margin-top:8px"><span data-live="pct_shielded">28.7%</span> of supply</p></div>
+      <div class="card"><span class="k">Chain size</span><div class="kpi-inline" data-live="chain_size">281 GB</div><p class="small muted" style="margin-top:8px">Full archive</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Sources: public Zebra node (pools, height)<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[1]</a>, Blockchair (24h activity, hashrate, nodes)<a class="src" href="#src-blockchair" title="Blockchair — Zcash network stats">[2]</a>. If a source is down, the page shows the last snapshot.</p>
+  </div>
+</section>
+
+<section class="white" id="security">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Security</p><h2>Hashrate at all-time highs</h2></div>
+      <p>More hashrate makes the chain costlier to attack. Weekly hashrate rose roughly 2 to 5 times in a year: weekly readings of ≈8.5–17 GSol/s in December 2025 against ≈38–42 GSol/s in December 2026, as new pools (Foundry), public-company miners (Cypherpunk) and fresh ASIC deployments arrived.<a class="src" href="#src-foundrypr" title="Foundry press release — Zcash mining pool (13 Apr 2026)">[3]</a><a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">[4]</a></p>
+    </div>
+    <div class="tabset" data-label="Mining and security">
+    <div class="chart-card" id="hashCard" data-tab="Hashrate" style="padding-left:0;padding-right:0">
+      <div class="range" role="group" aria-label="Time range" id="hashRange" style="margin-bottom:14px"><button aria-pressed="false" data-y="1">1Y</button><button aria-pressed="true" data-y="3">3Y</button><button aria-pressed="false" data-y="99">All</button></div>
+      <div class="chart" id="hashChart"></div>
+      <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
+    </div>
+    <div class="card" id="minerecon" data-tab="Miner economics" style="margin-top:24px"><span class="k">Miner economics</span><h3 style="margin:4px 0 8px">What miners earn, and how little comes from fees</h3>
+      <div class="grid g4" id="meGrid" style="margin:14px 0"></div>
+      <p class="small">Each block creates 0.5208 ZEC, of which 80% goes to the miner and 20% to development lockboxes.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">[5]</a> Fees are tiny by comparison, and since NU7, 60% of fees are removed from circulation rather than paid to miners.<a class="src" href="#src-zip235" title="ZIP 235: Remove 60% of transaction fees from circulation">[6]</a> So miners are paid almost entirely by new issuance, which halves at block <span class="mono">6,132,390</span> (about Nov 2028): unless fees or the price rise, the security budget falls with it.<a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">[7]</a> <a class="textlink" href="risks.html">Risk factors</a></p>
+      <p class="small muted" style="margin:8px 0 0">Live, from the last 24 hours of blocks: miner income = blocks × 0.4167 ZEC; fees ≈ average fee × transactions, from Blockchair; hashprice = miner income in dollars ÷ hashrate.<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">[1]</a><a class="src" href="#src-blockchair" title="Blockchair — Zcash network stats">[2]</a></p>
+    </div>
+    <div class="card" id="energy" data-tab="Energy use" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
+      <p class="small">Crypto firms licensed under the EU's MiCA rules must publish environmental indicators, including estimated energy use, for each crypto-asset they provide services in. Two such disclosures, both prepared by the same data vendor (Crypto Risk Metrics) for CheckSig (December 2025) and OKX (August 2026), put Zcash at about <b>322 million kWh a year</b> (322 GWh). In OKX's table that ranks sixth among the assets it lists; Bitcoin is about 155 billion kWh, roughly 480 times as much (CheckSig's report gives Bitcoin a higher figure, about 610 times Zcash's).<a class="src" href="#src-checksigenv" title="CheckSig — Environmental notice (MiCA sustainability indicators; report by Crypto Risk Metrics, 25 Dec 2025): Zcash 322,297,411.65 kWh per calendar year">[8]</a><a class="src" href="#src-okxmica" title="OKCoin Europe (OKX) — Sustainability indicators for crypto-assets, MiCA Art. 66(5), 5 Aug 2026: overview table (Zcash 322,297,396.80 kWh per calendar year; Bitcoin 155,252,788,435.15)">[9]</a> The Zcash estimate barely changed between the two reports, while mining grew: weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average and about 3 times its average over August 2025 to August 2026 (our calculation from the hashrate series above), so today's consumption is likely well above the estimate unless miners' hardware became correspondingly more efficient.<a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">[4]</a> These are modelled estimates, not measurements, and other providers' methods give different figures.</p>
+    </div>
+    <div data-tab="Who mines" id="whomines">
+    <div class="chart-card" id="minersCard">
+      <h3 style="margin:0 0 4px">Who produced recent blocks</h3>
+      <p class="small muted" id="minersMeta" style="margin:0 0 12px">Loading…</p>
+      <div id="minersBars"></div>
+      <div class="callout" style="margin:16px 0 0"><p class="small"><b>Two mining companies, November 2026.</b> Fortitude Mining (backed by DCG)<a class="src" href="#src-fortdcg" title="The Block — DCG&#x27;s Fortitude acquires Nebraska facility for Zcash mining (2026)">[10]</a> mined 8,269 ZEC, about 19% of that month's block rewards, per an OnchainBeat analysis of Blockchair data.<a class="src" href="#src-fortnov" title="Phemex News — Fortitude Mining mined 8,269 ZEC in November 2026, 19.2% of Zcash block rewards">[11]</a> Cypherpunk Technologies (Nasdaq: CYPH) reported mining 5,199 ZEC.<a class="src" href="#src-cyphnov" title="Crypto Briefing — Cypherpunk Technologies grows Zcash treasury to 349,261 ZEC (30 Nov 2026 update)">[12]</a> Their blocks are not identified by tag in the chart above; some may be among the untagged ones or mined through a named pool.</p></div>
+      <div class="chart-foot"><span>Counted from the name each miner writes into its blocks (the coinbase tag), via Blockchair.<a class="src" href="#src-blockchair" title="Blockchair — Zcash network stats">[2]</a> A pool is named only when its tag names it, and tags can be copied. “Mined by &lt;account&gt;” tags carry an account name but no pool name. Untagged blocks may come from pools, private miners or large self-mining companies. Refreshed every 6 hours.</span></div>
+    </div>
+    <div class="callout warn"><p><b>Concentration.</b> <span id="minersSum">A few large pools produce most blocks.</span> Concentrated mining is a common proof-of-work risk. Crosslink, a proposed proof-of-stake finality layer, would make confirmed blocks irreversible, protecting against the rollbacks and double-spends that a dominant miner could otherwise attempt.<a class="src" href="#src-crosslinkfaq" title="Shielded Labs — Crosslink FAQ">[13]</a> See <a href="risks.html#mining">risks</a>.</p></div>
+    </div>
+    <div class="chart-card" id="ndCard" data-tab="Node software">
+      <h3>Nodes by software, latest week (ZecHub count)</h3>
+      <p class="small" style="margin:0 0 8px">Which software full nodes run, from ZecHub's weekly count. zcashd, the original client, has been retired; Zebra (Zcash Foundation) and Zakura (built on Zebra) now run mainnet. Crawlers see different subsets of the network, so totals differ between sources (Blockchair's count is shown at the top of this page); the split between clients is the useful part.<a class="src" href="#src-zechubweekly" title="ZecHub — weekly Zcash metrics (transactions by pool, node counts), CSV">[14]</a></p>
+      <p class="sub" id="ndSub">Nodes identified by ZecHub's weekly crawl. Nodes behind firewalls are not counted.</p>
+      <div id="ndBars"></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="pools">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Privacy adoption</p><h2>Shielded pools over time</h2></div>
+      <p>The shielded supply has moved between pools as the technology improved. Sapling arrived in 2018, Orchard in 2022 and Ironwood in 2026. Older pools are being wound down: Sprout is frozen, Orchard is spend-only and Sapling is closed to deposits.<a class="src" href="#src-sproutfreeze" title="Cointelegraph — Zcash NU7 upgrade leaves ≈12,224 Sprout ZEC unspendable (Nov 2026)">[15]</a><a class="src" href="#src-nu63z" title="z.cash — NU6.3 Ironwood upgrade">[16]</a><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">[17]</a></p>
+    </div>
+    <div class="tabset" data-label="Shielded pools">
+    <div class="chart-card" id="poolHistCard" data-tab="Pools over time">
+      <h3>Shielded ZEC by pool, stacked</h3><p class="sub">The top edge is all shielded ZEC; each band is one pool.</p><div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span><span><i style="background:#271219;height:2px;margin-top:5px"></i>Total shielded</span></div>
+      <div class="chart" id="poolHist"></div>
+      <ol class="marks" id="phMarks" aria-label="Events marked on the chart"></ol>
+      <div class="chart-foot"><span>Weekly ZEC per shielded pool, stacked, then daily readings from a public Zebra node. Source: ZecHub dataset. Event dates: NU5,<a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">[18]</a> Orchard disclosure,<a class="src" href="#src-orchardpost" title="Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)">[19]</a> Ironwood (NU6.3),<a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">[20]</a> NU8.<a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">[17]</a></span></div>
+      <p class="small" style="margin:12px 0 0"><b>The June dip.</b> Between 2 and 14 June 2026, after the Orchard counterfeiting bug was made public on 4 June, Orchard fell by about 790,000 ZEC while transparent holdings rose by about 770,000, so holders moved coins out of shielded pools. Shielded supply fell from about 5.12M to 4.37M ZEC and began to recover in late August as ZEC moved into Ironwood.<a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">[4]</a><a class="src" href="#src-orchardpost" title="Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)">[19]</a></p>
+    </div>
+    <div class="migr" id="migr" data-tab="Migration to Ironwood">
+      <div class="migr-h"><span class="up-k">Migration to Ironwood</span><span class="small muted" id="migrAsOf"></span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">Still in legacy pools</span><b id="mgLeft">—</b><span class="small muted" id="mgLeftSub">Sapling + Orchard + Sprout</span></div>
+        <div><span class="k">Ironwood's share of shielded ZEC</span><b id="mgShare">—</b><span class="small muted">the rest sits in older pools</span></div>
+        <div><span class="k">Moved out in the last 30 days</span><b id="mg30">—</b><span class="small muted" id="mg30Sub"></span></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Why it matters: only ZEC in Ironwood counts in coinholder votes,<a class="src" href="#src-nu7vote" title="Forum — NU7 coinholder vote">[21]</a> Orchard has been spend-only since NU6.3 and Sapling stopped taking deposits at NU8.<a class="src" href="#src-nu63z" title="z.cash — NU6.3 Ironwood upgrade">[16]</a><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">[17]</a> Sapling and Orchard funds can still be withdrawn, and wallets such as Zodl prompt users to move Orchard funds; Zodl 3.24.0 for Android and iPhone added a one-step Sapling-to-Ironwood migration on 22 Dec 2026.<a class="src" href="#src-zodl3240" title="ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow">[22]</a><a class="src" href="#src-zodlios3240" title="Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;">[23]</a><a class="src" href="#src-ironwoodmove" title="Zodl support — Moving your funds to Ironwood">[24]</a><a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">[25]</a> Sprout's 12,224 ZEC has been unspendable since NU7 and may never be re-enabled.<a class="src" href="#src-sproutfreeze" title="Cointelegraph — Zcash NU7 upgrade leaves ≈12,224 Sprout ZEC unspendable (Nov 2026)">[15]</a></p>
+    </div>
+    <div class="migr" id="sapling-exit" data-tab="Sapling exit">
+      <div class="migr-h"><span class="up-k">Sapling before the proposed 12 January pause</span><span class="small muted">proposal, not decided</span></div>
+      <div class="grid g3 migr-k">
+        <div><span class="k">ZEC in Sapling now</span><b data-live="sapling">242.4K</b><span class="small muted" data-live="sapling_usd">live, public Zebra node</span></div>
+        <div><span class="k">Change since NU8</span><b id="sxChg">—</b><span class="small muted" id="sxChgSub"></span></div>
+        <div><span class="k">Days to proposed pause</span><b id="sxDays">—</b><span class="small muted">12 Jan 2027, if polls and miners agree<span id="sxProj"></span></span></div>
+      </div>
+      <div class="chart" id="sxChart" style="margin-top:14px"></div><p class="small muted" style="margin:6px 0 0">ZEC in Sapling since 1 October 2026; the axis does not start at zero. The 22 December marker is when the pause was proposed and Zodl 3.24.0 added a one-step move out.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">[26]</a><a class="src" href="#src-zodl3240" title="ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow">[22]</a></p>
+      <p class="small" style="margin:14px 0 0">Ten Zcash groups proposed on 22 December 2026 to pause all Sapling withdrawals from 12 January until a post-quantum recovery method goes live; a ZCAP poll opened on 23 December, and a coinholder poll runs over the same dates; both close on 5 January.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">[26]</a><a class="src" href="#src-zfsappoll" title="Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)">[27]</a> Sapling has been closed to deposits since NU8, so its balance can only fall.<a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">[17]</a> <a class="textlink" href="guide.html#nu8">What Sapling holders can do</a></p>
+    </div>
+    <div class="grid g2" data-tab="Shielded activity" id="shAct">
+      <div class="chart-card" id="txCard">
+        <h3>Shielded transactions per day</h3>
+        <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
+        <div class="chart" id="txChart"></div>
+        <div class="chart-foot"></div>
+      </div>
+      <div class="chart-card" id="transCard">
+        <h3>Shielded share of supply</h3>
+        <p class="sub">Shielded ZEC ÷ total issued, weekly.</p>
+        <div class="chart" id="shareChart"></div>
+        <div class="chart-foot"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="usage">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Private activity</p><h2>How many transactions are shielded</h2></div><p>Holding ZEC shielded is one measure of adoption; actually transacting privately is another. This is the share of each week's transactions that touched a shielded pool (Sapling, Orchard or Ironwood).<a class="src" href="#src-zechubweekly" title="ZecHub — weekly Zcash metrics (transactions by pool, node counts), CSV">[14]</a></p></div>
+    <div tabindex="0" role="region" aria-label="Shielded transaction figures" class="grid g3 swipe" style="margin-bottom:22px">
+      <div class="card" style="background:var(--bg)"><span class="k">Last week</span><div class="kpi-inline" id="usNow">—</div><p class="small muted" id="usNowS">of transactions shielded</p></div>
+      <div class="card" style="background:var(--bg)"><span class="k">A year earlier</span><div class="kpi-inline" id="usYr">—</div><p class="small muted" id="usYrS">same week, 2025</p></div>
+      <div class="card" style="background:var(--bg)"><span class="k">Peak week</span><div class="kpi-inline" id="usPk">—</div><p class="small muted" id="usPkS">—</p></div>
+    </div>
+    <div class="tabset" data-label="Network activity">
+    <div data-tab="Shielded share" id="usTab">
+    <div class="chart-card" id="usCard" style="background:var(--bg)">
+      <h3>Shielded share of weekly transactions</h3>
+      <p class="sub">Percent of all transactions each week. Weekly figures from ZecHub, built from chain data.</p>
+      <div id="usChart"></div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
+    </div>
+    <div class="chart-card" id="actCard" data-tab="All transactions and addresses" style="background:var(--bg)">
+      <h3>Daily transactions and transparent active addresses</h3>
+      <p class="sub">7-day averages since 2022. Transactions leave out block-reward payouts. Active addresses counts only transparent addresses that sent or received that day: shielded addresses are invisible by design, so a falling count can partly reflect activity moving into shielded pools.</p>
+      <div class="legend"><span><i style="background:#d39500"></i>Transactions</span><span><i style="background:#8a7f78"></i>Transparent active addresses</span></div>
+      <div id="actChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data, refreshed hourly.<a class="src" href="#src-cmactivity" title="Coin Metrics Community API — Zcash daily active addresses (AdrActCnt) and transactions (TxCnt)">[28]</a></span></div>
+    </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="activity">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">On-chain activity</p><h2>Usage over time</h2></div><p>Daily series since 2022, updated every day. Shielded transactions hide their amounts and addresses, so every count and value here covers only the transparent part of the chain. A move into shielded pools can make these numbers fall while real use holds steady.</p></div>
+    <div class="tabset" data-label="On-chain activity">
+    <div class="chart-card" id="volCard" data-tab="Transfer volume">
+      <h3>Value moved through transparent addresses (ZEC)</h3>
+      <p class="sub">The total of all transparent transaction outputs each day, in ZEC, 30-day average. Measured in ZEC so price swings don't distort it; dollar values are in the data table. It overstates real transfers, because it counts change sent back to the sender and exchanges moving their own coins, and it misses shielded payments entirely. Latest day: <b id="volLast">—</b>.</p>
+      <div id="volChart"></div>
+      <div class="chart-foot"><span>Source: Blockchair, daily sums of transparent outputs in ZEC and dollars.<a class="src" href="#src-bcvolume" title="Blockchair API — Zcash daily sum of transparent transaction outputs (ZEC and USD)">[29]</a></span></div>
+    </div>
+    <div class="chart-card" id="feeCard" data-tab="Fees">
+      <h3>Total transaction fees per day (ZEC)</h3>
+      <p class="sub">In ZEC, 30-day average. Zcash fees are set per transaction part by ZIP 317, not bid up in an auction, so they track usage rather than congestion. Latest day: <b id="feeLast">—</b>.<a class="src" href="#src-zip317" title="ZIP 317: Proportional transfer fee mechanism">[30]</a></p>
+      <div id="feeChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data.<a class="src" href="#src-cmseries" title="Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume">[31]</a></span></div>
+    </div>
+    <div class="chart-card" id="balCard" data-tab="Addresses holding ZEC">
+      <h3>Transparent addresses with a balance</h3>
+      <p class="sub">Count of transparent addresses holding any ZEC at the end of each day. One person can control many addresses, and shielded holders don't appear at all. Latest: <b id="balLast">—</b>.</p>
+      <div id="balChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data.<a class="src" href="#src-cmseries" title="Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume">[31]</a></span></div>
+    </div>
+    <div class="chart-card" id="spotCard" data-tab="Exchange volume">
+      <h3>Spot trading volume on exchanges</h3>
+      <p class="sub">US$ per day across the exchanges Coin Metrics tracks, 30-day average. This is trading, not on-chain transfer: most exchange trades never touch the chain. Latest day: <b id="spotLast">—</b>.</p>
+      <div id="spotChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data (reported volume).<a class="src" href="#src-cmseries" title="Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume">[31]</a> Price, futures and leverage are on <a href="leverage.html">Leverage</a>.</span></div>
+    </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">Daily transactions and active addresses are under <a href="#usage">Private activity</a>, and ZEC in each shielded pool over time is under <a href="#pools">Pools over time</a>. Download all of these as <a href="data/activity.json">activity.json</a>.</p>
+  </div>
+</section>
+
+<section class="dark" id="pq">
+  <div class="codebg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Quantum readiness</p><h2>Post-quantum migration tracker</h2></div><p>Since NU8, transparent ZEC can move to Bonsai post-quantum addresses. Coins only gain the protection when their holders move them, so this is the number to watch.<a class="src" href="#src-pqblock" title="The Block — Zcash launches quantum-resistant transparent addresses">[32]</a> How to move: Zodl 3.23 supports it; see <a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener">ZODL's NU8 guide</a> and our <a href="guide.html#migrate">holder guide</a>.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">[25]</a></p></div>
+    <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Post-quantum migration figures">
+      <div class="card"><span class="k">ZEC in post-quantum addresses</span><div class="kpi-inline" style="color:#fff" id="pqNow">—</div><p class="small muted" id="pqAsOf" style="margin-top:10px"></p></div>
+      <div class="card"><span class="k">Share of transparent ZEC</span><div class="kpi-inline" style="color:#fff" id="pqShare">—</div><p class="small muted" style="margin-top:10px">Of <span id="pqT">≈12.1M</span> transparent ZEC.</p></div>
+      <div class="card"><span class="k">Shielded ZEC</span><p class="small">This tracker covers transparent balances. The <a href="roadmap.html#pq">Ironwood plan</a> would upgrade the existing pool in place. Jack Grigg estimates Q1 2027 for protection against counterfeiting.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">[26]</a><a class="src" href="#src-gspq" title="Grayscale — Zcash Fast-Tracks Its Post-Quantum Upgrade (17 Dec 2026)">[33]</a></p></div>
+    </div>
+    <div class="chart-card" id="pqCard" style="margin-top:24px">
+      <h3>ZEC held in post-quantum transparent addresses</h3>
+      <p class="sub">Daily, from NU8 activation (17 Dec 2026). Source: ZecHub dataset, from chain data.<a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">[4]</a></p>
+      <div id="pqChart" class="chart"></div>
+    </div>
+    <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.<a class="src" href="#src-zip274" title="ZIP 274: Bonsai, a post-quantum transparent signature scheme">[34]</a> A community member's measurement of mainnet transactions found each post-quantum input adds 7,903 bytes, against about 245 bytes for a whole one-input legacy transparent transaction. Through block <span class="mono">3,691,238</span>, 121 transactions had spent post-quantum inputs, and blocks averaged about 0.5% of the 2 MB limit, so the extra size has not strained capacity.<a class="src" href="#src-pqsize" title="Forum — NU8 PQ transparent spends: block space cost, measured on mainnet (19 Dec 2026)">[35]</a> Fees reflect the size: since NU8 the fee rule counts one action per 800 bytes of post-quantum input, so each such input is charged as about 10 actions.<a class="src" href="#src-zip317" title="ZIP 317: Proportional transfer fee mechanism">[30]</a></p>
+  </div>
+</section>
+
+<section class="white" id="dev">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Development activity</p><h2>Who is shipping code</h2></div>
+      <p>Commits to the main branch of key open-source repositories over the last 52 weeks. Commit counts are a rough proxy for activity, not quality, but a sustained drop would be a warning sign.</p>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px" id="devGrid">
+      <div class="chart-card" id="devCard" style="padding-left:0;padding-right:0;padding-top:0">
+        <h3>Weekly commits, all tracked repos</h3>
+        <p class="sub"><span id="dev90">—</span> commits in the last 90 days across <span id="devN">—</span> repositories.</p>
+        <div class="chart" id="devChart"></div>
+        <div class="chart-foot"><span>Source: GitHub API, default branches only (feature-branch work such as Crosslink's is undercounted).</span></div>
+      </div>
+      <div class="tbl-wrap" style="align-self:start"><table class="data fold" id="devTable"><thead><tr><th>Repository</th><th>Team</th><th class="n">90 days</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-node"><a href="https://mainnet.zcashexplorer.app/api" rel="noopener" target="_blank">Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)</a> — Primary chain data, read live</li><li id="src-blockchair"><a href="https://blockchair.com/zcash" rel="noopener" target="_blank">Blockchair — Zcash network stats</a> — Live</li><li id="src-foundrypr"><a href="https://www.businesswire.com/news/home/20260413929009/en/" rel="noopener" target="_blank">Foundry press release — Zcash mining pool (13 Apr 2026)</a></li><li id="src-zechubdata"><a href="https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash" rel="noopener" target="_blank">ZecHub open dataset (pool sizes, hashrate, lockbox)</a></li><li id="src-zip1018"><a href="https://zips.z.cash/zip-1018" rel="noopener" target="_blank">ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism</a></li><li id="src-zip235"><a href="https://zips.z.cash/zip-0235" rel="noopener" target="_blank">ZIP 235: Remove 60% of transaction fees from circulation</a></li><li id="src-zip237"><a href="https://zips.z.cash/zip-0237" rel="noopener" target="_blank">ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance</a></li><li id="src-checksigenv"><a href="https://www.checksig.com/eu/en/environmental-notice/" rel="noopener" target="_blank">CheckSig — Environmental notice (MiCA sustainability indicators; report by Crypto Risk Metrics, 25 Dec 2025): Zcash 322,297,411.65 kWh per calendar year</a></li><li id="src-okxmica"><a href="https://www.okx.com/cdn/assets/plugins/contentful/4nqoo8goeymu/46NGiqFmobitNV7O2NATG2/0f8a1156b773cdf72596cd230f9ef971/sustainability-indicators-2026-08-05.pdf" rel="noopener" target="_blank">OKCoin Europe (OKX) — Sustainability indicators for crypto-assets, MiCA Art. 66(5), 5 Aug 2026: overview table (Zcash 322,297,396.80 kWh per calendar year; Bitcoin 155,252,788,435.15)</a></li><li id="src-fortdcg"><a href="https://theblock.co/post/410565/dcgs-fortitude-acquires-nebraska-facility-zcash-mining" rel="noopener" target="_blank">The Block — DCG&#x27;s Fortitude acquires Nebraska facility for Zcash mining (2026)</a></li><li id="src-fortnov"><a href="https://phemex.com/news/article/fortitude-mining-mined-8269-zec-in-november-capturing-19-of-network-rewards-106104" rel="noopener" target="_blank">Phemex News — Fortitude Mining mined 8,269 ZEC in November 2026, 19.2% of Zcash block rewards</a></li><li id="src-cyphnov"><a href="https://cryptobriefing.com/cypherpunk-technologies-zcash-holdings-349261-zec/" rel="noopener" target="_blank">Crypto Briefing — Cypherpunk Technologies grows Zcash treasury to 349,261 ZEC (30 Nov 2026 update)</a></li><li id="src-crosslinkfaq"><a href="https://shieldedlabs.net/crosslink-faq/" rel="noopener" target="_blank">Shielded Labs — Crosslink FAQ</a></li><li id="src-zechubweekly"><a href="https://github.com/ZecHub/zechub-wiki/blob/main/public/data/zcash/ZecHubWeeklyZECmetrics.csv" rel="noopener" target="_blank">ZecHub — weekly Zcash metrics (transactions by pool, node counts), CSV</a></li><li id="src-sproutfreeze"><a href="https://cointelegraph.com/news/zcash-nu7-upgrade-15m-sprout-funds-unspendable" rel="noopener" target="_blank">Cointelegraph — Zcash NU7 upgrade leaves ≈12,224 Sprout ZEC unspendable (Nov 2026)</a></li><li id="src-nu63z"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — NU6.3 Ironwood upgrade</a></li><li id="src-zip280"><a href="https://zips.z.cash/zip-0280" rel="noopener" target="_blank">ZIP 280: NU8 deployment</a></li><li id="src-upnu5"><a href="https://z.cash/upgrade/nu5/" rel="noopener" target="_blank">z.cash — Network upgrade: NU5</a></li><li id="src-orchardpost"><a href="https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015" rel="noopener" target="_blank">Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)</a></li><li id="src-nu63"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — Network Upgrade 6.3 (Ironwood)</a></li><li id="src-nu7vote"><a href="https://forum.zcashcommunity.com/t/nu7-coinholder-vote/56912" rel="noopener" target="_blank">Forum — NU7 coinholder vote</a></li><li id="src-zodl3240"><a href="https://github.com/zodl-inc/zodl-android/releases/tag/3.24.0-4530" rel="noopener" target="_blank">ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow</a></li><li id="src-zodlios3240"><a href="https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439" rel="noopener" target="_blank">Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;</a></li><li id="src-ironwoodmove"><a href="https://support.zodl.com/article/42-moving-your-funds-to-ironwood" rel="noopener" target="_blank">Zodl support — Moving your funds to Ironwood</a></li><li id="src-zodlnu8"><a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener" target="_blank">ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)</a></li><li id="src-saplingpause"><a href="https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414" rel="noopener" target="_blank">Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)</a></li><li id="src-zfsappoll"><a href="https://forum.zcashcommunity.com/t/60477" rel="noopener" target="_blank">Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)</a></li><li id="src-cmactivity"><a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&amp;metrics=AdrActCnt,TxCnt&amp;frequency=1d&amp;page_size=30&amp;paging_from=end" rel="noopener" target="_blank">Coin Metrics Community API — Zcash daily active addresses (AdrActCnt) and transactions (TxCnt)</a></li><li id="src-bcvolume"><a href="https://api.blockchair.com/zcash/transactions?a=date,sum(output_total),sum(output_total_usd)&amp;q=time(2026-12-01..)" rel="noopener" target="_blank">Blockchair API — Zcash daily sum of transparent transaction outputs (ZEC and USD)</a></li><li id="src-zip317"><a href="https://zips.z.cash/zip-0317" rel="noopener" target="_blank">ZIP 317: Proportional transfer fee mechanism</a></li><li id="src-cmseries"><a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&amp;metrics=AdrBalCnt,FeeTotNtv,volume_reported_spot_usd_1d&amp;frequency=1d&amp;page_size=30&amp;paging_from=end" rel="noopener" target="_blank">Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume</a></li><li id="src-pqblock"><a href="https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903" rel="noopener" target="_blank">The Block — Zcash launches quantum-resistant transparent addresses</a></li><li id="src-gspq"><a href="https://www.grayscale.com/the-stack/zcash-fast-tracks-its-post-quantum-upgrade" rel="noopener" target="_blank">Grayscale — Zcash Fast-Tracks Its Post-Quantum Upgrade (17 Dec 2026)</a></li><li id="src-zip274"><a href="https://zips.z.cash/zip-0274" rel="noopener" target="_blank">ZIP 274: Bonsai, a post-quantum transparent signature scheme</a></li><li id="src-pqsize"><a href="https://forum.zcashcommunity.com/t/nu8-pq-transparent-spends-block-space-cost-measured-on-mainnet/60332" rel="noopener" target="_blank">Forum — NU8 PQ transparent spends: block space cost, measured on mainnet (19 Dec 2026)</a></li></ol></div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  ZGET("data/dev.json").then(D => {
+    const wk = D.weeks.slice(-52);
+    ZCHART.barChart(document.getElementById("devChart"), wk.map((w, i) => ({ label: new Date(w[0]).toLocaleDateString("en-GB", { timeZone: "UTC", month: "short", year: "2-digit" }), value: w[1], color: "#257de0" })), { height: 260, labelEvery: 8, valFmt: v => ZFMT.int(v) + " commits", label: "Weekly commits" });
+    document.getElementById("dev90").textContent = ZFMT.int(wk.slice(-13).reduce((a, w) => a + w[1], 0));
+    document.getElementById("devN").textContent = D.repos.length;
+    document.querySelector("#devTable tbody").innerHTML = D.repos.map(r => `<tr><td><a href="https://github.com/${r.repo}" rel="noopener" target="_blank">${r.name}</a></td><td class="small">${r.org}</td><td class="n">${ZFMT.int(r.c90)}</td></tr>`).join("");
+  }).catch(() => {});
+  const H = await ZGET("data/history.json").catch(() => null);
+  if (H && H.weekly && H.weekly.length > 10) {
+    const W = H.weekly.map((r) => [r[0], r[2] / r[1] * 100]), last = W.at(-1);
+    const yr = H.weekly.reduce((b, r) => Math.abs(r[0] - (last[0] - 365 * 864e5)) < Math.abs(b[0] - (last[0] - 365 * 864e5)) ? r : b);
+    const pk = W.reduce((a, b) => (b[1] > a[1] ? b : a));
+    document.getElementById("usNow").textContent = last[1].toFixed(0) + "%";
+    document.getElementById("usNowS").textContent = "of transactions, week of " + ZFMT.date(last[0]);
+    document.getElementById("usYr").textContent = (yr[2] / yr[1] * 100).toFixed(0) + "%";
+    document.getElementById("usYrS").textContent = "week of " + ZFMT.date(yr[0]);
+    document.getElementById("usPk").textContent = pk[1].toFixed(0) + "%";
+    document.getElementById("usPkS").textContent = "week of " + ZFMT.date(pk[0]);
+    ZCHART.lineChart(document.getElementById("usChart"), [{ name: "Shielded share", color: "#d39500", points: W }], { area: true, height: 260, yMin: 0, yMax: 100, yFmt: (v) => v.toFixed(1) + "%", axisFmt: (v) => v.toFixed(0) + "%", label: "Shielded share of weekly transactions" });
+    ZCHART.addTable(document.getElementById("usCard"), ["Week of", "All transactions", "Shielded", "Share"], H.weekly.slice().reverse().map((r) => [ZFMT.date(r[0]), ZFMT.int(r[1]), ZFMT.int(r[2]), (r[2] / r[1] * 100).toFixed(1) + "%"]));
+    const n = H.weekly.at(-1), items = [["Zebra", n[4], "#d39500", "Zcash Foundation"], ["Zakura", n[6], "#257de0", "built on Zebra"], ["zcashd", n[5], "#c9c1bb", "retired original client"]];
+    const max = Math.max(...items.map((r) => r[1]), 1);
+    document.getElementById("ndSub").textContent = "Week of " + ZFMT.date(n[0]) + ". Nodes identified by ZecHub's weekly crawl; nodes behind firewalls are not counted.";
+    document.getElementById("ndBars").innerHTML = items.map((r) => `<div class="hbar"><div class="hb-l"><b>${r[0]}</b><span class="small muted" style="display:block">${r[3]}</span></div><div class="hb-t"><div style="width:${Math.max(r[1] / max * 100, r[1] ? 1 : 0)}%;background:${r[2]}"></div></div><div class="hb-v num">${ZFMT.int(r[1])} nodes</div></div>`).join("");
+    ZCHART.addTable(document.getElementById("ndCard"), ["Week of", "Zebra", "Zakura", "zcashd"], H.weekly.slice(-26).reverse().map((r) => [ZFMT.date(r[0]), r[4], r[6], r[5]]));
+  } else document.getElementById("usage").remove();
+  if (H && H.pq && H.pq.length) {
+    const P = H.pq, l = P.at(-1);
+    document.getElementById("pqNow").textContent = ZFMT.int(l[1]) + " ZEC";
+    document.getElementById("pqShare").textContent = (l[1] / l[2] * 100).toFixed(l[1] / l[2] < .001 ? 3 : 2) + "%";
+    document.getElementById("pqT").textContent = ZFMT.compact(l[2]);
+    document.getElementById("pqAsOf").textContent = "At block " + ZFMT.int(l[3]) + " (" + ZFMT.date(l[0]) + ").";
+    if (P.length > 1) {
+      ZCHART.lineChart(document.getElementById("pqChart"), [{ name: "PQ", color: "#d39500", points: P.map(p => [p[0], p[1]]) }], { area: true, height: 220, yMin: 0, yFmt: v => ZFMT.int(v) + " ZEC", axisFmt: v => ZFMT.int(v), label: "ZEC in post-quantum transparent addresses" });
+      ZCHART.addTable(document.getElementById("pqCard"), ["Date", "PQ ZEC", "Transparent ZEC"], P.map(p => [ZFMT.date(p[0]), ZFMT.int(p[1]), ZFMT.int(p[2])]));
+    } else document.getElementById("pqCard").remove();
+  } else document.getElementById("pq").remove();
+  if (!H) return;
+  const hashBox = document.getElementById("hashChart");
+  const drawHash = (years) => {
+    const from = Date.now() - years * 365.25 * 864e5;
+    const pts = H.hashrate.filter(p => p[0] >= from);
+    ZCHART.lineChart(hashBox, [{ name: "Hashrate", color: "#d39500", points: pts }], { area: true, height: 300, yMin: 0, axisFmt: v => (v / 1e9).toFixed(0) + " GS", yFmt: v => (v / 1e9).toFixed(1) + " GSol/s", label: "Zcash hashrate" });
+  };
+  drawHash(3);
+  document.querySelectorAll("#hashRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#hashRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawHash(+b.dataset.y); });
+  ZCHART.addTable(document.getElementById("hashCard"), ["Week", "GSol/s"], H.hashrate.slice(-26).map(p => [ZFMT.date(p[0]), (p[1] / 1e9).toFixed(1)]));
+
+  const from = Date.UTC(2018, 9, 1), f = s => (H[s] || []).filter(p => p[0] >= from);
+  { // stacked: the top edge is total shielded ZEC
+    const xs = H.shielded.map((p) => p[0]).filter((t) => t >= from);
+    const carry = (s, start) => { const P = (H[s] || []).filter((p) => p[0] >= (start || 0)); let k = 0, v = 0; return xs.map((t) => { while (k < P.length && P[k][0] <= t + 36e5) v = P[k++][1]; return k ? v : 0; }); };
+    ZCHART.stackChart(document.getElementById("poolHist"), xs, [
+      { name: "Sprout", color: "#6a4ce2", vals: carry("sprout") },
+      { name: "Sapling", color: "#257de0", vals: carry("sapling") },
+      { name: "Orchard", color: "#e0558f", vals: carry("orchard", Date.UTC(2022, 4, 20)) },
+      { name: "Ironwood", color: "#d39500", vals: carry("ironwood", Date.UTC(2026, 6, 20)) },
+    ], { height: 340, axisFmt: (v) => v === 0 ? "0" : (v / 1e6).toFixed(v % 1e6 ? 1 : 0) + "M", tipFmt: (v) => ZFMT.zec(v), totalName: "All shielded", label: "ZEC by shielded pool, stacked; the top edge is total shielded ZEC", marksList: document.getElementById("phMarks"), marks: [{ x: Date.UTC(2022, 4, 31), label: "NU5: Orchard launches" }, { x: Date.UTC(2026, 5, 4), label: "Orchard bug made public" }, { x: Date.UTC(2026, 6, 28), label: "NU6.3: Ironwood launches" }, { x: Date.UTC(2026, 11, 17), label: "NU8: Sapling closed to deposits" }] });
+  }
+  const byWeek = (s) => Object.fromEntries((H[s] || []).map(p => [Math.round(p[0] / 6048e5), p[1]]));
+  const rows = H.shielded.filter((_, i) => i % 13 === 0 || i === H.shielded.length - 1);
+  const pools = ["ironwood", "sapling", "orchard", "sprout"].map(byWeek);
+  ZCHART.addTable(document.getElementById("poolHistCard"), ["Week", "Ironwood", "Sapling", "Orchard", "Sprout"], rows.filter(p => p[0] >= from).map(p => { const w = Math.round(p[0] / 6048e5); return [ZFMT.date(p[0]), ...pools.map(m => ZFMT.int(m[w] || 0))]; }));
+
+  if (H.shielded_tx) {
+    ZCHART.lineChart(document.getElementById("txChart"), [{ name: "Shielded tx", color: "#257de0", points: H.shielded_tx }], { height: 240, yMin: 0, yFmt: v => ZFMT.int(v), label: "Shielded transactions per day" });
+    ZCHART.addTable(document.getElementById("txCard"), ["Week", "Shielded tx / day"], H.shielded_tx.slice(-20).map(p => [ZFMT.date(p[0]), ZFMT.int(p[1])]));
+  }
+  const tot = Object.fromEntries(H.total.map(p => [Math.round(p[0] / 6048e5), p[1]]));
+  const share = H.shielded.map(p => [p[0], tot[Math.round(p[0] / 6048e5)] ? p[1] / tot[Math.round(p[0] / 6048e5)] * 100 : null]).filter(p => p[1] != null && p[0] >= Date.UTC(2019, 0, 1));
+  ZCHART.lineChart(document.getElementById("shareChart"), [{ name: "Shielded share", color: "#d39500", points: share }], { height: 240, yMin: 0, axisFmt: v => v + "%", yFmt: v => v.toFixed(1) + "%", label: "Shielded share of supply" });
+  ZCHART.addTable(document.getElementById("transCard"), ["Week", "Shielded %"], share.filter((_, i) => i % 13 === 0 || i === share.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(1) + "%"]));
+});
+
+/* Block producers from coinbase tags (data/miners.json) */
+document.addEventListener("DOMContentLoaded", () => ZGET("data/miners.json").then((M) => {
+  const box = document.getElementById("minersBars"); if (!box || !M) return;
+  const fmtD = (t) => new Date(t.replace(" ", "T") + "Z").toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+  document.getElementById("minersMeta").textContent = `Last ${M.n.toLocaleString("en-US")} blocks (${M.from.toLocaleString("en-US")}–${M.to.toLocaleString("en-US")}), ${fmtD(M.first)} to ${fmtD(M.last)} UTC.`;
+  const max = M.pools[0][1];
+  const named = (k) => !/^(No readable tag|Other tag|Unnamed pool)/.test(k);
+  const top = M.pools.filter(([k]) => named(k)).slice(0, 2), untag = (M.pools.find(([k]) => k === "No readable tag") || [0, 0])[1];
+  /* trend: largest named pool's share at the earliest reading at least 7 days back */
+  if (M.hist && M.hist.length > 1 && top.length) {
+    const back = M.hist.filter((h) => Date.parse(h[0]) <= Date.now() - 7 * 864e5).at(-1);
+    if (back && back[1][top[0][0]] != null) {
+      const now = top[0][1] / M.n * 100, then = back[1][top[0][0]], el = document.createElement("p");
+      el.className = "small muted"; el.style.margin = "8px 0 0";
+      el.textContent = `${top[0][0]}: ${now.toFixed(0)}% of recent blocks, vs ${then.toFixed(0)}% on ${new Date(back[0]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}.`;
+      document.getElementById("minersBars").after(el);
+    }
+  }
+  if (top.length === 2) document.getElementById("minersSum").textContent = `The two largest identified pools, ${top[0][0]} and ${top[1][0]}, made ${Math.round((top[0][1] + top[1][1]) / M.n * 100)}% of recent blocks, and ${Math.round(untag / M.n * 100)}% carry no readable tag.`;
+  box.innerHTML = M.pools.map(([k, v]) => `<div class="hbar"><div class="hb-l"><b>${k.replace(/</g, "&lt;")}</b></div><div class="hb-t"><div style="width:${v / max * 100}%;background:${named(k) ? "#d39500" : "#c9c1bb"}"></div></div><div class="hb-v num">${(v / M.n * 100).toFixed(1)}% · ${v.toLocaleString("en-US")} blocks</div></div>`).join("");
+}).catch(() => { const c = document.getElementById("minersCard"); if (c) c.hidden = true; }));
+
+/* Migration to Ironwood: live pool balances + 30-day change from the weekly history */
+document.addEventListener("DOMContentLoaded", async () => {
+  if (!document.getElementById("migr")) return;
+  const [L, H] = await Promise.all([window.ZLAST || new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true })), ZGET("data/history.json").catch(() => null)]);
+  const P = L && L.pools; if (!P) return;
+  const legacy = (P.sapling || 0) + (P.orchard || 0) + (P.sprout || 0), iw = P.ironwood || 0;
+  const k = (v) => ZFMT.int(Math.round(v / 1e3)) + "K ZEC";
+  document.getElementById("mgLeft").textContent = k(legacy);
+  document.getElementById("mgLeftSub").textContent = `Sapling ${k(P.sapling || 0)} · Orchard ${k(P.orchard || 0)} · Sprout ${k(P.sprout || 0)}`;
+  document.getElementById("mgShare").textContent = (iw / (iw + legacy) * 100).toFixed(1) + "%";
+  if (H) {
+    const sum = (t) => ["sapling", "orchard", "sprout"].reduce((a, n) => { const s = H[n] || []; let best = null; for (const p of s) if (p[0] <= t) best = p; return a + (best ? best[1] : 0); }, 0);
+    const t0 = Date.now() - 30 * 864e5, then = sum(t0), moved = then - legacy;
+    document.getElementById("mg30").textContent = (moved >= 0 ? "" : "+") + k(Math.abs(moved));
+    document.getElementById("mg30Sub").textContent = then ? `${(moved / then * 100).toFixed(0)}% of what was there 30 days ago` : "";
+  }
+  document.getElementById("migrAsOf").textContent = "Live pool balances from a public Zebra node";
+});
+
+/* Sapling exit tracker */
+document.addEventListener("DOMContentLoaded", async () => {
+  const H = await ZGET("data/history.json").catch(() => null), L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
+  const days = Math.ceil((Date.UTC(2027, 0, 12) - Date.now()) / 864e5);
+  document.getElementById("sxDays").textContent = days > 0 ? days : "—";
+  if (!H || !H.sapling) return;
+  const nu8 = Date.UTC(2026, 11, 17), base = H.sapling.filter((p) => p[0] <= nu8).at(-1), now = L && L.pools && L.pools.sapling;
+  if (base && now) { const d = now - base[1]; document.getElementById("sxChg").textContent = (d < 0 ? "−" : "+") + ZFMT.int(Math.abs(d)) + " ZEC"; document.getElementById("sxChgSub").textContent = `vs ${ZFMT.int(base[1])} ZEC on ${ZFMT.date(base[0])}, the last reading before NU8 (${(d < 0 ? "−" : "+") + Math.abs(d / base[1] * 100).toFixed(1)}%)`; }
+  if (base && now && now < base[1]) {  // average daily outflow since the last pre-NU8 reading (our arithmetic)
+    const perDay = (base[1] - now) / ((Date.now() - base[0]) / 864e5);
+    document.getElementById("sxChgSub").textContent += ` · about ${ZFMT.int(perDay)} ZEC a day on average`;
+    if (days > 0) document.getElementById("sxProj").textContent = ` · at that average pace, about ${ZFMT.compact(Math.max(0, now - perDay * days))} ZEC would still be in Sapling on 12 Jan (a straight-line projection; the pace could change)`;
+  }
+  if (now) {  // most recent change: the reading 20–72 hours back (same rule as "This week in numbers")
+    const prev = H.sapling.filter((p) => p[0] <= Date.now() - 20 * 36e5 && p[0] >= Date.now() - 72 * 36e5).at(-1);
+    if (prev) {
+      const d = now - prev[1], hrs = (Date.now() - prev[0]) / 36e5;
+      document.getElementById("sxChgSub").textContent += ` · ${d < 0 ? "−" : "+"}${ZFMT.int(Math.abs(d))} ZEC ${hrs > 36 ? "since " + ZFMT.date(prev[0]).replace(/ \d{4}$/, "") : "in the last 24 hours"}`;
+    }
+  }
+  const pts = H.sapling.filter((p) => p[0] >= Date.UTC(2026, 9, 1)).map((p) => [p[0], p[1]]);
+  if (now) pts.push([Date.now(), now]);
+  const lo = Math.min(...pts.map((p) => p[1]));
+  ZCHART.lineChart(document.getElementById("sxChart"), [{ name: "Sapling", color: "#d39500", points: pts }], { area: false, height: 200, yMin: Math.floor(lo * 0.97 / 5000) * 5000, yFmt: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => ZFMT.compact(v), label: "ZEC in the Sapling pool since October 2026 (axis does not start at zero)", marks: [{ x: Date.UTC(2026, 6, 28), label: "Ironwood launches" }, { x: nu8, label: "NU8: Sapling closed to deposits" }, { x: Date.UTC(2026, 11, 22, 12), label: "Pause proposed; Zodl ships one-step Sapling move" }] });
+  ZCHART.addTable(document.getElementById("sapling-exit"), ["Date", "ZEC in Sapling"], pts.slice().reverse().map((p) => [ZFMT.date(p[0]), ZFMT.int(p[1])]));
+});
+</script>
+<script>
+/* Miner economics (live.json) */
+document.addEventListener("DOMContentLoaded", () => (window.ZLAST ? Promise.resolve(window.ZLAST) : new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }))).then((L) => {
+  const g = document.getElementById("meGrid"); if (!g || !L || !L.blocks24 || !L.price) return;
+  const sub = L.blocks24 * 0.5208 * 0.8, fees = L.fee_avg_zec && L.tx24 ? L.fee_avg_zec * L.tx24 : null;
+  const usd = sub * L.price, hp = L.hashrate ? usd / (L.hashrate / 1e9) : null;
+  const k = (v, l, d) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div>${d ? `<div class="d">${d}</div>` : ""}</div>`;
+  g.innerHTML = k(ZFMT.int(sub) + " ZEC", "Paid to miners, 24h", ZFMT.compact(usd, "$")) +
+    k(fees != null ? fees.toFixed(1) + " ZEC" : "—", "All fees paid, 24h", fees != null ? ZFMT.compact(fees * L.price, "$") : "") +
+    k(fees != null ? (fees / (sub + fees) * 100).toFixed(2) + "%" : "—", "Fees as share of miner-side income", "before the 60% fee removal") +
+    k(hp != null ? "$" + ZFMT.int(hp) : "—", "Hashprice", "per GSol/s per day");
+}).catch(() => {}));
+</script>
+<script>
+/* Daily activity (Coin Metrics) */
+document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").then((A) => {
+  const R = A && A.rows; if (!R || R.length < 30) { document.getElementById("actCard").hidden = true; return; }
+  const ma = (k) => R.map((r, i) => i < 6 ? null : [Date.parse(r[0]), R.slice(i - 6, i + 1).reduce((a, x) => a + x[k], 0) / 7]).filter(Boolean);
+  ZCHART.lineChart(document.getElementById("actChart"), [{ name: "Transactions", color: "#d39500", points: ma(2) }, { name: "Transparent active addresses", color: "#8a7f78", points: ma(1) }], { height: 260, yMin: 0, tipY: (v) => ZFMT.int(v) + " a day", axisFmt: (v) => Math.round(v / 1000) + "K", label: "Daily transactions and transparent active addresses, 7-day average" });
+  ZCHART.addTable(document.getElementById("actCard"), ["Date", "Transactions", "Transparent active addresses"], R.slice(-60).reverse().map((r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[2]), ZFMT.int(r[1])]));
+}).catch(() => { const c = document.getElementById("actCard"); if (c) c.hidden = true; }));
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").then((A) => {
+  const R = (A && A.rows) || [];
+  const ma = (k, n = 30) => { const out = []; for (let i = n - 1; i < R.length; i++) { const w = R.slice(i - n + 1, i + 1).map((r) => r[k]).filter((v) => v != null); if (w.length >= n * 0.8) out.push([Date.parse(R[i][0]), w.reduce((a, v) => a + v, 0) / w.length]); } return out; };
+  const lastOf = (k) => { for (let i = R.length - 1; i >= 0; i--) if (R[i][k] != null) return R[i]; return null; };
+  const M = (v) => "$" + (v >= 1e9 ? (v / 1e9).toFixed(2) + "B" : Math.round(v / 1e6) + "M");
+  const set = (id, k, f) => { const r = lastOf(k); document.getElementById(id).textContent = r ? f(r) + " (" + ZFMT.date(Date.parse(r[0])) + ")" : "—"; };
+  const draw = (card, chart, k, name, color, tipY, axisFmt, table) => {
+    const pts = ma(k); if (pts.length < 30) { document.getElementById(card).hidden = true; return; }
+    ZCHART.lineChart(document.getElementById(chart), [{ name, color, points: pts }], { height: 260, yMin: 0, tipY, axisFmt, endFmt: axisFmt, label: name + ", 30-day average" });
+    ZCHART.addTable(document.getElementById(card), table[0], R.filter((r) => r[k] != null).slice(-60).reverse().map(table[1]));
+  };
+  draw("volCard", "volChart", 6, "Transparent output value (ZEC)", "#d39500", (v) => ZFMT.int(v) + " ZEC a day", (v) => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : Math.round(v / 1000) + "K",
+    [["Date", "ZEC", "US$"], (r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[6]), M(r[7])]]);
+  set("volLast", 7, (r) => M(r[7]) + ", " + ZFMT.int(r[6]) + " ZEC");
+  draw("feeCard", "feeChart", 4, "Total fees (ZEC)", "#d39500", (v) => v.toFixed(2) + " ZEC a day", (v) => String(+v.toFixed(2)),
+    [["Date", "Fees (ZEC)"], (r) => [ZFMT.date(Date.parse(r[0])), r[4].toFixed(3)]]);
+  set("feeLast", 4, (r) => r[4].toFixed(2) + " ZEC");
+  draw("balCard", "balChart", 3, "Transparent addresses with a balance", "#8a7f78", (v) => ZFMT.int(v), (v) => Math.round(v / 1000) + "K",
+    [["Date", "Addresses with a balance"], (r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[3])]]);
+  set("balLast", 3, (r) => ZFMT.int(r[3]));
+  draw("spotCard", "spotChart", 5, "Spot trading volume (US$)", "#d39500", (v) => M(v) + " a day", (v) => v >= 1e9 ? "$" + v / 1e9 + "B" : "$" + Math.round(v / 1e6) + "M",
+    [["Date", "Spot volume (US$)"], (r) => [ZFMT.date(Date.parse(r[0])), M(r[5])]]);
+  set("spotLast", 5, (r) => M(r[5]));
+}).catch(() => { ["volCard", "feeCard", "balCard", "spotCard"].forEach((id) => { const c = document.getElementById(id); if (c) c.hidden = true; }); }));
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">Investor Relations<small style="color:#8f8580">Community-run · for prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a> · <a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      Independent and community-run. This site is built by a ZEC holder for holders and is not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation; it is used here only to name the network described. Nothing here is investment, legal or tax advice, or an offer or solicitation to buy or sell any asset. Crypto-assets are volatile and you can lose all of the money you invest. Facts are sourced and dated, but they can be wrong or out of date: check the primary source before relying on anything. Live figures come from public APIs (CoinGecko, a public Zcash node explorer, Blockchair) and may lag or be unavailable.
+      <br>This page was fact-checked claim by claim against primary sources on <span class="num">22 December 2026</span>; <a href="about.html?page=network#corrections">6 corrections logged</a>.<br>Last built <span class="num">26 December 2026</span>. No cookies, no analytics, no third-party fonts.
+      <br><a href="https://github.com/QwQiao/zec-ir/issues/new?title=Error%20on%20network.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

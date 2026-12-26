@@ -1,0 +1,770 @@
+[
+ {
+  "d": "2026-12-23",
+  "page": "faq.html#dec22",
+  "was": "ZEC rose from about $600 to as high as $750 on 22 December",
+  "now": "ZEC rose from about $600 to above $800 (CoinGecko hourly: ≈$596 at 18:00 UTC, ≈$806 at 23:00 UTC)",
+  "why": "$750 was The Block's figure at publication, not the day's high (also fixed in the Q4 report and the 22 Dec holder update)",
+  "src": "cghourly22"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "risks.html#sprout",
+  "was": "draft ZIP #1582 would close the pools to new notes, so no new funds could be created in them",
+  "now": "…to new spendable notes, so no one could pay new funds into either pool",
+  "why": "Precision: Orchard actions still add zero-value commitments (independent re-check)",
+  "src": "closezippr"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "roadmap.html#pq",
+  "was": "Zakura v1.11.0 supported until around 4 January",
+  "now": "around 4–5 January",
+  "why": "The release header says 4 Jan; its changelog projects 5 Jan, 19:00 UTC",
+  "src": "zakura1110"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "roadmap.html",
+  "was": "Open commitment: Sapling-to-Ironwood move in Zodl, in development",
+  "now": "Moved to Promised vs shipped: shipped 22 Dec 2026 in Zodl 3.24.0",
+  "why": "Update, not an error",
+  "src": "zodl3240"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "guide.html#nu8",
+  "was": "Zodl's Sapling-to-Ironwood tool is still in development",
+  "now": "Zodl for Android 3.24.0 (22 Dec 2026) added a one-step Sapling-to-Ironwood migration; a more private method is coming",
+  "why": "Update, not an error: ZODL shipped the tool (also updated on faq, invest and network)",
+  "src": "zodl3240"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "leverage.html#evmoves",
+  "was": "Anthropic publishes post-quantum research notes on Zcash",
+  "now": "Anthropic research note uses Zcash as a post-quantum case study",
+  "why": "Only one note in Anthropic's set is about Zcash, and it states it is not a proposal for Zcash (independent review)",
+  "src": "anthpqz"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "tokenomics.html#devmoney",
+  "was": "Today that 20% accrues in on-chain lockboxes",
+  "now": "From Nov 2024, 12% went to a lockbox and 8% to Zcash Community Grants; since NU8 the whole 20% accrues in lockboxes",
+  "why": "The earlier wording implied the full 20% had been locked since Nov 2024 (independent review)",
+  "src": "zip1015,zip1018"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "leverage.html#lev",
+  "was": "OKX funding from the predicted rate for the current period",
+  "now": "OKX funding from the last settled rate",
+  "why": "OKX's fundingRate field is a live prediction; settFundingRate is what was paid (independent review)",
+  "src": "okxapi"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "research.html",
+  "was": "names Zcash “the market leader” in financial privacy",
+  "now": "names financial privacy one of its themes to watch, with Zcash as its example",
+  "why": "Independent fact-check could not find the quoted phrase in the outlook or its coverage",
+  "src": "gs2027"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "network.html#hashCard",
+  "was": "roughly 2.5 to 5 times",
+  "now": "roughly 2 to 5 times",
+  "why": "≈38 GSol/s against the highest December 2025 weekly reading (≈17) is about 2.2×; our 22 Dec correction rounded the lower bound up",
+  "src": "zechubdata"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "report.html#2026-Q1",
+  "was": "The first quarter used the end of the annual review as its comparison date. Quarter labels showed the first day of the next quarter.",
+  "now": "Each quarter compares with its own opening balance. Q1 2026 runs from the 1 Jan baseline through 31 Mar.",
+  "why": "The report used menu order to choose the comparison period. The annual review appeared before Q1.",
+  "src": "cg,zechubdata"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "report.html#2026-Q3",
+  "was": "Development lockboxes included the grant fund, showing 145.0K ZEC for Q3 2026.",
+  "now": "The report shows 66.8K ZEC in protocol lockboxes for Q3 and lists the grant balance separately with the observation date.",
+  "why": "The Coinholder-Controlled Fund holds previously released funds that can pay approved grants.",
+  "src": "zechubdata,zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html#thesis",
+  "was": "Bitcoin's monetary policy … and no premine",
+  "now": "Fixed cap and halvings … no premine, but 20% of 2016–2020 issuance went to a Founders' Reward and 20% of new issuance goes to development lockboxes",
+  "why": "The headline omitted insider allocation that other pages disclose (independent review); also in es/pt/tr",
+  "src": "eccfr,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "report.html#2026",
+  "was": "Jan: … re-formed as ZODL, which raised a $25M seed",
+  "now": "… which in March raised a $25M seed",
+  "why": "The raise was in March (governance page); the January card implied otherwise",
+  "src": "zodlraise"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#hashCard",
+  "was": "about fourfold in a year, from ≈10 GSol/s in early December 2025",
+  "now": "roughly 2.5 to 5 times: weekly readings of ≈8.5–17 GSol/s in December 2025 against ≈38–42 GSol/s in December 2026",
+  "why": "December 2025 weekly readings varied; the deck had been corrected but network and debate pages still used one low baseline (independent review)",
+  "src": "zechubdata"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "roadmap.html#pq",
+  "was": "ZIP 2005 specifies the recovery protocol. The date estimate for Ironwood read like a deadline.",
+  "now": "ZIP 2005 outlines recovery. The in-place upgrade, recovery, privacy for new payments and protection against counterfeiting have separate design and scheduling questions.",
+  "why": "The teams describe a plan. The developer trackers still list open decisions. Clarified the holder guides and overviews in English, Spanish, Portuguese and Turkish.",
+  "src": "zip2005,saplingpause,nu9priv,nu10goals,gspq"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#technical",
+  "was": "Ironwood is formally verified. A bug inside one pool cannot create ZEC beyond what went in.",
+  "now": "The published proof covers balance integrity in a model under stated assumptions. Pool accounting caps withdrawals and cannot verify individual notes.",
+  "why": "The previous wording blurred the difference between a proof about protocol rules and the public check on withdrawals. Also clarified the FAQ, glossary, overview, debate, report and roadmap.",
+  "src": "iwbalance,iwscope,iwturn,iwcheck"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "guide.html#nu8",
+  "was": "Paused funds are not lost; Sapling and Orchard were not designed for recovery",
+  "now": "Paused funds could not move; standard seed-phrase wallets are expected to be recoverable; NU9 plans recovery for Sapling and Orchard, non-standard keys may not be covered",
+  "why": "The proposal conditions recovery on standard keys and plans recovery circuits for Sapling and Orchard (also fixed in FAQ, glossary, holder update, es/pt/tr guides, debate)",
+  "src": "saplingpause"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#sapling-poll",
+  "was": "A coinholder poll and a ZCAP poll, both non-binding",
+  "now": "A non-binding coinholder poll and a ZCAP poll",
+  "why": "The proposal calls only the coinholder poll non-binding (also fixed in risks, guide, FAQ, holder update)",
+  "src": "saplingpause"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "debate.html#tech",
+  "was": "post-quantum proofs run 60 to 286 kB against 6 to 18 kB for Tachyon's",
+  "now": "final proofs run 60 to 84 kB against 17.7 kB, though shared across many payments each costs under 1 kB",
+  "why": "The earlier range mixed merging and final proof sizes and left out per-payment cost",
+  "src": "anthpqz"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html#exchanges",
+  "was": "Kraken: check current policy; Binance: varies by region; OKX: varies",
+  "now": "Kraken, Binance and OKX: transparent only (Binance deposits via a TEX address)",
+  "why": "Kraken's address-format page (updated 15 Dec 2026) and ZecHub's exchange list give specifics",
+  "src": "krakenaddr,zechubcex,zip320"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "leverage.html",
+  "was": "2025: ZEC +843% (year measured to CoinGecko's 31 Dec 00:00 UTC price, in effect the 30 Dec close)",
+  "now": "Years measured from 1 Jan 00:00 UTC (the 31 Dec close) to the next 1 Jan; 2025 +779%",
+  "why": "Independent check: the 31 Dec 00:00 point is the start of 31 December, not the year's last close (also fixed on the factsheet)",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#energy",
+  "was": "Disclosures by CheckSig and OKX both put Zcash at about 322 million kWh (read as two independent estimates)",
+  "now": "Both disclosures were prepared by the same vendor, Crypto Risk Metrics; the Bitcoin ratio is ≈480× in OKX's table, ≈610× in CheckSig's",
+  "why": "Same vendor, so not independent confirmation; ratio depends on report",
+  "src": "checksigenv,okxmica"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#votes",
+  "was": "Each needs 420,000 ZEC participating",
+  "now": "Each needs a 420,000 ZEC quorum",
+  "why": "ZecBlock lists the 420,000 ZEC minimum per poll part; the forum post doesn't say per proposal",
+  "src": "ccfq4,zecblockgov"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#howtovote",
+  "was": "How to vote (official thread, with step-by-step guides and every proposal)",
+  "now": "Official announcement (rules and links to every proposal) plus our own three-step guide and the independent ZecBlock guide",
+  "why": "The forum post has the rules and links but no step-by-step instructions; it points voters to ZecBlock",
+  "src": "ccfq4,zecblockgov"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#energy",
+  "was": "estimate covers the year to 24 December 2025; hashrate 4.9× its average over that year",
+  "now": "reports dated 25 Dec 2025 (CheckSig) and 5 Aug 2026 (OKX) give the same figure; hashrate 4.9× its 2025 average",
+  "why": "The reporting period was not confirmed in the source text; we now compare with calendar-2025 hashrate and cite a second disclosure",
+  "src": "checksigenv,okxmica"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "guide.html (and guide-es/pt/tr)",
+  "was": "Ironwood notes are quantum-recoverable",
+  "now": "designed to be recoverable after a quantum attack, once a future upgrade deploys a recovery protocol; freeze draft dated 20 Dec 2026",
+  "why": "Recovery depends on a future upgrade",
+  "src": "zip2005,freezedraft"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "roadmap.html#pq",
+  "was": "If a quantum threat emerged, owners could still prove ownership and recover funds",
+  "now": "a future upgrade deploying the ZIP 2005 recovery protocol would let owners recover funds; freeze draft dated, no date set",
+  "why": "Recovery depends on a future upgrade (per the freeze draft and ZIP 2005); same fix as risks.html",
+  "src": "zip2005,freezedraft"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "faq.html#why-down",
+  "was": "ZCSH holdings have risen since 20 Nov, net creations, not outflows, from late November to mid December",
+  "now": "Bottomed ≈526,800 (20 Nov), rose to ≈582,700 (7 Dec), eased to ≈567,000; net creations since the low ≈40,000 ZEC",
+  "why": "Holdings fell 7 trading days in a row (7–16 Dec); the original wording hid that",
+  "src": "zcshxls"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html",
+  "was": "Ironwood notes are designed to be recoverable later",
+  "now": "recoverable once a future upgrade deploys a recovery protocol",
+  "why": "The draft ZIP makes Ironwood recovery conditional on a future upgrade too",
+  "src": "freezedraft"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "calendar.html",
+  "was": "Fee-reinvestment pledge runs out by 25 Aug 2027, counted from the listing; for Zcash development and marketing",
+  "now": "By 24 Aug 2027, 12 months from the registration's effectiveness; also covers marketing the trust itself",
+  "why": "The prospectus counts from effectiveness (EDGAR EFFECT 24 Aug 2026) and includes trust marketing",
+  "src": "zcsh424"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "es.html / pt.html / tr.html",
+  "was": "every payout can be checked on-chain; 70,863 (US digit grouping)",
+  "now": "every outflow from the fund is publicly recorded on-chain; 70.863, and live numbers now use local separators",
+  "why": "Shielded recipients aren't visible; in these languages a comma is the decimal mark",
+  "src": "ccfaddr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#volatility",
+  "was": "daily closes, $621 on 4 June to $362 on 7 June",
+  "now": "$621 just before the disclosure to $362 three days later (CoinGecko prices at 00:00 UTC on 4 and 7 June)",
+  "why": "Precision: CoinGecko's daily points are 00:00 UTC prices, i.e. the previous day's close, so 'close on 4 June' mislabelled the day. Figures unchanged.",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#volatility",
+  "was": "ZEC fell more than 30% within days of the Orchard disclosure",
+  "now": "ZEC fell about 42% in three days (daily closes $621 on 4 June to $362 on 7 June 2026); intraday estimates run higher",
+  "why": "Understated. CoinGecko daily closes show a 42% fall, and Bitwise's S-1 puts the two-day decline at about 60%.",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "report.html",
+  "was": "ZEC 'peaked at about $1,650 (daily close, 27 Sep)', cited to reports that gave $1,249 and 'above $1,600'; the zcashd line credited Zakura without a source.",
+  "now": "'Reached about $1,650 on 27 Sep (CoinGecko daily price)', with CoinGecko cited; Zakura source added. Also merged two FAQ answers on staking into one.",
+  "why": "Independent re-check of claims added on 22 Dec.",
+  "src": "cg,zakura,crosslinkfaq"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "es.html, pt.html, tr.html",
+  "was": "21Shares ZCASH listed on Euronext Paris and Amsterdam; (ES/PT) the October security reviews 'found critical flaws'.",
+  "now": "Also listed on Borsa Italiana; the reviews 'reported critical findings', matching the English pages.",
+  "why": "Translations had not picked up two fixes made to the English pages earlier on 22 Dec.",
+  "src": "21sharesfs,quorint,quorintblog"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "documents.html",
+  "was": "ZIP 271 'Deferred dev fund lockbox disbursement'; ZIP 2005 'Quantum recoverability'; other ZIP titles paraphrased.",
+  "now": "Official titles: 'Dev Fund Extension and One-Time Disbursement', 'Ironwood Quantum Recoverability', '25-second Block Target Spacing', etc.",
+  "why": "The documents page should quote the rulebook exactly.",
+  "src": "zip271,zip2005,zip218,zip214,zip1018,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "documents.html",
+  "was": "Anchorage 8-K listed as filed by 'Grayscale Zcash Trust' on 29 Sep 2026; dates mixed event, period and filing dates.",
+  "now": "Registrant 'The Zcash ETF', filed 5 Oct 2026 (event 29 Sep); the table now uses EDGAR filing dates throughout.",
+  "why": "EDGAR filing record.",
+  "src": "zcshanchorage"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html",
+  "was": "21Shares ZCASH listed on Euronext Paris & Amsterdam.",
+  "now": "Also listed on Borsa Italiana.",
+  "why": "The 18 Dec 2026 factsheet lists three venues.",
+  "src": "21sharesfs"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "leverage.html#risk-stats",
+  "was": "For a few hours after the price history was extended to 2016: 'Worst fall from a high −99% (29 Oct 2016 to 5 Jul 2024)' and '185 days up >10%, 148 down' labelled as the past year.",
+  "now": "Past year only: worst fall −64% (30 Dec 2025 to 8 Mar 2026); 24 days up >10%, 16 down.",
+  "why": "The calculations used the whole series once older prices were added; the section says 'past year'.",
+  "src": "cg,coinmetrics"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "leverage.html",
+  "was": "'1-year range' of ZEC/BTC computed over the full history since 2016 (after the price backfill).",
+  "now": "Computed over the last 365 days.",
+  "why": "Range card mislabelled its own window once older prices were added.",
+  "src": "coinmetrics,cg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "deck.html",
+  "was": "≈10 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026",
+  "now": "Weekly readings of ≈8.5–17 GSol/s in Dec 2025 → ≈38–42 GSol/s in Dec 2026",
+  "why": "Dec 2025 weekly readings ranged 8.5–16.7 GSol/s; '≈10' understated the month.",
+  "src": "zechubdata"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "research.html",
+  "was": "Galaxy reports: disclosed interest 'None stated on the page'.",
+  "now": "Galaxy's standard disclosure: it may hold or trade assets discussed; no specific ZEC position stated.",
+  "why": "Both Galaxy pages carry a generic holdings disclosure.",
+  "src": "galaxyironwood,galaxysoared"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "research.html",
+  "was": "Grayscale report: ≈1 Apr 2026, by Zach Pandl; dated from coverage 'the day it came out'.",
+  "now": "By 1 Apr 2026; no author named.",
+  "why": "Coverage appeared by 31 Mar; the byline could not be confirmed from the report page (bot-blocked), and coverage attributes it inconsistently.",
+  "src": "cfigsai"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "verify.html",
+  "was": "Zebra is the reference implementation since zcashd's end of life.",
+  "now": "Zebra is the recommended replacement for zcashd.",
+  "why": "The end-of-life notice says 'recommended replacement'; Zakura (a Zebra fork) also runs much of the network.",
+  "src": "zcashdeol"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html#thesis",
+  "was": "The EU's AMLR bars exchanges from keeping accounts that allow anonymity-enhancing coins.",
+  "now": "…keeping crypto accounts that allow anonymisation of transactions, including through anonymity-enhancing coins.",
+  "why": "Closer to Art. 79's wording.",
+  "src": "amlr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html#thesis",
+  "was": "2026 brought … fights over grant funding.",
+  "now": "2026 brought … a coinholder vote to cut off Zcash Community Grants' funding.",
+  "why": "Specific, and sourced.",
+  "src": "bankless"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "guide.html#nu8",
+  "was": "“Full post-quantum protection for shielded ZEC” planned Jan–Q1 2027; “your ZEC can vote” / fund holders “cannot vote” stated as if a vote were open; Orchard move advice without its privacy trade-off; dilution notes said 20% goes to lockboxes without an end date and ignored the NSM.",
+  "now": "The Jan–Q1 2027 target is protection against quantum counterfeiting in Ironwood; full post-quantum privacy comes later. Votes are framed as future votes with snapshot eligibility. Orchard advice recommends Zodl's private migration option. Lockbox streams end at the 2028 halving; the 50,000 ZEC NSM removal and later re-issuance are noted as not modelled.",
+  "why": "Independent fact-check of content added on 22 Dec.",
+  "src": "pqgrigg,pqblock,zodlios,zip1018,zip214,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "report.html",
+  "was": "Sapling holders “moved to Ironwood”; “Zcash's eighth network upgrade”; Zebra 8.0 end of support conflated with its 5 Jan warning; holder-guide table listed only ZCSH and ZCASH; calendar's Epoch entry read like the Ironwood upgrade.",
+  "now": "Holders moved funds out of Sapling (no direct Sapling-to-Ironwood tool yet); Network Upgrade 8 (NU8), a label rather than a count; Zebra 8.0.x stops ≈12 Jan with warnings from ≈5 Jan; Valour added; Epoch named as a separate Shielded Labs pool design.",
+  "why": "Second sweep, covering the guide steps and quarterly-report events the first sweep could not read.",
+  "src": "cnsapling,zip280,cddec,valourpr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html",
+  "was": "Network fees are fractions of a cent (invest); first ETFs launched / 21Shares as an ETF (overview); brokerage answer and ES/PT/TR summaries omitted Valour; “wallets shield by default” (FAQ, risks); funding moved “to coinholder control” (tokenomics); NU8 poll implied to cover the lockbox (roadmap); polls “carried into NU7 and NU8” (governance); Crosslink “no ZIP” (roadmap); “no chain splits” (risks); large holders 5–6% (valuation); “Not since 2026” (FAQ).",
+  "now": "Fees ≈2 cents median; ETFs and ETPs; Valour listed everywhere; wallets such as Zodl shield by default; lockboxes plus a one-time-seeded coinholder fund; lockbox backed in the NU7.1 polls; funding and post-quantum polls carried into NU8; draft Crosslink ZIPs unmerged; no lasting mainnet split reported; ≈5.4%; “No.”",
+  "why": "A whole-site sweep for paraphrased copies of earlier corrections and facts stated differently on two pages.",
+  "src": "blockchair,valourpr,nu71,crosslinkzips,zip1016"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "faq.html",
+  "was": "Lockboxes spent only by coinholder vote or upgrade (FAQ); coinholders vote on spending the 12% share (bull vs bear); spendable only by vote or upgrade (ecosystem map).",
+  "now": "Lockboxes can pay out only once a future network upgrade adds a mechanism; coinholder votes direct a separate fund seeded by a one-time payout.",
+  "why": "Leftovers of the lockbox error corrected earlier today, found in a follow-up scan.",
+  "src": "zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "updates.html",
+  "was": "21 Dec letter: after the funding change, “Coinholders backed it: ≈1.63M ZEC voted in the 5–8 Dec poll.”",
+  "now": "The funding change was backed in the NU7.1 polls (≈2.3M ZEC, 99.2% for the lockbox); the 5–8 Dec poll covered NU8's security measures.",
+  "why": "The 5–8 Dec poll had no funding question (independent fact-check).",
+  "src": "nu71,pqpoll"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "es.html",
+  "was": "ES/PT/TR: ZEC “rose strongly in 2025 and 2026”; in Dubai licensed firms cannot use privacy tokens.",
+  "now": "Adds the ≈$1,650 September 2026 peak and the fall of more than half since; the Dubai ban is attributed to mainland Dubai (VARA).",
+  "why": "The translations left out the 2026 drawdown, and the DIFC changes its rules on 1 Jan 2027 (independent fact-check).",
+  "src": "cg,fortunepeak,vara2023"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "guide.html#wallet",
+  "was": "Use a wallet that shields by default, such as Zodl, or Zingo, Edge, Unstoppable or Vizor.",
+  "now": "Zodl is named; for other wallets, check for Ironwood support first, since Ironwood is the only shielded pool accepting deposits (all four languages). Also: delete the test restore, and sharing a viewing key cannot be undone.",
+  "why": "Shield-by-default and Ironwood support were unsourced for those wallets (independent fact-check).",
+  "src": "nu63z,zip280"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#regulatory",
+  "was": "The EU's AMLR bars service providers from handling “anonymity-enhancing coins” (also FAQ, bull vs bear, calendar, ES/PT/TR).",
+  "now": "It bars them from keeping accounts that allow “anonymisation or increased obfuscation of transactions, including through anonymity-enhancing coins” (Art. 79).",
+  "why": "Quoted from the regulation's text; “handling” overstated the rule (independent fact-check).",
+  "src": "amlr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "leverage.html",
+  "was": "One fifth of new ZEC goes to lockboxes that coinholders control.",
+  "now": "It goes to on-chain lockboxes that cannot currently pay out.",
+  "why": "ZIP 271/1018: no withdrawal mechanism for accrued lockbox funds (independent fact-check).",
+  "src": "zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "index.html",
+  "was": "Exchange-traded products: ZCSH, ZECX, ZCASH (and the bull case's issuer list) omitted Valour.",
+  "now": "Adds Valour's Zcash ETP in Sweden (1.9% fee, launched 29 Sep 2026).",
+  "why": "Incomplete list (independent fact-check).",
+  "src": "valourpr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "tokenomics.html#nsm",
+  "was": "Median fee about half a cent (≈$0.005), also on the factsheet and the bear case.",
+  "now": "About 2 cents: Blockchair's median of 3,000 zatoshi at ≈$615. The live figure is now computed from the ZEC fee times price.",
+  "why": "Blockchair's own USD fee field disagreed with its ZEC fee times its price (independent fact-check).",
+  "src": "blockchair"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "roadmap.html#pq",
+  "was": "NU8 backed by more than 99.8% of ≈1.63M ZEC; Tachyon aims for more than 50,000 private payments per second.",
+  "now": "More than 99.5% on each question (99.95% for post-quantum signatures); Tachyon aims for thousands of shielded transactions per second.",
+  "why": "Neither figure appears in the cited sources (independent fact-check).",
+  "src": "pqpoll,pqpollblock,cdtachyon"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#security",
+  "was": "Self-reported by two mining companies: Fortitude mined 8,269 ZEC.",
+  "now": "Fortitude's figure is a third-party analysis of chain data (OnchainBeat via Blockchair); only Cypherpunk's 5,199 ZEC is self-reported.",
+  "why": "Source attribution (independent fact-check).",
+  "src": "fortnov,cyphnov"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "tokenomics.html#funding",
+  "was": "Since NU6.1 the 12% lockbox has funded the Coinholder-Controlled Fund; spending the 20% needs coinholder approval.",
+  "now": "NU6.1 paid the lockbox out once (78,750 ZEC) to the fund's multisig; what has accrued since in either lockbox cannot be spent until a future ZIP defines how (also glossary).",
+  "why": "ZIP 271 specifies a one-time disbursement; ZIP 1018 says no withdrawal mechanism is defined (independent fact-check).",
+  "src": "zip271,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#mining",
+  "was": "Large corporate miners (Foundry, a DCG subsidiary, and Cypherpunk, ≈13%) add concentration.",
+  "now": "DCG's Fortitude Mining mined about 19% of November's block rewards; Cypherpunk reported about 13% of hashrate. Foundry is a pool, already counted above.",
+  "why": "Foundry runs a pool, not a fleet; DCG's miner is Fortitude (independent fact-check).",
+  "src": "fortnov,cyphq3pr"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "risks.html#ops",
+  "was": "Upgrade timelines are announced weeks ahead; each change was announced weeks to months ahead and backed by a coinholder poll.",
+  "now": "Scheduled upgrades are announced ahead, but emergency fixes are not (Orchard was paused within days in June 2026); the Sapling closure activated nine days after its poll.",
+  "why": "Overgeneralised (independent fact-check).",
+  "src": "orchardblockhead,pqpoll"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html#orgs",
+  "was": "Project Tachyon: independently funded.",
+  "now": "Funding includes a $738,942 coinholder grant (Q3 2026) for Ironwood formal verification.",
+  "why": "Q3 coinholder results list the grant (independent fact-check).",
+  "src": "ccfq3res"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "faq.html",
+  "was": "Regulated ETFs trade in the US and EU.",
+  "now": "ETFs in the US and exchange-traded products (ETPs) in Europe.",
+  "why": "The European products are ETPs, not ETFs (independent fact-check).",
+  "src": "21shares"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html#where",
+  "was": "Japan: we found no official rule published since [2018].",
+  "now": "Adds that Japan's exchange self-regulatory body (JVCEA) announced guidelines in 2018 barring members from listing high-anonymity coins such as Zcash.",
+  "why": "The old wording could be read as no formal restriction; the industry rule exists (independent fact-check).",
+  "src": "jvcea2018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html#where",
+  "was": "DIFC (DFSA): explicit ban since Jan 2026",
+  "now": "Privacy tokens prohibited in the DIFC since Nov 2022, widened to funds and derivatives in Jan 2026",
+  "why": "The ban dates to the DFSA's Crypto Tokens regime of 1 Nov 2022; the January 2026 rules widened it (independent fact-check).",
+  "src": "dfsa2022,dubaicd"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "guide.html#migrate",
+  "was": "Current wallets let you move Sapling funds to Ironwood; up-to-date wallets prompt you to move funds to Ironwood. Invest: “most current wallets do this automatically.”",
+  "now": "Zodl's Orchard-to-Ironwood tool is live; its Sapling-to-Ironwood tool is still in development (guide in all four languages, FAQ, invest and network pages).",
+  "why": "ZODL's 18 Dec NU8 guide says the Sapling tool is not yet available.",
+  "src": "zodlnu8,ironwoodmove"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "tr.html",
+  "was": "Turkish summary: the ETF and a listed company hold ≈5.6% of supply (September figures).",
+  "now": "≈5.4%, using ZCSH's 21 Dec and Cypherpunk's 30 Nov holdings, as on the English pages. Spanish and Portuguese now cite the same sources.",
+  "why": "ZCSH's holdings fell from 617,643 to 566,995 ZEC.",
+  "src": "zcshfund,cyphnov"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "calendar.html",
+  "was": "Calendar event titled “Post-quantum shielded upgrade.”",
+  "now": "“Post-quantum protection for Ironwood.”",
+  "why": "Same fix as on the roadmap: the work protects the existing Ironwood pool.",
+  "src": "pqgrigg"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "tokenomics.html#supply",
+  "was": "The supply projection credited the halving schedule to ZIP 218.",
+  "now": "ZIP 218 is cited for 25-second blocks and ZIP 237 for the halving schedule.",
+  "why": "ZIP 218 only changes the block time.",
+  "src": "zip218,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "network.html#security",
+  "was": "Crosslink “is meant partly to address” mining concentration.",
+  "now": "Crosslink would make confirmed blocks irreversible, protecting against rollbacks and double-spends.",
+  "why": "That is what the Crosslink FAQ says; it does not frame it as a fix for concentration.",
+  "src": "crosslinkfaq"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "governance.html",
+  "was": "Coinholders “vote on funding and, more and more, on direction.”",
+  "now": "Grant votes are binding; protocol polls are advisory, and the 2026 funding and post-quantum poll results were carried into NU8 (refined 22 Dec: not every poll outcome was adopted).",
+  "why": "Only coinholder-fund grant votes are binding under ZIP 1016.",
+  "src": "zip1016,nu7vote,zip1018"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "glossary.html",
+  "was": "ZCAP has “about 200 community members.”",
+  "now": "The member count is removed.",
+  "why": "No source for the number.",
+  "src": "zcgelect"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "faq.html",
+  "was": "Burned fees are re-issued “from about 2031.”",
+  "now": "Coinholders chose February 2031 in the NU7 vote; ZIP 237 sets the height.",
+  "why": "The date is a vote outcome and should be stated as one.",
+  "src": "nsm2031,zip237"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "ecosystem.html",
+  "was": "“Since 2026, no single company runs Zcash.”",
+  "now": "The ECC team resigned in January 2026 and formed ZODL; development is spread across several teams.",
+  "why": "Replace a characterization with what happened.",
+  "src": "eccquit,eccform"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "roadmap.html#history",
+  "was": "Launch was “the first production use of zk-SNARKs.”",
+  "now": "“The first widespread application of zk-SNARKs,” as z.cash puts it.",
+  "why": "We could not source the stronger claim.",
+  "src": "zksnark"
+ },
+ {
+  "d": "2026-12-22",
+  "page": "invest.html#where",
+  "was": "Japan: FSA pressure on exchanges stated as fact.",
+  "now": "“Reportedly,” as the 2018 reports say; the dead source link was replaced.",
+  "why": "The reports cite unnamed sources.",
+  "src": "japanfsa2018"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "tokenomics.html",
+  "was": "Launch paragraph said only “no premine sale.”",
+  "now": "It also discloses the Founders' Reward: 20% of block rewards for four years, 10% of eventual supply.",
+  "why": "Material to investors and was missing.",
+  "src": "eccfr,zip214"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "faq.html",
+  "was": "zk-SNARKs “hide everything within one large anonymity set.”",
+  "now": "Transactions are hidden among all notes in the same shielded pool.",
+  "why": "Each shielded pool is a separate anonymity set.",
+  "src": "zdocsaddr"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "invest.html#where",
+  "was": "South Korea: “major exchanges delisted ZEC in 2019.” EU: “expect exchanges to review ZEC.” Japan: “not offered by registered exchanges.”",
+  "now": "Names Upbit and the 2021 FSC rule; gives the EU compliance date; describes Japan's 2018 delistings.",
+  "why": "Each said more than its source.",
+  "src": "upbit2019,korea2021,amlr,coincheck2018"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "index.html#thesis",
+  "was": "Lockbox funds “can only be spent through coinholder votes.”",
+  "now": "Lockbox funds move only when a network upgrade releases them; coinholder-fund money is then granted by vote. Same fix in Spanish, Portuguese and Turkish.",
+  "why": "ZIPs 1016, 271 and 1018.",
+  "src": "zip1016,zip271,zip1018"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "roadmap.html#pq",
+  "was": "A “post-quantum shielded pool” (five places).",
+  "now": "Post-quantum protection for the existing Ironwood pool.",
+  "why": "The work upgrades Ironwood; it is not a new pool.",
+  "src": "pqgrigg"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "tokenomics.html#funding",
+  "was": "An earlier correction removed “2-of-3 multisig” as undocumented.",
+  "now": "Restored: ZIP 271 specifies a 2-of-3 multisig, now held by the Zcash Foundation, Shielded Labs and ZODL.",
+  "why": "Our earlier correction was wrong.",
+  "src": "zip271,ccfq4review"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "governance.html",
+  "was": "Coinholder polls “have decided nearly everything” in 2026.",
+  "now": "The 2026 polls on funding and post-quantum signatures were carried into NU8, though ZODL disputed the post-quantum poll's authority.",
+  "why": "Replace a generalization with the record.",
+  "src": "zip1018,pqpoll,zodlpos"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "risks.html#ops",
+  "was": "Lower-fee ETFs from Winklevoss and Bitwise.",
+  "now": "Only Winklevoss's 0.25% fee is known; Bitwise's filing leaves the fee blank.",
+  "why": "The Bitwise S-1 does not state a fee.",
+  "src": "winks1,bitwises1"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "guide.html",
+  "was": "Wallets move old funds to Ironwood automatically.",
+  "now": "Wallets let you move them, with a prompt you confirm.",
+  "why": "The move is not automatic.",
+  "src": "zip280"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "updates.html",
+  "was": "ZEC “fell about 22% over the month.”",
+  "now": "Dated figures: −12% for ZEC and −21% for Bitcoin, 21 Nov to 21 Dec.",
+  "why": "The original depended on the window chosen.",
+  "src": "cg"
+ },
+ {
+  "d": "2026-12-21",
+  "page": "invest.html",
+  "was": "Valour's product had the lowest fee of the ZEC products.",
+  "now": "Lowest among spot (unleveraged) products only.",
+  "why": "ZECX's net fee is lower.",
+  "src": "valourpr,zecx"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "governance.html",
+  "was": "The Sapling-pause polls opened on 23 December (stated for both polls on several pages).",
+  "now": "The ZCAP poll opened on 23 December; the Zcash Foundation says a coinholder poll runs over the same dates. Both close at 23:59 UTC on 5 January.",
+  "why": "The Foundation's post confirms only that the ZCAP poll opened; no coinholder voting link had been found.",
+  "src": "zfsappoll"
+ },
+ {
+  "d": "2026-12-23",
+  "page": "risks.html",
+  "was": "The co-authors would recommend pausing immediately … or sooner on other evidence of an imminent threat.",
+  "now": "They would recommend pausing immediately on a demonstrated attack under the stated cost, and may recommend pausing sooner on other evidence.",
+  "why": "The proposal says 'will' for the attack threshold but 'may' for other evidence.",
+  "src": "saplingpause"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "risks.html",
+  "was": "The planned post-quantum recovery cannot work for FROST keys.",
+  "now": "The first planned recovery will not support FROST keys; later support is possible but not scheduled.",
+  "why": "A developer reply in the Foundation's FROST thread says the limit is engineering time, not design; ZIP 2005 describes a FROST path.",
+  "src": "frostqsk"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "In October, users could swap directly into shielded ZEC.",
+  "now": "Zashi users could swap into ZEC and then shield it.",
+  "why": "Zodl's announcement says the swap delivers transparent ZEC, which the app then prompts you to shield.",
+  "src": "zashiswaps"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "When ZEC fell to $25, funding for the global ambassador program dried up.",
+  "now": "In January 2024 Zcash Community Grants suspended the program.",
+  "why": "The suspension notice is dated 9 Jan 2024; the $25 figure was a recollection, not a sourced price.",
+  "src": "ambpause"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "Much of the selling pressure from early founder and developer rewards is likely behind us.",
+  "now": "States the Foundation's recorded sales, including 233,055 ZEC sold in 2023–25, and that other holders' positions are not public.",
+  "why": "Speculative; the cited statements show most sales were recent.",
+  "src": "zfsales23,zfsales25"
+ },
+ {
+  "d": "2026-12-24",
+  "page": "index.html",
+  "was": "If savers held 1% of offshore household wealth in ZEC, its market cap would be $130 billion.",
+  "now": "1% of offshore household wealth is $130 billion.",
+  "why": "Holding that amount does not set the market cap, and no cited source makes the scenario.",
+  "src": "offshore23"
+ }
+]

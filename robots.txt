@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://casezcash.com/sitemap.xml

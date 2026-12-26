@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZEC leverage: funding rates, open interest, liquidations · ZEC Investor Relations (community-run)</title>
+<meta name="zsearch" content="leverage, derivatives, futures, perpetuals, perps, open interest, funding rate, funding rates by exchange, long short ratio, liquidations, taker volume, basis, volatility, coinglass, coinalyze, binance, bybit, hyperliquid">
+<meta name="description" content="ZEC perpetual futures across every major exchange: live funding rates by exchange, open-interest-weighted funding, open interest history by exchange, liquidations, long/short ratios and futures vs spot volume. Binance, Bybit, OKX, Hyperliquid, Gate, Bitget, MEXC, BingX, KuCoin and more.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="ZEC leverage: funding rates, open interest, liquidations · ZEC Investor Relations">
+<meta property="og:description" content="ZEC perpetual futures across every major exchange: live funding rates by exchange, open-interest-weighted funding, open interest history by exchange, liquidations, long/short ratios and futures vs spot volume. Binance, Bybit, OKX, Hyperliquid, Gate, Bitget, MEXC, BingX, KuCoin and more.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://casezcash.com/assets/img/og.png">
+<meta property="og:url" content="https://casezcash.com/leverage.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://casezcash.com/assets/img/og.png">
+<link rel="canonical" href="https://casezcash.com/leverage.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4de4dee541">
+<script src="assets/js/site.js?v=73ae204012" defer></script>
+</head>
+<body data-page="leverage" class="pg-leverage">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+
+  <a class="chain" href="network.html" aria-label="Live network status"><span class="cdot" aria-hidden="true"></span><span class="ck">Block</span> <span data-live="height">3,717,963</span><span class="cm"><span class="cs">/</span><span class="ck">NU8</span> active</span><span class="cs cx">/</span><span class="cx"><span class="ck">Block time</span> <span data-live="blocktime">25.0 s</span></span><span class="cs">/</span><span class="ck">Shielded</span> <span data-live="pct_shielded">28.7%</span></a>
+
+  <span class="bn-t">Community-run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Investor Relations home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name">Investor Relations<small>Community-run · for prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+        <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+        <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+        <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+        <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+        <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+        <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+        <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage" aria-current="page"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+    </nav>
+
+    <div class="ticker" aria-live="polite"><span>ZEC</span><b data-live="price">$803.97</b><span class="chg" data-live="chg24">+1.0%</span></div>
+
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero lv-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Leverage and derivatives</p>
+    <h1>ZEC futures, every major exchange.</h1>
+    <p class="lede">Funding rates, open interest, liquidations and positioning for ZEC perpetual futures, from <span id="lvN">all</span> exchanges, including all the largest. Leveraged positions can force sharp moves in both directions.</p>
+    <p class="asof" id="lvAsof">Loading</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="statstrip" id="lvStats">
+    <div class="stat"><div class="v" id="sOi">—</div><div class="l">Open interest</div><div class="d" id="sOiS">—</div></div>
+    <div class="stat"><div class="v" id="sFund">—</div><div class="l">Funding, annualized</div><div class="d" id="sFundS">weighted by open interest</div></div>
+    <div class="stat"><div class="v" id="sLiq">—</div><div class="l">Liquidations, last day</div><div class="d" id="sLiqS">—</div></div>
+    <div class="stat"><div class="v" id="sPct">—</div><div class="l">Open interest ÷ all ZEC</div><div class="d" id="sPctS">—</div></div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#lev">Funding by exchange</a><a href="#funding">Funding history</a><a href="#oi">Open interest</a><a href="#liquidations">Liquidations</a><a href="#positioning">Positioning</a><a href="#volume">Volume</a><a href="#risk-stats">Volatility</a><a href="#method">Method</a>
+</div></nav>
+
+<section id="lev">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Funding by exchange</p><h2>What longs pay shorts, right now</h2></div><p>Perpetual futures never expire. To keep their price near spot, one side pays the other at set intervals. Positive funding means longs pay shorts. Most exchanges charge a built-in 0.01% every 8 hours (about 11% a year) when positioning is neutral, so only rates away from that level are a signal.<a class="src" href="#src-hlfunding" title="Hyperliquid docs: funding (interest-rate component fixed at 0.01% every 8 hours)">[1]</a><a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a></p></div>
+    <div class="lv-cards" id="lvCards">
+      <div class="lv-card"><span class="k">Average funding</span><b id="cAvg">—</b><span class="s" id="cAvgS">weighted by open interest</span></div>
+      <div class="lv-card"><span class="k">Highest</span><b id="cHi">—</b><span class="s" id="cHiS">—</span></div>
+      <div class="lv-card"><span class="k">Lowest</span><b id="cLo">—</b><span class="s" id="cLoS">—</span></div>
+      <div class="lv-card"><span class="k">Spread</span><b id="cSp">—</b><span class="s">highest minus lowest, annualized</span></div>
+    </div>
+    <div class="tbl-wrap lv-tw"><table class="data lv-t" id="lvTable"><thead><tr><th>Exchange</th><th class="lv-x">Contract</th><th class="n lv-f">Funding</th><th class="n">Annualized</th><th class="n">Interval</th><th class="n lv-x">Next</th><th class="n">Open interest</th><th class="n lv-x">Share</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <p class="small muted" id="lvTnote" style="margin-top:10px">Funding is the rate for one interval. Annualized assumes the current rate holds for a year. Live data via Coinalyze and each exchange's public API, refreshed every hour.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a><a class="src" href="#src-gateapi" title="Gate API — ZEC_USDT perpetual: funding rate, interval, next funding time, open interest; funding history">[3]</a><a class="src" href="#src-bitgetapi" title="Bitget API — ZECUSDT perpetual: funding rate and interval, open interest (holding amount); funding history">[4]</a><a class="src" href="#src-kucoinapi" title="KuCoin Futures API — ZECUSDTM: funding rate, interval, open interest; funding history">[5]</a><a class="src" href="#src-mexcapi" title="MEXC Futures API — ZEC_USDT: funding rate, cycle, open interest; funding history">[6]</a><a class="src" href="#src-bingxapi" title="BingX API — ZEC-USDT perpetual: funding rate, interval, open interest; funding history">[7]</a><a class="src" href="#src-bitunixapi" title="Bitunix Futures API — ZECUSDT: funding rate and interval">[8]</a><a class="src" href="#src-asterapi" title="Aster API — ZECUSDT perpetual: funding rate, open interest">[9]</a><a class="src" href="#src-lighterapi" title="Lighter API — ZEC perpetual: open interest and funding rate">[10]</a></p>
+    <div class="chart-card" id="shareCard" style="margin-top:28px">
+      <h3>Share of open interest by exchange</h3>
+      <div id="shareBar"></div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="funding">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Funding history</p><h2>Funding over time</h2></div><p>The daily funding rate across exchanges, weighted by each exchange's open interest, with the price above it for context. Sustained funding well above the ~11% baseline means traders kept paying up to stay long.</p></div>
+    <div class="chart-card" id="fhCard" style="background:var(--bg)">
+      <div class="fl-head"><h3>ZEC price and open-interest-weighted funding</h3><div class="fl-tog" id="fhRange" role="group" aria-label="Time range"></div></div>
+      <p class="sub" style="margin:0 0 4px">Price: Binance ZECUSDT perpetual, daily close.</p>
+      <div id="fhPrice"></div>
+      <p class="sub" style="margin:14px 0 4px">Funding, annualized: green when longs pay, red when shorts pay. Dashed line: the ~11% baseline.</p>
+      <div id="fhBars" style="position:relative"></div>
+      <div class="chart-foot"><span>End-of-day funding rate of each market, annualized, weighted by that day's open interest. Covers exchanges with daily history on Coinalyze; see Method.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a></span></div>
+    </div>
+    <div class="chart-card" id="hmCard" style="background:var(--bg)">
+      <h3>Funding by exchange, last <span id="hmN">60</span> days</h3>
+      <p class="sub">Each cell is the exchange's end-of-day funding rate, annualized. Hover or tap a cell for the value.</p>
+      <div class="tbl-wrap lv-hmw"><div id="heat"></div></div>
+      <div class="lv-hml"><span>Shorts pay</span><i style="background:#b3261e"></i><i style="background:#e8a49f"></i><i style="background:#eeeae6"></i><i style="background:#9fd0ad"></i><i style="background:#1f7a3f"></i><span>Longs pay</span></div>
+    </div>
+    <div class="chart-card" id="avgCard" style="background:var(--bg)">
+      <h3>Average funding by exchange, annualized</h3>
+      <p class="sub">Average of daily end-of-day rates over each period. Roughly what holding a long position cost (positive) or earned (negative) per year, before fees.</p>
+      <div class="tbl-wrap"><table class="data lv-t" id="avgTable"><thead><tr><th>Exchange</th><th class="n">7 days</th><th class="n">30 days</th><th class="n">90 days</th><th class="n">1 year</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="oi">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Open interest</p><h2>How many positions are open</h2></div><p>Open interest is the value of futures contracts still open, each long-short pair counted once. Rising open interest means more leveraged positions; a sharp fall usually means positions were closed or liquidated. Some positions are hedges, such as basis trades against spot or ETF holdings.</p></div>
+    <div class="chart-card" id="oiCard">
+      <div class="fl-head"><h3 id="oiTitle">Open interest by exchange, US$</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fl-tog" id="oiUnit" role="group" aria-label="Unit"><button type="button" data-u="usd" aria-pressed="true">US$</button><button type="button" data-u="zec" aria-pressed="false">ZEC</button></div><div class="fl-tog" id="oiRange" role="group" aria-label="Time range"></div></div></div>
+      <div class="legend" id="oiLeg"></div>
+      <div id="oiChart" style="position:relative"></div>
+      <div class="chart-foot"><span id="oiFoot">Daily closing open interest. In ZEC, price moves don't change the figure, so it shows whether positions are really growing.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a></span></div>
+    </div>
+    <p class="small" id="lvDepth" style="margin:18px 0 0" hidden></p>
+  </div>
+</section>
+
+<section class="white" id="liquidations">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Liquidations</p><h2>Positions closed by force</h2></div><p>When a leveraged position's losses use up its margin, the exchange closes it. Long liquidations are forced selling, short liquidations forced buying; large clusters often mark sharp turns in price.</p></div>
+    <div class="chart-card" id="lqCard" style="background:var(--bg)">
+      <div class="fl-head"><h3>Daily liquidations, US$</h3><div class="fl-tog" id="lqRange" role="group" aria-label="Time range"></div></div>
+      <div class="legend"><span><i style="background:#1f7a3f"></i>Shorts liquidated (above)</span><span><i style="background:#b3261e"></i>Longs liquidated (below)</span></div>
+      <div id="lqChart" style="position:relative"></div>
+      <div class="chart-foot"><span id="lqFoot"><a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="positioning">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Positioning</p><h2>Who is long, who is buying</h2></div><p>Two ways to see which way traders lean.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a></p></div>
+    <div class="tabset" data-label="Positioning">
+    <div class="chart-card" id="lsCard" data-tab="Long/short accounts">
+      <h3>Accounts long ÷ accounts short</h3>
+      <div class="legend"><span><i style="background:#d39500"></i>Binance</span><span><i style="background:#257de0"></i>Bybit</span></div>
+      <div id="lsChart"></div>
+      <div class="chart-foot"><span>Above 1, more accounts hold long positions than short. It counts accounts, not money: many small longs can face a few large shorts. Only Binance and Bybit publish this ratio.</span></div>
+    </div>
+    <div class="chart-card" id="tkCard" data-tab="Taker buy/sell">
+      <h3>Taker buy volume ÷ taker sell volume, all exchanges, 7-day average</h3>
+      <div id="tkChart"></div>
+      <div class="chart-foot"><span>Takers cross the spread to trade immediately. Above 1, aggressive buyers outweighed aggressive sellers across all futures markets with this data.</span></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="volume">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Volume</p><h2>Futures trading vs spot trading</h2></div><p>When futures volume runs far above spot volume, prices are being set mainly in leveraged markets.</p></div>
+    <div class="chart-card" id="fvCard" style="background:var(--bg)">
+      <h3>Daily volume, US$, 30-day average</h3>
+      <div class="legend"><span><i style="background:#d39500"></i>Futures, all exchanges tracked</span><span><i style="background:#8a7f78"></i>Spot, all exchanges tracked by Coin Metrics</span></div>
+      <div id="fvChart"></div>
+      <div class="chart-foot"><span>Exchange-reported volume, which can include wash trading.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a><a class="src" href="#src-cmseries" title="Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume">[11]</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="risk-stats">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Risk statistics</p><h2>How much ZEC moves</h2></div><p>Computed from daily closing prices (CoinGecko) for the past year, updated hourly.<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">[12]</a> Bitcoin's price is derived from the same feed, so both use identical days. Past volatility says nothing certain about the future.</p></div>
+    <div class="tabset" data-label="Risk statistics">
+    <div data-tab="Volatility" id="volTab">
+    <div class="grid g3 migr-k rstats" id="rstats">
+      <div class="card"><span class="k">Volatility, annualized</span><b id="rsVol">—</b><span class="small muted" id="rsVolS"></span></div>
+      <div class="card"><span class="k">Moves with Bitcoin?</span><b id="rsCor">—</b><span class="small muted" id="rsCorS"></span></div>
+      <div class="card"><span class="k">Worst fall from a high</span><b id="rsDD">—</b><span class="small muted" id="rsDDS"></span></div>
+    </div>
+    <p class="note" style="margin-top:14px" id="rsDays"></p>
+    <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
+    </div>
+    <div class="migr" id="evmoves" data-tab="After major events">
+      <div class="migr-h"><span class="up-k">How ZEC moved after major events</span><span class="small muted">7 days, daily closes</span></div>
+      <div class="tbl-wrap"><table class="data" id="evTable"><thead><tr><th class="ev-dt">Date</th><th>Event</th><th class="n">ZEC</th><th class="n">Bitcoin</th></tr></thead><tbody></tbody></table></div>
+      <p class="small" style="margin:12px 0 0">Change from the 00:00 UTC price on the event day to the same time seven days later; Bitcoin over the same days for context. Other news moved prices in the same weeks, so the table shows timing, not cause.<a class="src" href="#src-eccquit" title="CoinDesk — Zcash developer team behind ECC quits after governance clash">[13]</a><a class="src" href="#src-secclosed" title="The Block — Zcash Foundation says SEC has closed years-long probe">[14]</a><a class="src" href="#src-orchardpost" title="Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)">[15]</a><a class="src" href="#src-orchardtheblock" title="The Block — Security researcher finds Zcash vulnerability allowing &#x27;unlimited&#x27; counterfeit minting (4 Jun 2026)">[16]</a><a class="src" href="#src-ironwoodct" title="Cointelegraph — Zcash targets July 28 launch for Ironwood network upgrade (10 Jul 2026)">[17]</a><a class="src" href="#src-zcsh424" title="The Zcash ETF — prospectus 424B3, 25 Aug 2026">[18]</a><a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">[19]</a><a class="src" href="#src-pqblock" title="The Block — Zcash launches quantum-resistant transparent addresses">[20]</a><a class="src" href="#src-anthpqz" title="Anthropic crypto-notes — 000012: Exploring post-quantum cryptography through Zcash (by Claude; published 22 Dec 2026; &#x27;not a proposal for Zcash&#x27;)">[21]</a><a class="src" href="#src-theblockanth" title="The Block — Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes (22 Dec 2026)">[22]</a><a class="src" href="#src-cg" title="CoinGecko — Zcash market data">[12]</a></p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="method">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>Where the numbers come from</h2></div><p>All data is free and public, fetched every hour. Coinalyze's free API needs a key; the exchanges' own APIs need nothing.</p></div>
+    <div class="grid g3">
+      <div class="card line"><span class="k">Live table</span><p class="small" id="mLive">Binance, Bybit, OKX, Hyperliquid, Kraken, Deribit, HTX, Bitfinex, dYdX and WOO X via <a href="https://coinalyze.net/" rel="noopener">Coinalyze</a>. Gate, Bitget, KuCoin, MEXC, BingX, Bitunix, Aster and Lighter from each exchange's own public API. Intervals for markets read via Coinalyze are each exchange's published schedule.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a><a class="src" href="#src-gateapi" title="Gate API — ZEC_USDT perpetual: funding rate, interval, next funding time, open interest; funding history">[3]</a><a class="src" href="#src-bitgetapi" title="Bitget API — ZECUSDT perpetual: funding rate and interval, open interest (holding amount); funding history">[4]</a><a class="src" href="#src-kucoinapi" title="KuCoin Futures API — ZECUSDTM: funding rate, interval, open interest; funding history">[5]</a><a class="src" href="#src-mexcapi" title="MEXC Futures API — ZEC_USDT: funding rate, cycle, open interest; funding history">[6]</a><a class="src" href="#src-bingxapi" title="BingX API — ZEC-USDT perpetual: funding rate, interval, open interest; funding history">[7]</a><a class="src" href="#src-bitunixapi" title="Bitunix Futures API — ZECUSDT: funding rate and interval">[8]</a><a class="src" href="#src-asterapi" title="Aster API — ZECUSDT perpetual: funding rate, open interest">[9]</a><a class="src" href="#src-lighterapi" title="Lighter API — ZEC perpetual: open interest and funding rate">[10]</a></p></div>
+      <div class="card line"><span class="k">History</span><p class="small">Daily open interest, funding, liquidations, long/short ratios and volume come from Coinalyze, back to 2023 for the largest markets. Not every exchange reports every series, and some joined later, so totals have steps where coverage changes. Exchanges read directly add funding history from their own APIs; their open interest is in the live table only.<a class="src" href="#src-coinalyze" title="Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)">[2]</a></p></div>
+      <div class="card line"><span class="k">Not included</span><p class="small" id="mMiss">Exchanges with very small ZEC futures markets, and dated (expiring) futures. Bitunix publishes no open interest. Data from Coinalyze is credited as its terms ask.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">Not investment advice. Leverage cuts both ways. See the <a href="risks.html">risk factors</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-hlfunding"><a href="https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding" rel="noopener" target="_blank">Hyperliquid docs: funding (interest-rate component fixed at 0.01% every 8 hours)</a></li><li id="src-coinalyze"><a href="https://coinalyze.net/zcash/funding-rate/" rel="noopener" target="_blank">Coinalyze — ZEC perpetual futures across exchanges: funding rates, predicted funding, open interest, liquidations, long/short ratios, OHLCV (free API, live and daily history)</a></li><li id="src-gateapi"><a href="https://www.gate.com/docs/developers/apiv4/en/#futures" rel="noopener" target="_blank">Gate API — ZEC_USDT perpetual: funding rate, interval, next funding time, open interest; funding history</a></li><li id="src-bitgetapi"><a href="https://www.bitget.com/api-doc/contract/market/Get-Current-Funding-Rate" rel="noopener" target="_blank">Bitget API — ZECUSDT perpetual: funding rate and interval, open interest (holding amount); funding history</a></li><li id="src-kucoinapi"><a href="https://www.kucoin.com/docs-new/rest/futures-trading/market-data/get-symbol" rel="noopener" target="_blank">KuCoin Futures API — ZECUSDTM: funding rate, interval, open interest; funding history</a></li><li id="src-mexcapi"><a href="https://mexcdevelop.github.io/apidocs/contract_v1_en/" rel="noopener" target="_blank">MEXC Futures API — ZEC_USDT: funding rate, cycle, open interest; funding history</a></li><li id="src-bingxapi"><a href="https://bingx-api.github.io/docs/#/en-us/swapV2/market-api.html" rel="noopener" target="_blank">BingX API — ZEC-USDT perpetual: funding rate, interval, open interest; funding history</a></li><li id="src-bitunixapi"><a href="https://openapidoc.bitunix.com/doc/market/get_funding_rate.html" rel="noopener" target="_blank">Bitunix Futures API — ZECUSDT: funding rate and interval</a></li><li id="src-asterapi"><a href="https://github.com/asterdex/api-docs" rel="noopener" target="_blank">Aster API — ZECUSDT perpetual: funding rate, open interest</a></li><li id="src-lighterapi"><a href="https://apidocs.lighter.xyz/" rel="noopener" target="_blank">Lighter API — ZEC perpetual: open interest and funding rate</a></li><li id="src-cmseries"><a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&amp;metrics=AdrBalCnt,FeeTotNtv,volume_reported_spot_usd_1d&amp;frequency=1d&amp;page_size=30&amp;paging_from=end" rel="noopener" target="_blank">Coin Metrics Community API — Zcash daily addresses with a balance (AdrBalCnt), total fees (FeeTotNtv) and reported spot trading volume</a></li><li id="src-cg"><a href="https://www.coingecko.com/en/coins/zcash" rel="noopener" target="_blank">CoinGecko — Zcash market data</a> — Live</li><li id="src-eccquit"><a href="https://www.coindesk.com/tech/2026/01/08/zcash-developer-team-behind-ecc-quits-after-governance-clash-with-bootstrap-board" rel="noopener" target="_blank">CoinDesk — Zcash developer team behind ECC quits after governance clash</a></li><li id="src-secclosed"><a href="https://www.theblock.co/news/regulation/2026-01-14-zcash-foundation-says-sec-has-closed-book-on-years-long-probe-385629" rel="noopener" target="_blank">The Block — Zcash Foundation says SEC has closed years-long probe</a></li><li id="src-orchardpost"><a href="https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015" rel="noopener" target="_blank">Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)</a></li><li id="src-orchardtheblock"><a href="https://www.theblock.co/news/ecosystems/2026-06-04-zcash-vulnerability-zec-drops-403698" rel="noopener" target="_blank">The Block — Security researcher finds Zcash vulnerability allowing &#x27;unlimited&#x27; counterfeit minting (4 Jun 2026)</a></li><li id="src-ironwoodct"><a href="https://cointelegraph.com/news/zcash-targets-july-28-launch-for-ironwood-network-upgrade" rel="noopener" target="_blank">Cointelegraph — Zcash targets July 28 launch for Ironwood network upgrade (10 Jul 2026)</a></li><li id="src-zcsh424"><a href="https://www.sec.gov/Archives/edgar/data/0001720265/000119312526364568/zcsh__424b3_08.25.2026.htm" rel="noopener" target="_blank">The Zcash ETF — prospectus 424B3, 25 Aug 2026</a> — SEC EDGAR</li><li id="src-zip259"><a href="https://zips.z.cash/zip-0259" rel="noopener" target="_blank">ZIP 259: NU7 deployment</a></li><li id="src-pqblock"><a href="https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903" rel="noopener" target="_blank">The Block — Zcash launches quantum-resistant transparent addresses</a></li><li id="src-anthpqz"><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash" rel="noopener" target="_blank">Anthropic crypto-notes — 000012: Exploring post-quantum cryptography through Zcash (by Claude; published 22 Dec 2026; &#x27;not a proposal for Zcash&#x27;)</a></li><li id="src-theblockanth"><a href="https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611" rel="noopener" target="_blank">The Block — Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes (22 Dec 2026)</a></li></ol></div></section>
+
+<script>
+/* Perpetual futures across exchanges: data/coinalyze.json (hourly snapshot + daily history) */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [C, A] = await Promise.all([ZGET("data/coinalyze.json").catch(() => null), ZGET("data/activity.json").catch(() => null)]);
+  if (!C || !C.markets) { document.getElementById("lvAsof").textContent = "Futures data could not be loaded."; return; }
+  const narrow = () => innerWidth < 600, NS = "http://www.w3.org/2000/svg", mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const NAME = { Huobi: "HTX", "Gate.io": "Gate" }, nm = (x) => NAME[x] || x;
+  // funding interval in hours, as each exchange publishes it, for markets read via Coinalyze
+  const IH = { Binance: 8, Bybit: 8, OKX: 8, HTX: 8, Bitfinex: 8, "WOO X": 8, Deribit: 8, Hyperliquid: 1, dYdX: 1, Kraken: 1 };
+  const DIRECT = new Set((C.direct || []).map((d) => d.ex));
+  const now = Date.now(), nextOf = (ih) => ih ? Math.ceil((now + 1) / (ih * 36e5)) * ih * 36e5 : null;
+  const V = [
+    ...C.markets.filter((m) => !DIRECT.has(nm(m.ex))).map((m) => { const ex = nm(m.ex), ih = IH[ex] || null; return { ex, pair: m.pair, q: m.quote, fr: m.fr, ih, next: nextOf(ih), oi: m.oi_usd || null, s: m.s }; }),
+    ...(C.direct || []).map((d) => ({ ex: d.ex, pair: d.pair, fr: d.fr, ih: d.ih, next: d.next && d.next > now ? d.next : nextOf(d.ih), oi: d.oi_usd || null })),
+  ].filter((v) => v.fr != null || v.oi);
+  V.forEach((v) => { v.apr = v.fr != null && v.ih ? v.fr * (24 / v.ih) * 365 : null; });
+  V.sort((a, b) => (b.oi || 0) - (a.oi || 0));
+  const seen = new Set(); V.forEach((v) => { v.tag = seen.has(v.ex) && v.q ? v.q : ""; seen.add(v.ex); }); // second market on the same exchange
+  const tot = V.reduce((a, v) => a + (v.oi || 0), 0), exs = [...new Set(V.map((v) => v.ex))];
+  const pcs = (x, d = 2) => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d) + "%";
+  const cls = (x) => x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "";
+  const M = (v) => v == null ? "—" : "$" + (Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + "B" : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(Math.abs(v) >= 1e8 ? 0 : 1) + "M" : Math.round(v / 1e3) + "K");
+  const Mx = (v) => v === 0 ? "0" : "$" + (Math.abs(v) >= 1e9 ? +(v / 1e9).toFixed(1) + "B" : Math.abs(v) >= 1e6 ? +(v / 1e6).toFixed(0) + "M" : +(v / 1e3).toFixed(0) + "K");
+  const cnt = (ms) => { const m = Math.max(0, Math.round((ms - now) / 6e4)); return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + "m"; };
+  document.getElementById("lvN").textContent = exs.length;
+  document.getElementById("lvAsof").textContent = "Live table updated " + new Date(C.t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC · history through the previous day";
+
+  // live table
+  const fw = V.filter((v) => v.apr != null && v.oi), wavg = fw.reduce((a, v) => a + v.apr * v.oi, 0) / fw.reduce((a, v) => a + v.oi, 0);
+  const fa = V.filter((v) => v.apr != null && (v.oi == null || v.oi >= 1e6)), hi = fa.reduce((a, v) => v.apr > a.apr ? v : a, fa[0]), lo = fa.reduce((a, v) => v.apr < a.apr ? v : a, fa[0]);
+  document.querySelector("#lvTable tbody").innerHTML = V.map((v) => `<tr><td><b>${v.ex}</b>${v.tag ? ` <span class="small muted">${v.tag}</span>` : ""}</td><td class="mono small lv-x">${/^\d+$/.test(v.pair) ? "ZEC" : v.pair}</td><td class="n lv-f ${cls(v.fr)}">${v.fr == null ? "—" : (v.fr < 0 ? "−" : "") + Math.abs(v.fr).toFixed(4) + "%"}</td><td class="n ${cls(v.apr)}">${pcs(v.apr)}</td><td class="n">${v.ih ? v.ih + "h" : "—"}</td><td class="n lv-x">${v.next ? cnt(v.next) : "—"}</td><td class="n">${M(v.oi)}</td><td class="n lv-x">${v.oi ? (v.oi / tot * 100).toFixed(1) + "%" : "—"}</td></tr>`).join("");
+  document.querySelector("#lvTable tfoot").innerHTML = `<tr><td><b>All</b> <span class="small muted">${V.length} markets</span></td><td class="lv-x"></td><td class="n lv-f"></td><td class="n ${cls(wavg)}"><b>${pcs(wavg)}</b></td><td class="n"></td><td class="n lv-x"></td><td class="n"><b>${M(tot)}</b></td><td class="n lv-x">100%</td></tr>`;
+  const set = (id, t, c) => { const e = document.getElementById(id); e.textContent = t; if (c !== undefined) e.className = (e.className.replace(/\b(pos|neg)\b/g, "").trim() + " " + c).trim(); };
+  set("cAvg", pcs(wavg), cls(wavg)); set("cHi", pcs(hi.apr), cls(hi.apr)); set("cHiS", hi.ex + " " + hi.pair); set("cLo", pcs(lo.apr), cls(lo.apr)); set("cLoS", lo.ex + " " + lo.pair);
+  set("cSp", (hi.apr - lo.apr).toFixed(2) + " pts");
+  set("sOi", M(tot)); set("sOiS", exs.length + " exchanges, " + V.length + " markets"); set("sFund", pcs(wavg), cls(wavg)); set("sFundS", wavg >= 0 ? "weighted by open interest: longs pay" : "weighted by open interest: shorts pay");
+
+  // share bar
+  const COL = ["#d39500", "#257de0", "#6a4ce2", "#e0558f", "#0f8a7e", "#8a6100", "#5a8ad8", "#b06ab3"];
+  const byEx = exs.map((ex) => ({ name: ex, value: V.filter((v) => v.ex === ex).reduce((a, v) => a + (v.oi || 0), 0) })).filter((x) => x.value).sort((a, b) => b.value - a.value);
+  const top = byEx.slice(0, 7), rest = byEx.slice(7);
+  ZCHART.segBar(document.getElementById("shareBar"), [...top.map((x, i) => ({ ...x, color: COL[i] })), ...(rest.length ? [{ name: "Others (" + rest.length + ")", value: rest.reduce((a, x) => a + x.value, 0), color: "#c9c1bb" }] : [])], { fmt: M });
+
+  // daily history per market
+  const mex = Object.fromEntries(C.markets.map((m) => [m.s, nm(m.ex)]));
+  const T = (d) => Date.parse(d + "T00:00:00Z"), days = new Map();
+  for (const [s, rows] of Object.entries(C.daily || {})) for (const r of rows) { if (!days.has(r[0])) days.set(r[0], []); days.get(r[0]).push({ s, ex: mex[s], oi: r[1], fr: r[2], ll: r[3], ls: r[4], lsr: r[5], c: r[6], v: r[7], bv: r[8] }); }
+  const D = [...days.keys()].sort();
+  const px = new Map(((C.daily || {})["ZECUSDT_PERP.A"] || []).map((r) => [r[0], r[6]]));
+  const last = D[D.length - 1];
+  // last day stats
+  const lr = days.get(last) || [], lL = lr.reduce((a, x) => a + (x.ll || 0), 0), lS = lr.reduce((a, x) => a + (x.ls || 0), 0);
+  set("sLiq", M(lL + lS)); set("sLiqS", ZFMT.date(T(last)) + ": longs " + M(lL) + ", shorts " + M(lS));
+  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
+  if (L && L.supply && L.price) { set("sPct", (tot / L.price / L.supply * 100).toFixed(1) + "%"); set("sPctS", "≈" + ZFMT.int(tot / L.price) + " ZEC of " + ZFMT.compact(L.supply) + " issued"); }
+
+  // range control
+  const RANGES = [["3M", 92], ["6M", 183], ["1Y", 365], ["All", 1e5]];
+  const ranger = (id, def, cb) => { const box = document.getElementById(id); box.innerHTML = RANGES.map(([l, n]) => `<button type="button" data-n="${n}" aria-pressed="${l === def}">${l}</button>`).join(""); let n = RANGES.find((r) => r[0] === def)[1];
+    box.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { n = +b.dataset.n; box.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); cb(n); })); return () => n; };
+  const since = (n) => { const c = new Date(T(last) - n * 864e5).toISOString().slice(0, 10); return D.filter((d) => d >= c); };
+
+  // diverging daily bars
+  const bars = (box, dd, up, dn, o) => {
+    box.innerHTML = ""; const W = box.clientWidth || 640, H = o.height || 240, m = { t: 12, r: o.right ?? 10, b: 26, l: o.left || 56 };
+    const vu = dd.map(up), vd = dd.map(dn || (() => 0)), hi = Math.max(0, o.ref || 0, ...vu.map((x) => x || 0)) * 1.04, lo = Math.min(0, ...vu.map((x) => x || 0), ...vd.map((x) => -(x || 0))) * 1.04;
+    const Y = (x) => m.t + (hi - x) / (hi - lo || 1) * (H - m.t - m.b);
+    const svg = mk("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.label }, box), g = mk("g", { class: "grid" }, svg), ax = mk("g", { class: "axis" }, svg);
+    ZCHART.niceTicks(lo, hi, 4).forEach((t) => { if (t < lo - 1e-9 || t > hi + 1e-9) return; mk("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, g); const tx = mk("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, ax); tx.textContent = o.axis(t); });
+    const band = (W - m.l - m.r) / dd.length, bw = Math.max(1, Math.min(9, band - (band > 3 ? 1 : 0))), tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip);
+    if (o.ref != null && o.ref < hi) { mk("line", { x1: m.l, x2: W - m.r, y1: Y(o.ref), y2: Y(o.ref), stroke: "#6b6667", "stroke-width": 1.2, "stroke-dasharray": "5 4" }, svg); }
+    const step = Math.max(1, Math.ceil(dd.length / Math.max(2, Math.floor((W - m.l - m.r) / 70))));
+    let lastLbl = -1e9;
+    dd.forEach((d, i) => {
+      const cx = m.l + band * i + band / 2, u = vu[i], w = vd[i];
+      if (u) mk("rect", { x: cx - bw / 2, y: Math.min(Y(0), Y(u)), width: bw, height: Math.max(1, Math.abs(Y(u) - Y(0))), fill: o.upColor ? o.upColor(u) : "#1f7a3f" }, svg);
+      if (w) mk("rect", { x: cx - bw / 2, y: Y(0), width: bw, height: Math.max(1, Y(-w) - Y(0)), fill: "#b3261e" }, svg);
+      const dt = new Date(T(d)); if ((dt.getUTCDate() === 1 || (dd.length < 45 && dt.getUTCDay() === 1)) && cx - lastLbl > 46) { lastLbl = cx; const tx = mk("text", { x: cx, y: H - 8, "text-anchor": "middle" }, ax); tx.textContent = dd.length > 400 && dt.getUTCMonth() ? "" : dt.getUTCMonth() === 0 && dd.length > 60 ? String(dt.getUTCFullYear()) : dt.toLocaleString("en-GB", dd.length < 45 ? { day: "numeric", month: "short", timeZone: "UTC" } : { month: "short", timeZone: "UTC" }); }
+      const hit = mk("rect", { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
+      const show = () => { tip.innerHTML = `<b>${ZFMT.date(T(d))}</b><br>${o.tip(d, u, w)}`; tip.style.left = Math.min(Math.max(cx, 80), W - 80) + "px"; tip.style.top = Y(Math.max(u || 0, 0)) + "px"; tip.classList.add("on"); };
+      hit.addEventListener("mouseenter", show); hit.addEventListener("touchstart", show, { passive: true }); hit.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    });
+    mk("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#8a817b" }, svg);
+  };
+
+  // weighted funding history
+  const apr = (x) => x.fr != null && IH[x.ex] ? x.fr * (24 / IH[x.ex]) * 365 : null;
+  const wf = new Map(D.map((d) => { const r = days.get(d).filter((x) => x.oi && apr(x) != null); const s = r.reduce((a, x) => a + x.oi, 0); return [d, s ? r.reduce((a, x) => a + apr(x) * x.oi, 0) / s : null]; }));
+  const pf = (v) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+  const drawF = (n) => {
+    const dd = since(n).filter((d) => wf.get(d) != null);
+    ZCHART.lineChart(document.getElementById("fhPrice"), [{ name: "Price", color: "#271219", points: dd.filter((d) => px.has(d)).map((d) => [T(d), px.get(d)]) }], { height: 170, yMin: 0, left: 64, right: narrow() ? 46 : 70, tipY: (v) => ZFMT.usd(v), axisFmt: (v) => "$" + v, endFmt: (v) => "$" + Math.round(v), label: "ZEC perpetual daily close" });
+    bars(document.getElementById("fhBars"), dd, (d) => wf.get(d), null, { height: 200, left: 64, right: narrow() ? 46 : 70, ref: 10.95, upColor: (v) => v >= 0 ? "#1f7a3f" : "#b3261e", axis: (t) => (t < 0 ? "−" : "") + Math.abs(t) + "%", tip: (d, u) => "Funding " + pf(u) + " a year" + (px.has(d) ? "<br>Price " + ZFMT.usd(px.get(d)) : ""), label: "Open-interest-weighted funding rate, annualized, daily" });
+  };
+  const fN = ranger("fhRange", "1Y", drawF); drawF(fN());
+  ZCHART.addTable(document.getElementById("fhCard"), ["Date", "Funding, annualized", "Price"], D.slice(-90).reverse().filter((d) => wf.get(d) != null).map((d) => [ZFMT.date(T(d)), pf(wf.get(d)), px.has(d) ? ZFMT.usd(px.get(d)) : "—"]));
+
+  // per-exchange daily funding (annualized): main market per exchange (largest open interest), plus direct exchanges
+  const main = {}; V.forEach((v) => { if (v.s && !main[v.ex]) main[v.ex] = v.s; });
+  const exDaily = {};
+  for (const [ex, s] of Object.entries(main)) exDaily[ex] = new Map(((C.daily || {})[s] || []).filter((r) => r[2] != null && IH[ex]).map((r) => [r[0], r[2] * (24 / IH[ex]) * 365]));
+  for (const d of C.direct || []) {
+    const cz = C.markets.find((m) => nm(m.ex) === d.ex), rows = cz && (C.daily || {})[cz.s], m = new Map();
+    if (rows) rows.forEach((r) => { if (r[2] != null) m.set(r[0], r[2] * (24 / d.ih) * 365); });
+    if (C.direct_daily && C.direct_daily[d.ex]) C.direct_daily[d.ex].forEach(([day, r]) => { if (!m.has(day)) m.set(day, r * (24 / d.ih) * 365); });
+    if (m.size) exDaily[d.ex] = new Map([...m].sort((a, b) => a[0] < b[0] ? -1 : 1));
+  }
+  const rowsEx = exs.filter((ex) => exDaily[ex] && exDaily[ex].size);
+  // heatmap
+  const hm = document.getElementById("heat"), nd = narrow() ? 30 : 60, hd = D.slice(-nd), lw = narrow() ? 80 : 92, cw = Math.max(7, Math.floor(((hm.parentElement.clientWidth || 700) - lw - 4) / nd)), rh = 22, HW = lw + hd.length * cw + 4, HH = 26 + rowsEx.length * rh;
+  const col = (x) => { if (x == null) return "#fff"; const t = Math.min(1, Math.abs(x) / 40); const a = x >= 0 ? [31, 122, 63] : [179, 38, 30], b = [238, 234, 230]; return "rgb(" + b.map((c, i) => Math.round(c + (a[i] - c) * Math.sqrt(t))).join(",") + ")"; };
+  const hsvg = mk("svg", { width: HW, height: HH, viewBox: `0 0 ${HW} ${HH}`, role: "img", "aria-label": "Funding rate by exchange and day, last 60 days" }, hm);
+  const htip = document.createElement("div"); htip.className = "tip"; hm.style.position = "relative"; hm.appendChild(htip);
+  rowsEx.forEach((ex, j) => { const y = 22 + j * rh; const t = mk("text", { x: 0, y: y + 14, class: "hm-l" }, hsvg); t.textContent = ex;
+    hd.forEach((d, i) => { const v = exDaily[ex].get(d), x = lw + i * cw; const r = mk("rect", { x, y, width: cw - 1, height: rh - 2, fill: col(v), rx: 1 }, hsvg);
+      r.addEventListener("mouseenter", () => { htip.innerHTML = `<b>${ex}</b> · ${ZFMT.date(T(d))}<br>${v == null ? "no data" : pf(v) + " a year"}`; htip.style.left = x + "px"; htip.style.top = y + "px"; htip.classList.add("on"); });
+      r.addEventListener("mouseleave", () => htip.classList.remove("on")); r.addEventListener("touchstart", (e) => r.dispatchEvent(new Event("mouseenter")), { passive: true }); }); });
+  document.getElementById("hmN").textContent = nd;
+  hd.forEach((d, i) => { const dt = new Date(T(d)); if (dt.getUTCDay() === 1 && lw + i * cw + 38 <= HW) { const t = mk("text", { x: lw + i * cw, y: 14, class: "hm-d" }, hsvg); t.textContent = dt.toLocaleString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }); } });
+  // averages
+  const avgN = (m, n) => { const c = new Date(T(last) - (n - 1) * 864e5).toISOString().slice(0, 10), v = [...m].filter(([d]) => d >= c).map((x) => x[1]); return v.length >= n * 0.8 ? v.reduce((a, x) => a + x, 0) / v.length : null; };
+  document.querySelector("#avgTable tbody").innerHTML = rowsEx.map((ex) => `<tr><td><b>${ex}</b></td>${[7, 30, 90, 365].map((n) => { const a = avgN(exDaily[ex], n); return `<td class="n ${cls(a)}">${pcs(a, 1)}</td>`; }).join("")}</tr>`).join("");
+
+  // open interest stacked by exchange
+  const GR = ["Binance", "Bybit", "OKX", "Hyperliquid"], GC = { Binance: "#d39500", Bybit: "#257de0", OKX: "#6a4ce2", Hyperliquid: "#e0558f", Other: "#c9c1bb" };
+  const groups = [...GR, "Other"];
+  document.getElementById("oiLeg").innerHTML = groups.map((g) => `<span><i style="background:${GC[g]}"></i>${g === "Other" ? "Other tracked exchanges" : g}</span>`).join("");
+  let unit = "usd";
+  const oiDay = (d) => { const o = Object.fromEntries(groups.map((g) => [g, 0])); for (const x of days.get(d)) if (x.oi) { const g = GR.includes(x.ex) ? x.ex : "Other"; o[g] += unit === "usd" ? x.oi : x.c ? x.oi / x.c : 0; } return o; };
+  const drawOI = (n) => {
+    const box = document.getElementById("oiChart"); box.innerHTML = "";
+    const dd = since(n).filter((d) => days.get(d).some((x) => x.oi)), S = dd.map(oiDay), tot = S.map((o) => groups.reduce((a, g) => a + o[g], 0));
+    const W = box.clientWidth || 640, H = 300, m = { t: 12, r: 12, b: 26, l: 58 }, hi = Math.max(...tot) * 1.05;
+    const X = (i) => m.l + (dd.length > 1 ? i / (dd.length - 1) : 0) * (W - m.l - m.r), Y = (v) => H - m.b - v / hi * (H - m.t - m.b);
+    const svg = mk("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Open interest by exchange, stacked" }, box), g = mk("g", { class: "grid" }, svg), ax = mk("g", { class: "axis" }, svg);
+    const af = unit === "usd" ? Mx : (v) => v === 0 ? "0" : Math.round(v / 1000) + "K";
+    ZCHART.niceTicks(0, hi, 4).forEach((t) => { if (t > hi) return; mk("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, g); const tx = mk("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, ax); tx.textContent = af(t); });
+    const base = dd.map(() => 0);
+    groups.forEach((gname) => { const top = base.map((b, i) => b + S[i][gname]); if (top.some((v, i) => v > base[i])) {
+      const p = "M" + top.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join("L") + "L" + base.map((v, i) => [X(i), Y(v)]).reverse().map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join("L") + "Z";
+      mk("path", { d: p, fill: GC[gname], stroke: "#fff", "stroke-width": 0.6 }, svg); }
+      top.forEach((v, i) => base[i] = v); });
+    let lastLbl = -1e9; dd.forEach((d, i) => { const dt = new Date(T(d)); if (dt.getUTCDate() === 1 && X(i) - lastLbl > 50) { lastLbl = X(i); const tx = mk("text", { x: X(i), y: H - 8, "text-anchor": "middle" }, ax); tx.textContent = dt.getUTCMonth() === 0 ? String(dt.getUTCFullYear()) : dd.length > 400 ? "" : dt.toLocaleString("en-GB", { month: "short", timeZone: "UTC" }); } });
+    const cross = mk("line", { y1: m.t, y2: H - m.b, stroke: "#271219", opacity: 0 }, svg), tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip);
+    const hit = mk("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" }, svg);
+    const fv = unit === "usd" ? M : (v) => ZFMT.int(v) + " ZEC";
+    const move = (ev) => { const r = svg.getBoundingClientRect(), x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left, i = Math.max(0, Math.min(dd.length - 1, Math.round((x - m.l) / (W - m.l - m.r) * (dd.length - 1))));
+      cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("opacity", 0.35);
+      tip.innerHTML = `<b>${ZFMT.date(T(dd[i]))}</b><br>` + groups.filter((g) => S[i][g]).reverse().map((g) => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${GC[g]};margin-right:6px"></span>${g}: ${fv(S[i][g])}`).join("<br>") + `<br><b>Total: ${fv(tot[i])}</b>`;
+      tip.style.left = Math.min(Math.max(X(i), 90), W - 90) + "px"; tip.style.top = Y(tot[i]) + "px"; tip.classList.add("on"); };
+    hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, { passive: true }); hit.addEventListener("mouseleave", () => { tip.classList.remove("on"); cross.setAttribute("opacity", 0); });
+    document.getElementById("oiTitle").textContent = "Open interest by exchange, " + (unit === "usd" ? "US$" : "ZEC");
+  };
+  const oN = ranger("oiRange", "1Y", drawOI); drawOI(oN());
+  document.querySelectorAll("#oiUnit button").forEach((b) => b.addEventListener("click", () => { unit = b.dataset.u; document.querySelectorAll("#oiUnit button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawOI(oN()); }));
+  ZCHART.addTable(document.getElementById("oiCard"), ["Date", ...groups, "Total"], D.slice(-60).reverse().map((d) => { const u0 = unit; unit = "usd"; const o = oiDay(d); unit = u0; return [ZFMT.date(T(d)), ...groups.map((g) => M(o[g])), M(groups.reduce((a, g) => a + o[g], 0))]; }));
+  const oiCov = [...new Set(lr.filter((x) => x.oi).map((x) => x.ex))], covShare = lr.filter((x) => x.oi).reduce((a, x) => a + x.oi, 0);
+  document.getElementById("oiFoot").insertAdjacentHTML("afterbegin", `History covers ${oiCov.length} exchanges (${oiCov.join(", ")}), about ${Math.round(covShare / tot * 100)}% of today's open interest. `);
+  ZGET("data/markets.json").then((Mk) => { const d = Mk && Mk.depth_total; if (!d || !d[1]) return; const e = document.getElementById("lvDepth");
+    e.innerHTML = `<b>Against spot liquidity:</b> open futures positions of about ${M(tot)} compare with about ${M(d[1])} of buy orders resting within 2% below the price on spot exchanges' dollar and stablecoin books, about ${Math.round(tot / d[1])}×. Liquidations hit the futures exchanges' own order books first, and arbitrage then carries the move to spot. <a class="textlink" href="invest.html#mktCard">Depth by exchange</a>`; e.hidden = false; }).catch(() => {});
+
+  // liquidations
+  const lq = new Map(D.map((d) => { const r = days.get(d); return [d, [r.reduce((a, x) => a + (x.ls || 0), 0), r.reduce((a, x) => a + (x.ll || 0), 0)]]; }));
+  const drawL = (n) => bars(document.getElementById("lqChart"), since(n), (d) => lq.get(d)[0], (d) => lq.get(d)[1], { height: 260, left: 60, axis: (t) => t === 0 ? "0" : Mx(Math.abs(t)), tip: (d, u, w) => `Shorts liquidated ${M(u)}<br>Longs liquidated ${M(w)}`, label: "Daily long and short liquidations in US dollars" });
+  const lN = ranger("lqRange", "3M", drawL); drawL(lN());
+  const lqEx = [...new Set(lr.filter((x) => x.ll != null).map((x) => x.ex))];
+  document.getElementById("lqFoot").insertAdjacentHTML("afterbegin", `Sum across exchanges that report liquidations (latest day: ${lqEx.join(", ")}). Exchanges report only some liquidations, so true totals are higher. `);
+  ZCHART.addTable(document.getElementById("lqCard"), ["Date", "Longs liquidated", "Shorts liquidated"], D.slice(-90).reverse().map((d) => [ZFMT.date(T(d)), M(lq.get(d)[1]), M(lq.get(d)[0])]));
+
+  // positioning
+  const lsS = (s) => ((C.daily || {})[s] || []).filter((r) => r[5] != null).map((r) => [T(r[0]), r[5]]).slice(-365);
+  const lsB = lsS("ZECUSDT_PERP.A"), lsY = lsS("ZECUSDT.6");
+  ZCHART.lineChart(document.getElementById("lsChart"), [{ name: "Binance", color: "#d39500", points: lsB }, { name: "Bybit", color: "#257de0", points: lsY }], { height: 260, yMin: 0, tipY: (v) => v.toFixed(2), axisFmt: (v) => v.toFixed(1), endFmt: (v) => v.toFixed(2), refs: [{ y: 1, label: "even" }], label: "Long/short account ratio, Binance and Bybit, past year" });
+  const ym = new Map(lsY.map((p) => [p[0], p[1]]));
+  ZCHART.addTable(document.getElementById("lsCard"), ["Date", "Binance", "Bybit"], lsB.slice(-60).reverse().map((p) => [ZFMT.date(p[0]), p[1].toFixed(2), ym.has(p[0]) ? ym.get(p[0]).toFixed(2) : "—"]));
+  const tk = D.map((d) => { const r = days.get(d).filter((x) => x.bv != null && x.v); const b = r.reduce((a, x) => a + x.bv, 0), s = r.reduce((a, x) => a + x.v - x.bv, 0); return s ? [T(d), b / s] : null; }).filter(Boolean);
+  const avg = (P, n) => P.map((p, i) => i < n - 1 ? null : [p[0], P.slice(i - n + 1, i + 1).reduce((a, x) => a + x[1], 0) / n]).filter(Boolean);
+  ZCHART.lineChart(document.getElementById("tkChart"), [{ name: "Buy/sell", color: "#d39500", points: avg(tk, 7).slice(-365) }], { height: 260, tipY: (v) => v.toFixed(3), axisFmt: (v) => v.toFixed(2), endFmt: (v) => v.toFixed(2), refs: [{ y: 1, label: "even" }], label: "Taker buy/sell volume ratio, all exchanges, 7-day average" });
+  ZCHART.addTable(document.getElementById("tkCard"), ["Date", "Buy ÷ sell (daily)"], tk.slice(-60).reverse().map((p) => [ZFMT.date(p[0]), p[1].toFixed(3)]));
+
+  // futures vs spot
+  const spot = new Map(((A && A.rows) || []).filter((r) => r[5] != null).map((r) => [r[0], r[5]]));
+  const fut = D.filter((d) => spot.has(d)).map((d) => [T(d), days.get(d).reduce((a, x) => a + (x.v && x.c ? x.v * x.c : 0), 0), spot.get(d)]);
+  const f30 = avg(fut.map((p) => [p[0], p[1]]), 30).slice(-730), s30 = avg(fut.map((p) => [p[0], p[2]]), 30).slice(-730);
+  ZCHART.lineChart(document.getElementById("fvChart"), [{ name: "Futures", color: "#d39500", points: f30 }, { name: "Spot", color: "#8a7f78", points: s30 }], { height: 280, yMin: 0, tipY: M, axisFmt: Mx, endFmt: Mx, label: "Futures vs spot daily volume, 30-day average, past two years" });
+  ZCHART.addTable(document.getElementById("fvCard"), ["Date", "Futures", "Spot", "Futures ÷ spot"], fut.slice(-60).reverse().map((p) => [ZFMT.date(p[0]), M(p[1]), M(p[2]), (p[1] / p[2]).toFixed(1) + "×"]));
+
+  let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(() => { drawF(fN()); drawOI(oN()); drawL(lN()); }, 150); });
+});
+/* Risk statistics from daily closes: ZEC/USD and ZEC/BTC give BTC/USD on the same days */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  if (!Z || !R) { document.getElementById("risk-stats").hidden = true; return; }
+  const day = (t) => Math.floor(t / 864e5), zm = new Map(Z.map(([t, v]) => [day(t), v])), rows = R.filter(([t]) => zm.has(day(t))).map(([t, r]) => [t, zm.get(day(t)), zm.get(day(t)) / r]).sort((a, b) => a[0] - b[0]).filter((x, i, A) => x[0] >= A[A.length - 1][0] - 365 * 864e5);
+  if (rows.length < 100) return;
+  const ret = (i) => rows.slice(1).map((x, k) => Math.log(x[i] / rows[k][i]));
+  const zr = ret(1), br = ret(2);
+  const sd = (x) => { const m = x.reduce((a, v) => a + v, 0) / x.length; return Math.sqrt(x.reduce((a, v) => a + (v - m) ** 2, 0) / (x.length - 1)); };
+  const vol = (x, n) => sd(x.slice(-n)) * Math.sqrt(365) * 100;
+  const cor = (a, b, n) => { a = a.slice(-n); b = b.slice(-n); const ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n; let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++) { c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) ** 2; vb += (b[i] - mb) ** 2; } return c / Math.sqrt(va * vb); };
+  const N = zr.length;
+  document.getElementById("rsVol").textContent = vol(zr, N).toFixed(0) + "%";
+  document.getElementById("rsVolS").textContent = `past year · Bitcoin ${vol(br, N).toFixed(0)}% · ZEC last 30 days ${vol(zr, 30).toFixed(0)}%`;
+  const c1 = cor(zr, br, N), c90 = cor(zr, br, 90);
+  document.getElementById("rsCor").textContent = c1.toFixed(2);
+  document.getElementById("rsCorS").textContent = `correlation with Bitcoin, past year · last 90 days ${c90.toFixed(2)}`;
+  let pk = rows[0][1], pkT = rows[0][0], dd = 0, ddPk = 0, ddLow = 0;
+  for (const [t, v] of rows) { if (v > pk) { pk = v; pkT = t; } const x = v / pk - 1; if (x < dd) { dd = x; ddPk = pkT; ddLow = t; } }
+  const f = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  document.getElementById("rsDD").textContent = "−" + Math.abs(dd * 100).toFixed(0) + "%";
+  document.getElementById("rsDDS").textContent = `daily closes, ${f(ddPk)} to ${f(ddLow)}`;
+  const dn = zr.filter((x) => x < Math.log(0.9)).length, up = zr.filter((x) => x > Math.log(1.1)).length;
+  document.getElementById("rsDays").innerHTML = `In the past year ZEC closed <b>up more than 10%</b> in a day ${up} times and <b>down more than 10%</b> ${dn} times. Bitcoin did so ${br.filter((x) => Math.abs(x) > Math.log(1.1)).length} times in total.`;
+});
+
+/* Moves after dated events (same daily closes as the risk statistics) */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  const box = document.getElementById("evmoves");
+  if (!Z || !R) { box.hidden = true; return; }
+  const day = (t) => Math.floor(t / 864e5), zm = new Map(Z.map(([t, v]) => [day(t), v])), bm = new Map(R.filter(([t]) => zm.has(day(t))).map(([t, r]) => [day(t), zm.get(day(t)) / r]));
+  const EV = [
+    [2026, 0, 7, "ECC's engineering team resigns"],
+    [2026, 0, 14, "SEC closes its Zcash Foundation probe"],
+    [2026, 5, 4, "Orchard counterfeiting bug made public"],
+    [2026, 6, 28, "Ironwood shielded pool launches"],
+    [2026, 7, 25, "Grayscale ZCSH lists on NYSE Arca"],
+    [2026, 10, 6, "NU7: 25-second blocks"],
+    [2026, 11, 17, "NU8: post-quantum addresses"],
+    [2026, 11, 22, "Anthropic research note uses Zcash as a post-quantum case study"],
+  ];
+  const last = Math.max(...zm.keys());
+  const pct = (m, a, b) => (m.has(a) && m.has(b) ? (m.get(b) / m.get(a) - 1) * 100 : null);
+  const cell = (v) => { if (v == null) return "—"; const r = Math.round(v); return `<span class="${r < 0 ? "neg" : r > 0 ? "pos" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${Math.abs(r)}%</span>`; };
+  document.querySelector("#evTable tbody").innerHTML = EV.map(([y, m, d, t]) => {
+    const a = day(Date.UTC(y, m, d)), b = a + 7, dt = new Date(Date.UTC(y, m, d)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    if (b > last) { const n = last - a; return `<tr><td class="ev-dt">${dt}</td><td>${t}<span class="ev-d">${dt}</span></td><td class="n" colspan="2"><span class="muted">${n > 0 ? `so far, ${n} of 7 days: ZEC ${cell(pct(zm, a, last))}, Bitcoin ${cell(pct(bm, a, last))}` : "pending"}</span></td></tr>`; }
+    return `<tr><td class="ev-dt">${dt}</td><td>${t}<span class="ev-d">${dt}</span></td><td class="n">${cell(pct(zm, a, b))}</td><td class="n">${cell(pct(bm, a, b))}</td></tr>`;
+  }).join("");
+});
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">Investor Relations<small style="color:#8f8580">Community-run · for prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a> · <a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      Independent and community-run. This site is built by a ZEC holder for holders and is not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation; it is used here only to name the network described. Nothing here is investment, legal or tax advice, or an offer or solicitation to buy or sell any asset. Crypto-assets are volatile and you can lose all of the money you invest. Facts are sourced and dated, but they can be wrong or out of date: check the primary source before relying on anything. Live figures come from public APIs (CoinGecko, a public Zcash node explorer, Blockchair) and may lag or be unavailable.
+      <br>Last built <span class="num">26 December 2026</span>. No cookies, no analytics, no third-party fonts.
+      <br><a href="https://github.com/QwQiao/zec-ir/issues/new?title=Error%20on%20leverage.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

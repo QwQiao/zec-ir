@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF flows · ZEC Investor Relations (community-run)</title>
+<meta name="zsearch" content="etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh flows, grayscale flows, farside, daily flows">
+<meta name="description" content="Daily net flows into and out of the Zcash ETF (ZCSH) since it listed on NYSE Arca on 25 Aug 2026, in ZEC and US dollars, with weekly and monthly totals, a chart and a CSV download. Our estimate from Grayscale's daily data, checked against the 10-Q.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="ETF flows · ZEC Investor Relations">
+<meta property="og:description" content="Daily net flows into and out of the Zcash ETF (ZCSH) since it listed on NYSE Arca on 25 Aug 2026, in ZEC and US dollars, with weekly and monthly totals, a chart and a CSV download. Our estimate from Grayscale's daily data, checked against the 10-Q.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://casezcash.com/assets/img/og.png">
+<meta property="og:url" content="https://casezcash.com/etf-flows.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://casezcash.com/assets/img/og.png">
+<link rel="canonical" href="https://casezcash.com/etf-flows.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=4de4dee541">
+<script src="assets/js/site.js?v=73ae204012" defer></script>
+</head>
+<body data-page="etf-flows" class="pg-etf-flows">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+
+  <a class="chain" href="network.html" aria-label="Live network status"><span class="cdot" aria-hidden="true"></span><span class="ck">Block</span> <span data-live="height">3,717,963</span><span class="cm"><span class="cs">/</span><span class="ck">NU8</span> active</span><span class="cs cx">/</span><span class="cx"><span class="ck">Block time</span> <span data-live="blocktime">25.0 s</span></span><span class="cs">/</span><span class="ck">Shielded</span> <span data-live="pct_shielded">28.7%</span></a>
+
+  <span class="bn-t">Community-run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Investor Relations home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name">Investor Relations<small>Community-run · for prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+        <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+        <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+        <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+        <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+        <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+        <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+        <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows" aria-current="page"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+    </nav>
+
+    <div class="ticker" aria-live="polite"><span>ZEC</span><b data-live="price">$803.97</b><span class="chg" data-live="chg24">+1.0%</span></div>
+
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="burst" data-lines="90" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">ETF flows</p>
+    <h1>Money into and out of the Zcash ETF, day by day.</h1>
+    <p class="lede">Every trading day since Grayscale's ZCSH listed on 25 Aug 2026: how much ZEC new shares added (creations) or redeemed shares took out (redemptions), and roughly what that was worth in dollars. ZCSH is the only ZEC fund that publishes daily data we can use.<a class="src" href="#src-zcshxls" title="Grayscale — The Zcash ETF daily performance spreadsheet (shares outstanding, NAV, ZEC per share), linked from the fund page; data to 21 Dec 2026">[1]</a><a class="src" href="#src-zcsh424" title="The Zcash ETF — prospectus 424B3, 25 Aug 2026">[2]</a></p>
+    <p class="asof" id="flAsof">Data through —</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="statstrip" id="flStats">
+    <div class="stat"><div class="v">—</div><div class="l">Latest day</div><div class="d">—</div></div>
+    <div class="stat"><div class="v">—</div><div class="l">Last 5 trading days</div><div class="d">—</div></div>
+    <div class="stat"><div class="v">—</div><div class="l">Month to date</div><div class="d">—</div></div>
+    <div class="stat"><div class="v">—</div><div class="l">Since listing</div><div class="d">—</div></div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#daily">Daily flows</a><a href="#monthly">By month</a><a href="#funds">All ZEC funds</a><a href="#method">Method</a>
+</div></nav>
+
+<section id="daily">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Daily</p><h2>Net flow each trading day</h2></div><p>Above the line, money came in: new shares were created and the fund bought or received ZEC. Below it, shares were redeemed and ZEC left the fund. The sponsor's fee, which the fund pays in ZEC, is not counted as a flow.<a class="src" href="#src-zcsh10q" title="The Zcash ETF — Form 10-Q, quarter ended 30 Sep 2026">[3]</a></p></div>
+    <div class="chart-card" id="flCard">
+      <div class="fl-head">
+        <h3 id="flTitle">ZCSH net flows, US$ millions</h3>
+        <div class="fl-tog" role="group" aria-label="Units"><button type="button" data-u="usd" aria-pressed="true">US$</button><button type="button" data-u="zec" aria-pressed="false">ZEC</button></div>
+      </div>
+      <div class="chart" id="flChart" style="position:relative"></div>
+      <div class="chart-foot"><span>Dollar values are estimates: each day's ZEC flow times the ZEC price at the end of that day (00:00 UTC, CoinGecko).<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">[4]</a> Press reports may differ, because they use other prices or methods. The Block, for example, cited about $46M of net outflows in October;<a class="src" href="#src-gsadblitz" title="The Block — Grayscale pledges $1 million alongside Zcash ad blitz as token and ETF fall 12% (10 Nov 2026)">[5]</a> this page's estimate for October is in the monthly table below.</span></div>
+    </div>
+
+    <div class="chart-card" id="cumCard" style="margin-top:24px">
+      <h3 id="cumTitle">Cumulative net flows since listing, US$</h3>
+      <p class="sub">The running total of the daily flows above, starting from zero on 25 Aug 2026. In dollars, each day's flow keeps the price of that day, so the line shows money put in, not what those coins are worth now. Switch to ZEC with the buttons above.</p>
+      <div id="cumChart"></div>
+    </div>
+
+    <h3 style="margin:34px 0 8px">Every trading day</h3>
+    <p class="small muted" style="margin:0 0 10px">Newest first, with a total for each month. Positive numbers are inflows.</p>
+    <div class="tbl-wrap"><table class="data wk fl-t" id="flDaily">
+      <thead><tr><th>Date</th><th class="n">Net flow (US$M)</th><th class="n">Net flow (ZEC)</th><th class="n">ZEC held after</th><th class="n">ZEC price</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p><button type="button" class="btn ghost" id="flMore" hidden>Show every day since listing</button></p>
+  </div>
+</section>
+
+<section class="white" id="monthly">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Monthly</p><h2>Flows by month</h2></div><p>September's inflows include an 85,705 ZEC in-kind contribution from DCG, Grayscale's parent, on 8 Sep.<a class="src" href="#src-zcshdcg8k" title="The Zcash ETF — Form 8-K, DCG in-kind contribution (8 Sep 2026)">[6]</a> For the third quarter as a whole, the 10-Q reports 269,102 ZEC created and 37,338 ZEC redeemed, a net 231,764 ZEC. This page's daily figures for the same period add up to <b id="flQ3">—</b>.<a class="src" href="#src-zcsh10q" title="The Zcash ETF — Form 10-Q, quarter ended 30 Sep 2026">[3]</a></p></div>
+    <div class="tbl-wrap"><table class="data wk" id="flMonthly" style="max-width:720px">
+      <thead><tr><th>Month</th><th class="n">Net flow (US$M)</th><th class="n">Net flow (ZEC)</th><th class="n">Days in / out<span class="muted">*</span></th><th class="n">ZEC held at month end</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small muted">* Trading days with a net flow of at least 100 ZEC either way. Smaller daily figures are within the estimate's rounding.</p>
+  </div>
+</section>
+
+<section id="funds">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Coverage</p><h2>Which ZEC funds are tracked</h2></div><p>Only ZCSH appears in the tables above. The other products either hold no ZEC or don't publish daily data we can use. They are small next to ZCSH.</p></div>
+    <div class="tbl-wrap"><table class="data">
+      <thead><tr><th>Product</th><th>Ticker · venue</th><th>Daily flows here?</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><b>The Zcash ETF</b> (Grayscale)</td><td>ZCSH · NYSE Arca</td><td>Yes</td><td>Grayscale publishes daily shares outstanding and ZEC per share.<a class="src" href="#src-zcshxls" title="Grayscale — The Zcash ETF daily performance spreadsheet (shares outstanding, NAV, ZEC per share), linked from the fund page; data to 21 Dec 2026">[1]</a></td></tr>
+        <tr><td><b>Grayscale 2x ZCSH ETF</b></td><td>ZECX · NYSE Arca</td><td>No</td><td>Gets its exposure through swaps and holds no ZEC, so its flows do not move ZEC.<a class="src" href="#src-zecx" title="The Defiant — Grayscale launches ZECX, a leveraged Zcash-focused ETF">[7]</a></td></tr>
+        <tr><td><b>21Shares Zcash ETP</b></td><td>ZCASH · Euronext, Borsa Italiana</td><td>No</td><td>About $2.1M in assets (22 Dec 2026), well under 1% of ZCSH. No daily history published.<a class="src" href="#src-21sharespg" title="21Shares — Zcash ETP (ZCASH) product page: AUM $2,106,086, 265,000 units, NAV $7.95, fee 2.50% (as of 22 Dec 2026)">[8]</a></td></tr>
+        <tr><td><b>Valour Zcash (ZEC) SEK ETP</b></td><td>Spotlight Stock Market (Sweden)</td><td>No</td><td>No daily holdings data published that we can use.<a class="src" href="#src-valourpr" title="Quiver Quantitative — DeFi Technologies subsidiary Valour launches Zcash ETP on Spotlight Stock Market (29 Sep 2026)">[9]</a></td></tr>
+        <tr><td>Winklevoss Zcash ETF · Bitwise Zcash ETF</td><td>WINK · ZEC (proposed)</td><td>Not trading</td><td>S-1 registrations filed with the SEC; neither has launched.<a class="src" href="#src-winks1" title="Winklevoss Zcash ETF — Form S-1, 6 Oct 2026">[10]</a><a class="src" href="#src-bitwises1" title="Bitwise Zcash ETF — Form S-1, 17 Nov 2026">[11]</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small muted">Fees, custodians and how to buy each product are on <a href="invest.html#etp">Ways to get exposure</a>.</p>
+  </div>
+</section>
+
+<section class="white" id="method">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>How the numbers are made</h2></div><p>Grayscale doesn't publish flows directly, so we calculate them. Treat every figure here as an estimate.</p></div>
+    <ol class="small" style="max-width:820px;line-height:1.6">
+      <li><b>ZEC held each day</b> = shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee. Each spreadsheet row shows the previous trading day's close, and we date it to that day.<a class="src" href="#src-zcshxls" title="Grayscale — The Zcash ETF daily performance spreadsheet (shares outstanding, NAV, ZEC per share), linked from the fund page; data to 21 Dec 2026">[1]</a><a class="src" href="#src-zcsh424" title="The Zcash ETF — prospectus 424B3, 25 Aug 2026">[2]</a></li>
+      <li><b>Net flow</b> = today's ZEC held − yesterday's ZEC held, after adding back the fee paid in between (2.5% a year, about 40 ZEC a day at current size). What's left is creations minus redemptions.<a class="src" href="#src-zcsh10q" title="The Zcash ETF — Form 10-Q, quarter ended 30 Sep 2026">[3]</a></li>
+      <li><b>Dollars</b> = that ZEC amount × the ZEC price at the end of the day (00:00 UTC the next day, CoinGecko).<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">[4]</a></li>
+      <li><b>Check:</b> the third-quarter total from these daily figures (<span id="flQ3b">—</span>) matches the 10-Q's net 231,764 ZEC almost exactly, and the 10-Q's 617,643 ZEC at 30 Sep.<a class="src" href="#src-zcsh10q" title="The Zcash ETF — Form 10-Q, quarter ended 30 Sep 2026">[3]</a><a class="src" href="#src-zcshxbrl" title="SEC EDGAR — Grayscale Zcash Trust (CIK 1720265) XBRL company facts: quarterly ZEC holdings">[12]</a></li>
+    </ol>
+    <p class="small">Grayscale's spreadsheet blocks automated downloads, so we update it by hand, and new days can lag by several days. Download: <a href="data/zcsh-flows-daily.csv" download>zcsh-flows-daily.csv</a> (date, ZEC held, net flow in ZEC, ZEC price, net flow in US$). More datasets are on <a href="data.html">Follow and open data</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-zcshxls"><a href="https://etfs.grayscale.com/zcsh" rel="noopener" target="_blank">Grayscale — The Zcash ETF daily performance spreadsheet (shares outstanding, NAV, ZEC per share), linked from the fund page; data to 21 Dec 2026</a></li><li id="src-zcsh424"><a href="https://www.sec.gov/Archives/edgar/data/0001720265/000119312526364568/zcsh__424b3_08.25.2026.htm" rel="noopener" target="_blank">The Zcash ETF — prospectus 424B3, 25 Aug 2026</a> — SEC EDGAR</li><li id="src-zcsh10q"><a href="https://www.sec.gov/Archives/edgar/data/0001720265/000172026526000013/zcsh-20260930.htm" rel="noopener" target="_blank">The Zcash ETF — Form 10-Q, quarter ended 30 Sep 2026</a> — SEC EDGAR</li><li id="src-cg"><a href="https://www.coingecko.com/en/coins/zcash" rel="noopener" target="_blank">CoinGecko — Zcash market data</a> — Live</li><li id="src-gsadblitz"><a href="https://www.theblock.co/news/markets/2026-11-10-grayscale-pledges-1-million-alongside-zcash-ad-blitz-as-token-and-etf-fall-12-437277" rel="noopener" target="_blank">The Block — Grayscale pledges $1 million alongside Zcash ad blitz as token and ETF fall 12% (10 Nov 2026)</a></li><li id="src-zcshdcg8k"><a href="https://www.sec.gov/Archives/edgar/data/1720265/000119312526385317/zcsh-20260908.htm" rel="noopener" target="_blank">The Zcash ETF — Form 8-K, DCG in-kind contribution (8 Sep 2026)</a></li><li id="src-zecx"><a href="https://thedefiant.io/news/tradfi-and-fintech/grayscale-launches-zecx-a-leveraged-zcash-focused-etf" rel="noopener" target="_blank">The Defiant — Grayscale launches ZECX, a leveraged Zcash-focused ETF</a></li><li id="src-21sharespg"><a href="https://www.21shares.com/en-eu/product/zcash" rel="noopener" target="_blank">21Shares — Zcash ETP (ZCASH) product page: AUM $2,106,086, 265,000 units, NAV $7.95, fee 2.50% (as of 22 Dec 2026)</a></li><li id="src-valourpr"><a href="https://www.quiverquant.com/news/DeFi+Technologies+Subsidiary+Valour+Launches+Zcash+ETP+on+Spotlight+Stock+Market" rel="noopener" target="_blank">Quiver Quantitative — DeFi Technologies subsidiary Valour launches Zcash ETP on Spotlight Stock Market (29 Sep 2026)</a></li><li id="src-winks1"><a href="https://www.sec.gov/Archives/edgar/data/0002158471/000110465926113940/tm2626975-1_s1.htm" rel="noopener" target="_blank">Winklevoss Zcash ETF — Form S-1, 6 Oct 2026</a> — SEC EDGAR</li><li id="src-bitwises1"><a href="https://www.sec.gov/Archives/edgar/data/2152975/000119312526465692/ck0002152975-20261117.htm" rel="noopener" target="_blank">Bitwise Zcash ETF — Form S-1, 17 Nov 2026</a> — SEC EDGAR</li><li id="src-zcshxbrl"><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001720265.json" rel="noopener" target="_blank">SEC EDGAR — Grayscale Zcash Trust (CIK 1720265) XBRL company facts: quarterly ZEC holdings</a></li></ol></div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => ZGET("data/etf-flows.json").then((F) => {
+  const R = F.rows.map(([d, h, z, p, u]) => ({ d, h, z, p, u })), last = R[R.length - 1];
+  const m$ = (v) => v == null ? "—" : (v < 0 ? "−" : v > 0 ? "+" : "") + "$" + (Math.abs(v) / 1e6).toFixed(1) + "M";
+  const zz = (v) => (v < 0 ? "−" : v > 0 ? "+" : "") + ZFMT.int(Math.abs(v)) + " ZEC";
+  const pn = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
+  const dd = (s) => ZFMT.date(Date.parse(s + "T00:00:00Z"));
+  const sum = (a, k) => a.reduce((x, r) => x + (r[k] || 0), 0);
+  const age = (Date.now() - Date.parse(last.d + "T00:00:00Z")) / 864e5;
+  document.getElementById("flAsof").innerHTML = `Data through <b>${dd(last.d)}</b>` + (age > 5 ? ` · Grayscale's spreadsheet hasn't been updated here for ${Math.floor(age)} days` : "");
+  const mo = last.d.slice(0, 7), mtd = R.filter((r) => r.d.startsWith(mo)), l5 = R.slice(-5);
+  const S = [[last.u, last.z, dd(last.d)], [sum(l5, "u"), sum(l5, "z")], [sum(mtd, "u"), sum(mtd, "z"), new Date(last.d + "T00:00:00Z").toLocaleString("en-GB", { month: "long", timeZone: "UTC" })], [sum(R, "u"), sum(R, "z"), "since listing " + dd(F.first)]];
+  document.querySelectorAll("#flStats .stat").forEach((s, i) => { s.querySelector(".v").textContent = m$(S[i][0]); s.querySelector(".v").className = "v " + pn(S[i][0]); s.querySelector(".d").textContent = zz(S[i][1]) + (S[i][2] ? " · " + S[i][2] : ""); });
+  const q3 = sum(R.filter((r) => r.d <= "2026-09-30"), "z");
+  ["flQ3", "flQ3b"].forEach((id) => document.getElementById(id).textContent = "+" + ZFMT.int(q3) + " ZEC");
+
+  // daily table, newest first, month total rows
+  const months = [...new Set(R.map((r) => r.d.slice(0, 7)))].reverse(), mname = (m) => new Date(m + "-01T00:00:00Z").toLocaleString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const tb = document.querySelector("#flDaily tbody"), more = document.getElementById("flMore");
+  const draw = (all) => {
+    tb.innerHTML = (all ? months : months.slice(0, 2)).map((m) => { const rs = R.filter((r) => r.d.startsWith(m)), tu = sum(rs, "u"), tz = sum(rs, "z");
+      return `<tr class="fl-m"><th scope="rowgroup">${mname(m)}</th><td class="n ${pn(tu)}"><b>${m$(tu)}</b></td><td class="n ${pn(tz)}"><b>${zz(tz)}</b></td><td class="n">${ZFMT.int(rs[rs.length - 1].h)}</td><td></td></tr>` +
+        rs.slice().reverse().map((r) => `<tr><td>${dd(r.d)}</td><td class="n ${pn(r.u)}">${m$(r.u)}</td><td class="n ${pn(r.z)}">${zz(r.z)}</td><td class="n">${ZFMT.int(r.h)}</td><td class="n">${r.p ? ZFMT.usd(r.p) : "—"}</td></tr>`).join(""); }).join("");
+    more.hidden = all || months.length <= 2;
+  };
+  draw(false); more.addEventListener("click", () => draw(true));
+
+  // monthly table
+  document.querySelector("#flMonthly tbody").innerHTML = months.map((m) => { const rs = R.filter((r) => r.d.startsWith(m)), tu = sum(rs, "u"), tz = sum(rs, "z");
+    return `<tr><td>${mname(m)}${m === mo ? " (to date)" : ""}</td><td class="n ${pn(tu)}">${m$(tu)}</td><td class="n ${pn(tz)}">${zz(tz)}</td><td class="n">${rs.filter((r) => r.z >= 100).length} / ${rs.filter((r) => r.z <= -100).length}</td><td class="n">${ZFMT.int(rs[rs.length - 1].h)}</td></tr>`; }).join("");
+
+  // diverging bar chart
+  const box = document.getElementById("flChart"), NS = "http://www.w3.org/2000/svg";
+  const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  let unit = "usd";
+  const chart = () => {
+    box.innerHTML = "";
+    const v = R.map((r) => unit === "usd" ? (r.u || 0) / 1e6 : r.z), W = box.clientWidth || 640, H = 300, m = { t: 14, r: 8, b: 28, l: 52 };
+    const hi = Math.max(0, ...v), lo = Math.min(0, ...v), Y = (x) => m.t + (hi - x) / (hi - lo) * (H - m.t - m.b);
+    const svg = mk("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `ZCSH daily net flows in ${unit === "usd" ? "US dollars" : "ZEC"}; the tables below list every value` }, box);
+    const g = mk("g", { class: "grid" }, svg), ax = mk("g", { class: "axis" }, svg);
+    ZCHART.niceTicks(lo, hi, 5).forEach((t) => { if (t < lo || t > hi) return; mk("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t) }, g); const tx = mk("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, ax); tx.textContent = unit === "usd" ? (t < 0 ? "−$" : "$") + Math.abs(t) + "M" : (t < 0 ? "−" : "") + Math.abs(t) / 1000 + "K"; });
+    const band = (W - m.l - m.r) / v.length, bw = Math.max(1, Math.min(10, band - 2)), tip = document.createElement("div");
+    tip.className = "tip"; box.appendChild(tip);
+    let lastM = "", lastX = -1e9;
+    R.forEach((r, i) => {
+      const cx = m.l + band * i + band / 2, y0 = Y(0), y1 = Y(v[i]);
+      mk("rect", { x: cx - bw / 2, y: Math.min(y0, y1), width: bw, height: Math.max(1, Math.abs(y1 - y0)), rx: Math.min(2, bw / 2), fill: v[i] >= 0 ? "#1f7a3f" : "#b3261e" }, svg);
+      const mm = r.d.slice(0, 7); if (mm !== lastM && cx - lastX >= 34) { lastM = mm; lastX = cx; const tx = mk("text", { x: cx, y: H - 8, "text-anchor": "start" }, ax); tx.textContent = new Date(r.d + "T00:00:00Z").toLocaleString("en-GB", { month: "short", timeZone: "UTC" }); }
+      const hit = mk("rect", { x: m.l + band * i, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" }, svg);
+      hit.addEventListener("mouseenter", () => { tip.innerHTML = `<b>${dd(r.d)}</b><br>${m$(r.u)} · ${zz(r.z)}<br>Held after: ${ZFMT.int(r.h)} ZEC`; tip.style.left = cx + "px"; tip.style.top = Math.min(y0, y1) + "px"; tip.classList.add("on"); });
+      hit.addEventListener("mouseleave", () => tip.classList.remove("on"));
+    });
+    mk("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "#8a817b" }, svg);
+    let run = 0; const cum = [[Date.parse(F.first + "T00:00:00Z"), 0], ...R.map((r) => [Date.parse(r.d + "T00:00:00Z"), run += unit === "usd" ? (r.u || 0) / 1e6 : r.z])];
+    const cf = unit === "usd" ? (v) => (v < 0 ? "−$" : "$") + Math.abs(v).toFixed(1) + "M" : (v) => (v < 0 ? "−" : "") + ZFMT.int(Math.abs(v)) + " ZEC";
+    const ca = unit === "usd" ? (v) => (v < 0 ? "−$" : "$") + Math.abs(v) + "M" : (v) => (v < 0 ? "−" : "") + Math.abs(v) / 1000 + "K";
+    document.getElementById("cumTitle").textContent = "Cumulative net flows since listing, " + (unit === "usd" ? "US$" : "ZEC");
+    ZCHART.lineChart(document.getElementById("cumChart"), [{ name: "Cumulative net flow", color: "#d39500", points: cum }], { area: true, height: 260, yMin: 0, left: 74, right: 84, tipY: cf, axisFmt: ca, endFmt: cf, label: "ZCSH cumulative net flows since listing" });
+  };
+  chart();
+  document.querySelectorAll(".fl-tog button").forEach((b) => b.addEventListener("click", () => {
+    unit = b.dataset.u; document.querySelectorAll(".fl-tog button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.getElementById("flTitle").textContent = unit === "usd" ? "ZCSH net flows, US$ millions" : "ZCSH net flows, ZEC";
+    chart();
+  }));
+  let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(chart, 150); });
+}).catch(() => { document.getElementById("flAsof").textContent = "Flow data could not be loaded."; }));
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">Investor Relations<small style="color:#8f8580">Community-run · for prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a> · <a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      Independent and community-run. This site is built by a ZEC holder for holders and is not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation; it is used here only to name the network described. Nothing here is investment, legal or tax advice, or an offer or solicitation to buy or sell any asset. Crypto-assets are volatile and you can lose all of the money you invest. Facts are sourced and dated, but they can be wrong or out of date: check the primary source before relying on anything. Live figures come from public APIs (CoinGecko, a public Zcash node explorer, Blockchair) and may lag or be unavailable.
+      <br>Last built <span class="num">26 December 2026</span>. No cookies, no analytics, no third-party fonts.
+      <br><a href="https://github.com/QwQiao/zec-ir/issues/new?title=Error%20on%20etf-flows.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+[
+ {
+  "date": "2026-12-23T00:00:00Z",
+  "when": "23 Dec 2026 – 5 Jan 2027, 23:59 UTC",
+  "title": "Polls on pausing Sapling withdrawals",
+  "text": "Non-binding coinholder poll and a poll of the Zcash Community Advisory Panel (ZCAP) on the proposal to pause Sapling withdrawals from 12 January. The Zcash Foundation, which runs the ZCAP poll, said it opened on 23 December and that both polls close at 23:59 UTC on 5 January; there is no abstain option. We had not found a published coinholder voting link as of 23 Dec.{{src:zfsappoll,saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>",
+  "end": "2027-01-05T23:59:59Z"
+ },
+ {
+  "height": 3722500,
+  "when": "≈28 Dec 2026, block 3,722,500",
+  "title": "Miner poll on the Sapling pause opens",
+  "text": "Miners and pools can signal Support, No fixed date or Do not set any policy in the blocks they mine, from block 3,722,500 to 3,753,600 (about 5 January). Ballots are public; the Zcash Foundation publishes a tally.{{src:zfminerpoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
+ },
+ {
+  "date": "2026-12-29T20:00:00Z",
+  "when": "29 Dec 2026",
+  "title": "Coinholder fund Q4 vote closes",
+  "text": "55 proposals (54 retroactive grants plus the administrator's renewal) requesting about $5.87M; the fund holds about 70,863 ZEC. 20:00 UTC.{{src:ccfq4,ccfq4review,ccfaddr}} <a href=\"governance.html#votes\">What's on the ballot</a> · <a href=\"governance.html#howtovote\">How to vote</a>"
+ },
+ {
+  "date": "2027-01-01",
+  "when": "1 Jan 2027",
+  "title": "Dubai DIFC drops its explicit privacy-token ban",
+  "text": "DFSA rules replace the ban with AML and suitability tests: firms may not use tokens they cannot trace. Mainland Dubai (VARA) is unchanged.{{src:dfsacp174}}"
+ },
+ {
+  "date": "2027-01-01",
+  "when": "1 Jan 2027",
+  "title": "Grants committee's new term begins",
+  "text": "Zerodartz, Hanh and Artkor start one-year terms on Zcash Community Grants after re-election by the ZCAP panel.{{src:zcgelect26,zcgresults}}"
+ },
+ {
+  "height": 3752904,
+  "when": "≈4–5 Jan 2027",
+  "title": "Zakura v1.11.0 end of support",
+  "text": "Block 3,752,904. Zakura node operators need a newer release; warnings start about three days earlier.{{src:zakura1110}}"
+ },
+ {
+  "height": 3752931,
+  "when": "≈5 Jan 2027",
+  "title": "Zebra 8.0.x end-of-support warning",
+  "text": "Block 3,752,931. Node operators should be on a newer release.{{src:zebra800}}"
+ },
+ {
+  "date": "2027-01-05T23:59:00Z",
+  "when": "5 Jan 2027, 23:59 UTC",
+  "title": "Sapling pause polls close",
+  "text": "Last moment to answer the coinholder and ZCAP polls (the miner poll ends at block 3,753,600, about the same time) on pausing Sapling withdrawals from 12 January. Results of both are to be shared after they close; the polls are advisory and miners would also have to adopt the fork.{{src:zfsappoll,zfminerpoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
+ },
+ {
+  "height": 3777123,
+  "when": "≈12 Jan 2027",
+  "title": "Zebra 8.0.x stops",
+  "text": "Block 3,777,123. Watch for exchange deposit pauses.{{src:zebra800}}"
+ },
+ {
+  "date": "2027-01-12",
+  "when": "12 Jan 2027 (proposed)",
+  "title": "Proposed pause of Sapling withdrawals",
+  "text": "If polls and miners agree, a soft fork would stop all Sapling withdrawals until a post-quantum recovery method goes live (planned for NU9 or later). Move Sapling ZEC before this date.{{src:saplingpause}}"
+ },
+ {
+  "date": "2027-01-16",
+  "when": "≈16 Jan 2027",
+  "title": "ZCG's 50,000 ZEC transfer to the NSM due",
+  "text": "Within 30 days of NU8, under ZIP 1018.{{src:zip1018}}"
+ },
+ {
+  "date": "2027-01-31",
+  "when": "Jan 2027",
+  "title": "Zcash Foundation transition ends",
+  "text": "Alex Bornstein's transition role ends. David Campbell has been Executive Director since 20 Oct 2026.{{src:zfed,zfcampbell2}}"
+ },
+ {
+  "date": "2027-01-31",
+  "when": "Jan 2027",
+  "title": "Shielded Labs “Epoch” proof-system decision (target)",
+  "text": "Choice of proof system for Epoch, a separate post-quantum private pool Shielded Labs is designing; ZODL's post-quantum upgrade of Ironwood is a different project.{{src:cddec,pqgrigg}}"
+ },
+ {
+  "date": "2027-03-31",
+  "when": "Target: Q1 2027",
+  "title": "Post-quantum counterfeiting protection for Ironwood",
+  "text": "Earliest January, latest end of Q1, per ZODL. No activation height yet.{{src:pqgrigg,gspq}}"
+ },
+ {
+  "date": "2027-03-31",
+  "when": "Q1 2027",
+  "title": "Next coinholder fund round",
+  "text": "Quarterly. Proposals posted at least 30 days before the vote.{{src:zip1016}}"
+ },
+ {
+  "date": "2027-07-10",
+  "when": "10 Jul 2027",
+  "title": "EU AMLR takes effect",
+  "text": "EU service providers barred from keeping accounts that allow anonymising transactions, including through anonymity-enhancing coins.{{src:amlr}}"
+ },
+ {
+  "date": "2027-08-24T00:00:00Z",
+  "when": "By 24 Aug 2027",
+  "title": "Grayscale's ZCSH fee-reinvestment pledge runs out",
+  "text": "Grayscale said it intends to use 100% of ZCSH's sponsor fee, for up to 12 months after its registration became effective (24 Aug 2026), on marketing the trust and on Zcash development, marketing and education. The pledge is voluntary and can be changed or ended.{{src:zcsh424,gsadblitz}}"
+ },
+ {
+  "height": 6132390,
+  "when": "≈Nov 2028",
+  "title": "Third halving · lockbox streams end",
+  "text": "Block 6,132,390: reward to 0.2604 ZEC. Both dev-fund lockbox streams expire unless renewed.{{src:zip237,zip214,zip1018}}"
+ },
+ {
+  "height": 8939664,
+  "when": "≈Feb 2031",
+  "title": "NSM re-issuance begins",
+  "text": "Block 8,939,664. Removed fees start flowing back to miners slowly.{{src:zip237}}"
+ }
+]

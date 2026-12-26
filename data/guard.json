@@ -1,0 +1,318 @@
+[
+ {
+  "re": "Q\\[keys\\[i\\s*-\\s*1\\]\\]\\.end",
+  "why": "Annual reviews and quarters share a menu. Calculate the baseline from the quarter boundary."
+ },
+ {
+  "re": "p\\[1\\]\\s*\\+\\s*p\\[2\\]\\s*\\+\\s*p\\[3\\]",
+  "why": "The second balance in a ZecHub lockbox row is the separate grant fund (ZIP 271)."
+ },
+ {
+  "re": "\\$1,700|1,650–1,700|1,650-1,700",
+  "why": "2026 peak is ≈$1,650 (daily close 27 Sep); no source for $1,700"
+ },
+ {
+  "re": "about tenfold",
+  "why": "late-2025 rally was ≈16× (+1,486%); say 'more than tenfold'"
+ },
+ {
+  "re": "coinholder-governed lockbox",
+  "why": "the 8% FDLDF lockbox has no spending mechanism (ZIP 1018)"
+ },
+ {
+  "re": "lockboxes that coinholders can vote to spend",
+  "why": "only the 12% CCF share is spent by vote; the 8% has no mechanism"
+ },
+ {
+  "re": "(?i)post-quantum shielded (pool|upgrade)|fully post-quantum|fondo blindado poscuántico a principios|pool blindado pós-quântico está previsto|Kuantum sonrası korumalı havuz 2027",
+  "why": "the PQ work upgrades Ironwood; it is not a new pool"
+ },
+ {
+  "re": "(?i)two (new )?node implementations",
+  "why": "one new client (Zakura), built on Zebra"
+ },
+ {
+  "re": "found by an auditor",
+  "why": "name the finder: Taylor Hornby, independent researcher auditing for Shielded Labs (Blockhead)"
+ },
+ {
+  "re": "En junio de 2026 se encontró|Em junho de 2026 foi encontrada|Haziran 2026'da Orchard",
+  "why": "Orchard bug was found 29 May 2026"
+ },
+ {
+  "re": "Ironwood's recovery protocol is specified in ZIP 2005|full post-quantum privacy will take longer",
+  "why": "ZIP 2005 outlines recovery. NU9 has a separate new-payment privacy goal."
+ },
+ {
+  "re": "(?i)formally verified shielded pool|Ironwood, the replacement pool, is formally verified",
+  "why": "Name the property proved for Ironwood and distinguish the model from deployed code."
+ },
+ {
+  "re": "A bug inside one pool cannot create ZEC beyond what went in|so a bug cannot inflate total supply",
+  "why": "The turnstile constrains total withdrawals. It does not authenticate each private note."
+ },
+ {
+  "re": "la privacidad poscuántica completa llevará más tiempo|a privacidade pós-quântica completa levará mais tempo|tam kuantum sonrası gizlilik daha uzun sürecek",
+  "why": "Separate NU9 privacy for new payments from NU10 soundness and privacy."
+ },
+ {
+  "re": "no premine left",
+  "why": "Zcash never had a premine"
+ },
+ {
+  "re": "NU8 protected transparent ZEC",
+  "why": "NU8 protection is opt-in; coins must be moved"
+ },
+ {
+  "re": "about 11% in early 2025|≈11% in early 2025",
+  "why": "shielded share was ≈12% at the start of 2025"
+ },
+ {
+  "re": "Led by Jason McGee",
+  "why": "unconfirmed for 2026"
+ },
+ {
+  "re": "DCG affiliate",
+  "why": "Cypherpunk is Winklevoss-backed; Foundry is the DCG subsidiary"
+ },
+ {
+  "re": "block-relay network",
+  "why": "no source for Sovright building a block-relay network"
+ },
+ {
+  "re": "integrated into Zodl",
+  "why": "THORChain is only proposed as a second Zodl swap route"
+ },
+ {
+  "re": "NEAR Intents and Maya",
+  "why": "NEAR Intents is Zodl's only swap provider"
+ },
+ {
+  "re": "Bonsai code has not been audited yet",
+  "why": "use the sourced wording about the unfinished external audit"
+ },
+ {
+  "re": "DFSA\\) (prohíbe|proíbe)|Dubai düzenleyicisi \\(DFSA\\)|\\(VARA 2023, DFSA Jan 2026\\)",
+  "why": "DIFC replaces its explicit privacy-token ban with traceability tests from 1 Jan 2027 (DFSA CP174 feedback)"
+ },
+ {
+  "re": "none opposed",
+  "why": "PQ poll was >99.5% in favour, not unanimous"
+ },
+ {
+  "re": "4× during 2026",
+  "why": "4× holds only from early Dec 2025 (≈10) to Dec 2026 (≈42); within 2026 it is ≈3×"
+ },
+ {
+  "re": "An auditor (working for Shielded Labs )?found",
+  "why": "name the finder: Taylor Hornby (Blockhead)"
+ },
+ {
+  "re": "ZCAP panel \\(about 200 members\\)|miner signalling|(?i:about 200 (community )?members)",
+  "why": "unsourced"
+ },
+ {
+  "re": "original company dissolved",
+  "why": "ECC's team quit (CoinDesk); ECC was not reported dissolved"
+ },
+ {
+  "re": "Lowest fee of the ZEC products|lowest of the ZEC products",
+  "why": "ZECX (0.95% net) is cheaper; Valour is lowest among spot products only"
+ },
+ {
+  "re": "wallets move them automatically",
+  "why": "Zodl shows a prompt the user confirms; not automatic"
+ },
+ {
+  "re": "exchanges asked to review ZEC",
+  "why": "Cointelegraph AMLR article reports no such request"
+ },
+ {
+  "re": "shipped while its external audit",
+  "why": "no source that mainnet shipped mid-audit; say no report published by NU8"
+ },
+ {
+  "re": "no ZIP or activation height",
+  "why": "Crosslink has a draft ZIP placeholder"
+ },
+ {
+  "re": "grants from the 12% lockbox",
+  "why": "grants come from a multisig fund seeded from the lockbox (ZIP 1016/271)"
+ },
+ {
+  "re": "fell about 22% over the month",
+  "why": "window-dependent; use dated figures (21 Nov–21 Dec: ZEC −12%, BTC −21%)"
+ },
+ {
+  "re": "roughly 5–6% of supply",
+  "why": "ZCSH+Cypherpunk ≈5.4% (21 Dec / 30 Nov)"
+ },
+ {
+  "re": "Zodl, for example, shows a prompt",
+  "why": "Zodl prompt covers Orchard only, not Sapling"
+ },
+ {
+  "re": "a measure of leverage, which",
+  "why": "open interest is notional; some is hedging"
+ },
+ {
+  "re": "Lower-fee ETFs now filed|Lower-fee products from Winklevoss and Bitwise",
+  "why": "Bitwise S-1 leaves its fee blank; only WINK (0.25%) is known to be lower"
+ },
+ {
+  "re": "%5,6'sını|≈5[.,]6 ?%",
+  "why": "ZCSH+Cypherpunk ≈5.4% (21 Dec / 30 Nov); 5.6% used September holdings"
+ },
+ {
+  "re": "current wallets let you move them to Ironwood|up-to-date wallets prompt you to move funds to Ironwood",
+  "why": "Migration is user-initiated: Zodl for Android 3.24.0 (22 Dec 2026) added a one-step Sapling-to-Ironwood transfer the user must start"
+ },
+ {
+  "re": "(?i:wallets do this automatically|migrate(s|d)? automatically)",
+  "why": "Migration to Ironwood is user-confirmed (Zodl's Sapling tool, 22 Dec 2026, is a transfer the user starts)"
+ },
+ {
+  "re": "ban since Jan 2026",
+  "why": "DIFC privacy-token ban dates to Nov 2022; Jan 2026 widened it"
+ },
+ {
+  "re": "spending it needs coinholder approval|Since NU6\\.1 it has funded",
+  "why": "ZIP 271 one-time payout; accrued lockbox funds have no withdrawal mechanism"
+ },
+ {
+  "re": "Foundry, a DCG subsidiary, and",
+  "why": "Foundry is a pool; DCG's miner is Fortitude"
+ },
+ {
+  "re": "Upgrade timelines are announced weeks ahead|announced weeks to months ahead",
+  "why": "Emergency fixes were not announced ahead"
+ },
+ {
+  "re": "ETFs trade in the US and EU",
+  "why": "EU products are ETPs"
+ },
+ {
+  "re": "99\\.8% of ≈1\\.63M|50,000 private payments",
+  "why": "Unsourced figures (fact-check 22 Dec)"
+ },
+ {
+  "re": "half a cent|≈\\$0\\.005",
+  "why": "Median fee is ≈$0.02 (3,000 zat × price), not Blockchair's USD field"
+ },
+ {
+  "re": "from handling [“\"]?anonymity-enhancing|lockboxes that coinholders control",
+  "why": "AMLR Art. 79 wording; lockboxes cannot currently pay out"
+ },
+ {
+  "re": "subió con fuerza en 2025 y 2026|subiu forte em 2025 e 2026|2025 ve 2026'da güçlü yükseldi",
+  "why": "Translations must include the 2026 drawdown"
+ },
+ {
+  "re": "(?i:spendable only by vote|spent only by coinholder vote|coinholders vote on spending the 12%)",
+  "why": "Lockboxes pay out only via a future upgrade (ZIP 271/1018)"
+ },
+ {
+  "re": "fractions of a cent|(?i:current wallets shield by default|wallets are now shielded by default)|No ZIP or activation height|No chain splits so far|5–6% of supply|carried into NU7 and NU8|gradually moved from organizations to coinholder control",
+  "why": "Leftovers corrected in the 22 Dec whole-site sweep"
+ },
+ {
+  "re": "eighth network upgrade|as holders moved to Ironwood|post-quantum private pool\\.\\{\\{",
+  "why": "Second sweep, 22 Dec"
+ },
+ {
+  "re": "(?i:full post-quantum protection for shielded)|protección poscuántica completa de los ZEC|proteção pós-quântica completa dos ZEC|tam kuantum sonrası koruma Ocak",
+  "why": "Jan–Q1 2027 target is counterfeiting protection only (pqgrigg, pqblock)"
+ },
+ {
+  "re": "(?i:post-quantum protection for the Ironwood)",
+  "why": "Scope is counterfeiting protection (pqgrigg, pqblock); say so"
+ },
+ {
+  "re": "≈10 GSol/s in Dec 2025",
+  "why": "Dec 2025 weekly readings were 8.5–16.7 GSol/s"
+ },
+ {
+  "re": "(?i:it is the reference implementation)",
+  "why": "zcashd EOL notice: Zebra is the recommended replacement"
+ },
+ {
+  "re": "Zach Pandl</b>",
+  "why": "Byline of the Mar 2026 Grayscale ZEC report not confirmed"
+ },
+ {
+  "re": "(?i:fights over grant funding)",
+  "why": "unsourced; use the sourced ZCG cut-off vote"
+ },
+ {
+  "re": "Euronext (París y Ámsterdam|Paris e Amsterdã|Paris ve Amsterdam)\\)",
+  "why": "21Shares ZCASH also lists on Borsa Italiana (factsheet 18 Dec 2026)"
+ },
+ {
+  "re": "(fallos críticos|falhas críticas)",
+  "why": "The Valar-commissioned reviews reported critical findings, not confirmed flaws"
+ },
+ {
+  "re": "Euronext Paris (and|&amp;|&) Amsterdam(?!, Borsa)(?! — since)",
+  "why": "21Shares ZCASH also lists on Borsa Italiana (factsheet 18 Dec 2026)"
+ },
+ {
+  "re": "more than 30% within days of the Orchard",
+  "why": "Orchard-disclosure drop was ≈42% on daily closes (4→7 Jun 2026); don't understate"
+ },
+ {
+  "re": "net creations, not outflows, from late November",
+  "why": "hid the 7–16 Dec redemptions"
+ },
+ {
+  "re": "Ironwood notes are designed to be recoverable later",
+  "why": "recovery needs a future upgrade"
+ },
+ {
+  "re": "owners could still prove ownership and recover funds",
+  "why": "recovery needs a future upgrade"
+ },
+ {
+  "re": "over the year to 24 December 2025",
+  "why": "reporting period not confirmed in source text"
+ },
+ {
+  "re": "Paused funds are not lost",
+  "why": "recovery conditional on standard keys"
+ },
+ {
+  "re": "Sapling and Orchard were not designed for recovery",
+  "why": "NU9 recovery planned"
+ },
+ {
+  "re": "both non-binding",
+  "why": "only the coinholder poll is called non-binding"
+ },
+ {
+  "re": "quadrupled from early December 2025",
+  "why": "baseline varies 8.5–17"
+ },
+ {
+  "re": "fourfold in a year, from ≈10 GSol/s",
+  "why": "baseline varies 8.5–17"
+ },
+ {
+  "re": "the market leader” in financial privacy",
+  "why": "unverified quote"
+ },
+ {
+  "re": "(?i)\\bpolls (run|are running|are open|have opened)\\b|\\bvoting (is|now) open\\b[^.]{0,80}Sapling",
+  "why": "The Sapling-pause polls are scheduled but no voting link has been published. Say 'scheduled' until they open; then remove 'tentative' from events.json.",
+  "while_tentative": "Polls on pausing Sapling",
+  "skip": [
+   "updates.html"
+  ]
+ },
+ {
+  "re": "(?i)\\b(both )?polls (opened|are open|have opened)\\b|\\bpolls (are )?open until\\b",
+  "why": "Only the ZCAP poll is confirmed open (ZF, 23 Dec); the coinholder poll 'asks the same question over the same dates' and has no published voting link. Say 'the ZCAP poll opened … a coinholder poll runs over the same dates' until a coinholder voting link is published, then remove this rule.",
+  "skip": [
+   "updates.html",
+   "changelog.html"
+  ]
+ }
+]
