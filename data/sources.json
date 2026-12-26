@@ -1215,7 +1215,7 @@
   "u": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=zec&metrics=AdrActCnt,TxCnt&frequency=1d&page_size=30&paging_from=end"
  },
  "21sharespg": {
-  "t": "21Shares — Zcash ETP (ZCASH) product page: AUM $2,106,086, 265,000 units, NAV $7.95, fee 2.50% (as of 22 Dec 2026)",
+  "t": "21Shares — Zcash ETP (ZCASH) product page: trades on Euronext Amsterdam, Borsa Italiana, Euronext Paris; AUM $2,525,541.67, NAV $9.02, fee 2.50% (performance as of 23 Dec 2026)",
   "u": "https://www.21shares.com/en-eu/product/zcash"
  },
  "zechubpq": {
@@ -1618,5 +1618,17 @@
   "t": "Zcash Open Development Lab — Seed funding and the transition from ECC",
   "u": "https://zodl.com/zodl-raises-25m-in-seed-funding/",
   "d": "9 Mar 2026"
+ },
+ "winks1a": {
+  "t": "Kalkine — Winklevoss Zcash ETF files amended S-1 for WINK shares (Amendment No. 1, 23 Dec 2026)",
+  "u": "https://kalkine.com/news/announcements/winklevoss-zcash-etf-files-amended-s-1-for-wink-shares"
+ },
+ "zecblocksap": {
+  "t": "ZecBlock (independent Zcash explorer) — coinholder poll “Temporarily Disable Sapling Withdrawals”: closes 5 Jan 2027, 18:00 UTC; snapshot block 3,685,010; vote in Zodl, Vizor or Zkool (checked 26 Dec 2026)",
+  "u": "https://zecblock.com/governance/58b1da994f3d3cf5f45db33e289aac9692191340408eddb15c6dc6710275c104"
+ },
+ "slgov": {
+  "t": "Shielded Labs governance portal — Sapling pause polls: coinholders close 5 Jan, 18:00 UTC; ZCAP and panels 5 Jan, 23:59 UTC (checked 26 Dec 2026)",
+  "u": "https://governance.shieldedlabs.net/"
  }
 }

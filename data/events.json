@@ -1,9 +1,9 @@
 [
  {
   "date": "2026-12-23T00:00:00Z",
-  "when": "23 Dec 2026 – 5 Jan 2027, 23:59 UTC",
+  "when": "23 Dec 2026 – 5 Jan 2027 (coinholders until 18:00 UTC, ZCAP 23:59 UTC)",
   "title": "Polls on pausing Sapling withdrawals",
-  "text": "Non-binding coinholder poll and a poll of the Zcash Community Advisory Panel (ZCAP) on the proposal to pause Sapling withdrawals from 12 January. The Zcash Foundation, which runs the ZCAP poll, said it opened on 23 December and that both polls close at 23:59 UTC on 5 January; there is no abstain option. We had not found a published coinholder voting link as of 23 Dec.{{src:zfsappoll,saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>",
+  "text": "Non-binding coinholder poll and a poll of the Zcash Community Advisory Panel (ZCAP) on the proposal to pause Sapling withdrawals from 12 January. Both opened on 23 December; the coinholder poll closes at 18:00 UTC on 5 January and the ZCAP poll at 23:59 UTC. There is no abstain option. Coinholders vote in Zodl, Vizor or Zkool with shielded ZEC held at the snapshot (block 3,685,010).{{src:zfsappoll,zecblocksap,saplingpause}} <a href=\"guide.html#nu8\">If you hold Sapling ZEC</a>",
   "end": "2027-01-05T23:59:59Z"
  },
  {
@@ -43,10 +43,10 @@
   "text": "Block 3,752,931. Node operators should be on a newer release.{{src:zebra800}}"
  },
  {
-  "date": "2027-01-05T23:59:00Z",
-  "when": "5 Jan 2027, 23:59 UTC",
+  "date": "2027-01-05T18:00:00Z",
+  "when": "5 Jan 2027, 18:00 UTC (ZCAP 23:59 UTC)",
   "title": "Sapling pause polls close",
-  "text": "Last moment to answer the coinholder and ZCAP polls (the miner poll ends at block 3,753,600, about the same time) on pausing Sapling withdrawals from 12 January. Results of both are to be shared after they close; the polls are advisory and miners would also have to adopt the fork.{{src:zfsappoll,zfminerpoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
+  "text": "The coinholder poll closes at 18:00 UTC and the ZCAP poll at 23:59 UTC (the miner poll ends at block 3,753,600, about the same time) on pausing Sapling withdrawals from 12 January. Results are to be shared after they close; the polls are advisory and miners would also have to adopt the fork.{{src:zfsappoll,zecblocksap,zfminerpoll}} <a href=\"governance.html#sapling-poll\">Poll details</a>"
  },
  {
   "height": 3777123,
