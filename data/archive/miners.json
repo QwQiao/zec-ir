@@ -48,15 +48,15 @@
 "NiceHash": 0.4
 },
 "2026-12-26": {
-"Foundry": 32.3,
-"Unnamed pool (tags “Mined by <account>”)": 12.4,
-"No readable tag": 33.4,
-"NiceHash": 0.6,
-"2Miners": 3.9,
+"Unnamed pool (tags “Mined by <account>”)": 13.3,
+"2Miners": 3.8,
+"No readable tag": 32.6,
+"Foundry": 31.9,
+"Luxor": 11.1,
+"Sluicey": 3.8,
+"NiceHash": 0.7,
 "zecminingpool.com": 2.1,
-"Sluicey": 3.6,
-"Luxor": 10.9,
-"Other tag": 0.5,
-"KuPool": 0.3
+"Other tag": 0.6,
+"KuPool": 0.1
 }
 }
