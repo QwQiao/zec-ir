@@ -459,9 +459,20 @@ def news():
         for it in json.loads(pf.read_text()).get("items", []):
             it.pop("also", None)  # recomputed below; carrying it over made lists grow on every failed fetch
             prev.setdefault(it["id"], []).append(it)
+    # GitHub release feeds carry only <updated>, which moves whenever a release is edited or its assets are
+    # re-uploaded; keep the earliest time we published for a link so edited items don't jump back to the top.
+    first_ts = {}
+    for its in prev.values():
+        for it in its:
+            if it.get("ts") and (it["u"] not in first_ts or it["ts"] < first_ts[it["u"]]):
+                first_ts[it["u"]] = it["ts"]
     allitems = []
     with ThreadPoolExecutor(8) as ex:
         for f, res in zip(feeds, ex.map(one, feeds)):
+            if res is not None:
+                for it in res:
+                    if first_ts.get(it["u"]) and (not it["ts"] or first_ts[it["u"]] < it["ts"]):
+                        it["ts"] = first_ts[it["u"]]
             allitems += res if res is not None else prev.get(f["id"], [])
     seen, merged = set(), []
     norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
