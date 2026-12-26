@@ -1012,7 +1012,9 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .sp li a { color: var(--muted); text-decoration: none; }
 .sp li[aria-current="step"] a { color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--gold); }
 .sp-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-@media (max-width: 640px) { .sp { padding: 18px 16px; } .sp-btns .btn { flex: 1 1 100%; text-align: center; } }
+@media (max-width: 640px) { .sp { padding: 18px 16px; } .sp-btns .btn { flex: 1 1 100%; text-align: center; }
+  .sp ol { gap: 0 22px; margin-bottom: 12px; } .sp li a { display: inline-block; padding: 10px 0; }
+  .sp li[aria-current="step"] a { border-bottom: 0; text-decoration: underline 2px var(--gold); text-underline-offset: 5px; } }
 .ps-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
 .ps-leg i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: 0; }
 
@@ -1115,7 +1117,7 @@ table.wk .pos { color: #1f7a3f; } table.wk .neg { color: #b3261e; } table.wk td:
 .riskmap .rm-l a span { font-size: .74rem; color: var(--muted); }
 .riskmap .rm-l a:hover b { text-decoration: underline; text-decoration-color: var(--gold); }
 @media (max-width: 760px) { .riskmap { grid-template-columns: 1fr; } .riskmap .rm-g { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; } .riskmap .rm-g:last-child { border-bottom: 0; } }
-@media (max-width: 560px) { .riskmap .rm-l a span { display: none; } .riskmap .rm-l a { padding: 6px 0; } .riskmap .rm-l a b { font-size: .88rem; } }
+@media (max-width: 560px) { .riskmap .rm-l a span { display: none; } .riskmap .rm-l a { padding: 9px 0; } .riskmap .rm-l a b { font-size: .88rem; } }
 @media (max-width: 560px) { table.data.stack td:first-child br { display: none; } table.data.stack td:first-child .tag { margin: 0 0 0 8px !important; vertical-align: 2px; } }
 @media (max-width: 560px) {
   .grid.kpi2 { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
@@ -1334,6 +1336,7 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   .zec-tables th { width: 26%; }
   .zec-jumps { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 15px; }
   .zec-jumps a { font: 500 .9rem/1.5 var(--sans); }
+  .zec-jumps { gap: 0 22px; margin-top: 6px; } .zec-jumps a { display: inline-block; padding: 9px 0; }
 }
 @media (max-width: 550px) {
   .zec-tables h2 { padding: 14px 16px; }
