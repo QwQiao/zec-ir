@@ -1630,5 +1630,13 @@
  "slgov": {
   "t": "Shielded Labs governance portal — Sapling pause polls: coinholders close 5 Jan, 18:00 UTC; ZCAP and panels 5 Jan, 23:59 UTC (checked 26 Dec 2026)",
   "u": "https://governance.shieldedlabs.net/"
+ },
+ "zip2009": {
+  "t": "ZIP 2009: Reduce Marginal Fee to 1000 Zatoshis and Raise the Weight Ratio Cap to 10 (Active; applies from block 3,590,000)",
+  "u": "https://zips.z.cash/zip-2009"
+ },
+ "zip2009active": {
+  "t": "zcash/zips PR #1620: ZIP 2009 status changed to Active, merged 27 Dec 2026",
+  "u": "https://github.com/zcash/zips/pull/1620"
  }
 }
