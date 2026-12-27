@@ -1,5 +1,13 @@
 [
  {
+  "d": "2026-12-27",
+  "page": "governance.html#process",
+  "was": "Only ZEC held in the Ironwood shielded pool at a snapshot can vote; ZEC still in Sapling or Orchard has to be moved first",
+  "now": "Coinholder votes since August 2026 have counted only ZEC held in Ironwood at a snapshot; check each poll's rules",
+  "why": "Precision: the cited source covers past votes, not every future poll's eligibility (same fix as the holder guide on 26 Dec). Also fixed on network.html and invest.html#self",
+  "src": "nu7vote"
+ },
+ {
   "d": "2026-12-23",
   "page": "faq.html#dec22",
   "was": "ZEC rose from about $600 to as high as $750 on 22 December",
