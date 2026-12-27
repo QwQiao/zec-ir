@@ -41,10 +41,11 @@ def get(url, timeout=25, raw=False, ua=UA):
                 b = r.read()
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 2 or (e.code == 503 and attempt == 1):
+            busy = e.code == 503 and "max_conn" in str(e.reason)  # GitHub raw: too many parallel connections
+            if e.code not in (429, 503) or attempt == 2 or (e.code == 503 and attempt == 1 and not busy):
                 raise  # 503 (YouTube throttling): one quick retry only; longer waits rarely help
             if e.code == 503:
-                time.sleep(5)
+                time.sleep(10 * (attempt + 1) if busy else 5)
                 continue
             ra = e.headers.get("Retry-After")
             time.sleep(min(int(ra) if ra and ra.isdigit() else 20 * (attempt + 1), 65))
@@ -218,7 +219,7 @@ def history():
     def series(name, key_date="close", key_val="supply"):
         d = get(ZH + name + ".json")
         return weekly([(parse_date(str(x[key_date])), float(x[key_val])) for x in d if x.get(key_val) not in (None, "")])
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(3) as ex:  # GitHub raw returns 503 max_conn when more run at once
         jobs = {
             "shielded": ex.submit(series, "shielded_supply"),
             "sapling": ex.submit(series, "sapling_supply"),
