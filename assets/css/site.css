@@ -1550,6 +1550,7 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   .clp-btn, button.tt, .fold-btn, #flMore, .range button, .wk-all { min-height: 40px; }
 }
 @media (max-width: 440px) { table.data.wv-t th { white-space: normal; } table.data.wv-t th, table.data.wv-t td { padding-left: 8px; padding-right: 8px; } }
+@media (max-width: 380px) { table.data.wv-t th, table.data.wv-t td { padding-left: 4px; padding-right: 4px; } }
 
 /* Leave room for Critiques in the desktop navigation. */
 @media (min-width: 1181px) {
