@@ -39,6 +39,26 @@ Type scale: use only the rem steps listed at the top of assets/css/site.css (.68
 
 Search: a page's `<!--meta` block may carry `search: term, term` (what people type that the page doesn't literally say); it ranks the page first for those terms.
 
+## Deliberate decisions: automated agents never change these (owner, 28 Dec 2026)
+How the site looks and how it is organised is decided by people (QwQiao, robustus), not by automated runs (the daily cloud upkeep task, refresh jobs, any agent working without a person reviewing it).
+An automated run may only correct facts, update dated or stale wording, add sourced news inside existing sections, and fix clear breakage (a broken link or script, text cut off, horizontal scroll on phones).
+It must NOT, on its own:
+- add, remove, rename, merge or reorder pages, nav items, sections, tabs, charts or tables;
+- change the design (colours, fonts, type scale, spacing, card/table/chart styles, chart types) or the desktop layout;
+- rewrite headlines, the tagline or page intros for style, or undo wording a person chose (check `git log -p` on the lines first);
+- reverse anything in the list below.
+If such a change looks needed, open a pull request (or note it in the run summary) and leave the decision to a person. Mobile fixes go inside mobile media queries and must not alter anything below.
+Add a line here whenever you make a deliberate call (date, who, what).
+
+- Removed, never recreate: quarterly report, fact sheet, investor presentation/deck, "Verify it yourself" page (owner, 24 Dec 2026).
+- leverage.html and history.html (Historical price, in USD and BTC) keep the shape the owner gave them on 24 Dec 2026.
+- Never feature Arthur Hayes (owner).
+- Tagline: "Community-run · for prospective and current investors"; the site describes itself as community-run and unaffiliated (owner).
+- Shielded pools over time is a stacked chart showing total shielded (owner, 26 Dec 2026). The transparent/shielded split stays shown.
+- Exchange support is comprehensive (from Coinalyze) or not shown at all (owner).
+- Organisation from the 23 Dec 2026 restructure: tabbed sections, phone tables shown as cards, long tables fold to 5 rows, swipe rows for card grids.
+- Light mode only, z.cash look, no trackers, cookies, third-party fonts or scripts.
+
 ## Git workflow
 - Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.
 - Don't commit `data/archive/*` changes (the owner's hourly refresh owns them): `git checkout -- data/archive` before committing.
