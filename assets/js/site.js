@@ -374,7 +374,6 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     chg24: (L) => fmt.signed(L.chg24), chg7: (L) => fmt.signed(L.chg7), chg30: (L) => fmt.signed(L.chg30), chg1y: (L) => fmt.signed(L.chg1y),
     mcap: (L) => fmt.compact(L.mcap, "$"), fdv: (L) => fmt.compact(L.fdv, "$"), vol24: (L) => fmt.compact(L.vol24, "$"),
     rank: (L) => (L.rank ? "#" + L.rank : "—"),
-    rank_1y: (L) => (L.rank_1y > 0 ? "#" + L.rank_1y : "—"),
     inflation_1y: (L) => (L.issuance_1y != null && L.supply > 0 ? fmt.pct(100 * L.issuance_1y / L.supply, 2) : "—"),
     shielded_usd: (L) => (L.shielded != null && L.price > 0 ? fmt.compact(L.shielded * L.price, "$") : "—"),
     btc_share: (L) => (L.mcap > 0 && L.btc_mcap > 0 && Math.abs(Date.now() - Date.parse(L.btc_time)) < 6 * 36e5

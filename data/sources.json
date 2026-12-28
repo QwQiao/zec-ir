@@ -1303,13 +1303,33 @@
   "t": "BIS Red Book — CT2, banknotes and coins in circulation, USD billions (2024)",
   "u": "https://data.bis.org/topics/CPMI_CT/tables-and-dashboards/BIS,CPMI_CT2_M1,1.0"
  },
- "goldbars": {
-  "t": "World Gold Council — Gold Market Primer, physical bars and coins at end-2025",
+ "goldstock": {
+  "t": "World Gold Council — Gold Market Primer, all above-ground gold at end-2025 (Figure 1)",
   "u": "https://www.gold.org/goldhub/research/market-primer/gold-market-primer-market-size-and-structure"
  },
- "stablebis": {
-  "t": "BIS Annual Economic Report 2026 — Chapter III, Graph 2.A, stablecoins outstanding at end-May",
-  "u": "https://www.bis.org/publications/iii-anchoring-trust-money-innovation-beyond-stablecoins"
+ "cgbtc": {
+  "t": "CoinGecko — Bitcoin market capitalization in USD",
+  "u": "https://www.coingecko.com/en/coins/bitcoin"
+ },
+ "btchold": {
+  "t": "Bitcoin.org — Self-custody and international payments",
+  "u": "https://bitcoin.org/en/bitcoin-for-individuals"
+ },
+ "earlypq": {
+  "t": "Zcash issue #1789 — Discussing quantum-resistant signatures after launch (Nov 2016)",
+  "u": "https://github.com/zcash/zcash/issues/1789"
+ },
+ "nu8live": {
+  "t": "Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)",
+  "u": "https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/"
+ },
+ "nsadec": {
+  "t": "NSA — Accelerating the transition to post-quantum cryptography for US national security systems (2 Dec 2026)",
+  "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+ },
+ "shieldedq1": {
+  "t": "Grayscale Institute — Zcash developers’ Q1 2027 target for post-quantum soundness (17 Dec 2026)",
+  "u": "https://institute.grayscale.com/zcash-targets-shielded-pool-pqai-upgrade-by-q1-2027/"
  },
  "may88": {
   "t": "Timothy C. May — The Crypto Anarchist Manifesto (1988)",
@@ -1338,6 +1358,14 @@
  "xmrring": {
   "t": "Moneropedia — Ring signatures and possible signers",
   "u": "https://www.getmonero.org/resources/moneropedia/ringsignatures.html"
+ },
+ "xmrsize": {
+  "t": "Moneropedia — Ring size and decoy count",
+  "u": "https://www.getmonero.org/resources/moneropedia/ring-size.html"
+ },
+ "xmrup": {
+  "t": "Monero documentation — 2017 confidential transactions and 2022 ring size changes",
+  "u": "https://docs.getmonero.org/development/hardforks/"
  },
  "xmramount": {
   "t": "Moneropedia — RingCT and the introduction of confidential amounts (2017)",

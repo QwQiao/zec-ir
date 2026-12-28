@@ -77,22 +77,44 @@ def projected_issuance(height):
     return (full + (blocks - full) / 2) * daily * 25 / 86400
 
 
-def prior_rank(date):
-    """Supply a dated fallback until we have a full year of our own CoinGecko ranks."""
-    url = f"https://coinmarketcap.com/historical/{date:%Y%m%d}/"
+def cmc_props(url):
     page = get(url, raw=True, timeout=10).decode()
     payload = re.search(r'<script [^>]*id="__NEXT_DATA__"[^>]*>(.*?)</script>', page, re.S)
     if not payload:
-        raise ValueError("historical listing unavailable")
-    props = json.loads(payload[1])["props"]
-    if props["pageProps"]["dateWithHyphens"] != date.isoformat():
+        raise ValueError("CoinMarketCap listing unavailable")
+    return json.loads(payload[1])["props"]
+
+
+def prior_rank(date):
+    props = cmc_props(f"https://coinmarketcap.com/historical/{date:%Y%m%d}/")
+    day = date.isoformat()
+    if props["pageProps"]["dateWithHyphens"] != day:
         raise ValueError("unexpected date on historical listing")
-    state = json.loads(props["initialState"])
-    rows = state["cryptocurrency"]["listingHistorical"]["data"]
-    rank = next((r.get("cmcRank") for r in rows if r.get("id") == 1437 and r.get("symbol") == "ZEC"), None)
-    if not isinstance(rank, int) or rank <= 0:
-        raise ValueError("ZEC missing from historical listing")
-    return rank
+    rows = json.loads(props["initialState"])["cryptocurrency"]["listingHistorical"]["data"]
+    for row in rows:
+        if row.get("id") == 1437 and row.get("symbol") == "ZEC" and row["lastUpdated"][:10] == day:
+            rank = row.get("cmcRank")
+            if type(rank) is int and rank > 0:
+                return rank
+    raise ValueError("ZEC missing from historical listing")
+
+
+def cmc_rank_pair(date, old):
+    """Use one provider for both homepage observations while the CoinGecko archive grows."""
+    zec = cmc_props("https://coinmarketcap.com/currencies/zcash/")["pageProps"]["detailRes"]["detail"]
+    rank = zec["statistics"]["rank"]
+    if zec["id"] != 1437 or zec["symbol"] != "ZEC" or type(rank) is not int or rank <= 0:
+        raise ValueError("invalid current ZEC rank")
+    stamp = zec["latestUpdateTime"]
+    observed = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    if observed.date() != NOW.date() or abs(NOW - observed) > dt.timedelta(hours=6):
+        raise ValueError("stale CoinMarketCap rank")
+    historical = old.get("rank_3y")
+    if (old.get("rank_3y_date") != date.isoformat() or old.get("rank_3y_source") != "CoinMarketCap"
+            or type(historical) is not int or historical <= 0):
+        historical = prior_rank(date)
+    return dict(rank_cmc=rank, rank_cmc_time=stamp, rank_3y=historical,
+                rank_3y_date=date.isoformat(), rank_3y_source="CoinMarketCap")
 
 
 def market_context(L, old):
@@ -102,24 +124,20 @@ def market_context(L, old):
         L.update(btc_mcap=btc, btc_time=L["snapshot_time"])
     today = NOW.date()
     try:
-        year_ago = today.replace(year=today.year - 1)
-    except ValueError:  # 29 February
-        year_ago = today.replace(year=today.year - 1, day=28)
-    day = year_ago.isoformat()
+        past = today.replace(year=today.year - 3)
+    except ValueError:  # 29 February compares with 28 February three years earlier.
+        past = today.replace(year=today.year - 3, day=28)
     archive = ARCH / "rank.json"
     ranks = json.loads(archive.read_text()) if archive.exists() else {}
     if L.get("rank") and (L.get("market_time") or "")[:10] == today.isoformat():
         ranks[today.isoformat()] = L["rank"]
         archive.write_text(json.dumps(ranks, indent=0, sort_keys=True))
-    # Never label a stale or adjacent day's rank as the year-ago observation.
-    rank, provider = ranks.get(day), "CoinGecko"
-    if not rank:
-        provider = "CoinMarketCap"
-        if old.get("rank_1y_date") == day and old.get("rank_1y_source") == provider:
-            rank = old.get("rank_1y")
-        if not rank:
-            rank = step("rank-year-ago", lambda: prior_rank(year_ago))
-    L.update(rank_1y=rank, rank_1y_date=day, rank_1y_source=provider)
+        historical = ranks.get(past.isoformat())
+        if type(historical) is int and historical > 0:
+            L.update(rank_3y=historical, rank_3y_date=past.isoformat(), rank_3y_source="CoinGecko")
+            return
+    # Keep L.rank as CoinGecko elsewhere. If either CMC observation fails, show only today's CG rank.
+    L.update(step("rank-three-years", lambda: cmc_rank_pair(past, old)) or {})
 
 
 # ---------- live snapshot ----------
@@ -180,7 +198,7 @@ def live():
     old = json.loads(prev.read_text()) if prev.exists() else {}
     step("market-context", lambda: market_context(L, old))
     for k, v in old.items():  # never regress to emptier data
-        if not k.startswith("rank_1y"):
+        if not k.startswith("rank_"):  # the rank comparison must be refreshed as a pair
             L.setdefault(k, v)
     if L.get("height"):
         L["issuance_1y"] = projected_issuance(L["height"])

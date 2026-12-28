@@ -28,7 +28,9 @@ for p in pages:
     if 40 <= len(first) <= 150:
         desc = first
     if len(desc) > 150:
-        desc = desc[:150].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        desc = desc[:150].rsplit(" ", 1)[0].rstrip(",;:")
+        if not desc.endswith((".", "!", "?")):
+            desc += "…"
     size = 84 if len(title) <= 34 else 70 if len(title) <= 52 else 58
     card = tpl.replace("Encrypted money, explained for investors.", html.escape(title))
     card = card.replace("Supply, roadmap, governance, access and risks for Zcash. Sourced and kept current.", html.escape(desc))

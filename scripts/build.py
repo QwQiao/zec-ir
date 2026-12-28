@@ -254,8 +254,8 @@ def write_rss():
         body = f"<p><b>Was:</b> {html.escape(c['was'])}</p><p><b>Now:</b> {html.escape(c['now'])}</p><p>{html.escape(c['why'])}</p>"
         items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://casezcash.com/{c['page']}</link>"
                      f"<guid isPermaLink=\"false\">zec-ir-fix-{cid}</guid><pubDate>{eu.format_datetime(d)}</pubDate><category>Correction</category><description>{html.escape(body)}</description></item>")
-    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (community-run)</title>'
-           '<link>https://casezcash.com/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Community-run, unaffiliated.</description>'
+    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (independently run)</title>'
+           '<link>https://casezcash.com/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Independently run, unaffiliated.</description>'
            + "".join(items) + "</channel></rss>")
     (OUT / "updates.xml").write_text(rss)
 def write_ics():
@@ -297,8 +297,8 @@ def write_ics():
         ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
                fold("SUMMARY:" + esc("Zcash: " + html.unescape(e["title"]))),
                fold("DESCRIPTION:" + esc(text + note + " Source and details: https://casezcash.com/calendar.html")), "END:VEVENT"]
-    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (community-run)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-           "X-WR-CALNAME:Zcash dates (ZEC IR, community-run)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
+    cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (independently run)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+           "X-WR-CALNAME:Zcash dates (ZEC IR, independently run)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
     (OUT / "calendar.ics").write_text("\r\n".join(cal) + "\r\n")
 
 
@@ -565,6 +565,43 @@ def source_list(cited):
     return '<ol class="sources">' + "".join(items) + "</ol>"
 
 
+def homepage_market():
+    """Publish both ranks and their source links together, even without browser API access."""
+    f = OUT / "data" / "live.json"
+    try:
+        L = json.loads(f.read_text())
+    except (OSError, ValueError):
+        L = {}
+    current = '<strong data-live="rank">—</strong> <a class="zec-provider" href="https://www.coingecko.com/en/coins/zcash" title="Current rank on CoinGecko">CG</a>'
+    prior = "—"
+    provider = L.get("rank_3y_source")
+    cmc = provider == "CoinMarketCap"
+    rank = L.get("rank_cmc" if cmc else "rank")
+    if provider in ("CoinMarketCap", "CoinGecko") and rank and L.get("rank_3y") and L.get("rank_3y_date"):
+        day = dt.date.fromisoformat(L["rank_3y_date"])
+        link = f"https://coinmarketcap.com/historical/{day:%Y%m%d}/" if cmc else "data/live.json"
+        label = "CMC" if cmc else "CG"
+        if cmc:
+            stamp = dt.datetime.fromisoformat(L["rank_cmc_time"].replace("Z", "+00:00"))
+            current = (f'<strong>#{rank}</strong> <a class="zec-provider" href="https://coinmarketcap.com/currencies/zcash/" '
+                       f'title="CoinMarketCap rank on {stamp:%-d %b %Y at %H:%M} UTC">CMC</a>')
+        prior = (f'<strong>#{L["rank_3y"]}</strong> <a class="zec-provider" href="{link}" '
+                 f'title="{provider} rank on {day:%-d %b %Y}">{label}</a>')
+
+    # Use the same dated market cap as the top bar. Only round for display.
+    btc = L.get("btc_mcap") if L.get("btc_time") else None
+    ctx = dict(current_rank=current, prior_rank=prior, btc_billions="", btc_date="",
+               shielded_hidden="" if L.get("price") and L.get("shielded") is not None else " hidden")
+    if btc:
+        day = dt.date.fromisoformat(L["btc_time"][:10])
+        ctx.update(btc_billions=btc / 1e9, btc_date=f" · {day:%-d %b %Y}")
+    for key, share in (("size", 100), ("1", 1), ("5", 5), ("10", 10)):
+        value = (btc or 0) * share / 100
+        unit, scale = ("T", 1e12) if value >= 1e12 else ("B", 1e9)
+        ctx["btc_" + key] = f"${value / scale:.2f}{unit}" if btc else "—"
+    return ctx
+
+
 def live_fallback(doc):
     """Fill empty data-live spans with the latest snapshot (site/data/live.json) so link previews,
     crawlers, print and no-JS readers see figures instead of dashes; site.js overwrites them on load."""
@@ -599,7 +636,6 @@ def live_fallback(doc):
     R = {
         "price": lambda: "$" + grp(int(pr)) + dec(f"{pr % 1:.2f}")[1:],
         "btc_share": lambda: dec(f"{100 * L['mcap'] / L['btc_mcap']:.2f}") + "%" if L.get("btc_mcap") else None,
-        "rank_1y": lambda: "#" + str(L["rank_1y"]) if L.get("rank_1y") else None,
         "chg24": lambda: sgn(L["chg24"]),
         "shielded_usd": lambda: compact(sh * pr, "$"),
         "inflation_1y": lambda: dec(f"{100 * L['issuance_1y'] / sup:.2f}") + "%",
@@ -693,6 +729,8 @@ def build():
             "page_updated": page_updated(page, meta.get("lang", "en").split("-")[0]),
             "feedcount": str(len(json.loads((DATA / "feeds.json").read_text()))),
         }
+        if page.stem == "index":
+            ctx.update(homepage_market())
         # per-page independent fact-check date and how many logged corrections concern this page
         fc = FACTCHECKS.get(page.stem)
         ncx = sum(1 for c in CORRECTIONS if c["page"].split("#")[0] == page.name)
@@ -779,7 +817,7 @@ def build():
         if 'class="qa"' in doc:
             doc = faq_ld(doc, f"https://casezcash.com/{page.name}")
         if page.name == "index.html":
-            doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Investor Relations (community-run)","url":"https://casezcash.com/","description":"Community-run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
+            doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Investor Relations (independently run)","url":"https://casezcash.com/","description":"Independently run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
         (OUT / page.name).write_text(doc)

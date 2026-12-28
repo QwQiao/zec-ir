@@ -1,4 +1,4 @@
-/* ZEC Investor Relations — community-run, unaffiliated site.
+/* ZEC Investor Relations — independently run, unaffiliated site.
    Visual language follows z.cash design tokens (Inter + DM Serif Display,
    warm neutrals, #F3B724 accent, square corners). */
 
@@ -84,6 +84,7 @@ p { margin: 0 0 1em; }
   .nav.open { display: flex; }
   .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
 }
+@media (max-width: 820px) { .site-head .brand-name small { display: none; } }
 @media (max-width: 680px) {
   .brand-name small { display: none; }
   .ticker { padding-left: 0; border-left: 0; margin-right: 4px; gap: 6px; font-size: .84rem; } .ticker > span:first-child { display: none; }
@@ -305,7 +306,7 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
 .site-foot li { margin: 0 0 10px; }
 .site-foot a { color: #e9e2da; text-decoration: none; }
 .site-foot a:hover { color: var(--gold); }
-.site-foot .legal { border-top: 1px solid #2a2224; margin-top: 48px; padding-top: 24px; font-size: .75rem; line-height: 1.6; color: #8f8580; }
+.site-foot .legal { border-top: 1px solid #2a2224; margin-top: 48px; padding-top: 24px; font-size: .75rem; line-height: 1.6; }
 .site-foot .brand { color: #fff; margin-bottom: 18px; }
 
 /* misc */
@@ -718,7 +719,7 @@ table.cx td.n { white-space: nowrap; }
 @media (max-width: 1100px) { .chain .cx { display: none; } }
 @media (max-width: 760px) { .bn-in { flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0; } .bn-t { text-align: left; } }
 .bn-in > * { min-width: 0; max-width: 100%; }
-.bn-t { flex: none; }
+.banner .chain, .pg-index .zec-quotes { flex-shrink: 0; }
 .chain .cx { display: inline; }
 @media (max-width: 1360px) { .chain .cx { display: none; } }
 @media (max-width: 1180px) { .bn-l { display: none; } }
@@ -895,7 +896,7 @@ h2:where(.lv3) { font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; }
   .site-foot { background: #fff !important; color: #333 !important; padding: 8px 0 0 !important; border-top: 1px solid #ccc; font-size: 8pt; }
   .site-foot * { color: #333 !important; background: transparent !important; }
   .site-foot svg, .site-foot img { display: none !important; }
-  .site-foot::before { content: "ZEC Investor Relations (casezcash.com): community-run, unaffiliated with any Zcash organization. Not investment advice. Live figures are as of the time of printing."; display: block; font-weight: 600; margin-bottom: 4px; }
+  .site-foot::before { content: "ZEC Investor Relations (casezcash.com): independently run, unaffiliated with any Zcash organization. Not investment advice. Live figures are as of the time of printing."; display: block; font-weight: 600; margin-bottom: 4px; }
 }
 
 /* glossary: find box, linked term highlight */
@@ -1197,7 +1198,6 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 :target { scroll-margin-top: 140px; }
 
 /* Overview ticker and alerts. Keep the network strip on other pages. */
-.pg-index .bn-t { flex: 0 1 auto; }
 .pg-index .site-head .wrap { gap: 16px; }
 @media (min-width: 1361px) {
   .pg-index .nav { gap: 20px; }

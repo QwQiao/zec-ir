@@ -10,7 +10,7 @@ nav: overview
       <h1>Encrypted money <em>for the world</em></h1>
     </div>
     <div class="zec-intro-copy">
-      <p class="lede">Zcash (ZEC) is digital cash with Bitcoin's 21-million cap and optional end-to-end encryption. Here is what an investor should know: <a href="network.html">the numbers</a>, <a href="roadmap.html">the roadmap</a>, <a href="ecosystem.html">who builds it</a>, <a href="invest.html">how to get exposure</a>, and <a href="risks.html">what could go wrong</a>.{{src:eccfr,zecprivacy}} Nothing here is investment advice.</p>
+      <p class="lede">Zcash (ZEC) is digital cash with Bitcoin’s 21-million cap and optional end-to-end encryption. Here is what an investor should know: <a href="network.html">the numbers</a>, <a href="roadmap.html">the roadmap</a>, <a href="ecosystem.html">who builds it</a>, <a href="invest.html">how to get exposure</a>, and <a href="critiques.html">common critiques</a>.{{src:eccfr,zecprivacy}} Nothing here is investment advice.</p>
       <nav class="zec-jumps" aria-label="On this page"><a href="#thesis">Why Zcash? ↓</a><a href="#why-now">Why now? ↓</a></nav>
     </div>
     <div class="zec-snapshot">
@@ -25,8 +25,8 @@ nav: overview
         <div class="stat">
           <div class="l">Market cap</div>
           <div class="v" data-live="mcap">—</div>
-          <div class="d">Rank <strong data-live="rank">—</strong> <a class="zec-provider" href="https://www.coingecko.com/en/coins/zcash" title="Current rank on CoinGecko">CG</a></div>
-          <div class="d">Rank 1y ago <strong data-live="rank_1y">—</strong> <a id="rankSource" class="zec-provider" hidden></a></div>
+          <div class="d">Rank <span id="rankNow">{{current_rank}}</span></div>
+          <div class="d">Rank 3y ago <span id="rankPast">{{prior_rank}}</span></div>
         </div>
         <div class="stat">
           <div class="l">Issued ZEC</div>
@@ -39,7 +39,7 @@ nav: overview
           <div class="v" data-live="shielded">—</div>
           <div class="d"><strong data-live="pct_shielded">—</strong> of ZEC</div>
           <div class="d"><strong data-live="shielded_usd">—</strong> USD</div>
-          <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over one year. Open pool data."><svg class="spark" id="spSh" aria-hidden="true"></svg><div class="sp-l">1 year</div></a>
+          <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over three years. Open pool data."><svg class="spark" id="spSh" aria-hidden="true"></svg><div class="sp-l">3 years</div></a>
         </div>
       </div>
     </div>
@@ -79,6 +79,10 @@ nav: overview
               <td>Zcash adds strong privacy to Bitcoin’s model of decentralized money. Anyone can verify a fully shielded payment without seeing who paid whom or how much.{{src:zecorigins,zdocsaddr,zksnark}}</td>
             </tr>
             <tr>
+              <th scope="row">Crypto agility</th>
+              <td>Zcash keeps upgrading the cryptography behind the same currency. Orchard dropped the trusted setup in 2022. Quantum-resistant signatures, first discussed days after launch in 2016, went live for new transparent addresses in 2026.{{src:earlypq,upnu5,nu8live}}</td>
+            </tr>
+            <tr>
               <th scope="row">The holy grail of digital cash</th>
               <td>Since the 1980s, cryptographers have pursued a way to pay online with the privacy of a banknote. Zcash makes that possible without a central issuer.{{src:chaum82,zerocash}}</td>
             </tr>
@@ -88,15 +92,15 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">Over a decade</th>
-              <td>Zcash has been settling private payments since October 2016. Today its shielded pools hold <span data-live="shielded">—</span> ZEC.{{src:zecstart,node}}</td>
+              <td>Zcash has been settling private payments since October 2016. Today its shielded pools hold <span data-live="shielded">—</span> ZEC<span id="shieldedValue"{{shielded_hidden}}> (<span data-live="shielded_usd">—</span>)</span>.{{src:zecstart,node,cg}}</td>
             </tr>
             <tr>
               <th scope="row">Years ahead</th>
-              <td>Zcash put zero-knowledge proofs to work in 2016, years before Ethereum’s ZK rollups. It’s now on its fourth generation of shielded payments.{{src:zlaunch,looprollup,iwengineering}}</td>
+              <td>In 2016, Zcash became the first widespread application of zk-SNARKs, a type of zero-knowledge proof. It’s now on its fourth generation of shielded payments.{{src:zlaunch,zksnark,iwengineering}}</td>
             </tr>
             <tr>
               <th scope="row">Conviction in a bear market</th>
-              <td>In January 2024, deep in the bear market, Zcash Community Grants suspended the global ambassador program. Ambassadors kept making tutorials and helping users anyway.{{src:ambpause,ambwork,ambstory}}</td>
+              <td>Years of weak prices tested the community’s commitment to private money. Developers shipped Orchard and the Zashi wallet. Even after grants stopped in 2024, former ambassadors kept making wallet tutorials.{{src:coinmetrics,upnu5,zashistart,ambpause,ambwork}}</td>
             </tr>
             <tr>
               <th scope="row">A life’s work</th>
@@ -114,32 +118,32 @@ nav: overview
               <td>After halvings in 2020 and 2024, Zcash issues {{fv:daily_issuance}}. That’s 75% less new supply for the market to absorb.{{src:eccfr,zip214,zip218}}</td>
             </tr>
             <tr>
-              <th scope="row">No trusted setup</th>
-              <td>One of the biggest early objections to Zcash is gone. New shielded payments no longer depend on anyone destroying secret setup data.{{src:zksnark,upnu5,iwscope}}</td>
+              <th scope="row">Quantum and AI risks</th>
+              <td>On 2 Dec 2026, the NSA cited AI advances in urging a faster transition to post-quantum security for U.S. national security systems. On 17 Dec, Zcash activated opt-in post-quantum signatures for transparent addresses. Developers <a href="roadmap.html#pq">target {{fv:pq_soundness_target}}</a> for post-quantum protection against counterfeiting in Ironwood.{{src:nsadec,nsapqc,nu8live,shieldedq1}}</td>
             </tr>
             <tr>
-              <th scope="row">Past selling, on the record</th>
-              <td>The Zcash Foundation alone sold a net 306,168 ZEC in 2019–25, including 233,055 ZEC of sales in 2023–25. How much other early holders still hold is not public.{{src:zfsales20,zfsales21,zfsales23,zfsales25}}</td>
-            </tr>
-            <tr>
-              <th scope="row">Development funding</th>
-              <td>In December 2026, Zcash ended automatic payouts to development groups. The full 20% development share now goes into on-chain lockboxes.{{src:zip1018,zip280}}</td>
-            </tr>
-            <tr>
-              <th scope="row">Falling inflation</th>
-              <td>Zcash has issued <span data-live="pct_mined">—</span> of its 21 million coins. Supply growth is {{fv:inflation_now}} and should fall to {{fv:inflation_2028}} after the 2028 halving.{{src:node,zip218,zip237}}</td>
-            </tr>
-            <tr>
-              <th scope="row">From hours to minutes</th>
-              <td>You can now spend shielded ZEC while your wallet syncs. In one iPhone test, a full wallet restore took under ten minutes, against an estimated several hours with the old engine.{{src:spendearly,sliptest}}</td>
+              <th scope="row">AI changes the stakes</th>
+              <td>On a transparent blockchain, your payment history is permanent. Every new generation of AI gets another chance to put your name on it.{{src:gsprivacyai,chainrapid}}</td>
             </tr>
             <tr>
               <th scope="row">Wallets caught up</th>
               <td>Zashi’s 2024 launch made private payments simple on a phone. By 2025 you could swap Bitcoin or USDC for ZEC and shield it in the same app.{{src:zashistart,zashiswaps}}</td>
             </tr>
             <tr>
-              <th scope="row">AI changes the stakes</th>
-              <td>On a transparent blockchain, your payment history is permanent. Every new generation of AI gets another chance to put your name on it.{{src:gsprivacyai,chainrapid}}</td>
+              <th scope="row">Falling inflation</th>
+              <td>Zcash has issued <span data-live="pct_mined">—</span> of its 21 million coins. Supply growth is {{fv:inflation_now}} and should fall to {{fv:inflation_2028}} after the 2028 halving.{{src:node,zip218,zip237}}</td>
+            </tr>
+            <tr>
+              <th scope="row">No trusted setup</th>
+              <td>One of the biggest early objections to Zcash is gone. New shielded payments no longer depend on anyone destroying secret setup data.{{src:zksnark,upnu5,iwscope}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Development funding</th>
+              <td>In December 2026, Zcash ended automatic payouts to development groups. The full 20% development share now goes into on-chain lockboxes.{{src:zip1018,zip280}}</td>
+            </tr>
+            <tr>
+              <th scope="row">Past selling, on the record</th>
+              <td>The Zcash Foundation alone sold a net 306,168 ZEC in 2019–25, including 233,055 ZEC of sales in 2023–25. How much other early holders still hold is not public.{{src:zfsales20,zfsales21,zfsales23,zfsales25}}</td>
             </tr>
             <tr>
               <th scope="row">Political insurance</th>
@@ -159,7 +163,7 @@ nav: overview
         <p class="eyebrow">Total addressable market</p>
         <h2 id="tamTitle">The market for<br> private money</h2>
       </div>
-      <p>People use offshore accounts to keep savings outside their home country. With Zcash, they can hold those savings privately, without a bank. <strong>1% of offshore household wealth</strong> is <strong>$130 billion</strong>; the table compares such shares with ZEC’s market cap.{{src:offshore23}}</p>
+      <p>People use offshore accounts to keep savings outside their home country. Zcash lets them hold savings privately, without a bank. At <strong>1% of offshore household wealth</strong>, ZEC’s market cap would be <strong>$130 billion</strong>.{{src:offshore23,zechold}}</p>
     </div>
     <div class="zec-tam-bar">
       <div><h3 id="tamCaption">Implied ZEC market cap</h3><span>Current cap <b data-live="mcap">—</b></span></div>
@@ -179,13 +183,13 @@ nav: overview
           <th scope="row">Physical cash <small>Notes and coins in 20 economies · 2024{{src:biscash}}</small></th>
           <td>$8.16T</td><td data-share="1">$81.6B</td><td data-share="5">$408B</td><td data-share="10">$816B</td>
         </tr>
-        <tr data-billions="6500">
-          <th scope="row">Investment gold <small>Gold bars and coins · 2025{{src:goldbars}}</small></th>
-          <td>$6.5T</td><td data-share="1">$65B</td><td data-share="5">$325B</td><td data-share="10">$650B</td>
+        <tr data-billions="31000">
+          <th scope="row">Gold <small>All above-ground gold · end 2025{{src:goldstock}}</small></th>
+          <td>$31T</td><td data-share="1">$310B</td><td data-share="5">$1.55T</td><td data-share="10">$3.1T</td>
         </tr>
-        <tr data-billions="320">
-          <th scope="row">Digital cash <small>Stablecoins in circulation · May 2026{{src:stablebis}}</small></th>
-          <td>$320B</td><td data-share="1">$3.2B</td><td data-share="5">$16B</td><td data-share="10">$32B</td>
+        <tr id="tamBtc" data-billions="{{btc_billions}}">
+          <th scope="row">Bitcoin <small>Market cap<span id="tamBtcDate">{{btc_date}}</span>{{src:cgbtc}}</small></th>
+          <td>{{btc_size}}</td><td data-share="1">{{btc_1}}</td><td data-share="5">{{btc_5}}</td><td data-share="10">{{btc_10}}</td>
         </tr>
       </tbody>
     </table>
@@ -193,8 +197,10 @@ nav: overview
     <details class="zec-basis">
       <summary>How do you size a market for money?</summary>
       <p>Money can change hands many times a year. That’s why we compare the value people <strong>keep</strong> in each form of money, regardless of how often they spend it.</p>
-      <p><strong>Private savings.</strong> The EU Tax Observatory estimates how much households hold offshore in bank deposits and securities. Much of that wealth earns interest or dividends, so only a fraction might move to ZEC. Physical gold offers a second comparison for savers who want to hold an asset directly. We exclude jewellery, funds and central bank reserves.{{src:offshore23,goldbars}}</p>
-      <p><strong>Cash and stablecoins.</strong> We use two measures. We added the 20 available end-2024 figures in the Bank for International Settlements’ table of banknotes and coins, counting the euro area once. That gives $8.157 trillion, a partial measure of cash worldwide. Stablecoins give a narrower measure of money already held on blockchains. They include trading balances, and ZEC has no currency peg.{{src:biscash,stablebis}}</p>
+      <p><strong>Offshore wealth.</strong> The EU Tax Observatory estimates how much households hold offshore in bank deposits and securities. Much of that wealth earns interest or dividends, so only a fraction might move to ZEC.{{src:offshore23}}</p>
+      <p><strong>Physical cash.</strong> We added the 20 available end-2024 figures in the Bank for International Settlements’ table of banknotes and coins, counting the euro area once. That gives $8.157 trillion, a partial measure of cash worldwide.{{src:biscash}}</p>
+      <p><strong>Gold.</strong> Jewelry can double as savings. We use the World Gold Council’s estimate for all the gold above ground, including jewelry, bars, coins, central bank reserves and industrial uses. We count the metal once, even when a fund holds it for investors.{{src:goldstock}}</p>
+      <p><strong>Bitcoin.</strong> Bitcoin shows the scale a decentralized store of value has already reached. We use its market cap from the same CoinGecko snapshot used to calculate ZEC’s share of Bitcoin’s value at the top of the page.{{src:btchold,cgbtc}}</p>
       <p>The estimates use different dates. The table shows how much all ZEC would be worth in each scenario. It does not estimate how much buying would move the price. <a href="network.html#pools">Track shielded balances</a> · <a href="debate.html#money">Read the debate</a> · <a href="risks.html">Investment risks</a></p>
     </details>
   </div>
@@ -218,10 +224,10 @@ nav: overview
       <li><time>1988</time><div><b>Trade without identities.</b> Timothy May imagines strangers doing business online without revealing their legal names.{{src:may88}}</div></li>
       <li><time>1994</time><div><b>DigiCash.</b> Chaum’s company puts eCash online. The system still needs an issuer. Zooko Wilcox works on DigiCash before leading the team that launches Zcash.{{src:chaum82,zookobio}}</div></li>
       <li><time>1998</time><div><b>b-money.</b> Wei Dai proposes that participants keep their own shared record of balances under pseudonyms.{{src:weidai}}</div></li>
-      <li><time>2009</time><div><b>Bitcoin.</b> People can send money without a central issuer. Addresses and amounts remain public on the blockchain.{{src:btcfirst,btcpublic}}</div></li>
-      <li><time>2014</time><div><b>Monero.</b> Ring signatures hide the sender among a group of possible signers. Amounts remain visible at launch. Monero starts hiding them in 2017.{{src:xmrorigin,xmrring,xmramount}}</div></li>
+      <li><time>2009</time><div><b>Bitcoin.</b> People can store value under their own control and send it worldwide without a central issuer. Addresses and amounts are public on the blockchain.{{src:btcfirst,btchold,btcpublic}}</div></li>
+      <li><time>2014</time><div><b>Monero.</b> Ring signatures hide which output a sender spends by grouping it with decoys. Monero begins hiding amounts in 2017. Its 2022 upgrade sets the ring size at 16 outputs, one real and 15 decoys.{{src:xmrorigin,xmrring,xmrup,xmrsize}}</div></li>
       <li><time>2014</time><div><b>Zerocash.</b> Researchers show how to verify a payment while hiding both parties and the amount. The paper wins a Test of Time Award a decade later.{{src:zerocash,zecaward}}</div></li>
-      <li class="zec-debut"><time>2016</time><div><b>Zcash goes live.</b> Zcash was the first widespread application of zk-SNARKs. Anyone can verify a fully shielded payment without seeing either address, the amount or a list of possible senders.{{src:zlaunch,zksnark,protospec}}</div></li>
+      <li class="zec-debut"><time>2016</time><div><b>Zcash goes live.</b> A fully shielded payment proves the funds came from the pool without revealing which earlier payment they came from. The possible sources can span the pool’s history, a much larger set than a small ring. Both addresses and the amount stay private.{{src:zlaunch,zksnark,protospec}}</div></li>
     </ol>
     <div class="zec-generations">
       <p><b>2018 · Sapling</b> Shielded payments become practical on phones.{{src:upsap}}</p>
@@ -282,7 +288,8 @@ nav: overview
       <details class="zec-basis">
         <summary>What else could explain the renewed interest?</summary>
         <p><strong>Demand for privacy.</strong> AI tools can link public payment histories to real people. Debates over wealth taxes, including the French proposal the Senate rejected in June 2025, may also make private, self-custodied savings more appealing. We can’t tell how much either concern drove buying.{{src:chainrapid,gsprivacyai,frwealth25}}</p>
-        <p><strong>What changed in 2026?</strong> Zcash teams used AI to help audit Ironwood. <a href="critiques.html#hidden-supply">Formal verification of its balance rules</a> sharply reduced the risk of undetectable inflation. Ironwood also laid the groundwork to recover funds through a future post-quantum upgrade. These developments matter to long-term holders but came after the rally began.{{src:iwcheck,iwbalance,iwscope,iwengineering,zip2005}} <a href="roadmap.html">Follow the roadmap</a></p>
+        <p><strong>What changed in 2026?</strong> Zcash teams used AI to help audit Ironwood. <a href="critiques.html#hidden-supply">Formal verification of its balance rules</a> sharply reduced the risk of undetectable inflation. Ironwood also laid the groundwork to recover funds through a future post-quantum upgrade. These developments matter to long-term holders but came after the rally began.{{src:iwcheck,iwbalance,iwscope,iwengineering,zip2005}}</p>
+        <p><strong>Why the pace matters.</strong> Long-term savers have a stake in how quickly a network adapts to advances in AI and quantum computing. Zcash was testing post-quantum signatures for transparent addresses by 11 Dec 2026. Six days later they went live. That pace may help explain continued interest in Zcash.{{src:nu8live,nsadec}} <a href="roadmap.html#pq">Follow the post-quantum roadmap</a></p>
       </details>
       <details class="zec-basis">
         <summary>What do we know about sales by early recipients?</summary>
@@ -368,25 +375,24 @@ alertPanel.addEventListener("click", (event) => {
 function openAlertLink() { if (location.hash === "#sapling-alert") showAlerts(); }
 window.addEventListener("hashchange", openAlertLink);
 openAlertLink();
+// Keep the dated build values if the snapshot is unavailable.
 document.addEventListener("zlive", ({ detail: L }) => {
-  const a = document.getElementById("rankSource");
-  if (!L.rank_1y || !L.rank_1y_date) return;
-  const cmc = L.rank_1y_source === "CoinMarketCap";
-  a.textContent = cmc ? "CMC" : "CG";
-  a.href = cmc ? "https://coinmarketcap.com/historical/" + L.rank_1y_date.replaceAll("-", "") + "/" : "data/live.json";
-  a.title = L.rank_1y_source + " market cap rank on " + ZFMT.date(Date.parse(L.rank_1y_date));
-  a.setAttribute("aria-label", a.title);
-  a.hidden = false;
-}, { once: true });
-
-// All twelve dollar values are also readable offline and with scripts disabled.
-document.addEventListener("zlive", ({ detail: L }) => {
+  document.getElementById("shieldedValue").hidden = !(L.price > 0 && L.shielded != null);
+  const btc = document.getElementById("tamBtc");
+  if (L.btc_mcap > 0 && Number.isFinite(Date.parse(L.btc_time))) {
+    btc.dataset.billions = L.btc_mcap / 1e9;
+    document.getElementById("tamBtcDate").textContent = " · " + ZFMT.date(L.btc_time);
+    btc.cells[1].textContent = ZFMT.compact(L.btc_mcap, "$");
+    for (const cell of btc.querySelectorAll("[data-share]")) {
+      cell.textContent = ZFMT.compact(L.btc_mcap * Number(cell.dataset.share) / 100, "$");
+    }
+  }
   if (!(L.mcap > 0)) return;
   const units = document.querySelector(".zec-units");
   const values = Array.from(document.querySelectorAll("#tamTable [data-share]"), cell => {
     const usd = Number(cell.parentElement.dataset.billions) * 1e9 * Number(cell.dataset.share) / 100;
     const ratio = usd / L.mcap;
-    return { cell, dollars: cell.textContent, multiple: ratio.toFixed(ratio < 1 ? 2 : 1) + "×" };
+    return { cell, dollars: cell.textContent, multiple: usd > 0 ? ratio.toFixed(ratio < 1 ? 2 : 1) + "×" : "—" };
   });
   const buttons = units.querySelectorAll("button");
   buttons.forEach((button, i) => button.addEventListener("click", () => {
@@ -423,7 +429,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (P?.length) spark(document.getElementById("spPx"), threeYears(P));
   });
   const H = await ZGET("data/history.json").catch(() => null);
-  if (H && H.shielded) spark(document.getElementById("spSh"), H.shielded.filter(p => p[0] >= Date.now() - 365 * 864e5));
+  if (H?.shielded?.length) spark(document.getElementById("spSh"), threeYears(H.shielded));
   const EVENTS = [
     { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
     { x: Date.UTC(2022,4,31), label: "NU5: Halo 2, no trusted setup" },
