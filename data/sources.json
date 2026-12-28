@@ -1339,6 +1339,14 @@
   "t": "Moneropedia — Ring signatures and possible signers",
   "u": "https://www.getmonero.org/resources/moneropedia/ringsignatures.html"
  },
+ "xmrsize": {
+  "t": "Moneropedia — Ring size and decoy count",
+  "u": "https://www.getmonero.org/resources/moneropedia/ring-size.html"
+ },
+ "xmrup": {
+  "t": "Monero documentation — 2017 confidential transactions and 2022 ring size changes",
+  "u": "https://docs.getmonero.org/development/hardforks/"
+ },
  "xmramount": {
   "t": "Moneropedia — RingCT and the introduction of confidential amounts (2017)",
   "u": "https://www.getmonero.org/resources/moneropedia/ringCT.html"
@@ -1578,6 +1586,15 @@
   "t": "Monero Docs — Technical specifications for sender, recipient and amount privacy",
   "u": "https://docs.getmonero.org/technical-specs/",
   "d": "Checked 24 Dec 2026"
+ },
+ "iwpoolproof": {
+  "t": "Zcash Ironwood Guide — Spending authority and the pool state used for a spend",
+  "u": "https://arboretum.z.cash/ironwood-guide/S1.html"
+ },
+ "iwpoolcount": {
+  "t": "PriFi — Ironwood commitment tree size from zec.rocks",
+  "u": "https://prifi.info/anonymity-sets/",
+  "d": "1,740,216 Ironwood note commitments on 28 Dec 2026, 03:27 UTC"
  },
  "privcoinjoin": {
   "t": "Wasabi Wallet — How CoinJoin combines Bitcoin inputs and outputs",
