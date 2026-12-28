@@ -41,13 +41,22 @@ Search: a page's `<!--meta` block may carry `search: term, term` (what people ty
 
 ## Deliberate decisions: automated agents never change these (owner, 28 Dec 2026)
 How the site looks and how it is organised is decided by people (QwQiao, robustus), not by automated runs (the daily cloud upkeep task, refresh jobs, any agent working without a person reviewing it).
-An automated run may only correct facts, update dated or stale wording, add sourced news inside existing sections, and fix clear breakage (a broken link or script, text cut off, horizontal scroll on phones).
+An automated run may only update data and news/events (scope below).
 It must NOT, on its own:
 - add, remove, rename, merge or reorder pages, nav items, sections, tabs, charts or tables;
 - change the design (colours, fonts, type scale, spacing, card/table/chart styles, chart types) or the desktop layout;
 - rewrite headlines, the tagline or page intros for style, or undo wording a person chose (check `git log -p` on the lines first);
 - reverse anything in the list below.
-If such a change looks needed, open a pull request (or note it in the run summary) and leave the decision to a person. Mobile fixes go inside mobile media queries and must not alter anything below.
+If such a change looks needed, open a pull request (or note it in the run summary) and leave the decision to a person.
+
+**robustus's wording is protected everywhere on the site (owner, 28 Dec 2026).** Neither Claude (any session) nor any automated process changes or deletes a line that robustus (Dan McArdle) wrote, even to fix a fact, stale wording or layout: report it or open a PR and let a person decide. Run `python3 scripts/protect.py` before every push; it fails if an unpushed commit or uncommitted change touches a robustus line (it checks `git blame`). Only robustus's own commits, merges of his PRs, and commits a person marks with the trailer `Protected-edit: approved by <name>` are exempt; agents never add that trailer. CI (`.github/workflows/protect.yml`) runs the same check on every push to main.
+
+**Scope of automated upkeep (owner, 28 Dec 2026).** The hourly refresh and the daily cloud task do only two things: update data, and update news/events. Evergreen content and site design never change through them.
+- Data: `scripts/update.py` via refresh.yml (prices, chain, ETF, exchanges, feeds). No page text.
+- News/events: `data/events.json` (calendar), `data/updates.json` (holder updates), and the status of a dated event in text that already describes that event (e.g. a poll "opens" -> "is open" -> its result; the home Sapling alert). Nothing else in page text.
+- Not allowed: correcting facts elsewhere, fixing stale or evergreen wording, design/CSS/mobile changes, fixing broken things, adding sections. List any of those in the run summary for the owner instead.
+- Pull requests: robustus's are fact-checked and merged if accurate and safe. Any other PR (anyone else, including bots) is never merged by an agent: leave one fact-check comment that mentions the owner (QwQiao) for approval, and list it in the run summary.
+
 Add a line here whenever you make a deliberate call (date, who, what).
 
 - Removed, never recreate: quarterly report, fact sheet, investor presentation/deck, "Verify it yourself" page (owner, 24 Dec 2026).

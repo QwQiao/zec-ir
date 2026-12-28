@@ -1,0 +1,19 @@
+name: protect robustus wording
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  protect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No commit in this push changes lines robustus wrote (AGENTS.md)
+        run: |
+          before="${{ github.event.before }}"
+          if [ "$before" = "0000000000000000000000000000000000000000" ]; then before="${{ github.sha }}^"; fi
+          python3 scripts/protect.py "$before" "${{ github.sha }}"
