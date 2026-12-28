@@ -83,12 +83,35 @@ for d in _j.loads((ROOT / "site" / "data" / "search.json").read_text()):
         fails.append(f"search.json: {d['u']} tagged {d.get('l')} (expected {want})")
         break
 
-# Valuation: past-year statistics
+# Network: the chart averages historical dollar totals. The footer is a single day.
+activity_file = ROOT / "site/data/activity.json"
+activity = _j.loads(activity_file.read_text()).get("rows", []) if activity_file.exists() else []
+window = [r[7] for r in activity[-30:] if len(r) > 7 and r[7] is not None]
+if len(window) >= 24 and len(activity) >= 60 and all(len(r) > 7 and r[7] is not None for r in activity[-60:-30]):
+    network = cache.get("network.html", "")
+    volume = network.partition('id="volChart"')[2].partition("</svg>")[0]
+    label = re.search(r'class="lbl"[^>]*>\$([\d.,]+)([KMBT]?)<', volume)
+    if not label or "Transparent output value (USD), 30-day average" not in volume:
+        fails.append("network.html: missing transparent USD volume chart")
+    else:
+        scale = {"": 1, "K": 1e3, "M": 1e6, "B": 1e9, "T": 1e12}[label[2]]
+        average = sum(window) / len(window)
+        tolerance = scale * (0.005 if scale >= 1e9 else 0.5) + 1
+        if abs(float(label[1].replace(",", "")) * scale - average) > tolerance:
+            fails.append("network.html: check the 30-day average of transparent USD outputs")
+
+# Leverage: past-year statistics
 v = cache.get("leverage.html", "")
-within_year("leverage.html", "worst fall (rsDDS)", by_id(v, "rsDDS"))
+dd_label = by_id(v, "rsDDS") or ""
+within_year("leverage.html", "max drawdown (rsDDS)", dd_label)
 dd = by_id(v, "rsDD")
 if dd and re.search(r"\d", dd) and float(re.sub(r"[^\d.]", "", dd)) >= 99:
     fails.append(f"leverage.html: worst fall {dd} is implausible for one year")
+if dd and dd.startswith("−"):
+    period = dates(dd_label)
+    duration = re.search(r"· (\d+) days?\b", dd_label)
+    if len(period) != 2 or not duration or not 0 < (period[1] - period[0]).days == int(duration[1]) <= 365:
+        fails.append(f"leverage.html: inconsistent drawdown dates or duration: {dd_label}")
 
 # Homepage: price inside its 52-week range; pool shares add up
 i = cache.get("index.html", "")
@@ -141,6 +164,17 @@ if len(re.findall(r'<tr[^>]*><th>', h[h.find('id="hlT"'):])) < 4:
     fails.append("history.html: comparison table did not render")
 if not re.search(r'id="hlV">\$[\d,]+<', h):
     fails.append("history.html: return calculator empty")
+roi = by_id(h, "hlRoi") or ""
+then, quote = money(by_id(h, "hlPrice")), money(by_id(h, "hlQuote"))
+if not re.fullmatch(r"[+−]?\d+(?:\.\d+)?%", roi) or roi != by_id(h, "hlVp"):
+    fails.append("history.html: the one-ZEC return and calculator must agree")
+elif not then or not quote or then[0] <= 0 or not dates(by_id(h, "hlTime")):
+    fails.append("history.html: missing price or quote date on the return card")
+else:
+    # Allow for rounding the quote to cents and the return to one decimal place.
+    pct = float(roi[:-1].replace("−", "-"))
+    if abs(then[0] * (1 + pct / 100) - quote[0]) > 0.0051 + then[0] * 0.0005:
+        fails.append("history.html: return disagrees with the displayed USD prices")
 
 # This week in numbers: rows present, and every 'Compared with' date within 21 days
 for pg in ("network.html", "updates.html"):
