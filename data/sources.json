@@ -9,6 +9,10 @@
   "u": "https://www.coingecko.com/en/coins/zcash",
   "d": "Live"
  },
+ "capdec27": {
+  "t": "CoinMarketCap — Market capitalizations of ZEC, BTC, ETH, and XRP on 27 Dec 2026",
+  "u": "https://coinmarketcap.com/historical/20261227/"
+ },
  "blockchair": {
   "t": "Blockchair — Zcash network stats",
   "u": "https://blockchair.com/zcash",
@@ -17,6 +21,10 @@
  "zip218": {
   "t": "ZIP 218: 25-second Block Target Spacing",
   "u": "https://zips.z.cash/zip-0218"
+ },
+ "zip223": {
+  "t": "ZIP 223 — Proposed reduction in target block spacing from 25 to 20 seconds",
+  "u": "https://zips.z.cash/zip-0223"
  },
  "zip237": {
   "t": "ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance",
@@ -49,6 +57,14 @@
  "iwturn": {
   "t": "Project Tachyon — Ironwood and the Orchard supply audit",
   "u": "https://tachyon.z.cash/blog/auditing-orchard-supply/"
+ },
+ "orchardhistory": {
+  "t": "ZecHub and Zebra — Orchard balances, 26 Jul and 28 Dec 2026 (UTC), archived 28 Dec",
+  "u": "https://github.com/QwQiao/zec-ir/blob/b109c8c27839cfff8968d30bd6ae7d47e1c7c011/data/history.json"
+ },
+ "poolnotes": {
+  "t": "ZecScope — Shielded note commitments by pool",
+  "u": "https://www.zecscope.com/charts/anonymity-set"
  },
  "iwtransfer": {
   "t": "Post-Quantum Zcash — IronwoodJoinSplit transfer model (candidate design)",
@@ -163,8 +179,8 @@
   "u": "https://www.blockhead.co/2026/06/05/zcash-founder-discloses-critical-orchard-forgery-flaw-fixed-by-emergency-hard-fork/"
  },
  "pqgrigg": {
-  "t": "TokenPost — post-quantum shielded timeline (Jack Grigg)",
-  "u": "https://www.tokenpost.com/news/insights/77673"
+  "t": "Grayscale Institute — Zcash developers’ Q1 2027 target for post-quantum soundness (17 Dec 2026)",
+  "u": "https://institute.grayscale.com/zcash-targets-shielded-pool-pqai-upgrade-by-q1-2027/"
  },
  "freezezip": {
   "t": "zcash/zips #1539 — draft emergency shielded-pool freeze",
@@ -712,6 +728,10 @@
  "eccfr": {
   "t": "Electric Coin Co. — Funding, incentives and governance: the Founders' Reward (2016)",
   "u": "https://electriccoin.co/blog/funding/"
+ },
+ "slowstart": {
+  "t": "Electric Coin Co. — Slow Start and the Mining Ecosystem",
+  "u": "https://zodl.com/slow-start-and-mining-ecosystem/"
  },
  "upovw": {
   "t": "z.cash — Network upgrade: Overwinter",
@@ -1338,6 +1358,14 @@
  "xmrring": {
   "t": "Moneropedia — Ring signatures and possible signers",
   "u": "https://www.getmonero.org/resources/moneropedia/ringsignatures.html"
+ },
+ "xmrsize": {
+  "t": "Moneropedia — Ring size and decoy count",
+  "u": "https://www.getmonero.org/resources/moneropedia/ring-size.html"
+ },
+ "xmrup": {
+  "t": "Monero documentation — 2017 confidential transactions and 2022 ring size changes",
+  "u": "https://docs.getmonero.org/development/hardforks/"
  },
  "xmramount": {
   "t": "Moneropedia — RingCT and the introduction of confidential amounts (2017)",

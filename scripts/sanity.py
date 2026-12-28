@@ -135,6 +135,23 @@ if m:
 else:
     fails.append("index.html: pool split did not render")
 
+# The 27 Dec 2026 comparison uses one CoinMarketCap snapshot. Calculate the
+# percentages before rounding the displayed market caps to billions.
+debate = cache.get("debate.html", "")
+price = text(debate.partition('id="price"')[2].partition("</article>")[0])
+zec = 13_541_811_262.46
+peers = {"Bitcoin": 991_187_115_444.56, "Ethereum": 192_999_295_438.57, "XRP": 50_312_663_019.05}
+if f"${zec / 1e9:.2f}B on 27 Dec 2026" not in price:
+    fails.append("debate.html: check the ZEC market cap and comparison date")
+for asset, cap in peers.items():
+    if f"{asset} ${cap / 1e9:.2f}B {zec / cap:.2%}" not in price:
+        fails.append(f"debate.html: check market cap and ZEC share for {asset}")
+
+# Orchard balances from the archived 26 Jul and 28 Dec 2026 UTC readings.
+exited = 1 - 229_183.94 / 3_767_927
+if f"roughly {exited:.0%}" not in text(cache.get("faq.html", "")):
+    fails.append("faq.html: check the decline in Orchard's balance")
+
 # Historical lookup renders a full comparison; return calculator filled
 h = cache.get("history.html", "")
 if len(re.findall(r'<tr[^>]*><th>', h[h.find('id="hlT"'):])) < 4:
