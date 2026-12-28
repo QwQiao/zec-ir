@@ -10,10 +10,12 @@ Usage:
   python3 scripts/protect.py BASE HEAD       # every commit in BASE..HEAD (used by CI)
 
 Skipped: commits authored by robustus himself, merge commits (merging his PRs),
+commits that reached main through a pull request robustus approved or merged
+(the daily task proposes updates to his stale lines that way, for his review),
 and commits whose message carries the trailer 'Protected-edit: approved by <name>'
 (only a person may add it, after robustus or the owner agreed to that edit).
 """
-import re, subprocess, sys
+import json, os, re, subprocess, sys
 
 PROTECTED = re.compile(r"dan mcardle|danmc4000@|robustus", re.I)
 TRAILER = re.compile(r"^Protected-edit: approved by \S", re.M)
@@ -21,6 +23,30 @@ TRAILER = re.compile(r"^Protected-edit: approved by \S", re.M)
 
 def git(*a):
     return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "QwQiao/zec-ir")
+
+
+def robustus_ok(sha):
+    """True if this commit came in through a PR that robustus approved or merged."""
+    try:
+        prs = json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/commits/{sha}/pulls"],
+                                        capture_output=True, text=True, check=True).stdout)
+        for pr in prs:
+            if not pr.get("merged_at"):
+                continue
+            full = json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/pulls/{pr['number']}"],
+                                             capture_output=True, text=True, check=True).stdout)
+            if (full.get("merged_by") or {}).get("login", "").lower() == "robustus":
+                return True
+            reviews = json.loads(subprocess.run(["gh", "api", f"repos/{REPO}/pulls/{pr['number']}/reviews"],
+                                                capture_output=True, text=True, check=True).stdout)
+            if any(r["user"]["login"].lower() == "robustus" and r["state"] == "APPROVED" for r in reviews):
+                return True
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
+        pass
+    return False
 
 
 def removed_ranges(diff):
@@ -70,7 +96,8 @@ def main():
         if PROTECTED.search(info.splitlines()[0]) or TRAILER.search(info):
             continue
         hits = protected_hits(f"{c}^", git("diff", "-U0", f"{c}^", c))
-        fails += [f"{c[:8]} {h}" for h in hits]
+        if hits and not robustus_ok(c):
+            fails += [f"{c[:8]} {h}" for h in hits]
     if worktree:
         fails += [f"uncommitted {h}" for h in protected_hits("HEAD", git("diff", "-U0", "HEAD"))]
     if fails:

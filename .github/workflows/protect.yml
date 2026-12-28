@@ -4,6 +4,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   protect:
     runs-on: ubuntu-latest
@@ -13,6 +14,8 @@ jobs:
         with:
           fetch-depth: 0
       - name: No commit in this push changes lines robustus wrote (AGENTS.md)
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           before="${{ github.event.before }}"
           if [ "$before" = "0000000000000000000000000000000000000000" ]; then before="${{ github.sha }}^"; fi
