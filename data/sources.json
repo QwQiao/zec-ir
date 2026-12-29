@@ -162,6 +162,11 @@
   "t": "Project Tachyon — Overview of the proposed scaling upgrade",
   "u": "https://tachyon.z.cash/overview/"
  },
+ "zftachyonhold": {
+  "t": "Zcash Foundation — FROST on Zcash, Technical details (why the Tachyon rollout is on hold)",
+  "u": "https://zfnd.org/frost-on-zcash-stop-new-deployments-and-move-funds-out-of-frost-multisigs",
+  "d": "23 Dec 2026"
+ },
  "cdtachyon": {
   "t": "CoinDesk Research — \"Building the Zcash Machine: Tachyon and Quantum Readiness\", 30 Jun 2026 (updated 29 Jul), commissioned by GenZcash",
   "u": "https://www.coindesk.com/research/building-the-zcash-machine-tachyon-and-quantum-readiness"

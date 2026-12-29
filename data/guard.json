@@ -1,5 +1,9 @@
 [
  {
+  "re": "while the team redesigns the upgrade for post-quantum security|In development\\s+No date(?: set)?\\s+Project Tachyon.{0,30}scaling[\\s\\S]{0,1100}on hold pending",
+  "why": "The Zcash Foundation reported a pause pending a major redesign on 23 Dec 2026. A pending redesign does not establish that work has begun."
+ },
+ {
   "re": "Q\\[keys\\[i\\s*-\\s*1\\]\\]\\.end",
   "why": "Annual reviews and quarters share a menu. Calculate the baseline from the quarter boundary."
  },
