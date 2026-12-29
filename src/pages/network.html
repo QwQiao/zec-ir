@@ -14,7 +14,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#usage">Private activity</a><a href="#activity">Usage over time</a><a href="#pq">Quantum</a><a href="#dev">Development</a>
+  <a href="#live">Live</a><a href="#security">Mining</a><a href="#pools">Pools</a><a href="#pq">Quantum</a><a href="#usage">Shielded transactions</a><a href="#activity">Usage over time</a><a href="#dev">Development</a>
 </div></nav>
 
 <section class="tight" style="padding-top:0" id="live"><div class="wrap"><div class="pools-split" data-pools style="margin-top:0"></div><div class="pools-split wk" data-week></div></div></section>
@@ -33,7 +33,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 
-<section class="white" id="security">
+<section id="security">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Security</p><h2>Hashrate at all-time highs</h2></div>
@@ -44,14 +44,6 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="range" role="group" aria-label="Time range" id="hashRange" style="margin-bottom:14px"><button aria-pressed="false" data-y="1">1Y</button><button aria-pressed="true" data-y="3">3Y</button><button aria-pressed="false" data-y="99">All</button></div>
       <div class="chart" id="hashChart"></div>
       <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
-    </div>
-    <div class="card" id="minerecon" data-tab="Miner economics" style="margin-top:24px"><span class="k">Miner economics</span><h3 style="margin:4px 0 8px">What miners earn, and how little comes from fees</h3>
-      <div class="grid g4" id="meGrid" style="margin:14px 0"></div>
-      <p class="small">Each block creates 0.5208 ZEC, of which 80% goes to the miner and 20% to development lockboxes.{{src:zip1018}} Fees are tiny by comparison, and since NU7, 60% of fees are removed from circulation rather than paid to miners.{{src:zip235}} So miners are paid almost entirely by new issuance, which halves at block 6,132,390 (about Nov 2028): unless fees or the price rise, the security budget falls with it.{{src:zip237}} <a class="textlink" href="risks.html">Risk factors</a></p>
-      <p class="small muted" style="margin:8px 0 0">Live, from the last 24 hours of blocks: miner income = blocks × 0.4167 ZEC; fees ≈ average fee × transactions, from Blockchair; hashprice = miner income in dollars ÷ hashrate.{{src:node,blockchair}}</p>
-    </div>
-    <div class="card" id="energy" data-tab="Energy use" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
-      <p class="small">Crypto firms licensed under the EU's MiCA rules must publish environmental indicators, including estimated energy use, for each crypto-asset they provide services in. Two such disclosures, both prepared by the same data vendor (Crypto Risk Metrics) for CheckSig (December 2025) and OKX (August 2026), put Zcash at about <b>322 million kWh a year</b> (322 GWh). In OKX's table that ranks sixth among the assets it lists; Bitcoin is about 155 billion kWh, roughly 480 times as much (CheckSig's report gives Bitcoin a higher figure, about 610 times Zcash's).{{src:checksigenv,okxmica}} The Zcash estimate barely changed between the two reports, while mining grew: weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average and about 3 times its average over August 2025 to August 2026 (our calculation from the hashrate series above), so today's consumption is likely well above the estimate unless miners' hardware became correspondingly more efficient.{{src:zechubdata}} These are modelled estimates, not measurements, and other providers' methods give different figures.</p>
     </div>
     <div data-tab="Who mines" id="whomines">
     <div class="chart-card" id="minersCard">
@@ -68,11 +60,19 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <p class="sub" id="ndSub">Nodes identified by ZecHub's weekly crawl. Nodes behind firewalls are not counted.</p>
       <div id="ndBars"></div>
     </div>
+    <div class="card" id="minerecon" data-tab="Miner economics" style="margin-top:24px"><span class="k">Miner economics</span><h3 style="margin:4px 0 8px">What miners earn, and how little comes from fees</h3>
+      <div class="grid g4" id="meGrid" style="margin:14px 0"></div>
+      <p class="small">Each block creates 0.5208 ZEC, of which 80% goes to the miner and 20% to development lockboxes.{{src:zip1018}} Fees are tiny by comparison, and since NU7, 60% of fees are removed from circulation rather than paid to miners.{{src:zip235}} So miners are paid almost entirely by new issuance, which halves at block 6,132,390 (about Nov 2028): unless fees or the price rise, the security budget falls with it.{{src:zip237}} <a class="textlink" href="risks.html">Risk factors</a></p>
+      <p class="small muted" style="margin:8px 0 0">Live, from the last 24 hours of blocks: miner income = blocks × 0.4167 ZEC; fees ≈ average fee × transactions, from Blockchair; hashprice = miner income in dollars ÷ hashrate.{{src:node,blockchair}}</p>
+    </div>
+    <div class="card" id="energy" data-tab="Energy use" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
+      <p class="small">Crypto firms licensed under the EU's MiCA rules must publish environmental indicators, including estimated energy use, for each crypto-asset they provide services in. Two such disclosures, both prepared by the same data vendor (Crypto Risk Metrics) for CheckSig (December 2025) and OKX (August 2026), put Zcash at about <b>322 million kWh a year</b> (322 GWh). In OKX's table that ranks sixth among the assets it lists; Bitcoin is about 155 billion kWh, roughly 480 times as much (CheckSig's report gives Bitcoin a higher figure, about 610 times Zcash's).{{src:checksigenv,okxmica}} The Zcash estimate barely changed between the two reports, while mining grew: weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average and about 3 times its average over August 2025 to August 2026 (our calculation from the hashrate series above), so today's consumption is likely well above the estimate unless miners' hardware became correspondingly more efficient.{{src:zechubdata}} These are modelled estimates, not measurements, and other providers' methods give different figures.</p>
+    </div>
     </div>
   </div>
 </section>
 
-<section id="pools">
+<section class="white" id="pools">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Privacy adoption</p><h2>Shielded pools over time</h2></div>
@@ -85,6 +85,12 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <ol class="marks" id="phMarks" aria-label="Events marked on the chart"></ol>
       <div class="chart-foot"><span>Weekly ZEC per shielded pool, stacked, then daily readings from a public Zebra node. Source: ZecHub dataset. Event dates: NU5,{{src:upnu5}} Orchard disclosure,{{src:orchardpost}} Ironwood (NU6.3),{{src:nu63}} NU8.{{src:zip280}}</span></div>
       <p class="small" style="margin:12px 0 0"><b>The June dip.</b> Between 2 and 14 June 2026, after the Orchard counterfeiting bug was made public on 4 June, Orchard fell by about 790,000 ZEC while transparent holdings rose by about 770,000, so holders moved coins out of shielded pools. Shielded supply fell from about 5.12M to 4.37M ZEC and began to recover in late August as ZEC moved into Ironwood.{{src:zechubdata,orchardpost}}</p>
+    </div>
+    <div class="chart-card" id="transCard" data-tab="Shielded share of supply">
+      <h3>Shielded share of supply</h3>
+      <p class="sub">Shielded ZEC ÷ total issued, weekly.</p>
+      <div class="chart" id="shareChart"></div>
+      <div class="chart-foot"></div>
     </div>
     <div class="migr" id="migr" data-tab="Migration to Ironwood">
       <div class="migr-h"><span class="up-k">Migration to Ironwood</span><span class="small muted" id="migrAsOf"></span></div>
@@ -109,7 +115,25 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 
-<section class="white" id="usage">
+<section class="dark" id="pq">
+  <div class="codebg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Quantum readiness</p><h2>Post-quantum migration tracker</h2></div><p>Since NU8, transparent ZEC can move to Bonsai post-quantum addresses. Coins only gain the protection when their holders move them, so this is the number to watch.{{src:pqblock}} How to move: Zodl 3.23 supports it; see <a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener">ZODL's NU8 guide</a> and our <a href="guide.html#migrate">holder guide</a>.{{src:zodlnu8}}</p></div>
+    <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Post-quantum migration figures">
+      <div class="card"><span class="k">ZEC in post-quantum addresses</span><div class="kpi-inline" style="color:#fff" id="pqNow">—</div><p class="small muted" id="pqAsOf" style="margin-top:10px"></p></div>
+      <div class="card"><span class="k">Share of transparent ZEC</span><div class="kpi-inline" style="color:#fff" id="pqShare">—</div><p class="small muted" style="margin-top:10px">Of <span id="pqT">≈12.1M</span> transparent ZEC.</p></div>
+      <div class="card"><span class="k">Shielded ZEC</span><p class="small">This tracker covers transparent balances. The <a href="roadmap.html#pq">Ironwood plan</a> would upgrade the existing pool in place. ZODL’s Jack Grigg estimates January to the end of Q1 2027 for protection against counterfeiting.{{src:pqgrigg,gspq}}</p></div>
+    </div>
+    <div class="chart-card" id="pqCard" style="margin-top:24px">
+      <h3>ZEC held in post-quantum transparent addresses</h3>
+      <p class="sub">Daily, from NU8 activation (17 Dec 2026). Source: ZecHub dataset, from chain data.{{src:zechubdata}}</p>
+      <div id="pqChart" class="chart"></div>
+    </div>
+    <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.{{src:zip274}} A community member's measurement of mainnet transactions found each post-quantum input adds 7,903 bytes, against about 245 bytes for a whole one-input legacy transparent transaction. Through block 3,691,238, 121 transactions had spent post-quantum inputs, and blocks averaged about 0.5% of the 2 MB limit, so the extra size has not strained capacity.{{src:pqsize}} Fees reflect the size: since NU8 the fee rule counts one action per 800 bytes of post-quantum input, so each such input is charged as about 10 actions.{{src:zip317}}</p>
+  </div>
+</section>
+
+<section id="usage">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Private activity</p><h2>How many transactions are shielded</h2></div><p>Holding ZEC shielded is one measure of adoption; actually transacting privately is another. This is the share of each week's transactions that touched a shielded pool (Sapling, Orchard or Ironwood).{{src:zechubweekly}}</p></div>
     <div tabindex="0" role="region" aria-label="Shielded transaction figures" class="grid g3 swipe" style="margin-bottom:22px">
@@ -126,17 +150,11 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
     </div>
-    <div class="grid g2" data-tab="Shielded activity" id="shAct">
+    <div data-tab="Shielded activity" id="shAct">
       <div class="chart-card" id="txCard">
         <h3>Shielded transactions per day</h3>
         <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
         <div class="chart" id="txChart"></div>
-        <div class="chart-foot"></div>
-      </div>
-      <div class="chart-card" id="transCard">
-        <h3>Shielded share of supply</h3>
-        <p class="sub">Shielded ZEC ÷ total issued, weekly.</p>
-        <div class="chart" id="shareChart"></div>
         <div class="chart-foot"></div>
       </div>
     </div>
@@ -145,7 +163,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 
-<section id="activity">
+<section class="white" id="activity">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">On-chain activity</p><h2>Usage over time</h2></div><p>Daily series since 2022, updated every day. Shielded transactions hide their amounts and addresses, so every count and value here covers only the transparent part of the chain. A move into shielded pools can make these numbers fall while real use holds steady.</p></div>
     <div class="tabset" data-label="On-chain activity">
@@ -178,25 +196,8 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
   </div>
 </section>
 
-<section class="dark" id="pq">
-  <div class="codebg" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Quantum readiness</p><h2>Post-quantum migration tracker</h2></div><p>Since NU8, transparent ZEC can move to Bonsai post-quantum addresses. Coins only gain the protection when their holders move them, so this is the number to watch.{{src:pqblock}} How to move: Zodl 3.23 supports it; see <a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener">ZODL's NU8 guide</a> and our <a href="guide.html#migrate">holder guide</a>.{{src:zodlnu8}}</p></div>
-    <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Post-quantum migration figures">
-      <div class="card"><span class="k">ZEC in post-quantum addresses</span><div class="kpi-inline" style="color:#fff" id="pqNow">—</div><p class="small muted" id="pqAsOf" style="margin-top:10px"></p></div>
-      <div class="card"><span class="k">Share of transparent ZEC</span><div class="kpi-inline" style="color:#fff" id="pqShare">—</div><p class="small muted" style="margin-top:10px">Of <span id="pqT">≈12.1M</span> transparent ZEC.</p></div>
-      <div class="card"><span class="k">Shielded ZEC</span><p class="small">This tracker covers transparent balances. The <a href="roadmap.html#pq">Ironwood plan</a> would upgrade the existing pool in place. ZODL’s Jack Grigg estimates January to the end of Q1 2027 for protection against counterfeiting.{{src:pqgrigg,gspq}}</p></div>
-    </div>
-    <div class="chart-card" id="pqCard" style="margin-top:24px">
-      <h3>ZEC held in post-quantum transparent addresses</h3>
-      <p class="sub">Daily, from NU8 activation (17 Dec 2026). Source: ZecHub dataset, from chain data.{{src:zechubdata}}</p>
-      <div id="pqChart" class="chart"></div>
-    </div>
-    <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.{{src:zip274}} A community member's measurement of mainnet transactions found each post-quantum input adds 7,903 bytes, against about 245 bytes for a whole one-input legacy transparent transaction. Through block 3,691,238, 121 transactions had spent post-quantum inputs, and blocks averaged about 0.5% of the 2 MB limit, so the extra size has not strained capacity.{{src:pqsize}} Fees reflect the size: since NU8 the fee rule counts one action per 800 bytes of post-quantum input, so each such input is charged as about 10 actions.{{src:zip317}}</p>
-  </div>
-</section>
 
-<section class="white" id="dev">
+<section id="dev">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Development activity</p><h2>Who is shipping code</h2></div>

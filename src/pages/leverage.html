@@ -24,18 +24,43 @@ search: leverage, derivatives, futures, perpetuals, perps, open interest, fundin
 </div>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#lev">Funding by exchange</a><a href="#funding">Funding history</a><a href="#oi">Open interest</a><a href="#liquidations">Liquidations</a><a href="#positioning">Positioning</a><a href="#volume">Volume</a><a href="#risk-stats">Volatility</a><a href="#method">Method</a>
+  <a href="#oi">Open interest</a><a href="#volume">Volume</a><a href="#lev">Funding by exchange</a><a href="#funding">Funding history</a><a href="#liquidations">Liquidations</a><a href="#positioning">Positioning</a><a href="#risk-stats">Volatility</a><a href="#method">Method</a>
 </div></nav>
+
+<section id="oi">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Open interest</p><h2>How many positions are open</h2></div><p>Open interest is the value of futures contracts still open, each long-short pair counted once. Rising open interest means more leveraged positions; a sharp fall usually means positions were closed or liquidated. Some positions are hedges, such as basis trades against spot or ETF holdings.</p></div>
+    <div class="chart-card" id="oiCard">
+      <div class="fl-head"><h3 id="oiTitle">Open interest by exchange, US$</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fl-tog" id="oiUnit" role="group" aria-label="Unit"><button type="button" data-u="usd" aria-pressed="true">US$</button><button type="button" data-u="zec" aria-pressed="false">ZEC</button></div><div class="fl-tog" id="oiRange" role="group" aria-label="Time range"></div></div></div>
+      <div class="legend" id="oiLeg"></div>
+      <div id="oiChart" style="position:relative"></div>
+      <div class="chart-foot"><span id="oiFoot">Daily closing open interest. In ZEC, price moves don't change the figure, so it shows whether positions are really growing.{{src:coinalyze}}</span></div>
+    </div>
+    <p class="small" id="lvDepth" style="margin:18px 0 0" hidden></p>
+    <div class="chart-card" id="shareCard" style="margin-top:28px">
+      <h3>Share of open interest by exchange</h3>
+      <div id="shareBar"></div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="volume">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Volume</p><h2>Futures trading vs spot trading</h2></div><p>When futures volume runs far above spot volume, prices are being set mainly in leveraged markets.</p></div>
+    <div class="chart-card" id="fvCard" style="background:var(--bg)">
+      <h3>Daily volume, US$, 30-day average</h3>
+      <div class="legend"><span><i style="background:#d39500"></i>Futures, all exchanges tracked</span><span><i style="background:#8a7f78"></i>Spot, all exchanges tracked by Coin Metrics</span></div>
+      <div id="fvChart"></div>
+      <div class="chart-foot"><span>Exchange-reported volume, which can include wash trading.{{src:coinalyze,cmseries}}</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="lev">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Funding by exchange</p><h2>What longs pay shorts, right now</h2></div><p>Perpetual futures never expire. To keep their price near spot, one side pays the other at set intervals. Positive funding means longs pay shorts. Most exchanges charge a built-in 0.01% every 8 hours (about 11% a year) when positioning is neutral, so only rates away from that level are a signal.{{src:hlfunding,coinalyze}}</p></div>
     <div class="tbl-wrap lv-tw"><table class="data lv-t" id="lvTable"><thead><tr><th>Exchange</th><th class="lv-x">Contract</th><th class="n lv-f">Funding</th><th class="n">Annualized</th><th class="n">Interval</th><th class="n lv-x">Next</th><th class="n">Open interest</th><th class="n lv-x">Share</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
     <p class="small muted" id="lvTnote" style="margin-top:10px">Funding is the rate for one interval. Annualized assumes the current rate holds for a year. Live data via Coinalyze and each exchange's public API, refreshed every hour.{{src:coinalyze,gateapi,bitgetapi,kucoinapi,mexcapi,bingxapi,bitunixapi,asterapi,lighterapi}}</p>
-    <div class="chart-card" id="shareCard" style="margin-top:28px">
-      <h3>Share of open interest by exchange</h3>
-      <div id="shareBar"></div>
-    </div>
   </div>
 </section>
 
@@ -64,20 +89,8 @@ search: leverage, derivatives, futures, perpetuals, perps, open interest, fundin
   </div>
 </section>
 
-<section id="oi">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Open interest</p><h2>How many positions are open</h2></div><p>Open interest is the value of futures contracts still open, each long-short pair counted once. Rising open interest means more leveraged positions; a sharp fall usually means positions were closed or liquidated. Some positions are hedges, such as basis trades against spot or ETF holdings.</p></div>
-    <div class="chart-card" id="oiCard">
-      <div class="fl-head"><h3 id="oiTitle">Open interest by exchange, US$</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="fl-tog" id="oiUnit" role="group" aria-label="Unit"><button type="button" data-u="usd" aria-pressed="true">US$</button><button type="button" data-u="zec" aria-pressed="false">ZEC</button></div><div class="fl-tog" id="oiRange" role="group" aria-label="Time range"></div></div></div>
-      <div class="legend" id="oiLeg"></div>
-      <div id="oiChart" style="position:relative"></div>
-      <div class="chart-foot"><span id="oiFoot">Daily closing open interest. In ZEC, price moves don't change the figure, so it shows whether positions are really growing.{{src:coinalyze}}</span></div>
-    </div>
-    <p class="small" id="lvDepth" style="margin:18px 0 0" hidden></p>
-  </div>
-</section>
 
-<section class="white" id="liquidations">
+<section id="liquidations">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Liquidations</p><h2>Positions closed by force</h2></div><p>When a leveraged position's losses use up its margin, the exchange closes it. Long liquidations are forced selling, short liquidations forced buying; large clusters often mark sharp turns in price.</p></div>
     <div class="chart-card" id="lqCard" style="background:var(--bg)">
@@ -89,7 +102,7 @@ search: leverage, derivatives, futures, perpetuals, perps, open interest, fundin
   </div>
 </section>
 
-<section id="positioning">
+<section class="white" id="positioning">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Positioning</p><h2>Who is long, who is buying</h2></div><p>Two ways to see which way traders lean.{{src:coinalyze}}</p></div>
     <div class="tabset" data-label="Positioning">
@@ -108,17 +121,6 @@ search: leverage, derivatives, futures, perpetuals, perps, open interest, fundin
   </div>
 </section>
 
-<section class="white" id="volume">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Volume</p><h2>Futures trading vs spot trading</h2></div><p>When futures volume runs far above spot volume, prices are being set mainly in leveraged markets.</p></div>
-    <div class="chart-card" id="fvCard" style="background:var(--bg)">
-      <h3>Daily volume, US$, 30-day average</h3>
-      <div class="legend"><span><i style="background:#d39500"></i>Futures, all exchanges tracked</span><span><i style="background:#8a7f78"></i>Spot, all exchanges tracked by Coin Metrics</span></div>
-      <div id="fvChart"></div>
-      <div class="chart-foot"><span>Exchange-reported volume, which can include wash trading.{{src:coinalyze,cmseries}}</span></div>
-    </div>
-  </div>
-</section>
 
 <section id="risk-stats">
   <div class="wrap">

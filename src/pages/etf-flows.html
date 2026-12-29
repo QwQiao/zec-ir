@@ -24,22 +24,9 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
 </div>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#daily">Daily flows</a><a href="#monthly">By month</a><a href="#funds">All ZEC funds</a><a href="#method">Method</a>
+  <a href="#daily">Daily flows</a><a href="#monthly">By month</a><a href="#held">Holdings</a><a href="#funds">All ZEC funds</a><a href="#method">Method</a>
 </div></nav>
 
-<section class="white" id="held">
-  <div class="wrap">
-    <div class="chart-card" id="etfDaily">
-      <h3>ZCSH: ZEC held, every trading day since listing</h3>
-      <p class="sub">Holdings peaked at about <b>644,900 ZEC</b> on 22 Sep, fell to about <b>526,800</b> on 20 Nov, then rose to about <b>582,700</b> on 7 Dec before easing to about <b>567,100</b> (18 Dec): still net creations in December so far.{{src:zcshxls}}</p>
-      <div class="chart" id="etfDailyChart"></div>
-      <ol class="marks" id="etfMarks" aria-label="Events marked on the chart"></ol>
-      <h4 style="margin:22px 0 6px">Week by week: net change in ZEC held</h4>
-      <p class="small muted" style="margin:0 0 8px">Creations minus redemptions and the fee, Friday to Friday (or the last trading day of the week). Same calculation as the chart.</p>
-      <div class="tbl-wrap"><table class="data wk" id="etfWeeks" style="max-width:560px"><thead><tr><th>Week to</th><th class="n">ZEC held</th><th class="n">Net change</th></tr></thead><tbody></tbody></table></div>
-      <div class="chart-foot"><span>Our calculation: shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee, which the trust pays in ZEC. Each figure in the spreadsheet is the previous trading day's close: the 10-Q's 23,167,900 shares at 30 Sep appear on Grayscale's 1 Oct row. Checked against the 10-Q: 617,642 ZEC vs 617,643 reported for 30 Sep.{{src:zcshxls,zcsh10q,zcshxbrl,zcshdcg8k,gsadblitz}} We do not convert flows to dollars, because the result depends on which day's price is used.</span></div>
-  </div>
-</section>
 
 <section id="daily">
   <div class="wrap">
@@ -77,10 +64,39 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
       <tbody></tbody>
     </table></div>
     <p class="small muted">* Trading days with a net flow of at least 100 ZEC either way. Smaller daily figures are within the estimate's rounding.</p>
+      <h4 style="margin:32px 0 6px">Week by week: net change in ZEC held</h4>
+      <p class="small muted" style="margin:0 0 8px">Creations minus redemptions and the fee, Friday to Friday (or the last trading day of the week). Same calculation as the chart.</p>
+      <div class="tbl-wrap"><table class="data wk" id="etfWeeks" style="max-width:560px"><thead><tr><th>Week to</th><th class="n">ZEC held</th><th class="n">Net change</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 
-<section id="funds">
+<section id="held">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Holdings</p><h2>How much ZEC the ETF holds</h2></div></div>
+    <div class="chart-card" id="etfDaily">
+      <h3>ZCSH: ZEC held, every trading day since listing</h3>
+      <p class="sub">Holdings peaked at about <b>644,900 ZEC</b> on 22 Sep, fell to about <b>526,800</b> on 20 Nov, then rose to about <b>582,700</b> on 7 Dec before easing to about <b>567,100</b> (18 Dec): still net creations in December so far.{{src:zcshxls}}</p>
+      <div class="chart" id="etfDailyChart"></div>
+      <ol class="marks" id="etfMarks" aria-label="Events marked on the chart"></ol>
+      <div class="chart-foot"><span>Our calculation: shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee, which the trust pays in ZEC. Each figure in the spreadsheet is the previous trading day's close: the 10-Q's 23,167,900 shares at 30 Sep appear on Grayscale's 1 Oct row. Checked against the 10-Q: 617,642 ZEC vs 617,643 reported for 30 Sep.{{src:zcshxls,zcsh10q,zcshxbrl,zcshdcg8k,gsadblitz}}</span></div>
+    </div>
+    <div style="margin-top:32px">
+    <div class="grid etf-g" id="etfQ">
+      <div class="chart-card" id="etfCard" style="background:var(--bg)">
+        <h3>ZCSH: ZEC held at each quarter end, and latest</h3>
+        <p class="sub">Quarter ends from SEC filings, plus the latest daily figure from Grayscale's fund page (22 Dec 2026).{{src:zcshfund}} Share of issued supply in the tooltip.</p>
+        <div class="chart" id="etfChart"></div>
+        <div class="chart-foot"><span>In the data table, the change in ZEC held between two dates is ZEC added by creations (including in-kind contributions), minus ZEC removed by redemptions and by expenses, mainly the sponsor's fee, which the trust pays in ZEC.{{src:zcsh10q}}</span></div>
+      </div>
+      <div class="etf-side swipe" tabindex="0" role="region" aria-label="ETF flows and context">
+        <div class="card"><span class="k">Premium / discount</span><p class="small">As an OTC trust, ZCSH swung between a 240% premium and a 55% discount to its holdings (Oct 2021 to Dec 2025). Since listing, creations and redemptions keep the price close to its net asset value.{{src:zcsh10k25,zcsh424}}</p></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="funds">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Coverage</p><h2>Which ZEC funds are tracked</h2></div><p>Only ZCSH appears in the tables above. The other products either hold no ZEC or don't publish daily data we can use. They are small next to ZCSH.</p></div>
     <div class="tbl-wrap"><table class="data">
@@ -97,7 +113,7 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
   </div>
 </section>
 
-<section class="white" id="method">
+<section id="method">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Method</p><h2>How the numbers are made</h2></div><p>Grayscale doesn't publish flows directly, so we calculate them. Treat every figure here as an estimate.</p></div>
     <ol class="small" style="max-width:820px;line-height:1.6">
@@ -191,4 +207,17 @@ document.addEventListener("DOMContentLoaded", () => ZGET("assets/data/zcsh-daily
   const tb = document.querySelector("#etfWeeks tbody"); if (tb) tb.innerHTML = rows.join("");
   ZCHART.lineChart(document.getElementById("etfDailyChart"), [{ name: "ZEC held by ZCSH", color: "#d39500", points: P }], { area: true, height: 260, yMin: 0, tipY: (v) => ZFMT.int(v) + " ZEC", axisFmt: (v) => Math.round(v / 1000) + "K", label: "ZEC held by ZCSH, daily", marksList: document.getElementById("etfMarks"), marks: [{ x: Date.UTC(2026, 8, 8), label: "DCG contributes 85,705 ZEC in kind" }, { x: Date.UTC(2026, 10, 10), label: "Grayscale ad campaign and $1M pledge" }] });
 }).catch(() => {}));
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const E = [["2023-12-31",323614.62,8.961e6],["2024-03-31",326802.40,9.971e6],["2024-06-30",381877.91,7.84e6],["2024-09-30",384059.31,10.769e6],["2024-12-31",392723.59,22.04e6],["2025-03-31",395184.26,15.049e6],["2025-06-30",392728.70,15.324e6],["2025-09-30",394550.35,29.757e6],["2025-12-31",393522.33,200.441e6],["2026-03-31",391103.89,99.446e6],["2026-06-30",388673.68,155.252e6],["2026-09-30",617643.15,875.62e6],["2026-12-22",566956.14,413.14e6]].map(r => [Date.parse(r[0]), r[1], r[2]]);
+  const H = await ZGET("data/history.json").catch(() => null);
+  const sup = (t) => { if (!H || !H.total) return null; const p = H.total.reduce((a, x) => Math.abs(x[0] - t) < Math.abs(a[0] - t) ? x : a, H.total[0]); return p[1]; };
+  ZCHART.lineChart(document.getElementById("etfChart"), [{ name: "ZEC held", color: "#d39500", points: E.map(r => [r[0], r[1]]) }], {
+    area: true, height: 260, yMin: 0, label: "ZEC held by ZCSH at quarter ends", tipX: t => ZFMT.date(t),
+    tipY: v => { const r = E.find(x => x[1] === v), s = r && sup(r[0]); return ZFMT.int(v) + " ZEC" + (s ? ` · ${(v / s * 100).toFixed(2)}% of supply` : ""); },
+    marks: [{ x: Date.UTC(2026,7,25), label: "Lists on NYSE Arca" }],
+  });
+  ZCHART.addTable(document.getElementById("etfCard"), ["Date", "ZEC held", "Change in ZEC held", "Net assets (USD)", "Share of supply"], E.map((r, i) => { const s = sup(r[0]), d = i ? r[1] - E[i - 1][1] : null; return [ZFMT.date(r[0]), ZFMT.int(r[1]), d == null ? "—" : (d >= 0 ? "+" : "−") + ZFMT.int(Math.abs(d)), ZFMT.compact(r[2], "$"), s ? (r[1] / s * 100).toFixed(2) + "%" : "—"]; }));
+});
 </script>
