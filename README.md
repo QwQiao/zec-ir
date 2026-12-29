@@ -1,6 +1,6 @@
-# ZEC Investor Relations (community-run)
+# ZEC Investor Relations (independently run)
 
-A community-run investor-relations site, unaffiliated with any Zcash organization, for Zcash (ZEC). Static HTML, no trackers, no third-party fonts.
+An independently run investor-relations site for Zcash (ZEC), unaffiliated with any Zcash organization. Static HTML, no trackers, no third-party fonts.
 
 - `src/pages/*.html`: page content; `src/partials/`: shared head, header and footer
 - `data/facts.json`: every recurring fact, with a source id and an as-of date. Update facts here, not in pages

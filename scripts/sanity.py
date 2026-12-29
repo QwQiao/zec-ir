@@ -120,22 +120,50 @@ def metric(key):
     return match[1] if match else ""
 
 
-# The unit switch and the no-JavaScript version must agree on every scenario.
-scenarios = re.findall(r'<tr data-billions="(\d+)">(.*?)</tr>', i, re.S)
-if len(scenarios) != 4:
-    fails.append("index.html: missing market scenarios")
-for size, row in scenarios:
-    cells = re.findall(r'data-share="(\d+)">\$([\d.]+)([BT])</td>', row)
-    if [c[0] for c in cells] != ["1", "5", "10"]:
-        fails.append("index.html: missing market share")
-    for share, value, unit in cells:
-        if abs(float(value) * (1000 if unit == "T" else 1) - int(size) * int(share) / 100) > 0.001:
-            fails.append(f"index.html: incorrect {share}% of {size} billion")
+# Check the printed and interactive benchmarks against unrounded values, allowing
+# half of the last displayed hundredth for Bitcoin (B and T use different scales).
+snapshot = _j.loads((ROOT / "site/data/live.json").read_text())
+for version, doc in (("static", (ROOT / "site/index.html").read_text()), ("rendered", i)):
+    scenarios = re.findall(r'<tr [^>]*data-billions="([\d.]*)">(.*?)</tr>', doc, re.S)
+    if len(scenarios) != 4:
+        fails.append(f"index.html ({version}): missing market scenarios")
+    for pos, (size, row) in enumerate(scenarios):
+        if pos == 3:
+            btc = snapshot.get("btc_mcap") if snapshot.get("btc_time") else None
+            if not btc:
+                if size or row.count("—") != 4:
+                    fails.append(f"index.html ({version}): missing BTC data must show dashes")
+                continue
+            if not size or abs(float(size) * 1e9 - btc) > 0.01:
+                fails.append(f"index.html ({version}): Bitcoin benchmark differs from snapshot")
+        cells = re.findall(r'<td(?: data-share="(\d+)")?>\$([\d.]+)([BT])</td>', row)
+        if not size or [c[0] for c in cells] != ["", "1", "5", "10"]:
+            fails.append(f"index.html ({version}): missing market value or share")
+            continue
+        for share, value, unit in cells:
+            target = float(size) * int(share or 100) / 100
+            scale = 1000 if unit == "T" else 1
+            tolerance = 0.005001 * scale if pos == 3 else 0.001
+            if abs(float(value) * scale - target) > tolerance:
+                fails.append(f"index.html ({version}): incorrect {share or 100}% of {size} billion")
 
 r52, px = money(by_id(i, "range52")), money(metric("price"))
-snapshot = _j.loads((ROOT / "site/data/live.json").read_text())
-if snapshot.get("rank_1y") and metric("rank_1y") != "#" + str(snapshot["rank_1y"]):
-    fails.append("index.html: wrong historical rank")
+past = snapshot.get("rank_3y")
+if past:
+    cmc = snapshot["rank_3y_source"] == "CoinMarketCap"
+    stamp = snapshot["rank_cmc_time" if cmc else "market_time"]
+    now = dt.date.fromisoformat(stamp[:10])
+    try:
+        day = now.replace(year=now.year - 3)
+    except ValueError:
+        day = now.replace(year=now.year - 3, day=28)
+    label = "CMC" if cmc else "CG"
+    if snapshot["rank_3y_date"] != day.isoformat() or by_id(i, "rankPast") != f"#{past}":
+        fails.append("index.html: wrong three-year rank or date")
+    if i.count(f'>{label}</a>') < 2 or (cmc and by_id(i, "rankNow") != f"#{snapshot['rank_cmc']}"):
+        fails.append("index.html: ranks must use a single provider")
+elif by_id(i, "rankPast") != "—":
+    fails.append("index.html: unexpected historical rank")
 for key, limit in (("btc_share", 100), ("inflation_1y", 10)):
     value = metric(key)
     if value == "—" and key == "btc_share":
