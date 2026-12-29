@@ -244,18 +244,18 @@ def write_rss():
     for u in updates:
         d = dt.datetime.fromisoformat(u["date"]).replace(tzinfo=dt.timezone.utc)
         body = re.sub(r"\{\{[^}]+\}\}", "", u["summary"] + "<ul>" + "".join(f"<li>{p}</li>" for p in u["points"]) + "</ul>")
-        items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://casezcash.com/updates.html#u-{u['id']}</link>"
-                     f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(re.sub(r'href="(?!https?:|mailto:|#)([^"]+)"', r'href="https://casezcash.com/\1"', body))}</description></item>")
+        items.append(f"<item><title>{html.escape(u['title'])}</title><link>https://zecdesk.com/updates.html#u-{u['id']}</link>"
+                     f"<guid isPermaLink=\"false\">zec-ir-{u['id']}</guid><pubDate>{eu.format_datetime(d)}</pubDate><description>{html.escape(re.sub(r'href="(?!https?:|mailto:|#)([^"]+)"', r'href="https://zecdesk.com/\1"', body))}</description></item>")
     for c in json.loads((ROOT / "data" / "corrections.json").read_text()):
         d = dt.datetime.fromisoformat(c["d"]).replace(tzinfo=dt.timezone.utc)
         stem = c["page"].split("#")[0].replace(".html", "")
         page = {"index": "Overview", "faq": "FAQ"}.get(stem, stem.capitalize())
         cid = hashlib.sha1((c["d"] + c["page"] + c["was"]).encode()).hexdigest()[:12]
         body = f"<p><b>Was:</b> {html.escape(c['was'])}</p><p><b>Now:</b> {html.escape(c['now'])}</p><p>{html.escape(c['why'])}</p>"
-        items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://casezcash.com/{c['page']}</link>"
+        items.append(f"<item><title>Correction ({page}): {html.escape(c['now'] if len(c['now']) <= 100 else c['now'][:100].rsplit(' ', 1)[0] + '…')}</title><link>https://zecdesk.com/{c['page']}</link>"
                      f"<guid isPermaLink=\"false\">zec-ir-fix-{cid}</guid><pubDate>{eu.format_datetime(d)}</pubDate><category>Correction</category><description>{html.escape(body)}</description></item>")
-    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Investor Relations: holder updates and corrections (independently run)</title>'
-           '<link>https://casezcash.com/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Independently run, unaffiliated.</description>'
+    rss = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>ZEC Desk: holder updates and corrections (independently run)</title>'
+           '<link>https://zecdesk.com/updates.html</link><description>Plain-English updates on Zcash for holders and investors. Independently run, unaffiliated.</description>'
            + "".join(items) + "</channel></rss>")
     (OUT / "updates.xml").write_text(rss)
 def write_ics():
@@ -296,7 +296,7 @@ def write_ics():
         uid = hashlib.sha1(e["title"].encode()).hexdigest()[:16]
         ev += ["BEGIN:VEVENT", f"UID:{uid}@zec-ir", f"DTSTAMP:{stamp}", f"DTSTART;VALUE=DATE:{d0}", f"DTEND;VALUE=DATE:{d1}",
                fold("SUMMARY:" + esc("Zcash: " + html.unescape(e["title"]))),
-               fold("DESCRIPTION:" + esc(text + note + " Source and details: https://casezcash.com/calendar.html")), "END:VEVENT"]
+               fold("DESCRIPTION:" + esc(text + note + " Source and details: https://zecdesk.com/calendar.html")), "END:VEVENT"]
     cal = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZEC IR (independently run)//Calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
            "X-WR-CALNAME:Zcash dates (ZEC IR, independently run)", "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H", *ev, "END:VCALENDAR"]
     (OUT / "calendar.ics").write_text("\r\n".join(cal) + "\r\n")
@@ -677,7 +677,7 @@ def build():
             shutil.rmtree(p) if p.is_dir() else p.unlink()
     OUT.mkdir(exist_ok=True)
     shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
-    (OUT / "CNAME").write_text("casezcash.com\n")  # GitHub Pages custom domain; deploys force-push, so it must be in every build
+    (OUT / "CNAME").write_text("zecdesk.com\n")  # GitHub Pages custom domain; deploys force-push, so it must be in every build
     (OUT / "data").mkdir(exist_ok=True)
     # curated data is published too (client JS reads it)
     for p in DATA.glob("*.json"):
@@ -785,17 +785,17 @@ def build():
         have = {f.name for f in (SRC / "pages").glob("*.html")}
         grp = next(([(c, nm, (o if k == 2 else g), hl) for c, nm, o, g, hl in LANGS if (o if k == 2 else g) in have]
                     for k in (2, 3) if page.name in [x[k] for x in LANGS]), None)
-        url = lambda fn: "https://casezcash.com/" + ("" if fn == "index.html" else fn)
+        url = lambda fn: "https://zecdesk.com/" + ("" if fn == "index.html" else fn)
         doc = doc.replace("<!--hreflang-->", "\n".join(f'<link rel="alternate" hreflang="{hl}" href="{url(fn)}">' for c, nm, fn, hl in grp) + f'\n<link rel="alternate" hreflang="x-default" href="{url(grp[0][2])}">' if grp else "", 1)
         if grp:  # links to the same page in every other language
             doc = doc.replace("<!--langlinks-->", " · ".join(f'<a href="{fn}" hreflang="{hl}" lang="{hl}">{nm}</a>' for c, nm, fn, hl in grp if fn != page.name))
         doc = doc.replace("<!--footerlangs-->", " · ".join(f'<a href="{o}" hreflang="{hl}" lang="{hl}">{nm}</a>' for c, nm, o, g, hl in LANGS[1:] if o in have))
         if page.name == "index.html":
-            doc = doc.replace('<link rel="canonical" href="https://casezcash.com/index.html">', '<link rel="canonical" href="https://casezcash.com/">', 1)
+            doc = doc.replace('<link rel="canonical" href="https://zecdesk.com/index.html">', '<link rel="canonical" href="https://zecdesk.com/">', 1)
         if 'class="qa"' in doc:
-            doc = faq_ld(doc, f"https://casezcash.com/{page.name}")
+            doc = faq_ld(doc, f"https://zecdesk.com/{page.name}")
         if page.name == "index.html":
-            doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Investor Relations (independently run)","url":"https://casezcash.com/","description":"Independently run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
+            doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Desk (independently run)","url":"https://zecdesk.com/","description":"Independently run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
         (OUT / page.name).write_text(doc)
@@ -804,7 +804,7 @@ def build():
     write_rss()
     write_ics()
     write_csv()
-    base = "https://casezcash.com/"
+    base = "https://zecdesk.com/"
     # sources page: a "cited on" link only gets a #src- anchor if that page actually lists the source (deck/factsheet cite inline without a list)
     sp = OUT / "sources.html"
     if sp.exists():
@@ -866,7 +866,7 @@ def build():
     (OUT / "data" / "search.json").write_text(json.dumps(idx, ensure_ascii=False))
     # removed pages (owner, 24 Dec 2026: quarterly report and fact sheet don't fit a crypto asset): keep old links working
     for old, new in (("report.html", "updates.html"), ("factsheet.html", "index.html"), ("deck.html", "index.html"), ("verify.html", "network.html"), ("valuation.html", "leverage.html")):
-        (OUT / old).write_text(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="https://casezcash.com/{new}"><p>This page was retired. <a href="{new}">Continue</a>.</p>')
+        (OUT / old).write_text(f'<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0; url={new}"><link rel="canonical" href="https://zecdesk.com/{new}"><p>This page was retired. <a href="{new}">Continue</a>.</p>')
     # internal links to page anchors that no longer exist (e.g. after a section was merged or renamed)
     _ids = {f.name: set(re.findall(r'\sid="([^"]+)"', f.read_text())) for f in OUT.glob("*.html")}
     _bad = set()
