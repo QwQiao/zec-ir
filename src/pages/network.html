@@ -160,10 +160,10 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     <div class="sec-head"><div><p class="eyebrow">On-chain activity</p><h2>Usage over time</h2></div><p>Daily series since 2022, updated every day. Shielded transactions hide their amounts and addresses, so every count and value here covers only the transparent part of the chain. A move into shielded pools can make these numbers fall while real use holds steady.</p></div>
     <div class="tabset" data-label="On-chain activity">
     <div class="chart-card" id="volCard" data-tab="Transfer volume">
-      <h3>Value moved through transparent addresses (ZEC)</h3>
-      <p class="sub">The total of all transparent transaction outputs each day, in ZEC, 30-day average. Measured in ZEC so price swings don't distort it; dollar values are in the data table. It overstates real transfers, because it counts change sent back to the sender and exchanges moving their own coins, and it misses shielded payments entirely. Latest day: <b id="volLast">—</b>.</p>
-      <div id="volChart"></div>
-      <div class="chart-foot"><span>Source: Blockchair, daily sums of transparent outputs in ZEC and dollars.{{src:bcvolume}}</span></div>
+      <h3>Value moved through transparent addresses (USD)</h3>
+      <p class="sub">Daily value of transparent outputs at historical prices, averaged over 30 days. Includes change returned to senders and transfers between an exchange’s own wallets. Shielded payments are excluded.</p>
+      <div class="chart" id="volChart"></div>
+      <div class="chart-foot"><span>Latest day <b id="volLast">—</b> · Blockchair{{src:bcvolume}}</span></div>
     </div>
     <div class="chart-card" id="feeCard" data-tab="Fees">
       <h3>Total transaction fees per day (ZEC)</h3>
@@ -403,12 +403,22 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").t
   const set = (id, k, f) => { const r = lastOf(k); document.getElementById(id).textContent = r ? f(r) + " (" + ZFMT.date(Date.parse(r[0])) + ")" : "—"; };
   const draw = (card, chart, k, name, color, tipY, axisFmt, table) => {
     const pts = ma(k); if (pts.length < 30) { document.getElementById(card).hidden = true; return; }
-    ZCHART.lineChart(document.getElementById(chart), [{ name, color, points: pts }], { height: 260, yMin: 0, tipY, axisFmt, endFmt: axisFmt, label: name + ", 30-day average" });
+    const box = document.getElementById(chart);
+    const plot = () => ZCHART.lineChart(box, [{ name, color, points: pts }], { height: 260, yMin: 0, tipY, axisFmt, endFmt: axisFmt, label: name + ", 30-day average" });
+    plot();
+    // Keep tick labels and the hover target at the right size after rotation.
+    if (chart === "volChart" && window.ResizeObserver) {
+      let width = box.clientWidth;
+      new ResizeObserver(() => {
+        if (box.clientWidth && box.clientWidth !== width) { width = box.clientWidth; plot(); }
+      }).observe(box);
+    }
     ZCHART.addTable(document.getElementById(card), table[0], R.filter((r) => r[k] != null).slice(-60).reverse().map(table[1]));
   };
-  draw("volCard", "volChart", 6, "Transparent output value (ZEC)", "#d39500", (v) => ZFMT.int(v) + " ZEC a day", (v) => v >= 1e6 ? (v / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : Math.round(v / 1000) + "K",
-    [["Date", "ZEC", "US$"], (r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[6]), M(r[7])]]);
-  set("volLast", 7, (r) => M(r[7]) + ", " + ZFMT.int(r[6]) + " ZEC");
+  const usd = (v) => v >= 1e6 && v < 1e9 ? M(v) : ZFMT.compact(v, "$");
+  draw("volCard", "volChart", 7, "Transparent output value (USD)", "#d39500", (v) => usd(v) + " a day<br>30-day average", usd,
+    [["Date", "USD", "ZEC"], (r) => [ZFMT.date(Date.parse(r[0])), usd(r[7]), ZFMT.int(r[6])]]);
+  set("volLast", 7, (r) => usd(r[7]));
   draw("feeCard", "feeChart", 4, "Total fees (ZEC)", "#d39500", (v) => v.toFixed(2) + " ZEC a day", (v) => String(+v.toFixed(2)),
     [["Date", "Fees (ZEC)"], (r) => [ZFMT.date(Date.parse(r[0])), r[4].toFixed(3)]]);
   set("feeLast", 4, (r) => r[4].toFixed(2) + " ZEC");

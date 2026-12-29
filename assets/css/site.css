@@ -830,6 +830,24 @@ pre.term .copy:hover { background: rgba(243,183,36,.12); }
 /* on-chain values in monospace */
 [data-live="height"], [data-live$="_height"] { font-family: var(--mono); font-size: .92em; font-variant-numeric: tabular-nums; }
 .mono { font-variant-numeric: tabular-nums; }
+/* One ZEC on the selected date, with the quote time inside the screenshot. */
+.hl-share:not([hidden]) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px 26px; padding: 26px 32px 20px; margin-bottom: 18px; background: var(--ink); color: #fff; border-top: 5px solid var(--gold); }
+.hl-price { font: 400 2.3rem/1.18 var(--serif); letter-spacing: -.015em; }
+.hl-gold { color: #fcc543; white-space: nowrap; }
+.hl-gain { text-align: right; font: 450 1rem/1.4 var(--sans); }
+.hl-gain b { display: block; margin-bottom: 6px; font: 650 2.9rem/1 var(--sans); letter-spacing: -.04em; }
+.hl-gain .pos { color: #8ee0af; }
+.hl-gain .neg { color: #ffa89f; }
+.hl-stamp { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid #654d54; color: #e9dddf; font: 500 .84rem/1.4 var(--sans); }
+.hl-stamp b { color: #fff; letter-spacing: .01em; }
+.hl-stamp b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; background: var(--gold); border-radius: 50%; }
+@media (max-width: 760px) {
+  .hl-share:not([hidden]) { grid-template-columns: 1fr; padding: 20px; gap: 17px; }
+  .hl-price { font-size: 1.7rem; }
+  .hl-gain { text-align: left; font-size: .9rem; }
+  .hl-gain b { font-size: 2.3rem; }
+  .hl-stamp { align-items: start; flex-direction: column; font-size: .75rem; gap: 6px; }
+}
 /* return calculator */
 .hl-ret { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 0; background: #fff; border: 1px solid var(--line); margin-bottom: 18px; }
 .hl-ret > * { padding: 16px 18px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }

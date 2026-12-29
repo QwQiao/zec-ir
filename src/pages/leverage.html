@@ -134,7 +134,7 @@ search: leverage, derivatives, futures, perpetuals, perps, open interest, fundin
     <div class="grid g3 migr-k rstats" id="rstats">
       <div class="card"><span class="k">Volatility, annualized</span><b id="rsVol">—</b><span class="small muted" id="rsVolS"></span></div>
       <div class="card"><span class="k">Moves with Bitcoin?</span><b id="rsCor">—</b><span class="small muted" id="rsCorS"></span></div>
-      <div class="card"><span class="k">Worst fall from a high</span><b id="rsDD">—</b><span class="small muted" id="rsDDS"></span></div>
+      <div class="card"><span class="k">Max drawdown · Past year</span><b id="rsDD">—</b><span class="small muted" id="rsDDS"></span></div>
     </div>
     <p class="note" style="margin-top:14px" id="rsDays"></p>
     <p class="small muted" style="margin-top:6px">Method: volatility is the standard deviation of daily log returns × √365. Correlation is between ZEC's and Bitcoin's daily returns (1 = move together, 0 = unrelated). Drawdown is the largest drop from a running peak in daily closes.</p>
@@ -371,8 +371,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   let pk = rows[0][1], pkT = rows[0][0], dd = 0, ddPk = 0, ddLow = 0;
   for (const [t, v] of rows) { if (v > pk) { pk = v; pkT = t; } const x = v / pk - 1; if (x < dd) { dd = x; ddPk = pkT; ddLow = t; } }
   const f = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  document.getElementById("rsDD").textContent = "−" + Math.abs(dd * 100).toFixed(0) + "%";
-  document.getElementById("rsDDS").textContent = `daily closes, ${f(ddPk)} to ${f(ddLow)}`;
+  const duration = day(ddLow) - day(ddPk);
+  document.getElementById("rsDD").textContent = dd < 0 ? ZFMT.signed(dd * 100, 0) : "0%";
+  document.getElementById("rsDDS").textContent = dd < 0
+    ? `${f(ddPk)} to ${f(ddLow)} · ${duration} ${duration === 1 ? "day" : "days"}, daily closes`
+    : "No decline in daily closes";
   const dn = zr.filter((x) => x < Math.log(0.9)).length, up = zr.filter((x) => x > Math.log(1.1)).length;
   document.getElementById("rsDays").innerHTML = `In the past year ZEC closed <b>up more than 10%</b> in a day ${up} times and <b>down more than 10%</b> ${dn} times. Bitcoin did so ${br.filter((x) => Math.abs(x) > Math.log(1.1)).length} times in total.`;
 });
