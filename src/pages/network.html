@@ -107,20 +107,6 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="chart" id="sxChart" style="margin-top:14px"></div><p class="small muted" style="margin:6px 0 0">ZEC in Sapling since 1 October 2026; the axis does not start at zero. The 22 December marker is when the pause was proposed and Zodl 3.24.0 added a one-step move out.{{src:saplingpause,zodl3240}}</p>
       <p class="small" style="margin:14px 0 0">Ten Zcash groups proposed on 22 December 2026 to pause all Sapling withdrawals from 12 January until a post-quantum recovery method goes live; a ZCAP poll opened on 23 December, and a coinholder poll runs over the same dates; both close on 5 January.{{src:saplingpause,zfsappoll}} Sapling has been closed to deposits since NU8, so its balance can only fall.{{src:zip280}} <a class="textlink" href="guide.html#nu8">What Sapling holders can do</a></p>
     </div>
-    <div class="grid g2" data-tab="Shielded activity" id="shAct">
-      <div class="chart-card" id="txCard">
-        <h3>Shielded transactions per day</h3>
-        <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
-        <div class="chart" id="txChart"></div>
-        <div class="chart-foot"></div>
-      </div>
-      <div class="chart-card" id="transCard">
-        <h3>Shielded share of supply</h3>
-        <p class="sub">Shielded ZEC ÷ total issued, weekly.</p>
-        <div class="chart" id="shareChart"></div>
-        <div class="chart-foot"></div>
-      </div>
-    </div>
     </div>
   </div>
 </section>
@@ -142,12 +128,19 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     <p class="small muted" style="margin-top:14px">Weekly counts can swing when a single heavy user, such as an exchange or a batch payout service, changes behaviour, so read the trend rather than any one week.</p>
     </div>
-    <div class="chart-card" id="actCard" data-tab="All transactions and addresses" style="background:var(--bg)">
-      <h3>Daily transactions and transparent active addresses</h3>
-      <p class="sub">7-day averages since 2022. Transactions leave out block-reward payouts. Active addresses counts only transparent addresses that sent or received that day: shielded addresses are invisible by design, so a falling count can partly reflect activity moving into shielded pools.</p>
-      <div class="legend"><span><i style="background:#d39500"></i>Transactions</span><span><i style="background:#8a7f78"></i>Transparent active addresses</span></div>
-      <div id="actChart"></div>
-      <div class="chart-foot"><span>Source: Coin Metrics Community data, refreshed hourly.{{src:cmactivity}}</span></div>
+    <div class="grid g2" data-tab="Shielded activity" id="shAct">
+      <div class="chart-card" id="txCard">
+        <h3>Shielded transactions per day</h3>
+        <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
+        <div class="chart" id="txChart"></div>
+        <div class="chart-foot"></div>
+      </div>
+      <div class="chart-card" id="transCard">
+        <h3>Shielded share of supply</h3>
+        <p class="sub">Shielded ZEC ÷ total issued, weekly.</p>
+        <div class="chart" id="shareChart"></div>
+        <div class="chart-foot"></div>
+      </div>
     </div>
     </div>
 
@@ -176,14 +169,14 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div id="balChart"></div>
       <div class="chart-foot"><span>Source: Coin Metrics Community data.{{src:cmseries}}</span></div>
     </div>
-    <div class="chart-card" id="spotCard" data-tab="Exchange volume">
-      <h3>Spot trading volume on exchanges</h3>
-      <p class="sub">US$ per day across the exchanges Coin Metrics tracks, 30-day average. This is trading, not on-chain transfer: most exchange trades never touch the chain. Latest day: <b id="spotLast">—</b>.</p>
-      <div id="spotChart"></div>
-      <div class="chart-foot"><span>Source: Coin Metrics Community data (reported volume).{{src:cmseries}} Price, futures and leverage are on <a href="leverage.html">Leverage</a>.</span></div>
+    <div class="chart-card" id="actCard" data-tab="All transactions and addresses" style="background:var(--bg)">
+      <h3>Daily transactions and transparent active addresses</h3>
+      <p class="sub">7-day averages since 2022. Transactions leave out block-reward payouts. Active addresses counts only transparent addresses that sent or received that day: shielded addresses are invisible by design, so a falling count can partly reflect activity moving into shielded pools.</p>
+      <div class="legend"><span><i style="background:#d39500"></i>Transactions</span><span><i style="background:#8a7f78"></i>Transparent active addresses</span></div>
+      <div id="actChart"></div>
+      <div class="chart-foot"><span>Source: Coin Metrics Community data, refreshed hourly.{{src:cmactivity}}</span></div>
     </div>
     </div>
-    <p class="small muted" style="margin-top:14px">Daily transactions and active addresses are under <a href="#usage">Private activity</a>, and ZEC in each shielded pool over time is under <a href="#pools">Pools over time</a>. Download all of these as <a href="data/activity.json">activity.json</a>.</p>
   </div>
 </section>
 
@@ -424,8 +417,5 @@ document.addEventListener("DOMContentLoaded", () => ZGET("data/activity.json").t
   draw("balCard", "balChart", 3, "Transparent addresses with a balance", "#8a7f78", (v) => ZFMT.int(v), (v) => Math.round(v / 1000) + "K",
     [["Date", "Addresses with a balance"], (r) => [ZFMT.date(Date.parse(r[0])), ZFMT.int(r[3])]]);
   set("balLast", 3, (r) => ZFMT.int(r[3]));
-  draw("spotCard", "spotChart", 5, "Spot trading volume (US$)", "#d39500", (v) => M(v) + " a day", (v) => v >= 1e9 ? "$" + v / 1e9 + "B" : "$" + Math.round(v / 1e6) + "M",
-    [["Date", "Spot volume (US$)"], (r) => [ZFMT.date(Date.parse(r[0])), M(r[5])]]);
-  set("spotLast", 5, (r) => M(r[5]));
-}).catch(() => { ["volCard", "feeCard", "balCard", "spotCard"].forEach((id) => { const c = document.getElementById(id); if (c) c.hidden = true; }); }));
+}).catch(() => { ["volCard", "feeCard", "balCard"].forEach((id) => { const c = document.getElementById(id); if (c) c.hidden = true; }); }));
 </script>
