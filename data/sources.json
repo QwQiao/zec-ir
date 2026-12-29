@@ -998,8 +998,12 @@
   "u": "https://zebra.zfnd.org/user/mining.html"
  },
  "coinmetrics": {
-  "t": "Coin Metrics — community API, ZEC daily reference rate (PriceUSD, PriceBTC) since 29 Oct 2016",
-  "u": "https://docs.coinmetrics.io/api/v4/"
+  "t": "Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)",
+  "u": "https://github.com/coinmetrics/data/blob/master/csv/zec.csv"
+ },
+ "zecyears": {
+  "t": "CoinGlass — ZEC Price by Year, closing prices for 2021–2023",
+  "u": "https://www.coinglass.com/currencies/ZEC/historical-data"
  },
  "galaxyironwood": {
   "t": "Galaxy Research — Lucas Tcheyan, \"Zcash's Ironwood Upgrade Sharpens Chain's Privacy Features\", 31 Jul 2026",
@@ -1356,8 +1360,12 @@
   "u": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
  },
  "shieldedq1": {
-  "t": "Grayscale Institute — Zcash developers’ Q1 2027 target for post-quantum soundness (17 Dec 2026)",
+  "t": "Grayscale Institute — Zcash Targets Shielded Pool PQAI Upgrade by Q1 2027 (17 Dec 2026, third key takeaway)",
   "u": "https://institute.grayscale.com/zcash-targets-shielded-pool-pqai-upgrade-by-q1-2027/"
+ },
+ "dacmzec": {
+  "t": "The Block — The quantum sell-off and what's next for crypto liquid funds (15 Dec 2026, Richard Galvin on ZEC)",
+  "u": "https://www.theblock.co/newsletters/the-funding/2026-12-15-quantum-sell-off-whats-next-for-crypto-liquid-funds-455072"
  },
  "may88": {
   "t": "Timothy C. May — The Crypto Anarchist Manifesto (1988)",
