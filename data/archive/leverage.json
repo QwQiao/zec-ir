@@ -6473,12 +6473,12 @@
 "okx_hl_oi_zec":556344
 },
 "2026-12-28":{
-"okx_oi_usd":166594468,
-"okx_vol_usd":733055745,
+"okx_oi_usd":165889508,
+"okx_vol_usd":740159331,
 "okx_ls":0.56,
-"okx_taker_sell":361828531,
-"okx_taker_buy":374984035,
-"okx_swap_oi_zec":196507,
+"okx_taker_sell":363169217,
+"okx_taker_buy":376998599,
+"okx_swap_oi_zec":196575,
 "okx_fund_apr":7.47,
 "hl_fund_apr":8.1,
 "hl_prem_bps":-1.4,
