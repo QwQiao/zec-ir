@@ -88,7 +88,7 @@ def updates_html(limit=None):
     for i, u in enumerate(updates[:limit] if limit else updates):
         tags = "".join(f'<span class="tag">{t}</span>' for t in u.get("tags", []))
         pts = "".join(f"<li>{p}</li>" for p in u["points"])
-        if i > 0 and not limit:  # full archive: only the newest letter is expanded; older ones fold their points
+        if not limit:  # full archive: every letter folds its points (owner, 29 Dec 2026)
             pts = f'<details class="upd-more"><summary>Read all {len(u["points"])} points</summary><ul>{pts}</ul></details>'
         else:
             pts = f"<ul>{pts}</ul>"
