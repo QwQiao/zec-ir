@@ -54,26 +54,16 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
       <li>
         <div class="cq-position">
           <div class="cq-flag"><span aria-hidden="true">03</span><span class="cq-label" data-rating="partly-true">Partly true</span></div>
-          <h2>“Choosing privacy makes you stand out.”</h2>
-        </div>
-        <div class="cq-explain">
-          <p>An exchange can see that you withdrew to a shielded address. <strong>It can’t follow your next shielded payment</strong> from that fact alone. Wallets such as Zodl routinely shield funds, so the choice also reveals less about your intentions.</p>
-          <div class="cq-more"><a href="#optional-privacy">What an observer can see</a> <span class="cq-refs">Sources {{src:gemini,privshield,zecprivacy}}</span></div>
-        </div>
-      </li>
-      <li>
-        <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">04</span><span class="cq-label" data-rating="partly-true">Partly true</span></div>
           <h2>“Monero is more private because privacy is mandatory.”</h2>
         </div>
         <div class="cq-explain">
-          <p>Monero’s default protects users from accidentally sending a public payment. Its ring signatures identify a set of possible inputs. A fully shielded Zcash payment proves the sender owns spendable funds <strong>without publishing a shortlist of possible inputs.</strong></p>
-          <div class="cq-more"><a href="#monero">Compare the privacy models</a> <span class="cq-refs">Sources {{src:privmonero,privxmr,protospec}}</span></div>
+          <p>Monero’s default prevents accidental public transfers. Each standard input lists <strong>16 possible sources</strong>, one real output and 15 decoys. A fully shielded Zcash payment reveals no shortlist. An Ironwood spend hides its source among all the note commitments in that pool at the block it references. On 28 Dec 2026, Ironwood had <strong>1.74 million commitments</strong>. That count includes change and dummy notes. Timing and other clues can narrow the field in either system.</p>
+          <div class="cq-more"><a href="#monero">Compare the privacy models</a> <span class="cq-refs">Sources {{src:privmonero,xmrup,privxmr,zcanchorset,iwpoolproof,iwpoolcount}}</span></div>
         </div>
       </li>
       <li>
         <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">05</span><span class="cq-label" data-rating="outdated">Outdated</span></div>
+          <div class="cq-flag"><span aria-hidden="true">04</span><span class="cq-label" data-rating="outdated">Outdated</span></div>
           <h2>“Zcash still depends on a trusted setup.”</h2>
         </div>
         <div class="cq-explain">
@@ -83,7 +73,7 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
       </li>
       <li>
         <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">06</span><span class="cq-label" data-rating="outdated">Outdated</span></div>
+          <div class="cq-flag"><span aria-hidden="true">05</span><span class="cq-label" data-rating="outdated">Outdated</span></div>
           <h2>“The founders still take 20% of every block.”</h2>
         </div>
         <div class="cq-explain">
@@ -93,7 +83,7 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
       </li>
       <li>
         <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">07</span><span class="cq-label" data-rating="false">False</span></div>
+          <div class="cq-flag"><span aria-hidden="true">06</span><span class="cq-label" data-rating="false">False</span></div>
           <h2>“One company controls Zcash.”</h2>
         </div>
         <div class="cq-explain">
@@ -103,7 +93,7 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
       </li>
       <li>
         <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">08</span><span class="cq-label" data-rating="false">False</span></div>
+          <div class="cq-flag"><span aria-hidden="true">07</span><span class="cq-label" data-rating="false">False</span></div>
           <h2>“Regulators are making it illegal to own ZEC.”</h2>
         </div>
         <div class="cq-explain">
@@ -113,7 +103,7 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
       </li>
       <li>
         <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">09</span><span class="cq-label" data-rating="false">False</span></div>
+          <div class="cq-flag"><span aria-hidden="true">08</span><span class="cq-label" data-rating="false">False</span></div>
           <h2>“Only criminals need private money.”</h2>
         </div>
         <div class="cq-explain">
@@ -123,12 +113,22 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
       </li>
       <li>
         <div class="cq-position">
-          <div class="cq-flag"><span aria-hidden="true">10</span><span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></div>
+          <div class="cq-flag"><span aria-hidden="true">09</span><span class="cq-label" data-rating="legitimate-concern">Legitimate concern</span></div>
           <h2>“Privacy could take off without making ZEC valuable.”</h2>
         </div>
         <div class="cq-explain">
-          <p><strong>That’s the central investment risk.</strong> Even high payment volume could require little ZEC if users convert immediately. The case for holding ZEC depends on people keeping savings or working capital in it between payments.</p>
-          <div class="cq-more"><a href="#privacy-without-zec">What could drive demand for ZEC</a> <span class="cq-refs">Sources {{src:zecorigins,zecprivacy,crosspay}}</span></div>
+          <p>A merchant who converts each payment immediately may hold very little ZEC. A family could hold shielded ZEC for years, keeping its balance private and the keys in its own hands. <strong>The investment case depends on how much ZEC people choose to keep between payments.</strong> Private payments could become popular while demand for ZEC as savings stays low.</p>
+          <div class="cq-more"><a href="#privacy-without-zec">What could drive demand for ZEC</a> <span class="cq-refs">Sources {{src:zecprivacy,cqbackup,zechold,bitwises1}}</span></div>
+        </div>
+      </li>
+      <li>
+        <div class="cq-position">
+          <div class="cq-flag"><span aria-hidden="true">10</span><span class="cq-label" data-rating="partly-true">Partly true</span></div>
+          <h2>“Choosing privacy makes you stand out.”</h2>
+        </div>
+        <div class="cq-explain">
+          <p>An exchange can see that you withdrew to a shielded address. <strong>It can’t follow your next shielded payment</strong> from that fact alone. Wallets such as Zodl routinely shield funds, so the choice also reveals less about your intentions.</p>
+          <div class="cq-more"><a href="#optional-privacy">What an observer can see</a> <span class="cq-refs">Sources {{src:gemini,privshield,zecprivacy}}</span></div>
         </div>
       </li>
     </ol>

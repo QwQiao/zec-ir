@@ -1373,8 +1373,8 @@
   "u": "https://www.getmonero.org/resources/moneropedia/ringsignatures.html"
  },
  "xmrsize": {
-  "t": "Moneropedia — Ring size and decoy count",
-  "u": "https://www.getmonero.org/resources/moneropedia/ring-size.html"
+  "t": "Monero Project — v0.18.0.0 release notes, August 2022 ring size increase to 16",
+  "u": "https://www.getmonero.org/2022/07/19/monero-0.18.0.0-released.html"
  },
  "xmrup": {
   "t": "Monero documentation — 2017 confidential transactions and 2022 ring size changes",
@@ -1619,6 +1619,19 @@
   "t": "Monero Docs — Technical specifications for sender, recipient and amount privacy",
   "u": "https://docs.getmonero.org/technical-specs/",
   "d": "Checked 24 Dec 2026"
+ },
+ "zcanchorset": {
+  "t": "Benarroch et al. — SoK: Programmable Privacy in Distributed Systems, §4.2.1, p. 14 (Zcash anonymity set at the spend anchor)",
+  "u": "https://eprint.iacr.org/2024/982.pdf#page=14"
+ },
+ "iwpoolproof": {
+  "t": "Zcash Ironwood Guide — The note commitment tree, §5.1–5.2 (private membership and anchors)",
+  "u": "https://arboretum.z.cash/ironwood-guide/S5.html"
+ },
+ "iwpoolcount": {
+  "t": "PriFi — Ironwood commitment tree size from zec.rocks",
+  "u": "https://prifi.info/anonymity-sets/",
+  "d": "1,740,216 Ironwood note commitments on 28 Dec 2026, 03:27 UTC"
  },
  "privcoinjoin": {
   "t": "Wasabi Wallet — How CoinJoin combines Bitcoin inputs and outputs",
