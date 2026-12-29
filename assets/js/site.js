@@ -8,6 +8,7 @@
   /* ---------- formatting ---------- */
   const LOC = { es: "es-ES", pt: "pt-BR", tr: "tr-TR", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", ru: "ru-RU", de: "de-DE", fr: "fr-FR" }[document.documentElement.lang.slice(0, 2)] || "en-US";
   const dec = (t) => (/^(en|zh|ja|ko)/.test(LOC) ? t : t.replace(".", ",")); // CJK locales use a decimal point
+  const pc = (n) => (/^tr/.test(LOC) ? "%" + n : /^(es|fr|de|ru)/.test(LOC) ? n + "\u00a0%" : n + "%"); // tr: %70,8; es/fr/de/ru: 70,8 %
   const fmt = {
     usd(v, d) {
       if (v == null || isNaN(v)) return "—";
@@ -30,8 +31,8 @@
       return v.toLocaleString(LOC);
     },
     int(v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString(LOC); },
-    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : dec(v.toFixed(d)) + "%"; },
-    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + dec(Math.abs(v).toFixed(d)) + "%"; },
+    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : pc(dec(v.toFixed(d))); },
+    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + pc(dec(Math.abs(v).toFixed(d))); },
     zec(v, d = 0) { return v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) + " ZEC"; },
     date(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); },
     month(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", timeZone: "UTC" }); },
@@ -387,7 +388,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     transparent: (L) => fmt.compact(L.pools?.transparent),
     pct_transparent: (L) => (L.pools?.transparent && L.supply ? fmt.pct(L.pools.transparent / L.supply * 100) : "—"),
     ironwood: (L) => fmt.compact(L.pools?.ironwood), orchard: (L) => fmt.compact(L.pools?.orchard), sapling: (L) => fmt.compact(L.pools?.sapling), sapling_usd: (L) => (L.pools?.sapling != null && L.price ? "≈$" + Math.round(L.pools.sapling * L.price / 1e6) + "M at today’s price" + (L.supply ? " · " + (100 * L.pools.sapling / L.supply).toFixed(1) + "% of supply" : "") : "live, public Zebra node"),
-    pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? Math.round(L.pools.ironwood / L.shielded * 100) + "%" : "—"),
+    pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? pc(Math.round(L.pools.ironwood / L.shielded * 100)) : "—"),
     sprout: (L) => fmt.compact(L.pools?.sprout), lockbox: (L) => fmt.zec(L.pools?.lockbox), lockbox_c: (L) => fmt.compact(L.pools?.lockbox),
     lockbox_usd: (L) => fmt.compact((L.pools?.lockbox || 0) * L.price, "$"),
     zcg_runway: (L) => (L.price ? "about " + (6 * L.price / 1300).toFixed(1) + " years" : "—"),
