@@ -30,8 +30,11 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <div class="split" data-tab="The rules" id="rules">
       <div>
         <h2>The rules</h2>
-        <p>Zcash launched on 28 October 2016 with no premine and no token sale. New ZEC is created only as a block reward. For the first four years, 20% of each reward went to the company's founders, investors and employees and to the Zcash Foundation (the Founders' Reward, 10% of the eventual 21 million).{{src:eccfr,zip214}} The schedule is enforced by every node, and changing it would take a network upgrade that node operators choose to run.</p>
+        <p>Zcash launched on 28 October 2016 without a token sale.{{src:zecstart,eccfr}} Its “slow start” gradually increased mining rewards over the first 20,000 blocks, limiting how much the earliest miners could earn before others joined.{{src:slowstart}}</p>
+        <p>New ZEC enters circulation through block rewards. For the first four years, the Founders’ Reward directed 20% of newly mined ZEC to founders, investors, employees, and advisers. That came to 2.1 million ZEC, or 10% of the eventual supply, paid as blocks were mined. Some recipients pledged part of their rewards to the Zcash Foundation.{{src:eccfr,zip214}}</p>
+        <p>Every full node enforces the issuance schedule. Changing it would take a network upgrade that node operators choose to run.{{src:protospec,zip237}}</p>
         <p>In November 2026, NU7 cut the block time from 75 to 25 seconds. The per-block reward was cut to a third at the same moment, so daily issuance and the halving dates did not change.{{src:zip218}}</p>
+        <p>Each halving reduces the new ZEC available to pay miners. The <a href="#nsm">Network Sustainability Mechanism (NSM)</a> sets aside {{fv:nsm_fee}} to help pay miners decades from now while keeping the 21 million ZEC cap intact.{{src:zip235,zip237}}</p>
       </div>
       <table class="facts">
         <tr><th>Maximum supply</th><td>{{f:max_supply}}</td></tr>
@@ -121,7 +124,6 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div class="card"><span class="k">12% · ≈216 ZEC/day</span><h3>Coinholder-Controlled Fund lockbox</h3><p class="small">Accumulates on-chain. At NU6.1 its balance (78,750 ZEC) was paid out once to a 2-of-3 multisig that funds the <b>Coinholder-Controlled Fund</b>, whose grants ZEC holders vote on each quarter. What has accrued since has no withdrawal mechanism yet; a future ZIP must define one.{{src:zip1016,zip271}} After the grants paid so far, the multisig holds <b data-live="ccf_bal">—</b> ZEC (live).{{src:ccfaddr}}</p></div>
       <div class="card"><span class="k">8% · ≈144 ZEC/day</span><h3>Future Dev &amp; Legal Defense Fund</h3><p class="small">New at NU8; it replaced the Zcash Community Grants stream. There is no disbursement mechanism yet, so a future ZIP has to define one.{{src:zip1018}}</p></div>
     </div>
-    <div class="callout"><p><b>Why this matters for investors.</b> Before Nov 2024, 20% of new supply went straight to organizations, which could sell it to fund operations. From Nov 2024, 12% went to an on-chain lockbox while 8% still went to Zcash Community Grants; since NU8 (17 Dec 2026) the whole 20% accrues in lockboxes that cannot be spent until a future ZIP defines how.{{src:zip1015,zip271,zip1018}} Both lockbox streams end at the third halving (block 6,132,390, about Nov 2028) unless a new upgrade renews them.{{src:zip214}}</p></div>
   </div>
 </section>
 
@@ -130,16 +132,16 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Network Sustainability Mechanism</p><h2>Fees that leave circulation</h2></div>
-      <p>Since NU7, 60% of every transaction fee is removed from circulation instead of going to the miner. Since NU8, anyone can also burn ZEC to the NSM voluntarily.{{src:zip233}}</p>
+      <p>Fees paid today help fund future network security. Since NU7, miners receive 40% of each block’s fees immediately and the NSM takes the other 60% out of circulation.{{src:zip235,zip259}} {{fv:nsm_reissue}}.{{src:zip237}}</p>
     </div>
     <div tabindex="0" role="region" aria-label="Fee removal figures" class="grid g3 swipe">
       <div class="card"><span class="k">Removed so far</span><div class="kpi-inline" style="color:#fff" data-live="removed">—</div><p class="small muted" style="margin-top:10px">Includes 368.58 ZEC of historically unclaimed value seeded at NU7.{{src:zip237}}</p></div>
-      <div class="card"><span class="k">How it works</span><p class="small">{{f:nsm_fee}}. Removed ZEC is not destroyed. {{fv:nsm_reissue}}, which spreads it over future block rewards and keeps the 21M cap intact.{{src:zip237}}</p></div>
+      <div class="card"><span class="k">How it works</span><p class="small">Since NU8, anyone can also contribute ZEC to the NSM voluntarily.{{src:zip233,zip280}} The same rules apply to fees and contributions. A small fraction of the balance will return through each future block reward, preserving the halving schedule and the 21 million cap.{{src:zip237}}</p></div>
       <div class="card"><span class="k">Pending</span><p class="small">{{f:zcg_burn}}. Once that happens, the NSM balance will grow more than 100-fold.{{src:zip1018}}</p></div>
     </div>
     <div class="chart-card" id="nsmCard" style="margin-top:24px">
       <h3>NSM balance since NU7</h3>
-      <p class="sub">ZEC held by the Network Sustainability Mechanism, daily. It starts from the 368.58 ZEC seeded at activation; everything above that is fees removed since.{{src:zip237}} <span id="nsmGain"></span></p>
+      <p class="sub">The daily NSM balance starts at 368.58 ZEC. Fees and voluntary contributions add to it.{{src:zip237,zip235,zip233}} <span id="nsmGain"></span></p>
       <div id="nsmChart" class="chart"></div>
       <div class="chart-foot"><span>Source: ZecHub dataset, from chain data.{{src:zechubdata}}</span></div>
     </div>
@@ -166,7 +168,6 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       </tbody>
     </table></div>
     <p class="small muted" style="margin-top:8px">Fund and lockbox balances are live from the chain; USD at today's price. ZCG's funding address passes on everything it receives (its balance is zero), so ZCG's treasury cannot be read from the chain; its figure is the October 2026 snapshot cited in the draft ZIP that required the 50,000 ZEC transfer.{{src:zcg50k}}</p>
-    <p class="small" style="margin-top:10px"><b>ZCG's runway depends on the ZEC price.</b> CoinDesk reported an estimate of about six years of grants after the transfer, assuming $1,300 per ZEC and spending at the first-half-2026 pace.{{src:zcg50k}} If spending stays the same in dollars, runway scales with the price: at today's <span data-live="price0">—</span>, that is <b data-live="zcg_runway">—</b> (our arithmetic, not a published estimate).</p>
     </div>
     <div data-tab="History since 2016" id="fundHist">
     <div class="tbl-wrap">
@@ -188,7 +189,6 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         <p class="sub">ZEC held in each fund, daily. Source: ZecHub dataset.</p>
         <div class="legend"><span><i style="background:#d39500"></i>Coinholder-Controlled Fund lockbox</span><span><i style="background:#257de0"></i>Coinholder-Controlled Fund (multisig)</span><span><i style="background:#e0558f"></i>Future Dev &amp; Legal Defense</span></div>
         <div class="chart" id="lockChart"></div>
-        <div class="chart-foot"><span>Lockbox now: <b data-live="lockbox_c">—</b> ZEC (≈<span data-live="lockbox_usd">—</span>)</span></div>
       </div>
       <div>
         <h3>How coinholder grants work</h3>
@@ -285,7 +285,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (H && H.nsm && H.nsm.length > 2) {
     const N = H.nsm, box = document.getElementById("nsmChart");
     ZCHART.lineChart(box, [{ name: "NSM", color: "#d39500", points: N }], { area: true, height: 220, yMin: 0, yFmt: v => ZFMT.int(v) + " ZEC", axisFmt: v => ZFMT.int(v), label: "NSM balance in ZEC" });
-    document.getElementById("nsmGain").textContent = `So far that is ≈${(N.at(-1)[1] - 368.58).toFixed(0)} ZEC from fees.`;
+    document.getElementById("nsmGain").textContent = `The balance has grown by ≈${(N.at(-1)[1] - 368.58).toFixed(0)} ZEC since activation.`;
     ZCHART.addTable(document.getElementById("nsmCard"), ["Date", "NSM balance (ZEC)"], N.filter((_, i) => i % 7 === 0 || i === N.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(2)]));
   } else document.getElementById("nsmCard").remove();
   if (H && H.lockbox) {

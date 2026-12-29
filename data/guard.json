@@ -318,5 +318,9 @@
  {
   "re": "Only ZEC held in the Ironwood shielded pool at a snapshot can vote|only shielded Ironwood ZEC can vote|only ZEC in Ironwood counts in coinholder votes|ZEC still in Sapling or Orchard has to be moved first",
   "why": "Past votes counted only Ironwood ZEC; the source does not fix eligibility for every future poll (27 Dec 2026)"
+ },
+ {
+  "re": "both close at 23:59",
+  "why": "The coinholder Sapling-pause poll closes at 18:00 UTC on 5 Jan; only the ZCAP poll runs to 23:59 UTC (zecblocksap)."
  }
 ]
