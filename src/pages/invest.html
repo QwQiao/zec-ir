@@ -15,7 +15,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#where">Where it's restricted</a><a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#etp">Funds &amp; fees</a><a href="#treasury">Public companies</a>
+  <a href="#where">Where it's restricted</a><a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#etp">Funds &amp; fees</a><a href="#treasury">Public stocks</a>
 </div></nav>
 
 <section id="where">
@@ -53,7 +53,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
     </table></div>
     <p class="note" style="margin-top:12px"><b>Since NU8 (17 Dec 2026), nothing new can enter the Sapling pool.</b> Exchanges have to pay out to Ironwood or transparent addresses, so withdraw to one of those, never to a Sapling address. If your exchange only sends to transparent addresses, shield the ZEC in an Ironwood wallet afterwards.{{src:zechubnu8,zip280}} Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>
     </div>
-    <div class="chart-card" id="mktCard" data-tab="Volume">
+    <div class="chart-card" id="mktCard" data-tab="Volume and depth">
       <h3 style="margin:0 0 4px">Where ZEC trades, last 24 hours</h3>
       <p class="small muted" id="mktMeta" style="margin:0 0 12px">Loading…</p>
       <div id="mktBars"></div>
@@ -64,23 +64,6 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <div class="tbl-wrap"><table class="data"><thead><tr><th>Exchange</th><th class="n">+2% depth</th><th class="n">−2% depth</th><th class="n">Spread</th></tr></thead><tbody></tbody></table></div>
       <p class="small muted" style="margin:8px 0 0">+2% depth is the approximate dollars of sell orders a buyer would absorb to lift the price 2%; −2% is the buy orders a seller would absorb to push it down 2%. Spread is the tightest bid–ask gap. Figures cover each exchange's ZEC/USD and ZEC/stablecoin books, as reported by CoinGecko at the time shown. Like volume, depth comes from each exchange's own order book and can include orders that are pulled when prices move fast, so smaller venues near the top deserve caution.{{src:cg}} Depth changes minute to minute; a large order would move the price more than these figures suggest once it exhausts the book.</p></div>
       <div class="chart-foot"><span>Reported spot volume for the 100 most active ZEC markets, from CoinGecko, refreshed hourly.{{src:cg}} Exchanges self-report volume and some inflate it; treat smaller venues' figures with caution. Derivatives are not included.</span></div>
-    </div>
-    <div data-tab="Stocks &amp; funds" id="listedTab">
-    <p class="small" style="margin:0 0 12px">Every publicly traded way to get ZEC exposure we can verify, grouped by what you actually own. Fees and details are in <a href="#etp">Funds &amp; fees</a> and <a href="#treasury">Public companies</a> below.</p>
-    <div class="tbl-wrap"><table class="data" data-stack>
-      <thead><tr><th>Type</th><th>Vehicle</th><th>Ticker · venue</th><th>What you own</th></tr></thead>
-      <tbody>
-        <tr><td><b>Spot fund</b> · US</td><td>The Zcash ETF (Grayscale)</td><td>ZCSH · NYSE Arca</td><td>Shares of a fund that holds ZEC{{src:zcsh424}}</td></tr>
-        <tr><td><b>Spot fund</b> · EU</td><td>21Shares Zcash ETP</td><td>ZCASH · Euronext Paris &amp; Amsterdam, Borsa Italiana</td><td>Physically backed note{{src:21shares}}</td></tr>
-        <tr><td><b>Spot fund</b> · EU</td><td>CoinShares Zcash ETP</td><td>ZCSH · Euronext Paris (EUR)</td><td>Physically backed note. Same ticker as Grayscale's US fund; check the ISIN, GB00BNRRG954{{src:coinsharesetp}}</td></tr>
-        <tr><td><b>Spot fund</b> · EU</td><td>Valour Zcash (ZEC) SEK ETP</td><td>Spotlight Stock Market, Sweden (SEK)</td><td>ZEC-backed note{{src:valourpr}}</td></tr>
-        <tr><td><b>Leveraged fund</b> · US</td><td>Grayscale 2x ZCSH ETF</td><td>ZECX · NYSE Arca</td><td>Swaps for 2× the daily move of ZCSH; holds no ZEC{{src:zecx}}</td></tr>
-        <tr><td><b>Index fund</b> · US</td><td>Bitwise 10 Crypto Index ETF</td><td>BITW · NYSE Arca</td><td>A 10-coin basket in which ZEC is about 1%{{src:bitw}}</td></tr>
-        <tr><td><b>Treasury company</b></td><td>Cypherpunk Technologies</td><td>CYPH · Nasdaq</td><td>Stock in a company that holds and mines ZEC{{src:cyphnov}}</td></tr>
-        <tr><td><b>Miner</b> · pending</td><td>Fortitude (merging into HeartSciences)</td><td>HSCS · Nasdaq; TUDE once the merger closes</td><td>Until closing, HSCS is a medical-device company; Fortitude's Zcash mining joins it only when the deal completes{{src:fortmerger,fortq}}</td></tr>
-        <tr><td><b>Filed, not trading</b></td><td>Winklevoss Zcash ETF · Bitwise Zcash ETF · Grayscale ZCSH High Income ETF</td><td>WINK (Nasdaq) · ZEC (TXSE) · no ticker yet</td><td>Not yet available{{src:winks1,bitwises1,zcshincome}}</td></tr>
-      </tbody>
-    </table></div>
     </div>
     </div>
   </div>
@@ -158,11 +141,11 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
 
 <section id="treasury">
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Listed equities</p><h2>Public companies with ZEC exposure</h2></div><p>A treasury company's stock can trade far above or below the value of its ZEC. A miner's results depend on the ZEC price, competing hashrate and power costs. Either way you are also exposed to the company's operations, debt and management.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Listed equities</p><h2>Publicly traded stocks</h2></div><p>Companies whose business is tied to ZEC: treasury companies (DATs) that hold it, and miners that produce it. A treasury company's stock can trade far above or below the value of its ZEC; a miner's results depend on the ZEC price, competing hashrate and power costs. Either way you are also exposed to the company's operations, debt and management.</p></div>
     <div class="tbl-wrap"><table class="data">
       <thead><tr><th>Company</th><th>Ticker</th><th>Exposure</th><th class="n">ZEC held</th><th>As of</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><td><b>Cypherpunk Technologies</b></td><td>CYPH · Nasdaq</td><td>Treasury + mining</td><td class="n">349,261</td><td>30 Nov 2026</td><td>Formerly Leap Therapeutics. Backed by Winklevoss Capital. Targets ≥5% of supply. Has mined ZEC since Aug 2026. Mined 5,199 ZEC in November.{{src:cyphnov,cyphq3,cyph1225}}</td></tr>
+        <tr><td><b>Cypherpunk Technologies</b></td><td>CYPH · Nasdaq</td><td>Treasury (DAT) + mining</td><td class="n">349,261</td><td>30 Nov 2026</td><td>Formerly Leap Therapeutics. Backed by Winklevoss Capital. Targets ≥5% of supply. Has mined ZEC since Aug 2026. Mined 5,199 ZEC in November.{{src:cyphnov,cyphq3,cyph1225}}</td></tr>
         <tr><td><b>Fortitude</b> (merging into HeartSciences)</td><td>HSCS · Nasdaq, to become TUDE</td><td>Mining (pending)</td><td class="n">Not reported</td><td>—</td><td>Zcash miner owned by Digital Currency Group (DCG), which also owns Grayscale. All-stock merger announced 23 Jun 2026; HeartSciences shareholders approved it on 20 Nov 2026, and closing still awaits Nasdaq listing approval. DCG would remain the controlling shareholder. Mined 8,269 ZEC in November 2026, about 19% of block rewards (press report).{{src:fortmerger,fortvote,fortq,fortnov}}</td></tr>
         <tr><td colspan="6" class="muted small">Other companies have announced ZEC treasuries, but none hold a material amount as far as we can verify. See CoinGecko's tracker.{{src:cgtreas}}</td></tr>
       </tbody>
