@@ -1737,5 +1737,25 @@
  "zechubdev": {
   "t": "ZecHub — Zcash developer resources (lists Zcash Labs' experimental TypeScript SDK)",
   "u": "https://zechub.wiki/developers"
+ },
+ "coinsharesetp": {
+  "t": "CoinShares — CoinShares adds Zcash to its physical ETP range (ZCSH, Euronext Paris, 1.50% fee, 28 Oct 2026)",
+  "u": "https://coinshares.com/news/coinshares-adds-zcash-to-its-physical-etp-range/"
+ },
+ "bitw": {
+  "t": "Bitwise — Bitwise 10 Crypto Index ETF (BITW) holdings: ZEC 1.05% (as of 28 Dec 2026)",
+  "u": "https://www.bitwiseetfs.com/diversified-crypto/bitw"
+ },
+ "fortmerger": {
+  "t": "Business Wire — Fortitude and HeartSciences (Nasdaq: HSCS) announce business combination (23 Jun 2026)",
+  "u": "https://www.businesswire.com/news/home/20260622504462/en/Fortitude-and-HeartSciences-Nasdaq-HSCS-Announce-Business-Combination-Aiming-to-Bring-a-Leading-Vertically-Integrated-Zcash-Mining-Platform-to-the-Public-Markets"
+ },
+ "fortvote": {
+  "t": "HeartSciences — Shareholders approve proposed business combination with Fortitude Mining (20 Nov 2026)",
+  "u": "https://finviz.com/news/425704/heartsciences-shareholders-approve-proposed-business-combination-with-fortitude-mining"
+ },
+ "fortq": {
+  "t": "Stock Titan — HeartSciences (HSCS) news: fiscal Q2 2027 results, 15 Dec 2026 (closing still subject to Nasdaq listing approval)",
+  "u": "https://www.stocktitan.net/news/HSCS/"
  }
 }
