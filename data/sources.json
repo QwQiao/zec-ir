@@ -1720,5 +1720,9 @@
  "zip2009active": {
   "t": "zcash/zips PR #1620: ZIP 2009 status changed to Active, merged 27 Dec 2026",
   "u": "https://github.com/zcash/zips/pull/1620"
+ },
+ "cdpermanence": {
+  "t": "CoinDesk Research — \"The Price of Permanence: Inside Zcash's Plan to Outlast Halvings and Quantum Computers\", 23 Dec 2026, commissioned by GenZcash (Zakura's mining share, citing ZecBlock)",
+  "u": "https://www.coindesk.com/research/the-price-of-permanence-inside-zcash-s-plan-to-outlast-halvings-and-quantum-computers"
  }
 }
