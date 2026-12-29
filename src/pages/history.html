@@ -29,13 +29,19 @@ search: price history, historical price, past price, chart, all-time high, ath, 
 <section id="chart">
   <div class="wrap">
     <div class="chart-card" id="pxCard">
-      <div class="hl-pre" role="group" aria-label="Time range" id="pxRange" style="margin:0 0 12px"><button type="button" data-d="30">1M</button><button type="button" data-d="90">3M</button><button type="button" data-d="365" aria-pressed="true">1Y</button><button type="button" data-d="1826">5Y</button><button type="button" data-d="0">Since 2017</button>
+      <div class="hl-pre" role="group" aria-label="Time range" id="pxRange" style="margin:0 0 12px">
+        <button type="button" data-d="30" aria-pressed="false">1M</button>
+        <button type="button" data-d="90" aria-pressed="false">3M</button>
+        <button type="button" data-d="365" aria-pressed="true">1Y</button>
+        <button type="button" data-d="1096" aria-pressed="false">3Y</button>
+        <button type="button" data-d="1826" aria-pressed="false">5Y</button>
+        <button type="button" data-d="0" aria-pressed="false">Since 2017</button>
         <label class="small" style="display:inline-flex;align-items:center;gap:6px;margin-left:8px"><input type="checkbox" id="pxLog"> Log scale</label></div>
       <h3 style="margin:6px 0 4px">In US dollars</h3>
-      <div id="pxChart"></div>
+      <div class="chart" id="pxChart"></div>
       <h3 style="margin:22px 0 4px">In bitcoin (BTC per ZEC)</h3>
       <p class="sub" style="margin:0 0 4px">A rising line means ZEC outperformed bitcoin over that stretch.</p>
-      <div id="pbChart"></div>
+      <div class="chart" id="pbChart"></div>
       <div class="chart-foot"><span>Daily closes (00:00 UTC). "Since 2017" leaves out the launch weeks, when ZEC traded at thousands of dollars and above 1 BTC on thin volume, which would flatten everything after.{{src:coinmetrics}}</span></div>
     </div>
   </div>
@@ -55,14 +61,19 @@ search: price history, historical price, past price, chart, all-time high, ath, 
       <label for="hlDate"><span class="up-k">Date</span><input type="date" id="hlDate" min="2016-10-29"></label>
       <div class="hl-pre" role="group" aria-label="Jump to a date" id="hlPre"></div>
     </div>
+    <div class="hl-share" id="hlShare" aria-live="polite" aria-atomic="true" hidden>
+      <div class="hl-price">On <span id="hlThen"></span>,<br>1 ZEC was worth <span class="hl-gold"><span id="hlPrice"></span>.</span></div>
+      <div class="hl-gain"><b id="hlRoi"></b> ROI if held to <span id="hlEnd"></span></div>
+      <div class="hl-stamp"><span><span id="hlQuote"></span> per ZEC · <time id="hlTime"></time></span><b>casezcash.com</b></div>
+    </div>
     <div class="hl-ret" id="hlRet" aria-live="polite">
       <label for="hlAmt"><span class="up-k">If you had invested</span><span class="hl-amt">$<input type="number" id="hlAmt" value="1000" min="1" step="100" inputmode="decimal"></span></label>
       <div class="hl-r"><span class="up-k">ZEC bought</span><b id="hlZ">—</b></div>
-      <div class="hl-r"><span class="up-k">Worth today</span><b id="hlV">—</b><span class="small" id="hlVp"></span></div>
+      <div class="hl-r"><span class="up-k" id="hlWorth">Worth today</span><b id="hlV">—</b><span class="small" id="hlVp"></span></div>
       <div class="hl-r"><span class="up-k">Same money in bitcoin</span><b id="hlB">—</b><span class="small" id="hlBp"></span></div>
     </div>
     <div class="tbl-wrap"><table class="data hl-t" id="hlT" aria-live="polite">
-      <thead><tr><th>Metric</th><th id="hlH1">Then</th><th>Today</th><th>Change</th></tr></thead>
+      <thead><tr><th>Metric</th><th id="hlH1">Then</th><th id="hlH2">Today</th><th>Change</th></tr></thead>
       <tbody></tbody>
     </table></div>
     <p class="small muted" id="hlNote" style="margin-top:12px"></p>
@@ -77,7 +88,7 @@ search: price history, historical price, past price, chart, all-time high, ath, 
       <li><b>Price:</b> daily close in US dollars and in bitcoin. CoinGecko for the last year, Coin Metrics' reference rate before that. The two can differ by a few percent on the same day.{{src:cg,coinmetrics}}</li>
       <li><b>Bitcoin price:</b> implied by the ZEC/USD and ZEC/BTC series on the same day, so both always use identical days.</li>
       <li><b>Value of issued ZEC:</b> price × issued supply (ZecHub's dataset, nearest reading on or before the date). Market-data sites quote a "market cap" that can use a slightly different supply figure.{{src:zechubdata}}</li>
-      <li><b>Return calculator:</b> buys at that day's close and values at today's live price; ignores trading fees, spreads, custody costs and taxes. Past returns say nothing about future ones.</li>
+      <li><b>Return calculator:</b> compares the selected day's USD price with the latest available quote. Returns exclude trading fees, spreads, custody costs and taxes. Past returns say nothing about future ones.</li>
       <li>Supply, shielded pools and hashrate over time are charted on <a href="network.html">Network data</a>; futures and volatility on <a href="leverage.html">Leverage</a>.</li>
     </ul>
   </div>
@@ -87,53 +98,76 @@ search: price history, historical price, past price, chart, all-time high, ath, 
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-  const F = ZFMT, D = 864e5;
-  const [PX, PB, H, L] = await Promise.all([ZGET("data/price.json"), ZGET("data/price_btc.json").catch(() => []), ZGET("data/history.json"), ZLIVE().catch(() => null)]);
+  const F = ZFMT, D = 864e5, el = (id) => document.getElementById(id);
+  const [PX, PB, H, L] = await Promise.all([ZGET("data/price.json").catch(() => []), ZGET("data/price_btc.json").catch(() => []), ZGET("data/history.json").catch(() => ({})), ZLIVE().catch(() => null)]);
   const iso = (t) => new Date(t).toISOString().slice(0, 10);
   const at = (ser, t, maxAge) => { if (!ser || !ser.length) return null; let lo = 0, hi = ser.length - 1, r = null;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (ser[m][0] <= t + D - 1) { r = ser[m]; lo = m + 1; } else hi = m - 1; }
     return r && t - r[0] <= maxAge * D ? r : null; };
-  const POOLS = [["transparent", "Transparent"], ["ironwood", "Ironwood (shielded)"], ["sapling", "Sapling (shielded)"], ["orchard", "Orchard (shielded)"], ["sprout", "Sprout (shielded)"]];
-  const LAUNCH = { sapling: "2018-10-28", orchard: "2022-05-31", ironwood: "2026-07-28" };
+  // Keep the observation's own date if the selected day has no close.
   const snap = (t) => {
-    const p = at(PX, t, 3), b = at(PB, t, 3), tot = at(H.total, t, 10), hr = at(H.hashrate, t, 21), sh = at(H.shielded, t, 10);
-    const o = { price: p && p[1], btc: b && b[1], supply: tot && tot[1], hash: hr && hr[1], shielded: sh && sh[1], poolDay: tot && tot[0] };
-    POOLS.forEach(([k]) => { const r = at(H[k], t, 10); o[k] = LAUNCH[k] && iso(t) < LAUNCH[k] ? "nl" : r ? r[1] : null; });
-    const num = (x) => typeof x === "number" ? x : 0, shp = ["ironwood", "sapling", "orchard", "sprout"];
-    if (typeof o.transparent === "number" && typeof o.sprout === "number") { o.shielded = shp.reduce((s, k) => s + num(o[k]), 0); o.pooled = o.shielded + o.transparent; if (o.supply && o.pooled <= o.supply && (o.supply - o.pooled) / o.supply < 0.02) o.pooled = o.supply; }
-    return o;
+    const p = at(PX, t, 3), b = p && at(PB, p[0], 0), tot = at(H?.total, p ? p[0] : t, 10);
+    return { price: p && p[1], time: p && p[0], btc: b && b[1], supply: tot && tot[1], poolDay: tot && tot[0] };
   };
-  const now = L ? { price: L.price, btc: PB.length ? PB.at(-1)[1] : null, supply: L.supply, hash: L.hashrate || (H.hashrate.at(-1) || [])[1], shielded: L.shielded,
-    transparent: L.pools.transparent, ironwood: L.pools.ironwood, sapling: L.pools.sapling, orchard: L.pools.orchard, sprout: L.pools.sprout } : snap(Date.now());
-  const v = (x, f) => x === "nl" ? "not launched" : x == null ? "—" : f(x);
+  const quoteTime = Date.parse(L?.market_time);
+  const quoteDay = Math.floor(quoteTime / D) * D;
+  const now = { price: L?.price, time: quoteTime, btc: L?.price_btc ?? at(PB, quoteDay, 0)?.[1], supply: L?.supply };
+  const v = (x, f) => x == null ? "—" : f(x);
   const chg = (a, b) => { if (!(typeof a === "number" && typeof b === "number" && a > 0)) return ""; const r = b / a;
     return r >= 11 ? "×" + (r >= 100 ? Math.round(r).toLocaleString("en-US") : r.toFixed(1)) : F.signed((r - 1) * 100, 0); };
-  const pct = (x, s) => (typeof x === "number" && s) ? F.pct(x / s * 100, x / s < 0.001 ? 2 : 1) : (x === "nl" ? "—" : "—");
-  const hsh = (x) => x >= 1e9 ? (x / 1e9).toFixed(2) + " GSol/s" : (x / 1e6).toFixed(1) + " MSol/s";
+  const usd = (x) => F.usd(x, 2);
+  const showShare = (a, b, roi, end) => {
+    el("hlShare").hidden = !roi;
+    el("hlRoi").textContent = roi;
+    if (!roi) {
+      for (const id of ["hlThen", "hlPrice", "hlQuote", "hlTime", "hlEnd"]) el(id).textContent = "";
+      el("hlTime").removeAttribute("datetime");
+      return;
+    }
+    el("hlThen").textContent = F.date(a.time);
+    el("hlPrice").textContent = usd(a.price);
+    el("hlRoi").className = roi === "0%" ? "" : b.price < a.price ? "neg" : "pos";
+    el("hlEnd").textContent = end;
+    el("hlQuote").textContent = usd(b.price);
+    el("hlTime").dateTime = new Date(b.time).toISOString();
+    el("hlTime").textContent = F.date(b.time) + ", " + el("hlTime").dateTime.slice(11, 16) + " UTC";
+  };
   let rows = [];
   const render = (t) => {
     const a = snap(t), b = now;
+    const valid = Number.isFinite(a.price) && a.price > 0 && Number.isFinite(b.price) && b.price > 0 && b.time >= t;
+    const change = valid ? (b.price / a.price - 1) * 100 : null;
+    const roi = valid ? (Math.abs(change) < 0.05 ? "0%" : F.signed(change, 1)) : "";
+    const dated = Number.isFinite(b.time) && (iso(b.time) !== iso(Date.now()) || Date.now() - b.time >= 6 * 36e5);
+    const end = dated ? F.date(b.time) : "today";
+    showShare(a, b, roi, end);
+    el("hlWorth").textContent = dated ? "Worth on " + end : "Worth today";
+    el("hlH2").textContent = dated ? end : "Today";
     rows = [
-      ["Price (USD)", v(a.price, F.usd), v(b.price, F.usd), chg(a.price, b.price)],
+      ["Price (USD)", v(a.price, usd), v(b.price, usd), roi],
       ["Price (BTC)", v(a.btc, x => x.toFixed(5) + " BTC"), v(b.btc, x => x.toFixed(5) + " BTC"), chg(a.btc, b.btc)],
       ["Bitcoin price (USD)", (a.price && a.btc) ? F.usd(a.price / a.btc, 0) : "—", (b.price && b.btc) ? F.usd(b.price / b.btc, 0) : "—", (a.price && a.btc && b.price && b.btc) ? chg(a.price / a.btc, b.price / b.btc) : ""],
       ["Value of issued ZEC", (a.price && a.supply) ? F.compact(a.price * a.supply, "$") : "—", (b.price && b.supply) ? F.compact(b.price * b.supply, "$") : "—", chg(a.price * a.supply, b.price * b.supply)],
     ];
-    document.getElementById("hlH1").textContent = F.date(t);
-    document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] ? "pos" : ""}">${r[3]}</td></tr>`).join("");
-    document.getElementById("hlNote").textContent = (a.poolDay && iso(a.poolDay) !== iso(t) ? `Issued supply is the nearest reading on or before that date: ${F.date(a.poolDay)}. ` : "") + "Today = live price" + (L ? ` at block ${F.int(L.height)}.` : ".");
-    history.replaceState(null, "", "?d=" + iso(t));
-    cur = { a, b }; ret();
+    el("hlH1").textContent = F.date(a.time || t);
+    document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] && r[3] !== "0%" ? "pos" : ""}">${r[3]}</td></tr>`).join("");
+    const notes = [];
+    if (!valid) notes.push("No price comparison is available for this date.");
+    if (a.time && iso(a.time) !== iso(t)) notes.push("Using the nearest earlier price, from " + F.date(a.time) + ".");
+    if (a.poolDay && iso(a.poolDay) !== iso(t)) notes.push("Issued supply is from " + F.date(a.poolDay) + ".");
+    el("hlNote").textContent = notes.join(" ");
+    history.replaceState(null, "", "?d=" + iso(t) + location.hash);
+    cur = { a, b, t, roi, end }; ret();
   };
   let cur = null;
   const ret = () => {
-    const amt = +document.getElementById("hlAmt").value, el = (id) => document.getElementById(id);
-    const { a, b } = cur || {}; const ok = a && a.price && b && b.price && amt > 0;
+    const amt = +el("hlAmt").value, { a, b, roi } = cur;
+    const ok = roi && amt > 0;
     el("hlZ").textContent = ok ? (amt / a.price).toLocaleString("en-US", { maximumFractionDigits: 4 }) + " ZEC" : "—";
     el("hlV").textContent = ok ? F.usd(amt / a.price * b.price, 0) : "—";
-    el("hlVp").textContent = ok ? F.signed((b.price / a.price - 1) * 100, 0) : "";
-    el("hlVp").className = "small " + (ok && b.price < a.price ? "neg" : "pos");
-    const btcThen = a && a.price && a.btc ? a.price / a.btc : null, btcNow = b && b.price && b.btc ? b.price / b.btc : null;
+    el("hlVp").textContent = ok ? roi : "";
+    el("hlVp").className = "small " + el("hlRoi").className;
+    const btcThen = a.btc ? a.price / a.btc : null, btcNow = b.btc ? b.price / b.btc : null;
     const okb = ok && btcThen && btcNow;
     el("hlB").textContent = okb ? F.usd(amt / btcThen * btcNow, 0) : "—";
     el("hlBp").textContent = okb ? F.signed((btcNow / btcThen - 1) * 100, 0) : "";
@@ -142,18 +176,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("hlAmt").oninput = ret;
   const inp = document.getElementById("hlDate"), today = iso(Date.now());
   inp.max = today;
-  const ath = PX.reduce((m, p) => p[1] > m[1] && p[0] > Date.UTC(2017, 0, 1) ? p : m, [0, 0]);
-  const pre = [["1 year ago", iso(Date.now() - 365 * D)], ["5 years ago", iso(Date.now() - 1826 * D)], ["Canopy", "2020-11-18"], ["NU5", "2022-05-31"], ["NU6 lockbox", "2024-11-23"], ["Post-2017 high", iso(ath[0])], ["Ironwood", "2026-07-28"]];
-  document.getElementById("hlPre").innerHTML = pre.map(([n, d]) => `<button type="button" data-d="${d}">${n}</button>`).join("");
-  const go = (d) => { inp.value = d; render(Date.parse(d + "T00:00:00Z")); };
+  const ath = (PX || []).reduce((m, p) => p[1] > m[1] && p[0] > Date.UTC(2017, 0, 1) ? p : m, [0, 0]);
+  const pre = [["1 year ago", iso(Date.now() - 365 * D)], ["5 years ago", iso(Date.now() - 1826 * D)], ["Canopy", "2020-11-18"], ["NU5", "2022-05-31"], ["NU6 lockbox", "2024-11-23"], ["Post-2017 high", ath[0] && iso(ath[0])], ["Ironwood", "2026-07-28"]];
+  document.getElementById("hlPre").innerHTML = pre.filter(([, d]) => d).map(([n, d]) => `<button type="button" data-d="${d}">${n}</button>`).join("");
+  const go = (d) => { inp.value = d; if (inp.value && inp.validity.valid) render(inp.valueAsNumber); };
   document.getElementById("hlPre").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.d); };
-  inp.onchange = () => { if (inp.value && inp.value >= inp.min && inp.value <= today) go(inp.value); };
+  inp.onchange = () => { if (inp.value && inp.validity.valid) go(inp.value); else inp.value = iso(cur.t); };
   const q = new URLSearchParams(location.search).get("d");
-  go(q && /^\d{4}-\d{2}-\d{2}$/.test(q) && q >= inp.min && q <= today ? q : iso(Date.now() - 365 * D));
+  inp.value = /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : "";
+  go(inp.value && inp.validity.valid ? inp.value : iso(Date.now() - 365 * D));
   document.getElementById("hlCsv").onclick = () => {
     const esc = (s) => '"' + String(s).replace(/"/g, '""') + '"';
-    const csv = [["metric", inp.value, "today", "change"], ...rows].map(r => r.map(esc).join(",")).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `zec-${inp.value}-vs-today.csv`; a.click();
+    const start = iso(cur.a.time || cur.t), end = cur.end === "today" ? "today" : iso(cur.b.time);
+    const csv = [["metric", start, end, "change"], ...rows].map(r => r.map(esc).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `zec-${start}-vs-${end}.csv`; a.click();
   };
 });
 
@@ -171,10 +207,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("pAth").textContent = F.usd(ath[1], 0); document.getElementById("pAthS").textContent = F.date(ath[0]) + (bath ? " · in BTC: " + bath[1].toFixed(4) + " (" + F.date(bath[0]) + ")" : "");
   document.getElementById("pYr").textContent = F.usd(lo[1], 0) + "–" + F.usd(hi[1], 0); document.getElementById("pYrS").textContent = "low " + F.date(lo[0]) + " · high " + F.date(hi[0]);
   document.getElementById("pFrom").textContent = "−" + Math.round((1 - last[1] / ath[1]) * 100) + "%";
+  // Use three calendar years from the last USD close, including any leap day.
+  const threeYears = new Date(last[0]);
+  threeYears.setUTCFullYear(threeYears.getUTCFullYear() - 3);
   let days = 365;
   const one = (id, S, name, fy, fa, h, ef) => {
-    const from = days ? last[0] - days * 864e5 : y17, pts = (S || []).filter((p) => p[0] >= Math.max(from, y17)), log = document.getElementById("pxLog").checked;
-    ZCHART.lineChart(document.getElementById(id), [{ name, color: "#d39500", points: pts }], { area: !log, height: h, logY: log, yMin: log ? undefined : 0, left: 60, right: 92, tipY: fy, axisFmt: fa, endFmt: ef || fy, label: name + ", daily close" });
+    const from = days === 1096 ? threeYears.getTime() : days ? last[0] - days * 864e5 : y17;
+    const pts = (S || []).filter(([t, v]) => t >= Math.max(from, y17) && t <= last[0] && v > 0);
+    const log = document.getElementById("pxLog").checked;
+    ZCHART.lineChart(document.getElementById(id), [{ name, color: "#d39500", points: pts }], { area: !log, height: h, logY: log, yMin: log ? undefined : 0, right: 92, tipY: fy, axisFmt: fa, endFmt: ef || fy, label: name + ", daily close" });
   };
   const draw = () => {
     one("pxChart", PX, "ZEC/USD", (v) => F.usd(v, v < 10 ? 2 : 0), (v) => "$" + (v >= 1000 ? +(v / 1000).toFixed(1) + "K" : +v.toFixed(v < 10 ? 1 : 0)), 300);
@@ -191,7 +232,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 document.addEventListener("DOMContentLoaded", async () => {
   const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
   const tb = document.querySelector("#yrTable tbody");
-  if (!Z || !R) { document.getElementById("yrTable").closest(".tbl-wrap").hidden = true; return; }
+  if (!Z?.length || !R?.length) { document.getElementById("yrTable").closest(".tbl-wrap").hidden = true; return; }
   const day = (t) => Math.floor(t / 864e5), rm = new Map(R.map(([t, r]) => [day(t), r]));
   const ye = new Map();
   for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const dt = new Date(t), y = dt.getUTCFullYear() - 1; if (dt.getUTCMonth() === 0 && dt.getUTCDate() <= 2 && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }

@@ -9,6 +9,10 @@
   "u": "https://www.coingecko.com/en/coins/zcash",
   "d": "Live"
  },
+ "capdec27": {
+  "t": "CoinMarketCap — Market capitalizations of ZEC, BTC, ETH, and XRP on 27 Dec 2026",
+  "u": "https://coinmarketcap.com/historical/20261227/"
+ },
  "blockchair": {
   "t": "Blockchair — Zcash network stats",
   "u": "https://blockchair.com/zcash",
@@ -17,6 +21,10 @@
  "zip218": {
   "t": "ZIP 218: 25-second Block Target Spacing",
   "u": "https://zips.z.cash/zip-0218"
+ },
+ "zip223": {
+  "t": "ZIP 223 — Proposed reduction in target block spacing from 25 to 20 seconds",
+  "u": "https://zips.z.cash/zip-0223"
  },
  "zip237": {
   "t": "ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance",
@@ -49,6 +57,14 @@
  "iwturn": {
   "t": "Project Tachyon — Ironwood and the Orchard supply audit",
   "u": "https://tachyon.z.cash/blog/auditing-orchard-supply/"
+ },
+ "orchardhistory": {
+  "t": "ZecHub and Zebra — Orchard balances, 26 Jul and 28 Dec 2026 (UTC), archived 28 Dec",
+  "u": "https://github.com/QwQiao/zec-ir/blob/b109c8c27839cfff8968d30bd6ae7d47e1c7c011/data/history.json"
+ },
+ "poolnotes": {
+  "t": "ZecScope — Shielded note commitments by pool",
+  "u": "https://www.zecscope.com/charts/anonymity-set"
  },
  "iwtransfer": {
   "t": "Post-Quantum Zcash — IronwoodJoinSplit transfer model (candidate design)",
@@ -142,6 +158,10 @@
   "t": "CoinDesk Research — Zcash monthly, November 2026",
   "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-november-2026-edition"
  },
+ "tachyonscale": {
+  "t": "Project Tachyon — Overview of the proposed scaling upgrade",
+  "u": "https://tachyon.z.cash/overview/"
+ },
  "cdtachyon": {
   "t": "CoinDesk Research — \"Building the Zcash Machine: Tachyon and Quantum Readiness\", 30 Jun 2026 (updated 29 Jul), commissioned by GenZcash",
   "u": "https://www.coindesk.com/research/building-the-zcash-machine-tachyon-and-quantum-readiness"
@@ -163,8 +183,8 @@
   "u": "https://www.blockhead.co/2026/06/05/zcash-founder-discloses-critical-orchard-forgery-flaw-fixed-by-emergency-hard-fork/"
  },
  "pqgrigg": {
-  "t": "TokenPost — post-quantum shielded timeline (Jack Grigg)",
-  "u": "https://www.tokenpost.com/news/insights/77673"
+  "t": "Grayscale Institute — Zcash developers’ Q1 2027 target for post-quantum soundness (17 Dec 2026)",
+  "u": "https://institute.grayscale.com/zcash-targets-shielded-pool-pqai-upgrade-by-q1-2027/"
  },
  "freezezip": {
   "t": "zcash/zips #1539 — draft emergency shielded-pool freeze",
@@ -713,6 +733,10 @@
   "t": "Electric Coin Co. — Funding, incentives and governance: the Founders' Reward (2016)",
   "u": "https://electriccoin.co/blog/funding/"
  },
+ "slowstart": {
+  "t": "Electric Coin Co. — Slow Start and the Mining Ecosystem",
+  "u": "https://zodl.com/slow-start-and-mining-ecosystem/"
+ },
  "upovw": {
   "t": "z.cash — Network upgrade: Overwinter",
   "u": "https://z.cash/upgrade/overwinter/"
@@ -1012,6 +1036,10 @@
  "zebra500": {
   "t": "Zebra v5.0.0 release notes (2 Jun 2026): activates NU6.2, re-enables Orchard actions",
   "u": "https://github.com/ZcashFoundation/zebra/releases/tag/v5.0.0"
+ },
+ "igcustody": {
+  "t": "Investor.gov (SEC) — Crypto Asset Custody Basics for Retail Investors (12 Dec 2025)",
+  "u": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0"
  },
  "igetf": {
   "t": "Investor.gov (SEC) — Exchange-traded fund (ETF)",

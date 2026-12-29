@@ -8,6 +8,7 @@
   /* ---------- formatting ---------- */
   const LOC = { es: "es-ES", pt: "pt-BR", tr: "tr-TR", zh: "zh-CN", ja: "ja-JP", ko: "ko-KR", ru: "ru-RU", de: "de-DE", fr: "fr-FR" }[document.documentElement.lang.slice(0, 2)] || "en-US";
   const dec = (t) => (/^(en|zh|ja|ko)/.test(LOC) ? t : t.replace(".", ",")); // CJK locales use a decimal point
+  const pc = (n) => (/^tr/.test(LOC) ? "%" + n : /^(es|fr|de|ru)/.test(LOC) ? n + "\u00a0%" : n + "%"); // tr: %70,8; es/fr/de/ru: 70,8 %
   const fmt = {
     usd(v, d) {
       if (v == null || isNaN(v)) return "—";
@@ -30,8 +31,8 @@
       return v.toLocaleString(LOC);
     },
     int(v) { return v == null || isNaN(v) ? "—" : Math.round(v).toLocaleString(LOC); },
-    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : dec(v.toFixed(d)) + "%"; },
-    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + dec(Math.abs(v).toFixed(d)) + "%"; },
+    pct(v, d = 1) { return v == null || isNaN(v) ? "—" : pc(dec(v.toFixed(d))); },
+    signed(v, d = 1) { return v == null || isNaN(v) ? "" : (v >= 0 ? "+" : "−") + pc(dec(Math.abs(v).toFixed(d))); },
     zec(v, d = 0) { return v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d }) + " ZEC"; },
     date(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }); },
     month(ts) { return new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", timeZone: "UTC" }); },
@@ -386,7 +387,7 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     transparent: (L) => fmt.compact(L.pools?.transparent),
     pct_transparent: (L) => (L.pools?.transparent && L.supply ? fmt.pct(L.pools.transparent / L.supply * 100) : "—"),
     ironwood: (L) => fmt.compact(L.pools?.ironwood), orchard: (L) => fmt.compact(L.pools?.orchard), sapling: (L) => fmt.compact(L.pools?.sapling), sapling_usd: (L) => (L.pools?.sapling != null && L.price ? "≈$" + Math.round(L.pools.sapling * L.price / 1e6) + "M at today’s price" + (L.supply ? " · " + (100 * L.pools.sapling / L.supply).toFixed(1) + "% of supply" : "") : "live, public Zebra node"),
-    pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? Math.round(L.pools.ironwood / L.shielded * 100) + "%" : "—"),
+    pct_ironwood_sh: (L) => (L.pools?.ironwood && L.shielded ? pc(Math.round(L.pools.ironwood / L.shielded * 100)) : "—"),
     sprout: (L) => fmt.compact(L.pools?.sprout), lockbox: (L) => fmt.zec(L.pools?.lockbox), lockbox_c: (L) => fmt.compact(L.pools?.lockbox),
     lockbox_usd: (L) => fmt.compact((L.pools?.lockbox || 0) * L.price, "$"),
     zcg_runway: (L) => (L.price ? "about " + (6 * L.price / 1300).toFixed(1) + " years" : "—"),
@@ -564,11 +565,22 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs);
     let y0 = opts.yMin ?? Math.min(0, ...ys), y1 = Math.max(...ys) * 1.06;
-    const log = !!opts.logY; if (log) { y0 = Math.max(opts.yMin || 1, Math.min(...ys) * 0.8); }
+    // Ratios such as BTC per ZEC can lie entirely below 1.
+    const log = opts.logY && Math.min(...ys) > 0;
+    if (log) y0 = Math.max(opts.yMin ?? 0, Math.min(...ys) * 0.8);
     const ty = log ? (v) => Math.log10(v) : (v) => v;
+    let ticks = niceTicks(y0, y1, 4);
+    if (log) {
+      if (y1 / y0 >= 10) {
+        ticks = [];
+        const multiples = y1 / y0 > 1000 ? [1] : [1, 2, 5];
+        for (let e = Math.floor(ty(y0)); e <= Math.floor(ty(y1)); e++)
+          for (const n of multiples) ticks.push(n * 10 ** e);
+      }
+      ticks = ticks.filter((v) => v >= y0 && v <= y1);
+    }
     if (opts.left == null) { // widen the left margin for long axis labels so none is cut off on phones
-      const tk = log ? [1, 10, 100, 1000, 10000].filter((v) => v >= y0 && v <= y1) : niceTicks(y0, y1, 4);
-      const len = Math.max(0, ...tk.map((v) => String((opts.axisFmt || fmt.axis)(v)).length));
+      const len = Math.max(0, ...ticks.map((v) => String((opts.axisFmt || fmt.axis)(v)).length));
       m.l = Math.max(54, Math.round(len * 9.2 + 16));
     }
     const X = (v) => m.l + ((v - x0) / (x1 - x0 || 1)) * (W - m.l - m.r);
@@ -587,7 +599,6 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     const Y = (v) => H - m.b - ((ty(v) - ty(y0)) / (ty(y1) - ty(y0) || 1)) * (H - m.t - m.b);
     const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opts.label || "chart" }, box);
     const g = el("g", { class: "grid" }, svg), ax = el("g", { class: "axis" }, svg);
-    let ticks = log ? [1, 10, 100, 1000, 10000].filter((v) => v >= y0 && v <= y1) : niceTicks(y0, y1, 4);
     ticks.forEach((v) => {
       el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }, g);
       const t = el("text", { x: m.l - 10, y: Y(v) + 4, "text-anchor": "end" }, ax); t.textContent = (opts.axisFmt || fmt.axis)(v);

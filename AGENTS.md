@@ -39,6 +39,36 @@ Type scale: use only the rem steps listed at the top of assets/css/site.css (.68
 
 Search: a page's `<!--meta` block may carry `search: term, term` (what people type that the page doesn't literally say); it ranks the page first for those terms.
 
+## Deliberate decisions: automated agents never change these (owner, 28 Dec 2026)
+How the site looks and how it is organised is decided by people (QwQiao, robustus), not by automated runs (the daily cloud upkeep task, refresh jobs, any agent working without a person reviewing it).
+An automated run may only update data and news/events (scope below).
+It must NOT, on its own:
+- add, remove, rename, merge or reorder pages, nav items, sections, tabs, charts or tables;
+- change the design (colours, fonts, type scale, spacing, card/table/chart styles, chart types) or the desktop layout;
+- rewrite headlines, the tagline or page intros for style, or undo wording a person chose (check `git log -p` on the lines first);
+- reverse anything in the list below.
+If such a change looks needed, open a pull request (or note it in the run summary) and leave the decision to a person.
+
+**robustus's wording is protected everywhere on the site (owner, 28 Dec 2026).** Neither Claude (any session) nor any automated process changes or deletes a line that robustus (Dan McArdle) wrote on `main`. When one of his lines goes stale (a dated event's status, an estimate or target date that passed, a typed-in figure that drifted), the daily task proposes the update as a pull request on a `stale/` branch, labelled `robustus-review`, with robustus requested as reviewer; robustus reviews and merges it. Agents never merge those PRs, and never fold them into other commits. Run `python3 scripts/protect.py` before every push; it fails if an unpushed commit or uncommitted change touches a robustus line (it checks `git blame`). Only robustus's own commits, merges of his PRs, commits that reach main through a PR robustus approved or merged, and commits a person marks with the trailer `Protected-edit: approved by <name>` are exempt; agents never add that trailer. CI (`.github/workflows/protect.yml`) runs the same check on every push to main.
+
+**Scope of automated upkeep (owner, 28 Dec 2026).** The hourly refresh and the daily cloud task do only two things: update data, and update news/events. Evergreen content and site design never change through them.
+- Data: `scripts/update.py` via refresh.yml (prices, chain, ETF, exchanges, feeds). No page text.
+- News/events: `data/events.json` (calendar), `data/updates.json` (holder updates), and the status of a dated event in text that already describes that event (e.g. a poll "opens" -> "is open" -> its result; the home Sapling alert). Nothing else in page text.
+- Not allowed: correcting facts elsewhere, fixing stale or evergreen wording, design/CSS/mobile changes, fixing broken things, adding sections. List any of those in the run summary for the owner instead.
+- Pull requests: robustus's are fact-checked and merged if accurate and safe. Any other PR (anyone else, including bots) is never merged by an agent: leave one fact-check comment that mentions the owner (QwQiao) for approval, and list it in the run summary.
+
+Add a line here whenever you make a deliberate call (date, who, what).
+
+- Keep Project Tachyon visible below the dated Calendar entries until a public date or activation height is available. Leave it out of calendar exports until then (robustus, 28 Dec 2026).
+- Removed, never recreate: quarterly report, fact sheet, investor presentation/deck, "Verify it yourself" page (owner, 24 Dec 2026).
+- leverage.html and history.html (Historical price, in USD and BTC) keep the shape the owner gave them on 24 Dec 2026.
+- Never feature Arthur Hayes (owner).
+- Tagline: "Community-run · for prospective and current investors"; the site describes itself as community-run and unaffiliated (owner).
+- Shielded pools over time is a stacked chart showing total shielded (owner, 26 Dec 2026). The transparent/shielded split stays shown.
+- Exchange support is comprehensive (from Coinalyze) or not shown at all (owner).
+- Organisation from the 23 Dec 2026 restructure: tabbed sections, phone tables shown as cards, long tables fold to 5 rows, swipe rows for card grids.
+- Light mode only, z.cash look, no trackers, cookies, third-party fonts or scripts.
+
 ## Git workflow
 - Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.
 - Don't commit `data/archive/*` changes (the owner's hourly refresh owns them): `git checkout -- data/archive` before committing.
@@ -49,4 +79,5 @@ Search: a page's `<!--meta` block may carry `search: term, term` (what people ty
 - Agents without access to the Zcash forum or other GitHub repos (e.g. cloud sessions) can read what the hourly job fetched from the `gh-pages` branch: `gh api -H 'Accept: application/vnd.github.raw' 'repos/QwQiao/zec-ir/contents/data/<file>?ref=gh-pages'`. Useful files: `news.json` (forum topics, ZIP merges, node and wallet releases, org blogs), `watch.json` (the latest 5 posts of key forum threads, e.g. t/60414 Sapling-pause proposal and polls; edit `WATCH_TOPICS` in scripts/update.py to add threads), `wallets.json`, `live.json`, `status.json`.
 - Home-page PRs (owner, 24 Dec 2026): no special hold any more. Review them like any other PR (sources, figures, no trackers or third-party scripts) and merge if accurate and safe.
 - Languages: the overview and holding guide exist in English plus es, pt, tr, zh, ja, ko, ru, de, fr (list in `LANGS` in scripts/build.py, which also generates the hreflang tags and the `<!--langlinks-->` / `<!--footerlangs-->` links). Interface strings for each language live in assets/js/site.js (LOC, QL, address checker, stale-data banner, POOL_T).
+- **Translations are part of every PR (owner, 29 Dec 2026).** Whenever a merged change (any PR, any author, and any agent's own commit or `stale/` PR) adds or changes English text that also appears in a translated page (the `<lang>.html` overviews or `guide-<lang>.html` guides, for all 9 languages in `LANGS`), the same change goes into all 9 translations, with the same `{{src:...}}` citations. PRs an agent opens include the translations in the PR itself. For a PR someone else wrote, the agent that merges it adds the translations in a follow-up commit straight after the merge (the daily task also checks PRs merged since its last run and adds any that are missing). Translations only mirror the English: never change the English line, and never translate into pages that have no translated version (risks, roadmap, history, etc. are English-only). Interface strings that a PR adds to site.js need entries in every language table too.
 - Pull requests from anyone other than QwQiao (owner) or robustus (collaborator): never merge, push or approve them. Review and leave one fact-check comment only; the owner or robustus decides (owner, 24 Dec 2026).

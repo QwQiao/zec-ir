@@ -1,6 +1,6 @@
 <!--meta
 title: Bull vs bear
-description: The strongest honest case for and against owning ZEC, side by side: privacy demand, monetary policy, institutions, regulation, technology, governance, mining and price, each point sourced, with the signals to watch.
+description: The strongest good-faith arguments for and against owning ZEC across nine debates, from demand for private savings and the risk of hidden inflation to Zcash’s valuation.
 nav: risks
 -->
 <section class="page-hero">
@@ -8,13 +8,13 @@ nav: risks
   <div class="wrap">
     <p class="eyebrow">Bull vs bear</p>
     <h1>The case for ZEC, and the case against.</h1>
-    <p class="lede">The strongest honest arguments on both sides, topic by topic, with sources, and the signal that would settle each one. Not a recommendation either way.</p>
+    <p class="lede">The strongest good-faith arguments on both sides, topic by topic, with sources and a signal to watch for each. This is not an investment recommendation.</p>
     <p class="asof">Last updated <b>{{page_updated}}</b> · Live figures update on page load</p>
   </div>
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#privacy">Privacy demand</a><a href="#money">Monetary policy</a><a href="#institutions">Institutions</a><a href="#regulation">Regulation</a><a href="#tech">Technology</a><a href="#governance">Governance</a><a href="#mining">Mining</a><a href="#price">Price</a><a href="#watch">What to watch</a>
+  <a href="#privacy">Privacy demand</a><a href="#money">Monetary policy</a><a href="#hidden-inflation">Hidden inflation</a><a href="#institutions">Institutions</a><a href="#regulation">Regulation</a><a href="#tech">Technology</a><a href="#governance">Governance</a><a href="#mining">Mining</a><a href="#price">Price</a><a href="#watch">What to watch</a>
 </div></nav>
 
 <section class="tight">
@@ -25,9 +25,11 @@ nav: risks
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
         <p>Usage has moved from niche to normal. About <b data-live="shielded">4.9M</b> ZEC sits in shielded pools, roughly <b data-live="pct_shielded">29%</b> of supply, up from about 12% at the start of 2025. Wallets such as Zodl shield by default, and Gemini added shielded deposits in November 2026.{{src:zeczpools,gemini}}</p>
+        <p>Someone could hold a substantial share of their savings in ZEC for years without ever using it to buy coffee. As AI makes financial surveillance easier, a public payment history can expose a lifetime of financial relationships.{{src:chainrapid,gsprivacyai}} For savers facing capital controls, wealth taxes, or asset freezes, <a href="index.html#opportunity">private, portable money</a> they control themselves could become a core holding.{{src:zecuse,capitalcontrols,frwealth25}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>Most ZEC is still transparent: about <b data-live="transparent">12.1M</b> coins, or about 71% of supply (Nov 2026). Shielded supply has gone sideways for a year (<span id="shYear">≈+2%</span>), so most of the 2025 jump was a one-off wave of migration, not lasting growth.{{src:zechubdata}}</p>
+        <p>Savers who value financial privacy may still prefer assets with steadier purchasing power. The amount held in shielded pools tells us little about how many people would entrust ZEC with their long-term savings.</p>
       </div>
       </div>
       <footer><b>Signal to watch:</b> the shielded share of supply. A new high would support the bull case; a falling share would support the bear case. <a href="network.html#pools">Live chart →</a></footer>
@@ -37,17 +39,34 @@ nav: risks
       <header><span class="index-n">02</span><h2>Is the monetary policy really “Bitcoin’s”?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>The 21M cap and four-year halvings are unchanged. Since NU8, no organization receives new coins directly, and 60% of every fee is removed from circulation. The next halving is in November 2028.{{src:zip1018,zip235,zip237}}</p>
+        <p>The 21 million ZEC cap and four-year halvings are unchanged. Since NU8, no organization receives a direct allocation from the block subsidy. The next halving is expected in November 2028.{{src:zip1018,zip237}}</p>
+        <p>The Network Sustainability Mechanism (NSM) <a href="tokenomics.html#nsm">sets aside {{fv:nsm_fee}} for future mining rewards</a>. That helps pay miners to secure the network as new issuance declines.{{src:zip235,zip237}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>Inflation is still about 3.8% a year, well above Bitcoin’s (<a href="tokenomics.html#compare">see comparables</a>). 20% of new issuance goes into lockboxes that cannot pay out until a future upgrade adds a mechanism; coinholders vote on grants from a separate fund seeded by a one-time payout from the 12% lockbox. Fees are tiny (a median of about 2 cents in Dec 2026), so fee removal barely affects supply yet.{{src:zip1018,zip237}}</p>
+        <p>Some investors see Bitcoin’s reluctance to change as a safeguard. Zcash adopted <a href="roadmap.html#history">four upgrades in 2026</a>. Could a future coalition change the issuance rules just as readily? So far, changes to who receives mining rewards have preserved the 21 million cap and the halving schedule.{{src:node,zip1018,zip237}}</p>
+        <p>Inflation is still about 3.8% a year, well above Bitcoin’s (<a href="tokenomics.html#compare">see comparables</a>). A fifth of new issuance goes into lockboxes that cannot pay out until a future upgrade adds a mechanism. Coinholders vote on grants from a separate fund seeded by a one-time payout from the 12% lockbox. Fees are tiny (a median of about 2 cents in Dec 2026), so fee removal barely affects supply yet.{{src:zip1018,zip237,blockchair}}</p>
       </div>
       </div>
       <footer><b>Signal to watch:</b> how lockbox funds get spent, and whether fee removal grows with usage. <a href="tokenomics.html#nsm">Fee removal chart →</a></footer>
     </article>
 
+    <article class="dcase" id="hidden-inflation">
+      <header><span class="index-n">03</span><h2>Could an “infinite inflation” bug go undetected?</h2></header>
+      <div class="dsides">
+      <div class="dcol bull"><span class="side">The bull case</span>
+        <p>Under its assumptions, <a href="critiques.html#formal-verification">formal verification of Ironwood’s balance rules</a> excludes the design flaws behind the Sprout and Orchard bugs. If faulty software accepts a payment that violates those rules, the transaction and its proof remain on the blockchain for anyone to <a href="critiques.html#rechecking-history">recheck with corrected software</a>.{{src:iwbalance,iwscope,iwcheck}}</p>
+        <p>The <a href="roadmap.html#tachyon">Tachyon</a> team is pursuing similar verification. In December 2026, Zcash introduced post-quantum signatures for new transparent addresses.{{src:iwturn,zip280,zodlnu8}}</p>
+      </div>
+      <div class="dcol bear"><span class="side">The bear case</span>
+        <p>The proof depends on its model and cryptographic assumptions. It cannot settle what happened in older pools or cover every future upgrade.{{src:iwscope,iwcheck}}</p>
+        <p>A shielded pool cannot pay out more than it received, but a counterfeit withdrawal could still leave an honest holder unable to withdraw. Even a detectable error could cause losses before anyone finds it.{{src:iwturn,iwcheck}}</p>
+      </div>
+      </div>
+      <footer><b>Signal to watch:</b> as AI and quantum computing advance, look for published proofs and independent review of post-quantum protection against counterfeiting in shielded pools. <a href="roadmap.html#pq">Roadmap →</a></footer>
+    </article>
+
     <article class="dcase" id="institutions">
-      <header><span class="index-n">03</span><h2>Are institutions a tailwind or a crowd?</h2></header>
+      <header><span class="index-n">04</span><h2>Are institutions a tailwind or a crowd?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
         <p>ZEC now has regulated access on both sides of the Atlantic: Grayscale's ZCSH on NYSE Arca holds about 567,000 ZEC (≈3.3% of supply, 22 Dec 2026){{src:zcshfund}}, and products have launched or been filed by Grayscale, 21Shares, Valour, Winklevoss and Bitwise. A Nasdaq-listed company, Cypherpunk, holds about 2% of supply and wants 5%.{{src:zcsh10q,21shares,valourpr,winks1,bitwises1,cyphq3}}</p>
@@ -60,7 +79,7 @@ nav: risks
     </article>
 
     <article class="dcase" id="regulation">
-      <header><span class="index-n">04</span><h2>Will regulators allow privacy coins?</h2></header>
+      <header><span class="index-n">05</span><h2>Will regulators allow privacy coins?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
         <p>The US has gone the other way: the SEC closed its probe of the Zcash Foundation with no action, and US regulators let ZEC exchange-traded products list. Zcash's privacy is optional, and viewing keys let holders show their history to an auditor.{{src:secclosed,zcsh8k}}</p>
@@ -73,20 +92,21 @@ nav: risks
     </article>
 
     <article class="dcase" id="tech">
-      <header><span class="index-n">05</span><h2>Is the technology an edge or a liability?</h2></header>
+      <header><span class="index-n">06</span><h2>Is the technology an edge or a liability?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
         <p>Zcash ships fast. In 2026 it cut block times 3×, launched Ironwood and added post-quantum transparent addresses. Ironwood’s <a href="critiques.html#formal-verification">formal verification</a> sharply reduces the risk of hidden inflation. Under its stated assumptions, the proof excludes the class of design flaws found in Sprout and Orchard.{{src:iwbalance,iwscope,iwcheck}} Post-quantum protection against counterfeiting in the Ironwood shielded pool is targeted for early 2027.{{src:zip259,nu63,pqblock,pqgrigg}} Outside researchers take it seriously: a December 2026 Anthropic research note calls Zcash “perhaps the most sophisticated cryptography ever deployed” and uses its proposed Tachyon design as a test case for post-quantum schemes.{{src:anthpqz}}</p>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
-        <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. It was fixed with no known exploitation, but the next bug may not be. Post-quantum protection for transparent funds applies only once holders move them (recovery for Sapling and Orchard is proposed for NU9), and only <span id="pqNowB">a few thousand</span> ZEC has moved to post-quantum addresses so far; the planned Ironwood upgrade is not expected to require a move.{{src:orchardblockhead,pqblock,saplingpause}} The same Anthropic note finds that post-quantum replacements cost far more space: its final proofs run 60 to 84 kB against 17.7 kB for Tachyon's, though shared across many payments each still costs under 1 kB. Precautions can also restrict holders, as with the proposed pause of Sapling withdrawals from 12 January 2027.{{src:anthpqz,saplingpause}}</p>
+        <p>Fast change brings risk. A critical soundness bug in the Orchard pool forced an emergency fork in June 2026. Developers fixed it before any known exploitation. The next bug may not be caught in time.{{src:orchardzf,iwturn}} (Under its assumptions, Ironwood’s formal proof rules out this design flaw. If faulty software accepts an invalid transaction, it leaves <a href="critiques.html#rechecking-history">evidence on the blockchain</a>.){{src:iwbalance,iwscope,iwcheck}}</p>
+        <p>Post-quantum protection for transparent funds applies only once holders move them (recovery for Sapling and Orchard is proposed for NU9), and only <span id="pqNowB">a few thousand</span> ZEC has moved to post-quantum addresses so far. The planned Ironwood upgrade is not expected to require a move.{{src:pqblock,saplingpause}} The same Anthropic note finds that post-quantum replacements cost far more space. Its final proofs run 60 to 84 kB against 17.7 kB for Tachyon’s, though shared across many payments each still costs under 1 kB. Precautions can also restrict holders, as with the proposed pause of Sapling withdrawals from 12 January 2027.{{src:anthpqz,saplingpause}}</p>
       </div>
       </div>
       <footer><b>Signal to watch:</b> how many coins migrate to post-quantum addresses, and whether the 2027 shielded upgrade ships on time. <a href="network.html#pq">Migration tracker →</a></footer>
     </article>
 
     <article class="dcase" id="governance">
-      <header><span class="index-n">06</span><h2>Is governance a strength or a mess?</h2></header>
+      <header><span class="index-n">07</span><h2>Is governance a strength or a mess?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
         <p>No single company controls Zcash any more. Several independent teams build the core software, the network runs on Zebra and the Zebra-based Zakura, and coinholders vote on funding with real turnout (1.6M–2.4M ZEC in 2026 polls). ZODL raised a $25M seed from Paradigm, a16z crypto and others.{{src:nu7results,pqpollblock,zodlraise}} The coinholder fund holds about 70,863 ZEC (<span data-live="ccf_usd">≈$42M</span>), roughly <span data-live="ccf_cover">7×</span> the Q4 requests, and every payout so far reconciles on-chain.{{src:ccfaddr,ccfq4review}} Ten groups, including the Zcash Foundation, ZODL and Shielded Labs, co-signed December's proposal to pause Sapling withdrawals and put it to polls first. Known attacks on Sapling's curve need "many trillions of dollars of computation", but the authors' bar is that attacks stay "clearly out of reach for the expected lifetime of the protocol".{{src:saplingpause}} <a href="governance.html#votes">Fund ledger</a></p>
@@ -99,7 +119,7 @@ nav: risks
     </article>
 
     <article class="dcase" id="mining">
-      <header><span class="index-n">07</span><h2>Is the network secure?</h2></header>
+      <header><span class="index-n">08</span><h2>Is the network secure?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
         <p>Weekly hashrate rose from ≈8.5–17 GSol/s in December 2025 (roughly 2 to 5 times lower) to record highs of roughly <b data-live="hashrate">40 GSol/s</b>, as large miners such as Foundry and Cypherpunk entered. More hashrate makes attacks more expensive.{{src:zechubdata,foundrypr}}</p>
@@ -112,10 +132,19 @@ nav: risks
     </article>
 
     <article class="dcase" id="price">
-      <header><span class="index-n">08</span><h2>Is the price action a setup or a warning?</h2></header>
+      <header><span class="index-n">09</span><h2>Is the price action a setup or a warning?</h2></header>
       <div class="dsides">
       <div class="dcol bull"><span class="side">The bull case</span>
-        <p>ZEC rose more than tenfold in late 2025 and peaked at about $1,650 in late September 2026, re-rating from a forgotten coin to a top-20 asset (rank <b data-live="rank">#11</b> today). Its fundamentals (shielded usage, ETFs, hashrate) are much stronger than at the last cycle low.{{src:rally2025,high1249,cg,fortunepeak}}</p>
+        <p>At <b>{{fv:dec27_zec}}</b> on 27 Dec 2026, ZEC’s market value was about one-thousandth of the estimated $13 trillion in financial wealth households held offshore in 2023.{{src:capdec27,offshore23}} Wallets now let people swap into shielded ZEC in one app, and Gemini supports shielded deposits.{{src:zashiswaps,gemini}} If savers make ZEC a core holding, adoption in the <a href="index.html#opportunity">market for private money</a> could still be early.</p>
+        <div class="tbl-wrap"><table class="data cap-comparison" aria-label="ZEC market cap as a percentage of each asset’s market cap on 27 Dec 2026">
+          <thead><tr><th scope="col">Asset</th><th scope="col" class="n">Market cap</th><th scope="col" class="n">ZEC as % of cap</th></tr></thead>
+          <tbody>
+            <tr><td>Bitcoin</td><td class="n">{{fv:dec27_btc}}</td><td class="n">{{fv:dec27_btc_share}}</td></tr>
+            <tr><td>Ethereum</td><td class="n">{{fv:dec27_eth}}</td><td class="n">{{fv:dec27_eth_share}}</td></tr>
+            <tr><td>XRP</td><td class="n">{{fv:dec27_xrp}}</td><td class="n">{{fv:dec27_xrp_share}}</td></tr>
+          </tbody>
+        </table></div>
+        <span class="small muted">Market caps on 27 Dec 2026.{{src:capdec27}}</span>
       </div>
       <div class="dcol bear"><span class="side">The bear case</span>
         <p>ZEC is extremely volatile and remains about <b data-live="ath_chg_abs">81%</b> below its 2016 all-time high. It has fallen far from the 2026 peak, and past rallies have fully reversed. Big swings in both directions are normal for ZEC.{{src:cg}}</p>

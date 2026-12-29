@@ -50,9 +50,9 @@
   "as_of": "2026-12-21"
  },
  "nsm_fee": {
-  "v": "60% of every transaction fee is removed from circulation (the Network Sustainability Mechanism)",
+  "v": "60% of each block’s total transaction fees",
   "src": "zip235",
-  "as_of": "2026-12-21"
+  "as_of": "2026-12-28"
  },
  "nsm_reissue": {
   "v": "Removed ZEC is re-issued to miners slowly from about February 2031 (block 8,939,664)",
@@ -105,9 +105,9 @@
   "as_of": "2026-12-28"
  },
  "pq_shielded": {
-  "v": "Post-quantum counterfeiting protection for Ironwood: January 2027 earliest, end of Q1 2027 latest (ZODL estimate)",
+  "v": "Q1 2027",
   "src": "pqgrigg",
-  "as_of": "2026-12-21"
+  "as_of": "2026-12-28"
  },
  "pq_poll": {
   "v": "≈1.63M ZEC voted; each of three measures passed with more than 99.5% in favour",
@@ -194,6 +194,11 @@
   "src": "orchardzf",
   "as_of": "2026-12-21"
  },
+ "orchard_exit_dec": {
+  "v": "roughly 94%",
+  "src": "orchardhistory",
+  "as_of": "2026-12-28"
+ },
  "zcashd_eol": {
   "v": "zcashd halted at block 3,417,100 on 18 Jul 2026; Zebra (and Zakura) now run the network",
   "src": "zcashdeol,zakuragh,zakura",
@@ -214,9 +219,49 @@
   "src": "zechubpq,pqblock",
   "as_of": "2026-12-21"
  },
+ "pq_recovery_target": {
+  "v": "January 2027",
+  "src": "saplingpause",
+  "as_of": "2026-12-28"
+ },
  "ccf_fund": {
   "v": "fund holds ≈70,863 ZEC on-chain vs ≈$5.87M requested in Q4",
   "src": "ccfaddr,ccfq4review",
   "as_of": "2026-12-22"
+ },
+ "dec27_zec": {
+  "v": "$13.54B",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
+ },
+ "dec27_btc": {
+  "v": "$991.19B",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
+ },
+ "dec27_btc_share": {
+  "v": "1.37%",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
+ },
+ "dec27_eth": {
+  "v": "$193.00B",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
+ },
+ "dec27_eth_share": {
+  "v": "7.02%",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
+ },
+ "dec27_xrp": {
+  "v": "$50.31B",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
+ },
+ "dec27_xrp_share": {
+  "v": "26.92%",
+  "src": "capdec27",
+  "as_of": "2026-12-27"
  }
 }

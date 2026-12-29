@@ -72,14 +72,27 @@
 "KuPool": 0.0
 },
 "2026-12-28": {
-"No readable tag": 34.8,
-"2Miners": 4.0,
-"Foundry": 32.3,
-"Unnamed pool (tags “Mined by <account>”)": 12.5,
-"Sluicey": 4.0,
-"Luxor": 9.4,
-"zecminingpool.com": 2.2,
+"No readable tag": 33.8,
+"Foundry": 31.8,
+"Sluicey": 4.4,
+"Unnamed pool (tags “Mined by <account>”)": 13.1,
+"Luxor": 9.5,
+"2Miners": 4.3,
+"zecminingpool.com": 2.4,
+"NiceHash": 0.3,
 "Other tag": 0.4,
-"NiceHash": 0.4
+"KuPool": 0.0
+},
+"2026-12-29": {
+"Foundry": 29.6,
+"No readable tag": 34.2,
+"Unnamed pool (tags “Mined by <account>”)": 13.0,
+"Sluicey": 5.2,
+"2Miners": 4.2,
+"Luxor": 10.1,
+"NiceHash": 0.8,
+"KuPool": 0.2,
+"zecminingpool.com": 2.3,
+"Other tag": 0.4
 }
 }
