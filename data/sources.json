@@ -1530,12 +1530,12 @@
  },
  "cqpool": {
   "t": "Case Zcash — Weekly ZEC balances by pool, CSV",
-  "u": "https://casezcash.com/data/zec-pools.csv",
+  "u": "https://zecdesk.com/data/zec-pools.csv",
   "d": "Historical rows as of 20 Dec 2026"
  },
  "cqprice": {
   "t": "Case Zcash — Daily ZEC prices in dollars and bitcoin, CSV",
-  "u": "https://casezcash.com/data/zec-price-daily.csv",
+  "u": "https://zecdesk.com/data/zec-price-daily.csv",
   "d": "Coin Metrics and CoinGecko"
  },
  "cqpress": {
