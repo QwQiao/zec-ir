@@ -15,27 +15,10 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
 </section>
 
 <nav class="subnav" aria-label="On this page"><div class="wrap">
-  <a href="#where">Where it's restricted</a><a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#etp">Exchange-traded products</a><a href="#treasury">Public stocks</a>
+  <a href="#exchanges">Exchanges &amp; volume</a><a href="#self">Self-custody</a><a href="#etp">Exchange-traded products</a><a href="#treasury">Public stocks</a><a href="#where">Where it's restricted</a>
 </div></nav>
 
-<section id="where">
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Jurisdictions</p><h2>Where access is restricted</h2></div><p>Some regulators treat privacy-capable coins as high-risk. Self-custody is generally unaffected; exchange access is what gets cut off.</p></div>
-    <div class="tbl-wrap"><table class="data" data-stack data-clamp>
-      <thead><tr><th>Region</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td><b>European Union</b><br><span class="tag next" style="margin-top:6px">Restrictions from Jul 2027</span></td><td>{{f:amlr}}. Service providers must comply from 10 July 2027, so how EU exchanges treat ZEC before then is the thing to watch. Exchange-traded products and self-custody are a separate question.{{src:amlrct}}</td></tr>
-        <tr><td><b>Japan</b><br><span class="tag risk-h" style="margin-top:6px">Restricted</span></td><td>In 2018 the FSA reportedly pressed registered exchanges to drop privacy coins; Coincheck delisted ZEC that June, and the exchange industry's self-regulatory body (JVCEA) announced guidelines barring members from listing high-anonymity coins such as Zcash. These are industry rules rather than a law; we found no government rule published since.{{src:japanfsa2018,coincheck2018,jvcea2018}}</td></tr>
-        <tr><td><b>South Korea</b><br><span class="tag risk-h" style="margin-top:6px">Restricted</span></td><td>Upbit delisted ZEC in 2019 citing FATF guidance; Financial Services Commission rules from March 2021 bar exchanges from handling privacy coins{{src:upbit2019,korea2021}}</td></tr>
-        <tr><td><b>India</b><br><span class="tag risk-h" style="margin-top:6px">Delisted</span></td><td>Exchanges delisted ZEC in early 2026 citing FIU-IND guidance{{src:india,krakenindia}}</td></tr>
-        <tr><td><b>Dubai (VARA, DIFC)</b><br><span class="tag next" style="margin-top:6px">Mixed</span></td><td>Mainland (VARA): licensed firms barred from privacy tokens since 2023. DIFC financial centre (DFSA): privacy tokens prohibited since Nov 2022 (widened to funds and derivatives in Jan 2026), replaced from 1 Jan 2027 by AML and suitability tests, so a firm may not use any token whose features stop it tracing transactions.{{src:dfsa2022,dubaicd,dubai,dfsacp174}}</td></tr>
-        <tr><td><b>United States</b><br><span class="tag live" style="margin-top:6px">Open</span></td><td>No restriction. Two US exchange-traded products are live and three more are filed. {{f:sec_closed}}</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-</section>
-
-<section class="white" id="exchanges">
+<section id="exchanges">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Buy directly</p><h2>Major exchanges</h2></div><p>ZEC trades on most large international exchanges. On some, shielded deposits or withdrawals are limited. Withdraw to your own wallet if you want privacy.</p></div>
     <div class="tabset" data-label="Where to buy and hold">
@@ -69,7 +52,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
   </div>
 </section>
 
-<section id="self">
+<section class="white" id="self">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Hold it yourself</p><h2>Self-custody wallets</h2></div><p>Self-custody is the only way to use Zcash's privacy, and the only way to vote in coinholder polls (past votes counted shielded Ironwood ZEC).{{src:nu7vote}} You are responsible for your seed phrase. New to this? Read <a href="guide.html">holding ZEC safely</a>.</p></div>
     <div class="grid g3 swipe" tabindex="0" role="region" aria-label="Self-custody wallets">
@@ -82,7 +65,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
   </div>
 </section>
 
-<section class="white" id="etp">
+<section id="etp">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">In a brokerage account</p><h2>Exchange-traded products</h2></div><p>These products hold ZEC (or, for ZECX, swaps on ZCSH), so you get price exposure without handling keys. You give up privacy and pay a management fee.</p></div>
     <div id="etpTab">
@@ -139,7 +122,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
   </div>
 </section>
 
-<section id="treasury">
+<section class="white" id="treasury">
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Listed equities</p><h2>Publicly traded stocks</h2></div><p>Companies whose business is tied to ZEC: treasury companies (DATs) that hold it, and miners that produce it. A treasury company's stock can trade far above or below the value of its ZEC; a miner's results depend on the ZEC price, competing hashrate and power costs. Either way you are also exposed to the company's operations, debt and management.</p></div>
     <div class="tbl-wrap"><table class="data">
@@ -148,6 +131,23 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
         <tr><td><b>Cypherpunk Technologies</b></td><td>CYPH · Nasdaq</td><td>Treasury (DAT) + mining</td><td class="n">349,261</td><td>30 Nov 2026</td><td>Formerly Leap Therapeutics. Backed by Winklevoss Capital. Targets ≥5% of supply. Has mined ZEC since Aug 2026. Mined 5,199 ZEC in November.{{src:cyphnov,cyphq3,cyph1225}}</td></tr>
         <tr><td><b>Fortitude</b> (merging into HeartSciences)</td><td>HSCS · Nasdaq, to become TUDE</td><td>Mining (pending)</td><td class="n">Not reported</td><td>—</td><td>Zcash miner owned by Digital Currency Group (DCG), which also owns Grayscale. All-stock merger announced 23 Jun 2026; HeartSciences shareholders approved it on 20 Nov 2026, and closing still awaits Nasdaq listing approval. DCG would remain the controlling shareholder. Mined 8,269 ZEC in November 2026, about 19% of block rewards (press report).{{src:fortmerger,fortvote,fortq,fortnov}}</td></tr>
         <tr><td colspan="6" class="muted small">Other companies have announced ZEC treasuries, but none hold a material amount as far as we can verify. See CoinGecko's tracker.{{src:cgtreas}}</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="where">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Jurisdictions</p><h2>Where access is restricted</h2></div><p>Some regulators treat privacy-capable coins as high-risk. Self-custody is generally unaffected; exchange access is what gets cut off.</p></div>
+    <div class="tbl-wrap"><table class="data" data-stack data-clamp>
+      <thead><tr><th>Region</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>European Union</b><br><span class="tag next" style="margin-top:6px">Restrictions from Jul 2027</span></td><td>{{f:amlr}}. Service providers must comply from 10 July 2027, so how EU exchanges treat ZEC before then is the thing to watch. Exchange-traded products and self-custody are a separate question.{{src:amlrct}}</td></tr>
+        <tr><td><b>Japan</b><br><span class="tag risk-h" style="margin-top:6px">Restricted</span></td><td>In 2018 the FSA reportedly pressed registered exchanges to drop privacy coins; Coincheck delisted ZEC that June, and the exchange industry's self-regulatory body (JVCEA) announced guidelines barring members from listing high-anonymity coins such as Zcash. These are industry rules rather than a law; we found no government rule published since.{{src:japanfsa2018,coincheck2018,jvcea2018}}</td></tr>
+        <tr><td><b>South Korea</b><br><span class="tag risk-h" style="margin-top:6px">Restricted</span></td><td>Upbit delisted ZEC in 2019 citing FATF guidance; Financial Services Commission rules from March 2021 bar exchanges from handling privacy coins{{src:upbit2019,korea2021}}</td></tr>
+        <tr><td><b>India</b><br><span class="tag risk-h" style="margin-top:6px">Delisted</span></td><td>Exchanges delisted ZEC in early 2026 citing FIU-IND guidance{{src:india,krakenindia}}</td></tr>
+        <tr><td><b>Dubai (VARA, DIFC)</b><br><span class="tag next" style="margin-top:6px">Mixed</span></td><td>Mainland (VARA): licensed firms barred from privacy tokens since 2023. DIFC financial centre (DFSA): privacy tokens prohibited since Nov 2022 (widened to funds and derivatives in Jan 2026), replaced from 1 Jan 2027 by AML and suitability tests, so a firm may not use any token whose features stop it tracing transactions.{{src:dfsa2022,dubaicd,dubai,dfsacp174}}</td></tr>
+        <tr><td><b>United States</b><br><span class="tag live" style="margin-top:6px">Open</span></td><td>No restriction. Two US exchange-traded products are live and three more are filed. {{f:sec_closed}}</td></tr>
       </tbody>
     </table></div>
   </div>
