@@ -60,6 +60,7 @@ If such a change looks needed, open a pull request (or note it in the run summar
 
 Add a line here whenever you make a deliberate call (date, who, what).
 
+- Use the homepage market bar on every page (ZEC price and 24h change, market cap, share of BTC market cap, shielded USD). Keep the price out of the navigation row (robustus, 29 Dec 2026).
 - Keep Project Tachyon visible below the dated Calendar entries until a public date or activation height is available. Leave it out of calendar exports until then (robustus, 28 Dec 2026).
 - Removed, never recreate: quarterly report, fact sheet, investor presentation/deck, "Verify it yourself" page (owner, 24 Dec 2026).
 - leverage.html and history.html (Historical price, in USD and BTC) keep the shape the owner gave them on 24 Dec 2026.
