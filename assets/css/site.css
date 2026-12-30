@@ -1841,3 +1841,7 @@ h1 em, .zec-pitch h1 em, .cq-intro h1 em { font-style: normal; }
 .bn-t, .pg-index .bn-t { text-align: center; }
 .page-hero .burst, .hero .burst { display: none; }
 .page-hero { padding: clamp(36px, 5vw, 64px) 0 clamp(28px, 3.5vw, 44px); }
+/* Page freshness line, moved out of the hero by the build */
+.page-info { padding-bottom: 28px; }
+.page-info .asof { margin: 0; font-size: .75rem; }
+.page-info .asof .tag { display: none; }

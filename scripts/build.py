@@ -798,6 +798,12 @@ def build():
             doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Desk (independently run)","url":"https://zecdesk.com/","description":"Independently run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
+        # Keep page heroes clean: move the "Last reviewed / Status / Data through" line to one quiet line at the end of the page.
+        m = re.search(r'<section class="page-hero"[^>]*>(?:(?!</section>).)*?(\s*<p class="asof"[^>]*>.*?</p>)', doc, re.S)
+        if m and 'class="tag' not in m.group(1):  # a line carrying a status legend stays with it
+            asof = m.group(1)
+            doc = doc[:m.start(1)] + doc[m.end(1):]
+            doc = doc.replace("</main>", f'<div class="wrap page-info">{asof.strip()}</div>\n</main>', 1)
         (OUT / page.name).write_text(doc)
         sitemap.append(page.name)
 
