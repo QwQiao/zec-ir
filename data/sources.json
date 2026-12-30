@@ -1757,5 +1757,9 @@
  "fortq": {
   "t": "Stock Titan — HeartSciences (HSCS) news: fiscal Q2 2027 results, 15 Dec 2026 (closing still subject to Nasdaq listing approval)",
   "u": "https://www.stocktitan.net/news/HSCS/"
+ },
+ "hinokicd": {
+  "t": "CoinDesk — Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers (29 Dec 2026)",
+  "u": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers"
  }
 }
