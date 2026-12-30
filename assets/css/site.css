@@ -1228,10 +1228,6 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .zec-alerts::backdrop { background: #21122126; }
 .zec-alert-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px 8px 22px; background: var(--ink); color: white; }
 .zec-alert-head button { color: white; font: 400 1.5rem/1 var(--sans); width: 38px; height: 38px; padding: 0; background: none; border: 0; cursor: pointer; outline-color: var(--gold); }
-#sapling-alert { padding: 20px 22px; }
-#sapling-alert .eyebrow { margin-bottom: 8px; }
-#sapling-alert h2 { font-size: 1.5rem; }
-#sapling-alert p { margin-bottom: 12px; }
 .zec-alert-amount { color: var(--muted); font-size: .84rem; }
 .zec-alert-links { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: .84rem; }
 .zec-alert-all { display: block; border-top: 1px solid var(--line); padding: 12px 22px; background: #fffbf1; font-weight: 500; }
@@ -1856,6 +1852,16 @@ html:has(#viewing-key:target) { scroll-behavior: auto; }
   .cq .cq-jump, .cq-directory a { display: none; }
 }
 
+/* Homepage key milestones: 3–5 dated items in one row */
+.ms { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.ms li { padding: 18px 22px 20px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.ms li + li { padding-left: 22px; border-left: 1px solid var(--line); }
+.ms time { font: 500 .84rem/1.2 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ms b { font: 700 1.05rem/1.3 var(--sans); color: var(--ink); }
+.ms span { font-size: .9rem; line-height: 1.5; }
+.ms-more { display: flex; flex-wrap: wrap; gap: 22px; margin: 22px 0 0; }
+@media (max-width: 900px) { .ms { grid-template-columns: 1fr 1fr; } .ms li:nth-child(odd) { padding-left: 0; border-left: 0; } }
+@media (max-width: 560px) { .ms { grid-template-columns: 1fr; } .ms li, .ms li + li { padding: 16px 0; border-left: 0; } }
 /* ---------- Design pass (Dec 2026): fewer template tells ----------
    Feedback: the site read as default AI design. Changes: quieter citations,
    no dash-eyebrows, sans section headings as on z.cash, no ornamental arcs,

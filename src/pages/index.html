@@ -46,26 +46,7 @@ nav: overview
   </div>
 </section>
 
-<div class="wrap zec-meta">
-  <p class="asof"><span><b data-live="sources">Loading data</b> · CoinGecko &amp; Zebra</span><span><a href="#market">Price chart</a> · <a href="network.html">Network data</a> · <a href="updates.html">Holder updates</a></span></p>
-</div>
 
-<dialog id="holderAlerts" class="zec-alerts" aria-labelledby="alertTitle">
-  <div class="zec-alert-head">
-    <strong id="alertTitle">Holder alerts</strong>
-    <form method="dialog"><button type="submit" aria-label="Close alerts" autofocus>×</button></form>
-  </div>
-  <div id="sapling-alert">
-    <p class="eyebrow">Sapling holders</p>
-    <h2>Proposed pause on withdrawals</h2>
-    <p>Ten Zcash groups have proposed pausing Sapling withdrawals from <strong>12 Jan 2027</strong> until a post-quantum recovery method is ready. Polls run from 23 Dec to 5 Jan. No decision has been made.{{src:saplingpause}}</p>
-    <p>The authors advise moving Sapling funds to Ironwood or a post-quantum transparent address before 12 January.{{src:saplingpause}}</p>
-    <p class="zec-alert-amount"><b data-live="sapling">—</b> ZEC in Sapling<span id="sapOut"></span></p>
-    <div class="zec-alert-links"><a href="guide.html#nu8">Holder guide</a><a href="guide.html#addrcheck">Check an address</a><a href="network.html#sapling-exit">Exit tracker</a></div>
-  </div>
-  <div class="since" id="since" hidden></div>
-  <a class="zec-alert-all" href="updates.html">All holder updates</a>
-</dialog>
 
 <div class="zec-case" id="changes">
   <div class="wrap">
@@ -354,7 +335,6 @@ nav: overview
         <tr><th>From ATH</th><td data-live="ath_chg">—</td></tr>
       </table>
     </div>
-    <div class="pools-split" data-pools="compact"></div>
   </div>
 </section>
 
@@ -369,18 +349,17 @@ nav: overview
     </div>
   </div>
 </section>
-<section class="white tight">
+<section class="white tight" id="milestones" aria-labelledby="msTitle">
   <div class="wrap">
-    <p class="eyebrow">News &amp; events</p>
-    <h2>What’s happening in Zcash</h2>
-  <div class="upnext" id="upnext" hidden>
-    <div class="up-h"><span class="up-k">Coming up</span><a class="textlink" href="calendar.html">Full calendar · add to your calendar</a></div>
-    <div class="up-cards swipe" id="upCards" tabindex="0" role="region" aria-label="Coming up"></div>
-    <ol id="upSrc" hidden>{{events}}</ol>
-  </div>
-    <div class="weekstrip" id="weekStrip" aria-label="Activity in the last 7 days"></div>
-    <ul class="feed" id="homeFeed"><li><span class="d">…</span><span class="muted">Loading…</span></li></ul>
-    <div class="btns" style="margin-top:28px"><a class="btn" href="signal.html">All news &amp; voices</a><a class="btn ghost" href="calendar.html">Upcoming dates</a></div>
+    <!-- Keep 3–5 items: the latest milestones an investor should know, newest dated events first. Replace items as they go stale. -->
+    <h2 id="msTitle">Key milestones</h2>
+    <ol class="ms">
+      <li><time datetime="2026-11-17">17 Nov 2026</time><b>Bitwise files for a spot Zcash ETF</b><span>It follows the Winklevoss Zcash ETF filing in October. Neither fund is trading yet.{{src:bitwises1,winks1}}</span></li>
+      <li><time datetime="2026-12-17">17 Dec 2026</time><b>NU8: first post-quantum defenses</b><span>Opt-in quantum-resistant signatures went live for transparent addresses.{{src:nu8live}}</span></li>
+      <li><time datetime="2026-12-29">29 Dec 2026</time><b>Hinoki announced</b><span>Zakura’s post-quantum proof system for Ironwood shielded payments, planned for NU9. Developers are targeting January.{{src:hinokicd}}</span></li>
+      <li id="sapling-alert"><time datetime="2027-01-12">12 Jan 2027 · proposed</time><b>Sapling withdrawal pause</b><span>Ten Zcash groups proposed pausing Sapling withdrawals until a post-quantum recovery method is ready. Polls close 5 Jan. <a href="guide.html#nu8">Move Sapling funds</a> before 12 January.{{src:saplingpause}}</span></li>
+    </ol>
+    <p class="ms-more"><a class="textlink" href="calendar.html">Full calendar</a> <a class="textlink" href="signal.html">All news</a> <a class="textlink" href="updates.html">Holder updates</a></p>
   </div>
 </section>
 
@@ -484,23 +463,6 @@ nav: overview
     }
   }
 }
-const alertButton = document.querySelector(".zec-alert-btn");
-const alertPanel = document.getElementById("holderAlerts");
-function showAlerts() {
-  if (alertPanel.open) return;
-  alertPanel.style.setProperty("--panel-top", Math.ceil(alertButton.getBoundingClientRect().bottom + 12) + "px");
-  alertPanel.showModal();
-}
-alertButton.addEventListener("click", showAlerts);
-alertPanel.addEventListener("click", (event) => {
-  if (event.target.closest("a")) alertPanel.close();
-  if (event.target !== alertPanel) return;
-  const r = alertPanel.getBoundingClientRect();
-  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) alertPanel.close();
-});
-function openAlertLink() { if (location.hash === "#sapling-alert") showAlerts(); }
-window.addEventListener("hashchange", openAlertLink);
-openAlertLink();
 // Keep the dated build values if the snapshot is unavailable.
 document.addEventListener("zlive", ({ detail: L }) => {
   document.getElementById("shieldedValue").hidden = !(L.price > 0 && L.shielded != null);
@@ -600,69 +562,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("vol1y").textContent = (Math.sqrt(r.reduce((a, v) => a + (v - m) ** 2, 0) / (r.length - 1)) * Math.sqrt(365) * 100).toFixed(0) + "% a year"; }
     ZCHART.addTable(document.getElementById("priceCard"), ["Month", "Close (USD)"], PX.filter((p, i) => i === PX.length - 1 || new Date(p[0]).getUTCDate() === 1).map(p => [ZFMT.date(p[0]), ZFMT.usd(p[1])]));
   }
-  const N = await ZGET("data/news.json").catch(() => null);
-  const ul = document.getElementById("homeFeed");
-  if (N) {
-    const per = {}, pick = N.items.filter(i => i.cat !== "release" && i.id !== "forum-grants" && (per[i.src] = (per[i.src] || 0) + 1) <= 2).slice(0, 3);
-    const wk = N.items.filter(i => i.ts >= Date.now() - 7 * 864e5), tc = {};
-    wk.forEach(i => (i.tp || []).forEach(t => tc[t] = (tc[t] || 0) + 1));
-    const NAMES = { upgrade: "Upgrades", quantum: "Quantum", security: "Security", governance: "Governance", market: "Market", ecosystem: "Ecosystem", grants: "Grants" };
-    document.getElementById("weekStrip").innerHTML = wk.length ? `<span class="ws-k">Last 7 days</span><span class="ws-n"><b class="num">${wk.length}</b> posts, releases and videos</span>` + Object.entries(tc).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<a href="signal.html?topic=${t}#feed">${NAMES[t] || t} <b class="num">${n}</b></a>`).join("") : "";
-    ul.innerHTML = pick.map(i => `<li><span class="d">${ZFMT.date(i.ts)}</span><div><a href="${i.u}" rel="noopener" target="_blank">${i.t.replace(/</g,"&lt;")}</a><div class="meta">${i.src}${(i.also || []).map(a => ` · also on <a href="${a.u}" rel="noopener" target="_blank">${a.src}</a>`).join("")}</div></div></li>`).join("");
-  } else ul.innerHTML = "<li>Feed unavailable.</li>";
 });
 
-/* "Since your last visit": one record kept in this browser only (localStorage), never sent anywhere */
-(async () => {
-  const K = "zir.visit", box = document.getElementById("since");
-  let prev = null; try { prev = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
-  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
-  const now = Date.now();
-  const save = () => { try { localStorage.setItem(K, JSON.stringify({ t: now, price: L.price, shielded: L.shielded })); } catch (e) {} };
-  if (!prev || !prev.t) { save(); return; }
-  if (now - prev.t < 6 * 3600e3) return; // same sitting: keep the older reference
-  const [U, N] = await Promise.all([ZGET("data/updates.json").catch(() => []), ZGET("data/news.json").catch(() => ({ items: [] }))]);
-  const newU = U.filter((u) => Date.parse(u.date + "T23:59:59Z") > prev.t);
-  const newN = (N.items || []).filter((n) => n.ts > prev.t).length;
-  const bits = [];
-  if (prev.price && L.price) { const c = (L.price / prev.price - 1) * 100; bits.push(`ZEC <b class="${c >= 0 ? "up" : "down"}">${c >= 0 ? "+" : ""}${c.toFixed(1)}%</b>`); }
-  if (prev.shielded && L.shielded) { const d = L.shielded - prev.shielded; if (Math.abs(d) >= 1) bits.push(`shielded <b>${d >= 0 ? "+" : "−"}${Math.round(Math.abs(d)).toLocaleString("en-US")} ZEC</b>`); }
-  if (newU.length) bits.push(`<a href="updates.html#u-${newU[0].id}">${newU.length} holder update${newU.length > 1 ? "s" : ""}</a>`);
-  if (newN) bits.push(`<a href="signal.html">${newN} news item${newN > 1 ? "s" : ""}</a>`);
-  if (!bits.length) { save(); return; }
-  box.innerHTML = `<span class="since-k">Since your last visit · ${ZFMT.date(prev.t)}</span><span class="since-b">${bits.join('<i aria-hidden="true">·</i>')}</span><button type="button" aria-label="Dismiss visit summary">×</button>`;
-  box.hidden = false;
-  box.querySelector("button").addEventListener("click", () => { box.hidden = true; });
-  save();
-})();
-
-/* Coming up: next three events from the shared calendar (data/events.json), block heights projected live */
-(async () => {
-  const box = document.getElementById("upnext"); if (!box) return;
-  const L = window.ZLAST || await new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }));
-  const now = Date.now(), h = L && L.height;
-  const items = [...document.querySelectorAll("#upSrc li")].map((li) => {
-    let t = null, blocks = null;
-    if (li.dataset.height) { if (!h) return null; blocks = +li.dataset.height - h; t = now + blocks * 25e3; }
-    else t = Date.parse(li.dataset.date);
-    const end = li.dataset.end ? Date.parse(li.dataset.end) : null;
-    return t && (t > now || (end && end > now)) ? { t, end, blocks, tent: !!li.dataset.tentative, exact: !!li.dataset.date, when: li.querySelector(".when").textContent, h: li.querySelector("h2,h3,h4").innerHTML, p: li.querySelector("p").innerHTML } : null;
-  }).filter(Boolean)
-    .filter((e) => !(document.getElementById("sapling-alert") && /Sapling/.test(e.h)))  // the holder alert covers Sapling dates
-    .sort((a, b) => a.t - b.t).slice(0, 3);
-  if (!items.length) return;
-  const dayN = (x) => Math.floor(x / 864e5);
-  const rel = (t, end, tent) => { if (t <= now && end) return tent ? "scheduled" : "open now"; const d = dayN(t) - dayN(now); return d <= 0 ? (t - now < 36e5 * 2 ? "within hours" : "today") : d === 1 ? "tomorrow" : d < 60 ? `in ${d} days` : `in ${Math.round(d / 30)} months`; };
-  const dfmt = (t) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  document.getElementById("upCards").innerHTML = items.map((e) => `<div class="up-c"><div class="up-when"><b>${rel(e.t, e.end, e.tent)}</b><span>${e.blocks != null ? "≈" + dfmt(e.t) + " · " + e.blocks.toLocaleString("en-US") + " blocks" : e.when}</span></div><h2 class="lv4">${e.h}</h2><p class="small">${e.p}</p></div>`).join("");
-  box.hidden = false;
-})();
-</script>
-<script>
-/* Sapling alert: ZEC that has left Sapling since NU8 (same baseline as network.html#sapling-exit) */
-document.addEventListener("DOMContentLoaded", () => Promise.all([ZGET("data/history.json"), window.ZLAST || new Promise((r) => document.addEventListener("zlive", (e) => r(e.detail), { once: true }))]).then(([H, L]) => {
-  const nu8 = Date.UTC(2026, 11, 17), base = H.sapling.filter((p) => p[0] <= nu8).at(-1), now = L && L.pools && L.pools.sapling;
-  if (!base || !now || now >= base[1]) return;
-  document.getElementById("sapOut").textContent = ` · ${ZFMT.int(base[1] - now)} (${((1 - now / base[1]) * 100).toFixed(1)}%) left since NU8`;
-}).catch(() => {}));
 </script>
