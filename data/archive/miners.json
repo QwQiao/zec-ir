@@ -96,15 +96,15 @@
 "KuPool": 0.2
 },
 "2026-12-30": {
-"Luxor": 12.1,
-"No readable tag": 31.5,
-"Foundry": 32.2,
-"Unnamed pool (tags “Mined by <account>”)": 12.9,
-"Sluicey": 3.6,
-"2Miners": 4.2,
-"NiceHash": 0.7,
+"No readable tag": 31.9,
+"Foundry": 31.4,
+"Unnamed pool (tags “Mined by <account>”)": 12.6,
+"Luxor": 11.7,
+"2Miners": 4.6,
 "zecminingpool.com": 1.9,
-"KuPool": 0.3,
-"Other tag": 0.6
+"NiceHash": 0.7,
+"Other tag": 0.6,
+"Sluicey": 4.3,
+"KuPool": 0.3
 }
 }

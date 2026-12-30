@@ -85,10 +85,10 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
     });
     </script>
     <div class="tabset" data-label="Coinholder votes">
-      <div class="card vote-open" data-tab="Open now: Q4 round" id="openVote">
-        <span class="k"><i class="live-dot"></i>Open now</span>
+      <div class="card vote-open" data-tab="Q4 round: closed" id="openVote">
+        <span class="k"><i class="live-dot"></i>Closed</span>
         <h3>Coinholder fund, Q4 2026 round</h3>
-        <p class="small">55 proposals: 54 retroactive grants plus the administrator's renewal. Each needs a 420,000 ZEC quorum (yes, no and abstain) and more yes than no. Both “Reject” and “Lower Amount” count as no, and a proposal you skip is not counted as an abstention; to abstain you must select Abstain.{{src:ccfq4}} Approved grants are paid from a 2-of-3 multisig held by the Zcash Foundation, Shielded Labs and ZODL, any one of which can veto on legal grounds. Voting closes 29 Dec, 20:00 UTC.{{src:ccfq4,ccfq4review,zip271}}</p>
+        <p class="small">55 proposals: 54 retroactive grants plus the administrator's renewal. Each needs a 420,000 ZEC quorum (yes, no and abstain) and more yes than no. Both “Reject” and “Lower Amount” count as no, and a proposal you skip is not counted as an abstention; to abstain you must select Abstain.{{src:ccfq4}} Approved grants are paid from a 2-of-3 multisig held by the Zcash Foundation, Shielded Labs and ZODL, any one of which can veto on legal grounds. Voting closed 29 Dec, 20:00 UTC.{{src:ccfq4,ccfq4review,zip271}}</p>
         <div class="vote-cd" id="voteCd" data-end="2026-12-29T20:00:00Z">—</div>
         <div class="callout" id="howtovote" style="margin:14px 0"><p class="small" style="margin:0 0 6px"><b>How to vote, if you hold ZEC yourself</b></p>
           <ol class="small" style="margin:0;padding-left:18px">
@@ -97,7 +97,7 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
             <li>For each proposal choose Accept, Reject, Lower Amount or (where offered) Abstain, then submit before the deadline. The round is split into two polls (23 and 32 proposals).</li>
           </ol>
           <p class="small muted" style="margin:6px 0 0">Voting never involves sending ZEC; never share your recovery phrase. Abstain counts toward the quorum only.{{src:zecblockgov,ccfq4}}</p></div>
-        <p class="small muted" style="margin:0">Closes 29 Dec 2026, 20:00 UTC · <a class="textlink" href="https://forum.zcashcommunity.com/t/60272" rel="noopener">Official announcement</a> (rules and links to every proposal) · <a class="textlink" href="https://zecblock.com/governance" rel="noopener">ZecBlock voting guide</a> (independent)</p>
+        <p class="small muted" style="margin:0">Closed 29 Dec 2026, 20:00 UTC · <a class="textlink" href="https://forum.zcashcommunity.com/t/60272" rel="noopener">Official announcement</a> (rules and links to every proposal) · <a class="textlink" href="https://zecblock.com/governance" rel="noopener">ZecBlock voting guide</a> (independent)</p>
         <div class="ballot" style="margin-top:18px">
           <p class="small" style="margin:14px 0 8px"><b>What's on the ballot: about $5.87M requested</b> across the 55 proposals, by category:{{src:ccfq4review}}</p>
           <ul class="barlist"><li><span class="bl-t">Core protocol, nodes and voting <span class="muted">· 8</span></span><span class="bl-b"><i style="width:100.0%"></i></span><span class="bl-v num">$2.24M</span></li><li><span class="bl-t">Security and vulnerability disclosures <span class="muted">· 15</span></span><span class="bl-b"><i style="width:54.2%"></i></span><span class="bl-v num">$1.21M</span></li><li><span class="bl-t">Community, media and mining <span class="muted">· 3</span></span><span class="bl-b"><i style="width:40.9%"></i></span><span class="bl-v num">$0.92M</span></li><li><span class="bl-t">Wallets and hardware signing <span class="muted">· 9</span></span><span class="bl-b"><i style="width:32.6%"></i></span><span class="bl-v num">$0.73M</span></li><li><span class="bl-t">Payments, swaps and integrations <span class="muted">· 7</span></span><span class="bl-b"><i style="width:21.0%"></i></span><span class="bl-v num">$0.47M</span></li><li><span class="bl-t">Explorers, developer and privacy tools <span class="muted">· 12</span></span><span class="bl-b"><i style="width:10.8%"></i></span><span class="bl-v num">$0.24M</span></li><li><span class="bl-t">Program administration (2027) <span class="muted">· 1</span></span><span class="bl-b"><i style="width:2.6%"></i></span><span class="bl-v num">$0.06M</span></li></ul>
@@ -124,7 +124,7 @@ search: vote, coinholder, grants, zcg, foundation, zodl, shielded labs, who cont
         <tr><td>Dec 2026</td><td>Post-quantum poll</td><td class="n">≈1.63M</td><td>Bonsai PQ signatures 99.95% · close Sapling to new deposits 99.99% · pause Ironwood on credible exploit evidence: approved. Announced by Zakura and run by nine groups; not endorsed by ZODL.{{src:pqpoll,pqpollblock,pqpollcd}}</td></tr>
         <tr><td>Dec 2026</td><td>ZCG committee election (ZCAP panel)</td><td class="n">≈116 panel voters (not ZEC-weighted)</td><td>Zerodartz (61.2%), Hanh (56.0%) and Artkor (51.7%) re-elected for 2027 from 18 candidates{{src:zcgresults}}</td></tr>
         <tr><td>Dec 2026 – Jan 2027</td><td>Sapling pause polls (coinholder, ZCAP and miners, advisory)</td><td class="n">open</td><td>Pause Sapling withdrawals on 12 Jan? Support, no fixed date, or no policy; the coinholder poll closes 5 Jan 2027, 18:00 UTC, the ZCAP poll 23:59 UTC. Miners have been able to signal in blocks since block 3,722,500 (28 Dec). <a href="#sapling-poll">Details</a>{{src:zfsappoll,zecblocksap,zfminerpoll}}</td></tr>
-        <tr><td>Dec 2026</td><td>Coinholder fund, Q4 round</td><td class="n">open</td><td>55 proposals (54 retroactive grants plus the administrator's renewal); closes 29 Dec 2026{{src:ccfq4}}</td></tr>
+        <tr><td>Dec 2026</td><td>Coinholder fund, Q4 round</td><td class="n">closed</td><td>55 proposals (54 retroactive grants plus the administrator's renewal); voting closed 29 Dec 2026{{src:ccfq4}}</td></tr>
       </tbody>
     </table></div>
     </div>
