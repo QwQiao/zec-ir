@@ -65,7 +65,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <p class="small muted" style="margin:8px 0 0">Last 24 hours. Hashprice = miner income in dollars ÷ hashrate.{{src:node,blockchair}}</p>
     </div>
     <div class="card" id="energy" data-tab="Energy use" style="margin-top:24px"><span class="k">Energy use</span><h3 style="margin:4px 0 8px">How much electricity Zcash mining uses</h3>
-      <p class="small">EU MiCA disclosures for CheckSig (December 2025) and OKX (August 2026), from the same data vendor, put Zcash at about <b>322 million kWh a year</b>; Bitcoin is roughly 480 times as much in OKX's table.{{src:checksigenv,okxmica}} Weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average, so today's use is likely higher.{{src:zechubdata}} These are modelled estimates, not measurements.</p>
+      <p class="small">EU MiCA disclosures for CheckSig (December 2025) and OKX (August 2026), from the same data vendor, put Zcash at about <b>322 million kWh a year</b>; Bitcoin is roughly 480 times as much in OKX's table.{{src:checksigenv,okxmica}} Weekly hashrate on 12 December 2026 was about <b>4.9 times</b> its 2025 average, so today's use is likely higher unless hardware became more efficient.{{src:zechubdata}} These are modelled estimates, not measurements.</p>
     </div>
     </div>
   </div>
@@ -128,7 +128,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <p class="sub">Daily, from NU8 activation (17 Dec 2026).{{src:zechubdata}}</p>
       <div id="pqChart" class="chart"></div>
     </div>
-    <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.{{src:zip274}} Each post-quantum input adds about 7,903 bytes, against about 245 bytes for a one-input legacy transaction; through block 3,691,238, blocks averaged about 0.5% of the 2 MB limit.{{src:pqsize}} Each such input is charged as about 10 actions.{{src:zip317}}</p>
+    <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.{{src:zip274}} A community member measured each post-quantum input at about 7,903 bytes, against about 245 bytes for a one-input legacy transaction; through block 3,691,238, blocks averaged about 0.5% of the 2 MB limit.{{src:pqsize}} Each such input is charged as about 10 actions.{{src:zip317}}</p>
   </div>
 </section>
 
