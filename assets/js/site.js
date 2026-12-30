@@ -135,7 +135,7 @@
       const used = new Set(); let count = 0;
       const walker = document.createTreeWalker($("main"), NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
         const p = n.parentElement; if (!p || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        return p.closest("a, button, h1, h2, h3, h4, nav, script, style, code, .gl, .eyebrow, .k, .side, .stat, .rp-k, .ticker, svg, .chart, .tip, th, .eco-t, .steps, label, select, .marks, sup") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+        return p.closest("a, button, h1, h2, h3, h4, nav, script, style, code, .gl, .eyebrow, .k, .side, .stat, .rp-k, svg, .chart, .tip, th, .eco-t, .steps, label, select, .marks, sup") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
       const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
       for (const n of nodes) {
         if (count >= 14) break;
