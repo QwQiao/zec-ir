@@ -186,7 +186,7 @@ if m:
     tot = sum(float(x) for x in m.groups())
     if abs(tot - 100) > 0.6:
         fails.append(f"index.html: pool shares add to {tot:.1f}%")
-else:
+elif 'data-pools' in i:  # the homepage strip is optional; Network data keeps the full chart
     fails.append("index.html: pool split did not render")
 
 # The 27 Dec 2026 comparison uses one CoinMarketCap snapshot. Calculate the
