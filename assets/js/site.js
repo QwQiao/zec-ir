@@ -135,7 +135,7 @@
       const used = new Set(); let count = 0;
       const walker = document.createTreeWalker($("main"), NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
         const p = n.parentElement; if (!p || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        return p.closest("a, button, h1, h2, h3, h4, nav, script, style, code, .gl, .eyebrow, .k, .side, .stat, .rp-k, .ticker, svg, .chart, .tip, th, .eco-t, .steps, label, select, .marks, sup") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+        return p.closest("a, button, h1, h2, h3, h4, nav, script, style, code, .gl, .eyebrow, .k, .side, .stat, .rp-k, svg, .chart, .tip, th, .eco-t, .steps, label, select, .marks, sup") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
       const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
       for (const n of nodes) {
         if (count >= 14) break;
@@ -272,11 +272,15 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
   const EXPLORER = "https://mainnet.zcashexplorer.app/api/v1";
   const CG = "https://api.coingecko.com/api/v3";
   async function getJSON(url, ms = 9000) {
-    const key = "zir:" + url, hit = sessionStorage.getItem(key);
-    if (hit) { const { t, d } = JSON.parse(hit); if (Date.now() - t < 90_000) return d; }
+    const key = "zir:" + url;
+    try {
+      const hit = sessionStorage.getItem(key);
+      if (hit) { const { t, d } = JSON.parse(hit); if (Date.now() - t < 90_000) return d; }
+    } catch (_) {} // Storage can be blocked even when requests are allowed.
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
     try {
-      const r = await fetch(url, { signal: ctl.signal, referrerPolicy: "no-referrer", credentials: "omit" });
+      // Private previews require their own session for data files. Never send it to external APIs.
+      const r = await fetch(url, { signal: ctl.signal, referrerPolicy: "no-referrer", credentials: "same-origin" });
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
       try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d })); } catch (_) {}
@@ -412,7 +416,25 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
     loadLive().then((L) => {
       $$("[data-live]").forEach((el) => {
         const f = RENDER[el.dataset.live]; if (!f) return;
-        el.textContent = f(L); el.classList.remove("skeleton");
+        const value = f(L);
+        el.classList.remove("skeleton");
+        // Keep the dated figure from the build if its feed is missing or stale.
+        if ((!value || value === "—") && el.dataset.asof && el.textContent !== "—") {
+          const stamp = new Date(el.dataset.asof);
+          const locale = LOC === "en-US" ? "en-GB" : LOC;
+          const label = stamp.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC";
+          if (el.dataset.live === "btc_share") {
+            const link = el.closest("a");
+            const when = document.createElement("small");
+            when.textContent = stamp.toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "UTC" });
+            link.append(when);
+            link.title += " · " + label;
+          } else {
+            el.title = label;
+          }
+          return;
+        }
+        el.textContent = value;
         if (el.dataset.live === "sources") { const live = el.textContent === "live"; el.classList.add("fresh", live ? "is-live" : "is-snap"); el.title = live ? "Fetched from public APIs just now" : "A live source was unreachable; showing the last saved snapshot"; const T = { es: ["en vivo", "copia guardada"], pt: ["ao vivo", "cópia salva"], tr: ["canlı", "kayıtlı kopya"] }[document.documentElement.lang.slice(0, 2)]; if (T) { el.textContent = T[live ? 0 : 1]; el.title = ""; } }
         if (/^chg|^ath_chg$/.test(el.dataset.live)) {
           const v = L[el.dataset.live]; el.classList.toggle("up", v >= 0); el.classList.toggle("down", v < 0);

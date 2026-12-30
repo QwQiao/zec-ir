@@ -790,5 +790,13 @@
   "now": "1% of offshore household wealth is $130 billion.",
   "why": "Holding that amount does not set the market cap, and no cited source makes the scenario.",
   "src": "offshore23"
+ },
+ {
+  "d": "2026-12-29",
+  "page": "invest.html",
+  "was": "Valour's 1.9% fee is the lowest of the spot ZEC products now trading.",
+  "now": "CoinShares' Zcash ETP (1.5%, listed 28 Oct 2026) is now the lowest-fee spot product listed; Valour's row no longer claims the lowest fee.",
+  "why": "CoinShares launched a cheaper physically backed ZEC ETP on Euronext Paris.",
+  "src": "coinsharesetp"
  }
 ]
