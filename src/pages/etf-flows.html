@@ -37,17 +37,17 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
         <div class="fl-tog" role="group" aria-label="Units"><button type="button" data-u="usd" aria-pressed="true">US$</button><button type="button" data-u="zec" aria-pressed="false">ZEC</button></div>
       </div>
       <div class="chart" id="flChart" style="position:relative"></div>
-      <div class="chart-foot"><span>Dollar values are estimates: each day's ZEC flow times the ZEC price at the end of that day (00:00 UTC, CoinGecko).{{src:cg}} Press reports may differ, because they use other prices or methods. The Block, for example, cited about $46M of net outflows in October;{{src:gsadblitz}} this page's estimate for October is in the monthly table below.</span></div>
+      <div class="chart-foot"><span>Dollar values are estimates; press reports may differ.{{src:cg}}</span></div>
     </div>
 
     <div class="chart-card" id="cumCard" style="margin-top:24px">
       <h3 id="cumTitle">Cumulative net flows since listing, US$</h3>
-      <p class="sub">The running total of the daily flows above, starting from zero on 25 Aug 2026. In dollars, each day's flow keeps the price of that day, so the line shows money put in, not what those coins are worth now. Switch to ZEC with the buttons above.</p>
+      <p class="sub">Running total since 25 Aug 2026. In dollars, it shows money put in, not what those coins are worth now.</p>
       <div id="cumChart"></div>
     </div>
 
     <h3 style="margin:34px 0 8px">Every trading day</h3>
-    <p class="small muted" style="margin:0 0 10px">Newest first, with a total for each month. Positive numbers are inflows.</p>
+    <p class="small muted" style="margin:0 0 10px">Positive numbers are inflows.</p>
     <div class="tbl-wrap"><table class="data wk fl-t" id="flDaily">
       <thead><tr><th>Date</th><th class="n">Net flow (US$M)</th><th class="n">Net flow (ZEC)</th><th class="n">ZEC held after</th><th class="n">ZEC price</th></tr></thead>
       <tbody></tbody>
@@ -63,9 +63,9 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
       <thead><tr><th>Month</th><th class="n">Net flow (US$M)</th><th class="n">Net flow (ZEC)</th><th class="n">Days in / out<span class="muted">*</span></th><th class="n">ZEC held at month end</th></tr></thead>
       <tbody></tbody>
     </table></div>
-    <p class="small muted">* Trading days with a net flow of at least 100 ZEC either way. Smaller daily figures are within the estimate's rounding.</p>
+    <p class="small muted">* Days with a net flow of at least 100 ZEC either way.</p>
       <h4 style="margin:32px 0 6px">Week by week: net change in ZEC held</h4>
-      <p class="small muted" style="margin:0 0 8px">Creations minus redemptions and the fee, Friday to Friday (or the last trading day of the week). Same calculation as the chart.</p>
+      <p class="small muted" style="margin:0 0 8px">Friday to Friday.</p>
       <div class="tbl-wrap"><table class="data wk" id="etfWeeks" style="max-width:560px"><thead><tr><th>Week to</th><th class="n">ZEC held</th><th class="n">Net change</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
@@ -78,15 +78,14 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
       <p class="sub">Holdings peaked at about <b>644,900 ZEC</b> on 22 Sep, fell to about <b>526,800</b> on 20 Nov, then rose to about <b>582,700</b> on 7 Dec before easing to about <b>567,100</b> (18 Dec): still net creations in December so far.{{src:zcshxls}}</p>
       <div class="chart" id="etfDailyChart"></div>
       <ol class="marks" id="etfMarks" aria-label="Events marked on the chart"></ol>
-      <div class="chart-foot"><span>Our calculation: shares outstanding from Grayscale's daily spreadsheet × ZEC per share. Grayscale gives ZEC per share only for the latest day, so earlier days add back the 2.5% annual fee, which the trust pays in ZEC. Each figure in the spreadsheet is the previous trading day's close: the 10-Q's 23,167,900 shares at 30 Sep appear on Grayscale's 1 Oct row. Checked against the 10-Q: 617,642 ZEC vs 617,643 reported for 30 Sep.{{src:zcshxls,zcsh10q,zcshxbrl,zcshdcg8k,gsadblitz}}</span></div>
+      <div class="chart-foot"><span>Our calculation; see <a href="#method">Method</a>.{{src:zcshxls,zcsh10q,zcshxbrl,zcshdcg8k,gsadblitz}}</span></div>
     </div>
     <div style="margin-top:32px">
     <div class="grid etf-g" id="etfQ">
       <div class="chart-card" id="etfCard" style="background:var(--bg)">
         <h3>ZCSH: ZEC held at each quarter end, and latest</h3>
-        <p class="sub">Quarter ends from SEC filings, plus the latest daily figure from Grayscale's fund page (22 Dec 2026).{{src:zcshfund}} Share of issued supply in the tooltip.</p>
+        <p class="sub">Quarter ends, plus the latest daily figure (22 Dec 2026).{{src:zcshfund}}</p>
         <div class="chart" id="etfChart"></div>
-        <div class="chart-foot"><span>In the data table, the change in ZEC held between two dates is ZEC added by creations (including in-kind contributions), minus ZEC removed by redemptions and by expenses, mainly the sponsor's fee, which the trust pays in ZEC.{{src:zcsh10q}}</span></div>
       </div>
       <div class="etf-side swipe" tabindex="0" role="region" aria-label="ETF flows and context">
         <div class="card"><span class="k">Premium / discount</span><p class="small">As an OTC trust, ZCSH swung between a 240% premium and a 55% discount to its holdings (Oct 2021 to Dec 2025). Since listing, creations and redemptions keep the price close to its net asset value.{{src:zcsh10k25,zcsh424}}</p></div>
@@ -122,7 +121,7 @@ search: etf flows, fund flows, inflows, outflows, creations, redemptions, zcsh f
       <li><b>Dollars</b> = that ZEC amount × the ZEC price at the end of the day (00:00 UTC the next day, CoinGecko).{{src:cg}}</li>
       <li><b>Check:</b> the third-quarter total from these daily figures (<span id="flQ3b">—</span>) matches the 10-Q's net 231,764 ZEC almost exactly, and the 10-Q's 617,643 ZEC at 30 Sep.{{src:zcsh10q,zcshxbrl}}</li>
     </ol>
-    <p class="small">Grayscale's spreadsheet blocks automated downloads, so we update it by hand, and new days can lag by several days. Download: <a href="data/zcsh-flows-daily.csv" download>zcsh-flows-daily.csv</a> (date, ZEC held, net flow in ZEC, ZEC price, net flow in US$). More datasets are on <a href="data.html">Follow and open data</a>.</p>
+    <p class="small">Updated by hand, so new days can lag. Download: <a href="data/zcsh-flows-daily.csv" download>zcsh-flows-daily.csv</a> (date, ZEC held, net flow in ZEC, ZEC price, net flow in US$). More datasets are on <a href="data.html">Follow and open data</a>.</p>
   </div>
 </section>
 

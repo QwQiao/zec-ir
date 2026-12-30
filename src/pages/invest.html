@@ -34,7 +34,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
         <tr><td>NEAR Intents</td><td>Decentralized cross-chain swaps, no account or signup; built into the Zodl wallet as Swap. Send BTC, USDC or dozens of other tokens from another wallet; pick the right network and give a refund address</td><td>Delivers ZEC to a fresh shielded address in Zodl{{src:zodlswap}}</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:12px"><b>Since NU8 (17 Dec 2026), nothing new can enter the Sapling pool.</b> Exchanges have to pay out to Ironwood or transparent addresses, so withdraw to one of those, never to a Sapling address. If your exchange only sends to transparent addresses, shield the ZEC in an Ironwood wallet afterwards.{{src:zechubnu8,zip280}} Exchange support changes often. Confirm on the exchange's own status page before you send funds.</p>
+    <p class="note" style="margin-top:12px"><b>Since NU8 (17 Dec 2026), nothing new can enter the Sapling pool.</b> Exchanges have to pay out to Ironwood or transparent addresses, so withdraw to one of those, never to a Sapling address. If your exchange only sends to transparent addresses, shield the ZEC in an Ironwood wallet afterwards.{{src:zechubnu8,zip280}} Confirm with your exchange before sending.</p>
     </div>
     <div class="chart-card" id="mktCard" data-tab="Volume and depth">
       <h3 style="margin:0 0 4px">Where ZEC trades, last 24 hours</h3>
@@ -45,7 +45,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <div id="mktDepth" hidden><div class="up-h" style="margin:20px 0 6px"><span class="up-k">Order-book depth (±2%), dollar markets</span></div>
       <p class="small" id="depthTot" style="margin:0 0 10px"></p>
       <div class="tbl-wrap"><table class="data"><thead><tr><th>Exchange</th><th class="n">+2% depth</th><th class="n">−2% depth</th><th class="n">Spread</th></tr></thead><tbody></tbody></table></div>
-      <p class="small muted" style="margin:8px 0 0">+2% depth is the approximate dollars of sell orders a buyer would absorb to lift the price 2%; −2% is the buy orders a seller would absorb to push it down 2%. Spread is the tightest bid–ask gap. Figures cover each exchange's ZEC/USD and ZEC/stablecoin books, as reported by CoinGecko at the time shown. Like volume, depth comes from each exchange's own order book and can include orders that are pulled when prices move fast, so smaller venues near the top deserve caution.{{src:cg}} Depth changes minute to minute; a large order would move the price more than these figures suggest once it exhausts the book.</p></div>
+      <p class="small muted" style="margin:8px 0 0">+2% depth is the approximate dollars of sell orders a buyer would absorb to lift the price 2% (−2% the reverse). Depth is self-reported and orders can vanish when prices move fast.{{src:cg}}</p></div>
       <div class="chart-foot"><span>Exchanges self-report volume and some inflate it. Derivatives are not included.{{src:cg}}</span></div>
     </div>
     </div>
@@ -60,7 +60,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <div class="card"><span class="k">Hardware</span><h3>Ledger · Keystone</h3><p class="small">Ledger supports shielded Ironwood on desktop (since Sep 2026). Keystone announced day-one Ironwood support. Trezor is transparent-only.{{src:ledger,keystoneiw,trezorzec}}</p></div>
       <div class="card"><span class="k">Desktop &amp; mobile</span><h3>Zkool · Zingo · Edge · Unstoppable</h3><p class="small">Independent shielded wallets. Zkool is also a coinholder-voting client.{{src:zkoolvote}} Since NU8, Ironwood is the only shielded pool taking deposits, so check that a wallet supports it first.{{src:zip280,sapling41}} See ZecHub for a current list.</p></div>
     </div>
-    <p class="small" style="margin:10px 0 16px">Before you pick one, check it is still maintained: the <a class="textlink" href="guide.html#walletVers">holder guide's version table</a> shows each iPhone wallet's latest release and whether it has updated since NU8 (17 Dec 2026), checked daily from the App Store.{{src:appstorewallets}}</p>
+    <p class="small" style="margin:10px 0 16px">Check a wallet has updated since NU8: see the <a class="textlink" href="guide.html#walletVers">holder guide's version table</a>.{{src:appstorewallets}}</p>
     <div class="callout"><p><b>For voting:</b> coinholder votes since August 2026 have counted only ZEC held in the shielded <b>Ironwood</b> pool at a vote's snapshot height; check each poll's rules before it opens. Zodl has a guided Orchard-to-Ironwood move; Zodl 3.24.0 for Android and iPhone (22 Dec 2026) added a one-step Sapling-to-Ironwood migration.{{src:zodl3240,zodlios3240}}{{src:nu7vote,ironwoodmove,zodlnu8}}</p></div>
   </div>
 </section>
@@ -95,7 +95,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
     </div>
     <div id="custodyTab" style="margin-top:40px">
     <h3 style="margin:0 0 6px" id="custody">Institutional custody</h3>
-    <p class="small muted" style="margin:0 0 14px">Where funds, treasuries and ETFs hold ZEC. Custodians that handle transparent ZEC only hold it in public addresses, visible on-chain like bitcoin.</p>
+    <p class="small muted" style="margin:0 0 14px">Transparent-only custodians hold ZEC in public addresses, visible on-chain.</p>
     <div class="tbl-wrap"><table class="data" data-stack>
       <thead><tr><th>Custodian</th><th>ZEC support</th></tr></thead>
       <tbody>
@@ -108,7 +108,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
     </div>
     <div id="costs" style="margin-top:40px">
     <h3 style="margin:0 0 6px">What fees cost you</h3>
-      <p class="small" style="margin:0 0 12px">Annual fees compound. This shows how much of a position each product's fee takes, assuming the ZEC price stays flat. It leaves out trading spreads, brokerage commissions and taxes, which also differ.</p>
+      <p class="small" style="margin:0 0 12px">Assumes a flat ZEC price; leaves out spreads, commissions and taxes.</p>
 
     <div class="calc">
       <div class="calc-in">
@@ -130,7 +130,7 @@ search: etf, etp, buy zec, how to buy, brokerage, exchange, grayscale, zcsh, 21s
       <tbody>
         <tr><td><b>Cypherpunk Technologies</b></td><td>CYPH · Nasdaq</td><td>Treasury (DAT) + mining</td><td class="n">349,261</td><td>30 Nov 2026</td><td>Formerly Leap Therapeutics. Backed by Winklevoss Capital. Targets ≥5% of supply. Has mined ZEC since Aug 2026. Mined 5,199 ZEC in November.{{src:cyphnov,cyphq3,cyph1225}}</td></tr>
         <tr><td><b>Fortitude</b> (merging into HeartSciences)</td><td>HSCS · Nasdaq, to become TUDE</td><td>Mining (pending)</td><td class="n">Not reported</td><td>—</td><td>Zcash miner owned by Digital Currency Group (DCG), which also owns Grayscale. All-stock merger announced 23 Jun 2026; HeartSciences shareholders approved it on 20 Nov 2026, and closing still awaits Nasdaq listing approval. DCG would remain the controlling shareholder. Mined 8,269 ZEC in November 2026, about 19% of block rewards (press report).{{src:fortmerger,fortvote,fortq,fortnov}}</td></tr>
-        <tr><td colspan="6" class="muted small">Other companies have announced ZEC treasuries, but none hold a material amount as far as we can verify. See CoinGecko's tracker.{{src:cgtreas}}</td></tr>
+        <tr><td colspan="6" class="muted small">No other announced ZEC treasury holds a material amount, as far as we can verify.{{src:cgtreas}}</td></tr>
       </tbody>
     </table></div>
   </div>
