@@ -508,8 +508,8 @@ def render(text, ctx, cited):
             if s not in cited:
                 cited.append(s)
             n = cited.index(s) + 1
-            out.append(f'<a class="src" href="#src-{s}" title="{html.escape(sources[s]["t"])}">[{n}]</a>')
-        return "".join(out)
+            out.append(f'<a class="src" href="#src-{s}" title="{html.escape(sources[s]["t"])}">{n}</a>')
+        return '<span class="src-sep">,</span>'.join(out)
 
     def fact(m):
         kind, key = m.group(1), m.group(2)
@@ -696,7 +696,7 @@ def faq_ld(doc, url):
     """schema.org FAQPage JSON-LD from the page's <details class="qa"> blocks (search engines; no tracking)."""
     items = []
     for q, a in re.findall(r'<details class="qa"[^>]*>\s*<summary>(.*?)</summary>\s*<div class="a">(.*?)</div>\s*</details>', doc, re.S):
-        a = re.sub(r'<a class="src"[^>]*>.*?</a>', "", a)
+        a = re.sub(r'<a class="src"[^>]*>.*?</a>|<span class="src-sep">,</span>', "", a)
         a = re.sub(r'<a class="qa-link".*?</a>', "", a)
         txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a))).strip()
         txt = re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\(\s+", "(", txt))
@@ -839,6 +839,12 @@ def build():
             doc = doc.replace("</head>", '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Desk (independently run)","url":"https://zecdesk.com/","description":"Independently run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>\n</head>', 1)
         if page.name == "404.html":
             doc = doc.replace("<head>", '<head>\n<base href="/">', 1)
+        # Keep page heroes clean: move the "Last reviewed / Status / Data through" line to one quiet line at the end of the page.
+        m = re.search(r'<section class="page-hero"[^>]*>(?:(?!</section>).)*?(\s*<p class="asof"[^>]*>.*?</p>)', doc, re.S)
+        if m and 'class="tag' not in m.group(1):  # a line carrying a status legend stays with it
+            asof = m.group(1)
+            doc = doc[:m.start(1)] + doc[m.end(1):]
+            doc = doc.replace("</main>", f'<div class="wrap page-info">{asof.strip()}</div>\n</main>', 1)
         (OUT / page.name).write_text(doc)
         sitemap.append(page.name)
 
@@ -867,7 +873,7 @@ def build():
         d = f.read_text()
         main = d[d.find("<main"):d.find("</main>")] if "<main" in d else d
         main = re.sub(r"<(script|style|template)[^>]*>.*?</\1>", " ", main, flags=re.S)
-        main = re.sub(r'<a class="src"[^>]*>.*?</a>', "", main)
+        main = re.sub(r'<a class="src"[^>]*>.*?</a>|<span class="src-sep">,</span>', "", main)
         main = re.sub(r'<div class="srch" id="srch".*?<ol class="srch-r"[^>]*></ol>\s*</div>\s*</div>', " ", main, flags=re.S)  # search dialog markup
         lang = (re.search(r'<html lang="([A-Za-z-]+)"', d) or [None, "en"])[1]
         main = re.sub(r'<h3 class="eyebrow">[^<]*Sources</h3><ol class="sources".*?</ol>', " ", main, flags=re.S | re.I)  # source lists

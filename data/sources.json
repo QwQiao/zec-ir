@@ -762,6 +762,10 @@
   "t": "z.cash — Network upgrade: NU5",
   "u": "https://z.cash/upgrade/nu5/"
  },
+ "halopaper": {
+  "t": "Bowe, Grigg and Hopwood — Halo: Recursive Proof Composition without a Trusted Setup (2019)",
+  "u": "https://eprint.iacr.org/2019/1021"
+ },
  "zechalo": {
   "t": "Z.cash — What is Halo for Zcash?",
   "u": "https://z.cash/learn/what-is-halo-for-zcash/"
@@ -821,6 +825,14 @@
  "sliptest": {
   "t": "Unstoppable Wallet — iPhone 17 Pro benchmark of Slipstream wallet recovery",
   "u": "https://forum.zcashcommunity.com/t/zodls-slipstream-makes-zcash-wallet-sync-21x-faster-in-unstoppable-wallet/59281"
+ },
+ "cbdisclosure": {
+  "t": "Coinbase — Customer data exposure, including names and transaction histories (15 May 2025)",
+  "u": "https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists"
+ },
+ "publiclinks": {
+  "t": "Al Jawaheri et al. — Linking public Bitcoin transactions to social media accounts (2018)",
+  "u": "https://arxiv.org/abs/1801.07501"
  },
  "chainrapid": {
   "t": "Chainalysis — Rapid, AI-assisted analysis of wallet ownership and payment histories",
