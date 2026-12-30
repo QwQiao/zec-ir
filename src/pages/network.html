@@ -43,7 +43,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     <div class="chart-card" id="hashCard" data-tab="Hashrate" style="padding-left:0;padding-right:0">
       <div class="range" role="group" aria-label="Time range" id="hashRange" style="margin-bottom:14px"><button aria-pressed="false" data-y="1">1Y</button><button aria-pressed="true" data-y="3">3Y</button><button aria-pressed="false" data-y="99">All</button></div>
       <div class="chart" id="hashChart"></div>
-      <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly. Source: ZecHub dataset.</span></div>
+      <div class="chart-foot"><span>Network solutions per second (Sol/s), weekly.{{src:zechubdata}}</span></div>
     </div>
     <div data-tab="Who mines" id="whomines">
     <div class="chart-card" id="minersCard">
@@ -83,7 +83,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <h3>Shielded ZEC by pool, stacked</h3><p class="sub">The top edge is all shielded ZEC; each band is one pool.</p><div class="legend"><span><i style="background:#d39500"></i>Ironwood</span><span><i style="background:#257de0"></i>Sapling</span><span><i style="background:#e0558f"></i>Orchard</span><span><i style="background:#6a4ce2"></i>Sprout</span><span><i style="background:#271219;height:2px;margin-top:5px"></i>Total shielded</span></div>
       <div class="chart" id="poolHist"></div>
       <ol class="marks" id="phMarks" aria-label="Events marked on the chart"></ol>
-      <div class="chart-foot"><span>Weekly ZEC per shielded pool, stacked, then daily readings from a public Zebra node. Source: ZecHub dataset. Event dates: NU5,{{src:upnu5}} Orchard disclosure,{{src:orchardpost}} Ironwood (NU6.3),{{src:nu63}} NU8.{{src:zip280}}</span></div>
+      <div class="chart-foot"><span>Weekly ZEC per shielded pool, stacked, then daily readings from a public Zebra node.{{src:zechubdata,node}} Event dates: NU5,{{src:upnu5}} Orchard disclosure,{{src:orchardpost}} Ironwood (NU6.3),{{src:nu63}} NU8.{{src:zip280}}</span></div>
       <p class="small" style="margin:12px 0 0"><b>The June dip.</b> Between 2 and 14 June 2026, after the Orchard counterfeiting bug was made public on 4 June, Orchard fell by about 790,000 ZEC while transparent holdings rose by about 770,000, so holders moved coins out of shielded pools. Shielded supply fell from about 5.12M to 4.37M ZEC and began to recover in late August as ZEC moved into Ironwood.{{src:zechubdata,orchardpost}}</p>
     </div>
     <div class="chart-card" id="transCard" data-tab="Shielded share of supply">
@@ -126,7 +126,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     </div>
     <div class="chart-card" id="pqCard" style="margin-top:24px">
       <h3>ZEC held in post-quantum transparent addresses</h3>
-      <p class="sub">Daily, from NU8 activation (17 Dec 2026). Source: ZecHub dataset, from chain data.{{src:zechubdata}}</p>
+      <p class="sub">Daily, from NU8 activation (17 Dec 2026).{{src:zechubdata}}</p>
       <div id="pqChart" class="chart"></div>
     </div>
     <p class="note" style="margin-top:16px"><b>What moving costs.</b> A Bonsai signature is 7,812 bytes plus a 40-byte public key.{{src:zip274}} A community member's measurement of mainnet transactions found each post-quantum input adds 7,903 bytes, against about 245 bytes for a whole one-input legacy transparent transaction. Through block 3,691,238, 121 transactions had spent post-quantum inputs, and blocks averaged about 0.5% of the 2 MB limit, so the extra size has not strained capacity.{{src:pqsize}} Fees reflect the size: since NU8 the fee rule counts one action per 800 bytes of post-quantum input, so each such input is charged as about 10 actions.{{src:zip317}}</p>
@@ -153,7 +153,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
     <div data-tab="Shielded activity" id="shAct">
       <div class="chart-card" id="txCard">
         <h3>Shielded transactions per day</h3>
-        <p class="sub">All shielded pools, weekly sample. Source: ZecHub dataset.</p>
+        <p class="sub">All shielded pools, weekly sample.{{src:zechubdata}}</p>
         <div class="chart" id="txChart"></div>
         <div class="chart-foot"></div>
       </div>
@@ -174,23 +174,20 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="chart-foot"><span>Latest day <b id="volLast">—</b> · Blockchair{{src:bcvolume}}</span></div>
     </div>
     <div class="chart-card" id="feeCard" data-tab="Fees">
-      <h3>Total transaction fees per day (ZEC)</h3>
+      <h3>Total transaction fees per day (ZEC){{src:cmseries}}</h3>
       <p class="sub">In ZEC, 30-day average. Zcash fees are set per transaction part by ZIP 317, not bid up in an auction, so they track usage rather than congestion. Latest day: <b id="feeLast">—</b>.{{src:zip317}}</p>
       <div id="feeChart"></div>
-      <div class="chart-foot"><span>Source: Coin Metrics Community data.{{src:cmseries}}</span></div>
     </div>
     <div class="chart-card" id="balCard" data-tab="Addresses holding ZEC">
-      <h3>Transparent addresses with a balance</h3>
+      <h3>Transparent addresses with a balance{{src:cmseries}}</h3>
       <p class="sub">Count of transparent addresses holding any ZEC at the end of each day. One person can control many addresses, and shielded holders don't appear at all. Latest: <b id="balLast">—</b>.</p>
       <div id="balChart"></div>
-      <div class="chart-foot"><span>Source: Coin Metrics Community data.{{src:cmseries}}</span></div>
     </div>
     <div class="chart-card" id="actCard" data-tab="All transactions and addresses" style="background:var(--bg)">
-      <h3>Daily transactions and transparent active addresses</h3>
+      <h3>Daily transactions and transparent active addresses{{src:cmactivity}}</h3>
       <p class="sub">7-day averages since 2022. Transactions leave out block-reward payouts. Active addresses counts only transparent addresses that sent or received that day: shielded addresses are invisible by design, so a falling count can partly reflect activity moving into shielded pools.</p>
       <div class="legend"><span><i style="background:#d39500"></i>Transactions</span><span><i style="background:#8a7f78"></i>Transparent active addresses</span></div>
       <div id="actChart"></div>
-      <div class="chart-foot"><span>Source: Coin Metrics Community data, refreshed hourly.{{src:cmactivity}}</span></div>
     </div>
     </div>
   </div>
@@ -208,7 +205,7 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
         <h3>Weekly commits, all tracked repos</h3>
         <p class="sub"><span id="dev90">—</span> commits in the last 90 days across <span id="devN">—</span> repositories.</p>
         <div class="chart" id="devChart"></div>
-        <div class="chart-foot"><span>Source: GitHub API, default branches only (feature-branch work such as Crosslink's is undercounted).</span></div>
+        <div class="chart-foot"><span>Counts default branches only, so feature-branch work such as Crosslink's is undercounted.</span></div>
       </div>
       <div class="tbl-wrap" style="align-self:start"><table class="data fold" id="devTable"><thead><tr><th>Repository</th><th>Team</th><th class="n">90 days</th></tr></thead><tbody></tbody></table></div>
     </div>

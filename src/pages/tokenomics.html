@@ -140,10 +140,9 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div class="card"><span class="k">Pending</span><p class="small">{{f:zcg_burn}}. Once that happens, the NSM balance will grow more than 100-fold.{{src:zip1018}}</p></div>
     </div>
     <div class="chart-card" id="nsmCard" style="margin-top:24px">
-      <h3>NSM balance since NU7</h3>
+      <h3>NSM balance since NU7{{src:zechubdata}}</h3>
       <p class="sub">The daily NSM balance starts at 368.58 ZEC. Fees and voluntary contributions add to it.{{src:zip237,zip235,zip233}} <span id="nsmGain"></span></p>
       <div id="nsmChart" class="chart"></div>
-      <div class="chart-foot"><span>Source: ZecHub dataset, from chain data.{{src:zechubdata}}</span></div>
     </div>
     <p class="small muted" style="margin-top:24px">Context: fees are tiny (a median of about 2 cents in Dec 2026), so fee removal is not yet a big supply factor. It matters more as usage grows. Coinholders voted 98.9% to keep halvings rather than adopt issuance smoothing (ZIP 234).{{src:nu7vote,nu7results}}</p>
   </div>
@@ -186,7 +185,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <div class="grid g2" data-tab="Lockboxes and grants" id="lockTab">
       <div class="chart-card" id="lockCard">
         <h3>Lockbox balances</h3>
-        <p class="sub">ZEC held in each fund, daily. Source: ZecHub dataset.</p>
+        <p class="sub">ZEC held in each fund, daily.{{src:zechubdata}}</p>
         <div class="legend"><span><i style="background:#d39500"></i>Coinholder-Controlled Fund lockbox</span><span><i style="background:#257de0"></i>Coinholder-Controlled Fund (multisig)</span><span><i style="background:#e0558f"></i>Future Dev &amp; Legal Defense</span></div>
         <div class="chart" id="lockChart"></div>
       </div>
@@ -218,16 +217,16 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <div class="chart-card" id="poolsCard"><div id="poolsBar"></div>
       <div class="tbl-wrap"><table class="data" id="poolsTable"><thead><tr><th>Pool</th><th>Status</th><th class="n">ZEC</th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
     </div>
-    <p class="note" style="margin-top:12px">Live from a public Zebra node.{{src:node}} Sprout became unspendable at NU7, stranding about 12,224 ZEC; no recovery path has been agreed. Orchard is spend-only since NU6.3, and Sapling closed to new deposits at NU8.{{src:sproutfreeze,nu63z,zip280}}</p>
+    <p class="note" style="margin-top:12px">Sprout became unspendable at NU7, stranding about 12,224 ZEC; no recovery path has been agreed. Orchard is spend-only since NU6.3, and Sapling closed to new deposits at NU8.{{src:node,sproutfreeze,nu63z,zip280}}</p>
     </div>
     <div class="migr" id="rich" data-tab="Address concentration">
-      <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated</span><span class="small muted" id="richAsOf"></span></div>
+      <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated{{src:blockchair}}</span><span class="small muted" id="richAsOf"></span></div>
       <div class="grid g3 migr-k">
         <div><span class="k">Largest single address</span><b id="rk1">—</b><span class="small muted" id="rk1s"></span></div>
         <div><span class="k">Top 10 addresses</span><b id="rk10">—</b><span class="small muted" id="rk10s"></span></div>
         <div><span class="k">Top 100 addresses</span><b id="rk100">—</b><span class="small muted" id="rk100s"></span></div>
       </div>
-      <p class="small" style="margin:14px 0 0">Balances of the largest public (transparent) addresses, from Blockchair, refreshed hourly.{{src:blockchair}} An address is not an owner: a large one may belong to an exchange or custodian holding many customers' coins, and one owner can use many addresses. Shielded balances cannot be ranked at all; that is the point of shielding.</p>
+      <p class="small" style="margin:14px 0 0">An address is not an owner: a large one may belong to an exchange or custodian holding many customers' coins, and one owner can use many addresses. Shielded balances cannot be ranked at all; that is the point of shielding.</p>
     </div>
     </div>
   </div>
