@@ -101,11 +101,15 @@ nav: overview
           <tbody>
             <tr>
               <th scope="row">Cash-like privacy</th>
-              <td>Anyone can verify a fully shielded payment without seeing who paid whom or how much. Paying someone doesn’t reveal your balance.{{src:zecprivacy,zdocsaddr,zksnark}}</td>
+              <td>Anyone can verify a fully shielded payment without seeing who paid whom or how much. No bank or payment company needs to keep a central record of everyone’s transactions.{{src:zecprivacy,zksnark,zerocash}}</td>
             </tr>
             <tr>
               <th scope="row">Cryptographic agility</th>
               <td>Zcash can change its cryptography without changing the currency. Developers first discussed quantum-resistant signatures days after launch in 2016. They went live for new transparent addresses in 2026.{{src:earlypq,nu8live}}</td>
+            </tr>
+            <tr id="ai-security">
+              <th scope="row">Security in the age of AI</th>
+              <td>In 2026, an AI-assisted audit uncovered a flaw in Orchard.{{src:zip257}} Zcash teams used AI to audit its successor, Ironwood.{{src:iwcheck}} Through <a href="critiques.html#formal-verification">formal verification</a>, they produced a machine-checked proof that Ironwood’s rules prevent hidden inflation under the stated assumptions.{{src:iwbalance}}</td>
             </tr>
             <tr>
               <th scope="row">The holy grail of digital cash</th>
@@ -113,7 +117,7 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">World-class cryptographers</th>
-              <td>Zcash researchers invented Halo, solving a problem that had eluded cryptographers for nearly a decade. All three authors helped build or verify Zcash’s latest shielded pool.{{src:zechalo,iwengineering,iwbalance}}</td>
+              <td>Zcash researchers invented Halo, solving a problem that had eluded cryptographers for nearly a decade.{{src:halopaper,zechalo}} All three authors later contributed to Ironwood’s design for recovering funds after a quantum attack.{{src:zip2005}}</td>
             </tr>
             <tr>
               <th scope="row">Over a decade</th>
@@ -121,7 +125,7 @@ nav: overview
             </tr>
             <tr id="years-ahead">
               <th scope="row">Years ahead</th>
-              <td>Zcash was created by some of the world’s leading cryptographers, who <a href="#origins">pioneered the practical use of zero-knowledge proofs at scale</a> in 2016.{{src:zecorigteam,firstsnarks}} A decade later, many of those same cryptographers continue to advance the technology.{{src:zec10,iwengineering}}</td>
+              <td>Zcash was created by some of the world’s leading cryptographers, who <a href="#origins">pioneered the practical use of zero-knowledge proofs at scale</a> in 2016.{{src:zecorigteam,firstsnarks}} A decade later, many of those same cryptographers continue to advance the technology.{{src:zec10,zip2005,iwbalance}}</td>
             </tr>
             <tr>
               <th scope="row">Building through bear markets</th>
@@ -129,7 +133,7 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">A life’s work</th>
-              <td>Many of the world’s leading cryptographers and engineers have spent a decade improving Zcash, even through challenging market conditions. Nearly the entire original core team still works on Zcash full time.{{src:zec10,iwengineering,iwbalance}}</td>
+              <td>Many of the world’s leading cryptographers and engineers have spent a decade improving Zcash, even through challenging market conditions. At Zcash’s tenth anniversary, nearly the entire original core team still worked on it full time.{{src:zec10}}</td>
             </tr>
           </tbody>
         </table>
@@ -148,7 +152,7 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">AI changes the stakes</th>
-              <td>On a transparent blockchain, your payment history is permanent. Every new generation of AI gets another chance to put your name on it.{{src:gsprivacyai,chainrapid}}</td>
+              <td>On a transparent blockchain, your payment history is permanent. A data breach or a social media post can put your name on years of payments.{{src:cbdisclosure,publiclinks}} AI makes that history easier to trace.{{src:chainrapid}}</td>
             </tr>
             <tr>
               <th scope="row">Private money became practical</th>
@@ -253,7 +257,7 @@ nav: overview
     <div class="zec-generations">
       <p><b>2018 · Sapling</b> Sapling reduces the memory and time needed to make a shielded payment, opening the door to mobile wallets.{{src:upsap}}</p>
       <p><b>2022 · Orchard</b> Orchard uses Halo 2 so users no longer need to trust participants in a setup ceremony.{{src:upnu5}}</p>
-      <p><b>2026 · Ironwood</b> Project Tachyon and its collaborators <a href="critiques.html#formal-verification">formally verify Ironwood’s balance rules</a>. Under the proof’s assumptions, those rules exclude the type of hidden-inflation flaw found in Sprout and Orchard.{{src:nu63,iwbalance,iwscope,iwengineering}}</p>
+      <p><b>2026 · Ironwood</b> Project Tachyon and its collaborators <a href="critiques.html#formal-verification">formally verify Ironwood’s balance rules</a>. Under the proof’s assumptions, those rules exclude the type of hidden-inflation flaw found in Sprout and Orchard.{{src:nu63,iwbalance,iwscope}}</p>
       <p><b>2026 · Faster payments</b> NU7 cuts the target time between blocks from 75 to 25 seconds. In Zakura’s Pixel 7 benchmark, generating a shielded payment proof takes 0.55 seconds, down from 10.5 seconds.{{src:zip259,zakuramobile}}</p>
       <p><b>2026 · Bonsai</b> NU8 adds Valar Group’s post-quantum signatures for transparent payments. Holders can opt in by moving ZEC to a <a href="roadmap.html#bonsai">new Bonsai address</a>.{{src:nu8live,zecquantum}}</p>
       <p><b>2027 · Planned Ironwood upgrade</b> Developers <a href="roadmap.html#pq">target {{fv:pq_recovery_target}} for NU9</a>. The plan would let holders recover funds after a quantum attack and protect new payments against future decryption. Ironwood holders would keep their funds in place.{{src:saplingpause,nu9priv,zecquantum}}</p>
@@ -266,25 +270,36 @@ nav: overview
     <div>
       <h2>Privacy between payments</h2>
       <p>Pay rent with shielded ZEC and your landlord can confirm the payment without seeing your savings, your paycheck or the other people you pay.{{src:zechold,zecuse,zecprivacy}}</p>
+      <p class="zec-crosspay"><strong>What about your accountant?</strong> A full <a href="#viewing-key">viewing key</a> gives your accountant read-only access to a shielded account. They can see past and future payments, but they can’t spend your ZEC. The public still sees none of those details.{{src:zdocsaddr,zip316}}</p>
       <p class="zec-crosspay"><strong>What if your landlord wants USDC?</strong> You can keep your savings in shielded ZEC and use NEAR Intents to convert just enough for rent and fees. Your landlord receives USDC. The payout is public, but your remaining ZEC balance stays private.{{src:vizorpay,crosspay,crosslaunch}}</p>
       <p class="zec-wallet-examples">See how it works in <a href="https://vizor.cash/blog/how-to-pay-usdc-with-zec/">Vizor Pay</a> · <a href="https://support.zodl.com/article/24-using-crosspay-to-spend-zec">Zodl CrossPay</a></p>
     </div>
     <details id="payment-example">
-      <summary>Compare shielded and transparent payments</summary>
-      <figure class="zec-example" aria-label="Example of what the public can see on the Zcash blockchain">
-        <figcaption>What the public sees <span>Example</span></figcaption>
+      <summary>Compare payment privacy and viewing keys</summary>
+      <figure class="zec-example">
+        <figcaption>Who sees the rent payment? <span>Example</span></figcaption>
         <noscript>Shielded payment</noscript>
-        <div class="zec-switch" hidden role="group" aria-label="Payment type">
-          <button type="button" aria-pressed="true" aria-controls="zec-payment">Shielded</button>
-          <button type="button" aria-pressed="false" aria-controls="zec-payment">Transparent</button>
+        <div class="zec-switch" hidden role="group" aria-label="Rent payment example">
+          <button type="button" data-mode="shielded" aria-pressed="true" aria-controls="zec-payment">Shielded</button>
+          <button type="button" data-mode="transparent" aria-pressed="false" aria-controls="zec-payment">Transparent</button>
+          <button type="button" id="viewing-key" data-mode="shared" aria-pressed="false" aria-controls="zec-payment">Viewing key</button>
         </div>
-        <dl id="zec-payment" aria-live="polite" aria-atomic="true">
-          <div><dt>Sender address</dt><dd><span>Hidden</span><samp hidden>t1J7…w6Km</samp></dd></div>
-          <div><dt>Recipient address</dt><dd><span>Hidden</span><samp hidden>t1B4…y8Nq</samp></dd></div>
-          <div><dt>Payment amount</dt><dd><span>Hidden</span><samp hidden>2.50 ZEC</samp></dd></div>
-          <div><dt>Network verification</dt><dd><b>✓ Verified</b></dd></div>
-        </dl>
-        <p>Fees and block times are public in both cases.{{src:zdocsaddr,protospec}}</p>
+        <div id="zec-payment" aria-live="polite" aria-atomic="true">
+          <table aria-label="Visibility of rent payment details">
+            <thead>
+              <tr><th scope="col">Payment</th><th scope="col">Public</th><th scope="col" data-shared hidden>Accountant</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">From</th><td><span>Hidden</span><samp hidden>t1J7…w6Km</samp></td><td data-shared hidden>Your account</td></tr>
+              <tr><th scope="row">To</th><td><span>Hidden</span><samp hidden>t1B4…y8Nq</samp></td><td data-shared hidden><samp>u1qy…8mnk</samp></td></tr>
+              <tr><th scope="row">Amount</th><td><span>Hidden</span><samp hidden>2.50 ZEC</samp></td><td data-shared hidden>2.50 ZEC</td></tr>
+            </tbody>
+          </table>
+          <p data-view="shielded">Your landlord sees the payment. The public can verify it without seeing either address or the amount.</p>
+          <p data-view="transparent" hidden>Anyone can see both addresses and the amount. The addresses alone don’t identify you by name.</p>
+          <p data-view="shared" hidden>Your accountant can see where you sent the rent and how much you paid. The payment stays shielded on the public blockchain.</p>
+        </div>
+        <p><b class="zec-check">✓ Verified</b> The network checks every payment. Fees and block times are public in all three examples.{{src:protospec,zip316,zdocsaddr}}</p>
       </figure>
     </details>
   </div>
@@ -313,7 +328,7 @@ nav: overview
       <details class="zec-basis">
         <summary>What else could explain the renewed interest?</summary>
         <p><strong>Demand for privacy.</strong> AI tools can link public payment histories to real people. Debates over wealth taxes, including the French proposal the Senate rejected in June 2025, may also make private, self-custodied savings more appealing. We can’t tell how much either concern drove buying.{{src:chainrapid,gsprivacyai,frwealth25}}</p>
-        <p><strong>What changed in 2026?</strong> Zcash teams used AI to help audit Ironwood. <a href="critiques.html#hidden-supply">Formal verification of its balance rules</a> sharply reduced the risk of undetectable inflation. Ironwood also laid the groundwork to recover funds through a future post-quantum upgrade. These developments matter to long-term holders but came after the rally began.{{src:iwcheck,iwbalance,iwscope,iwengineering,zip2005}}</p>
+        <p><strong>What changed in 2026?</strong> Zcash teams used AI to help audit Ironwood.{{src:iwcheck}} <a href="critiques.html#hidden-supply">Formal verification of its balance rules</a> sharply reduced the risk of undetectable inflation.{{src:iwbalance,iwscope}} Ironwood also laid the groundwork to recover funds through a future post-quantum upgrade.{{src:zip2005}} These developments matter to long-term holders but came after the rally began.</p>
         <p><strong>Why the pace matters.</strong> Zcash was testing post-quantum signatures for transparent addresses by 11 Dec 2026. Six days later they went live.{{src:nu8live}} Grayscale’s head of research, Zach Pandl, cited Zcash’s early preparation and experience shipping upgrades as advantages.{{src:gspq}} Richard Galvin, chief investment officer at Digital Asset Capital Management, told The Block that Zcash’s work on quantum resistance was one reason his firm invested in ZEC.{{src:dacmzec}} <a href="roadmap.html#pq">Follow the post-quantum roadmap</a></p>
       </details>
     </div>
@@ -515,13 +530,37 @@ document.addEventListener("zlive", ({ detail: L }) => {
 }, { once: true });
 
 const paymentSwitch = document.querySelector(".zec-switch");
-paymentSwitch.hidden = false;
 const paymentModes = paymentSwitch.querySelectorAll("button");
-paymentModes.forEach((button, i) => button.addEventListener("click", () => {
-  paymentModes.forEach((mode) => mode.setAttribute("aria-pressed", String(mode === button)));
-  document.querySelectorAll("#zec-payment dd span").forEach((el) => { el.hidden = i === 1; });
-  document.querySelectorAll("#zec-payment samp").forEach((el) => { el.hidden = i === 0; });
-}));
+const payment = document.getElementById("zec-payment");
+function showPayment(mode) {
+  paymentModes.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  payment.querySelectorAll("[data-shared]").forEach(el => { el.hidden = mode !== "shared"; });
+  payment.querySelectorAll("td span").forEach(el => { el.hidden = mode === "transparent"; });
+  payment.querySelectorAll("td:not([data-shared]) samp").forEach(el => { el.hidden = mode !== "transparent"; });
+  payment.querySelectorAll("[data-view]").forEach(el => { el.hidden = el.dataset.view !== mode; });
+}
+paymentModes.forEach(b => b.addEventListener("click", () => showPayment(b.dataset.mode)));
+paymentSwitch.hidden = false;
+function openViewingKey() {
+  const example = document.getElementById("payment-example");
+  example.open = true;
+  showPayment("shared");
+  example.scrollIntoView({ block: "start", behavior: "instant" });
+}
+document.querySelector('a[href="#viewing-key"]').addEventListener("click", openViewingKey);
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#viewing-key") openViewingKey();
+});
+if (location.hash === "#viewing-key") {
+  openViewingKey();
+  // Fonts and the tables above can shift the example after the first anchor jump.
+  window.addEventListener("load", () => document.fonts.ready.then(() => {
+    if (location.hash === "#viewing-key" && document.getElementById("payment-example").open) {
+      document.getElementById("payment-example").scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }), { once: true });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const threeYears = P => {
     const start = new Date(P.at(-1)[0]);
