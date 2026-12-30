@@ -505,8 +505,8 @@ def render(text, ctx, cited):
             if s not in cited:
                 cited.append(s)
             n = cited.index(s) + 1
-            out.append(f'<a class="src" href="#src-{s}" title="{html.escape(sources[s]["t"])}">[{n}]</a>')
-        return "".join(out)
+            out.append(f'<a class="src" href="#src-{s}" title="{html.escape(sources[s]["t"])}">{n}</a>')
+        return '<span class="src-sep">,</span>'.join(out)
 
     def fact(m):
         kind, key = m.group(1), m.group(2)
@@ -655,7 +655,7 @@ def faq_ld(doc, url):
     """schema.org FAQPage JSON-LD from the page's <details class="qa"> blocks (search engines; no tracking)."""
     items = []
     for q, a in re.findall(r'<details class="qa"[^>]*>\s*<summary>(.*?)</summary>\s*<div class="a">(.*?)</div>\s*</details>', doc, re.S):
-        a = re.sub(r'<a class="src"[^>]*>.*?</a>', "", a)
+        a = re.sub(r'<a class="src"[^>]*>.*?</a>|<span class="src-sep">,</span>', "", a)
         a = re.sub(r'<a class="qa-link".*?</a>', "", a)
         txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", a))).strip()
         txt = re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\(\s+", "(", txt))
@@ -826,7 +826,7 @@ def build():
         d = f.read_text()
         main = d[d.find("<main"):d.find("</main>")] if "<main" in d else d
         main = re.sub(r"<(script|style|template)[^>]*>.*?</\1>", " ", main, flags=re.S)
-        main = re.sub(r'<a class="src"[^>]*>.*?</a>', "", main)
+        main = re.sub(r'<a class="src"[^>]*>.*?</a>|<span class="src-sep">,</span>', "", main)
         main = re.sub(r'<div class="srch" id="srch".*?<ol class="srch-r"[^>]*></ol>\s*</div>\s*</div>', " ", main, flags=re.S)  # search dialog markup
         lang = (re.search(r'<html lang="([A-Za-z-]+)"', d) or [None, "en"])[1]
         main = re.sub(r'<h3 class="eyebrow">[^<]*Sources</h3><ol class="sources".*?</ol>', " ", main, flags=re.S | re.I)  # source lists
