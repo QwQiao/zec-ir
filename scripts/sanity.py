@@ -124,6 +124,9 @@ def metric(key):
 # half of the last displayed hundredth for Bitcoin (B and T use different scales).
 snapshot = _j.loads((ROOT / "site/data/live.json").read_text())
 for version, doc in (("static", (ROOT / "site/index.html").read_text()), ("rendered", i)):
+    for spark in ("spPx", "spSh"):
+        if not re.search(r'<svg [^>]*id="' + spark + r'"[^>]*>\s*<path [^>]*d="M[\d. ]+L', doc):
+            fails.append(f"index.html ({version}): missing three-year trend {spark}")
     scenarios = re.findall(r'<tr [^>]*data-billions="([\d.]*)">(.*?)</tr>', doc, re.S)
     if len(scenarios) != 4:
         fails.append(f"index.html ({version}): missing market scenarios")
@@ -166,8 +169,8 @@ elif by_id(i, "rankPast") != "—":
     fails.append("index.html: unexpected historical rank")
 for key, limit in (("btc_share", 100), ("inflation_1y", 10)):
     value = metric(key)
-    if value == "—" and key == "btc_share":
-        continue  # the denominator can expire
+    if value == "—" and key == "btc_share" and not snapshot.get("btc_mcap"):
+        continue  # No Bitcoin market cap was available even at build time.
     if not re.fullmatch(r"\d+(?:\.\d+)?%", value) or not 0 <= float(value[:-1]) < limit:
         fails.append(f"index.html: check {key}: {value}")
 shielded = metric("shielded")

@@ -1757,5 +1757,42 @@
  "fortq": {
   "t": "Stock Titan — HeartSciences (HSCS) news: fiscal Q2 2027 results, 15 Dec 2026 (closing still subject to Nasdaq listing approval)",
   "u": "https://www.stocktitan.net/news/HSCS/"
+ },
+ "zakuramobile": {
+  "t": "Zakura 1.4.0 — Mobile proof generation benchmarks, including Pixel 7 (10 Sep 2026)",
+  "u": "https://zakura.com/announcements/zakura-1-4-0/"
+ },
+ "vizorpay": {
+  "t": "Vizor — How to pay in USDC with shielded ZEC using Vizor Pay",
+  "u": "https://vizor.cash/blog/how-to-pay-usdc-with-zec/"
+ },
+ "zecquantum": {
+  "t": "Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade",
+  "u": "https://zcash.com/quantum"
+ },
+ "canadafreeze": {
+  "t": "Department of Finance Canada — Emergency measures and account freezes (Jun 2022)",
+  "u": "https://www.canada.ca/en/department-finance/news/2022/06/remarks-by-the-deputy-prime-minister-and-minister-of-finance.html"
+ },
+ "zecorigteam": {
+  "t": "Zooko Wilcox — The founding Zcash team and its mathematical advances (20 Jan 2016)",
+  "u": "https://zodl.com/helloworld/"
+ },
+ "zerocoin": {
+  "t": "Miers, Garman, Green and Rubin — Zerocoin: Anonymous Distributed E-Cash from Bitcoin (IEEE, 2013)",
+  "u": "https://spar.isi.jhu.edu/~mgreen/ZerocoinOakland.pdf"
+ },
+ "buterinzcash": {
+  "t": "Vitalik Buterin on Zcash’s influence on Ethereum privacy — Bitcoin Takeover (May 2025, 1:24:31)",
+  "u": "https://bitcoin-takeover.com/transcripts/s16-e24-vitalik-buterin-on-the-future-of-bitcoin-ethereum/",
+  "d": "Buterin discusses his collaboration with Zcash. In the next exchange he distinguishes the technology’s value from the value of the coin."
+ },
+ "snowdenzcash": {
+  "t": "Edward Snowden on private trade and his role in the 2016 Zcash ceremony — Zcash Media interview, quoted in Fortune (28 Apr 2022)",
+  "u": "https://fortune.com/2022/04/28/edward-snowden-crypto-zcash/"
+ },
+ "navalzcash": {
+  "t": "Naval Ravikant on Bitcoin and Zcash — original post reproduced in Decrypt (1 Oct 2025)",
+  "u": "https://decrypt.co/342510/insurance-against-bitcoin"
  }
 }

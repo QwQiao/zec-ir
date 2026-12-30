@@ -355,6 +355,8 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
 section[id], [id].card, [data-tab], .tabset [id] { scroll-margin-top: 140px; }
+/* Avoid a second animated scroll while the funding tab and charts above it settle. */
+html:has(#past-selling:target) { scroll-behavior: auto; }
 @media (max-width: 860px) { #mktGrid { grid-template-columns: 1fr !important; } }
 .feed li > div { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
@@ -1214,7 +1216,7 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .zec-quotes { flex-shrink: 0; display: flex; align-items: center; color: #fff; font: 500 .75rem/1.4 var(--mono); font-variant-numeric: tabular-nums; }
 .zec-quotes a { color: inherit; text-decoration: none; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 .zec-quotes a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.zec-quotes a + a { margin-left: 15px; padding-left: 15px; border-left: 1px solid #ffffff40; }
+.zec-quotes a + a { margin-left: 12px; padding-left: 12px; border-left: 1px solid #ffffff40; }
 .zec-quotes b { color: var(--gold); font: 600 .68rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .08em; }
 .zec-quotes small { color: #efe3db; font: 400 .68rem/1.2 var(--sans); }
 .zec-quotes .up { color: #83e6ab !important; }
@@ -1322,18 +1324,79 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   .zec-snapshot .stat .v { font-size: 1.5rem; }
   .zec-trend .spark { height: 28px; }
 }
-.zec-case { padding: 22px 0 clamp(36px, 4vw, 60px); scroll-margin-top: 100px; }
+.zec-case { padding: 12px 0 22px; scroll-margin-top: 100px; }
 .zec-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .zec-tables section { display: grid; grid-template-rows: auto 1fr; min-width: 0; padding: 0; background: var(--card); }
 .zec-tables h2 { position: relative; overflow: hidden; background: var(--ink); color: #fff; padding: 16px 22px; margin: 0; font-size: clamp(1.7rem, 2.45vw, 2.1rem); }
 .zec-tables h2::after { content: ""; position: absolute; inset: 0 0 0 auto; width: 35%; background: repeating-radial-gradient(circle at 98% 140%, transparent 0 6px, #f3b72472 6.5px 7px, transparent 7.5px 10px); mask-image: linear-gradient(90deg, transparent, black); }
 .zec-tables #why-now h2::after { background-position: 0 0; transform: scaleY(-1); }
 .zec-tables table { width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; font: 400 .9rem/1.5 var(--sans); text-align: left; }
-.zec-tables tr { border-bottom: 1px solid var(--line); }
-.zec-tables th, .zec-tables td { padding: 13px 20px; vertical-align: middle; }
-.zec-tables th { width: 29%; padding-right: 0; color: var(--ink); font-weight: 600; line-height: 1.35; }
+.zec-tables tr { border-bottom: 1px solid var(--line); scroll-margin-top: 110px; }
+.zec-tables th, .zec-tables td { padding: 12px 20px; vertical-align: middle; }
+.zec-tables th { width: 29%; padding-right: 0; overflow-wrap: anywhere; color: var(--ink); font-weight: 600; line-height: 1.35; }
 .zec-tables td { text-wrap: balance; }
 .zec-tables tr:hover { background: #fffbf1; }
+/* Each quote shares a grid cell so the tables stay still as the speaker changes. */
+.zec-voices { scroll-margin-top: 110px; color: var(--ink); margin: 0 0 16px; }
+.zec-voices button, .zec-quote-short, .zec-quote-topic { display: none; }
+.zec-voices figure { min-width: 0; margin: 0; text-align: center; }
+.zec-voices blockquote { margin: 0; font: italic 400 clamp(1.0625rem, 1.72vw, 1.27rem)/1.26 var(--serif); text-wrap: balance; }
+.zec-voices figcaption { margin-top: 4px; font: 400 .84rem/1.4 var(--sans); color: var(--muted); }
+.zec-voices figcaption a:not(.src) { color: var(--ink); font-weight: 600; }
+@media screen {
+  .zec-voices { position: relative; }
+  .zec-voices-track { display: grid; align-items: center; margin-inline: 82px; }
+  .zec-voices figure { grid-area: 1 / 1; }
+  .zec-voices figure:not(:first-child):not([aria-hidden]), .zec-voices figure[aria-hidden="true"] { visibility: hidden; opacity: 0; }
+  .zec-voices figure[aria-hidden="false"] { transition: opacity .32s ease; }
+  .zec-voices.ready button { display: grid; place-items: center; position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+  .zec-voices.ready button:hover, .zec-voices.ready button:focus-visible { color: var(--ink); background: #2712190a; }
+  .zec-prev { left: 0; }
+  .zec-next { right: 0; }
+  .zec-rotate { right: 40px; }
+  .zec-rotate svg { fill: currentColor; }
+  .zec-rotate:not(.paused) .zec-play-icon, .zec-rotate.paused .zec-pause-icon { display: none; }
+  .zec-prev svg, .zec-next svg { stroke: currentColor; fill: none; stroke-width: 1.65; }
+}
+@media screen and (max-width: 660px) {
+  .zec-voices { margin-bottom: 8px; }
+  .zec-voices-track { margin-inline: 0; align-items: end; }
+  .zec-voices figure { text-align: left; }
+  .zec-voices blockquote { font-size: 1rem; }
+  .zec-voices figcaption { display: block; margin-top: 0; padding-right: 112px; line-height: 40px; font-size: .84rem; }
+  .zec-voices .zec-credit { display: none; }
+  .zec-voices.ready button { top: auto; bottom: 0; transform: none; }
+  .zec-prev { left: auto; right: 70px; }
+  .zec-next { right: -10px; }
+  .zec-rotate { right: 30px; }
+}
+@media screen and (max-width: 463px) {
+  .zec-voices blockquote { font-size: .9rem; }
+}
+@media screen and (max-width: 419px) {
+  .zec-voices blockquote { letter-spacing: -.018em; }
+}
+@media screen and (min-width: 375px) and (max-width: 419px) {
+  .zec-voices blockquote:has(.zec-quote-full) { font-size: .84rem; margin-right: -6px; }
+}
+@media screen and (max-width: 399px) {
+  .zec-voices figcaption { font-size: .75rem; }
+}
+@media screen and (max-width: 374px) {
+  .zec-quote-full { display: none; }
+  .zec-quote-short, .zec-quote-topic { display: inline; }
+  .zec-voices .zec-quote-topic + time { display: none; }
+}
+@media screen and (max-width: 349px) {
+  .zec-voices time, .zec-voices figcaption .src { display: none; }
+  .zec-voices figcaption { padding-right: 100px; letter-spacing: -.015em; }
+  .zec-voices.ready button { width: 36px; }
+  .zec-prev { right: 62px; }
+  .zec-rotate { right: 26px; }
+}
+@media print {
+  .zec-voices figure { break-inside: avoid; margin-bottom: 12px; }
+}
 .zec-jumps { display: none; }
 @media (max-width: 1060px) {
   .zec-tables { gap: 16px; }
@@ -1350,7 +1413,7 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 @media (max-width: 550px) {
   .zec-tables h2 { padding: 14px 16px; }
   .zec-tables table, .zec-tables tbody, .zec-tables tr, .zec-tables td, .zec-tables th { display: block; width: 100%; height: auto; }
-  .zec-tables tr { padding: 13px 16px; }
+  .zec-tables tr { padding: 12px 16px; }
   .zec-tables th, .zec-tables td { padding: 0; }
   .zec-tables th { margin-bottom: 4px; font-size: 1rem; }
 }
@@ -1404,6 +1467,8 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .zec-generations p { margin: 0; font: 400 1rem/1.5 var(--sans); }
 .zec-generations b { display: block; margin-bottom: 4px; }
 .zec-privacy p.zec-crosspay { margin-top: 16px; font-size: 1rem; }
+.zec-wallet-examples { margin-top: 12px; font: 400 .9rem/1.6 var(--sans); color: var(--muted); text-wrap: balance; }
+.zec-wallet-examples a { white-space: nowrap; color: var(--ink); font-weight: 500; }
 .zec-rally { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); }
 .zec-record thead th { white-space: nowrap; background: var(--ink); color: white; }
 .zec-record tbody tr:last-child { background: #fdf6e3; }
