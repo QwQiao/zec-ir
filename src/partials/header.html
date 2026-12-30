@@ -1,14 +1,10 @@
 <div class="banner"><div class="bn-in">
-{{#overview}}
-  <div class="zec-quotes" role="group" aria-label="Zcash market snapshot">
-    <a href="#market"><b>ZEC</b> <span data-live="price">—</span> <span data-live="chg24">—</span> <small>24h</small></a>
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="{{#overview}}#market{{else}}index.html#market{{/overview}}"><b>ZEC</b> <span data-live="price">—</span> <span data-live="chg24">—</span> <small>24h</small></a>
     <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap">—</span></a>
     <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share">—</span> <b>of BTC</b></a>
     <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd">—</span></a>
   </div>
-{{else}}
-  <a class="chain" href="network.html" aria-label="Live network status"><span class="cdot" aria-hidden="true"></span><span class="ck">Block</span> <span data-live="height">—</span><span class="cm"><span class="cs">/</span><span class="ck">NU8</span> active</span><span class="cs cx">/</span><span class="cx"><span class="ck">Block time</span> <span data-live="blocktime">—</span></span><span class="cs">/</span><span class="ck">Shielded</span> <span data-live="pct_shielded">—</span></a>
-{{/overview}}
   <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a></span>
 </div></div>
 <header class="site-head">

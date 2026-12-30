@@ -10,7 +10,7 @@ nav: overview
       <h1>Encrypted money <em>for the world</em></h1>
     </div>
     <div class="zec-intro-copy">
-      <p class="lede">Zcash (ZEC) is digital cash with Bitcoin’s 21-million cap and optional end-to-end encryption. Here is what an investor should know: <a href="network.html">the numbers</a>, <a href="roadmap.html">the roadmap</a>, <a href="ecosystem.html">who builds it</a>, <a href="invest.html">how to get exposure</a>, and <a href="critiques.html">common critiques</a>.{{src:eccfr,zecprivacy}} Nothing here is investment advice.</p>
+      <p class="lede">Zcash (ZEC) is encrypted digital cash. Like Bitcoin, it has a supply cap of 21&nbsp;million coins. You can choose between public and shielded payments.{{src:eccfr,zecprivacy}} Explore <a href="network.html">the numbers</a>, <a href="roadmap.html">the roadmap</a>, <a href="ecosystem.html">who builds it</a>, <a href="invest.html">how to get exposure</a>, and <a href="critiques.html">common critiques</a>. Nothing here is investment advice.</p>
       <nav class="zec-jumps" aria-label="On this page"><a href="#thesis">Why Zcash? ↓</a><a href="#why-now">Why now? ↓</a></nav>
     </div>
     <div class="zec-snapshot">
@@ -20,7 +20,7 @@ nav: overview
           <div class="v" data-live="price">—</div>
           <div class="d"><span data-live="chg24">—</span> 24h</div>
           <div class="d"><span data-live="chg1y">—</span> 1y</div>
-          <a class="zec-trend" href="#market" aria-label="Price over three years. Open price chart."><svg class="spark" id="spPx" aria-hidden="true"></svg><div class="sp-l">3 years</div></a>
+          <a class="zec-trend" href="#market" aria-label="Price over three years. Open price chart."><svg class="spark" id="spPx" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true">{{price_spark}}</svg><div class="sp-l">3 years</div></a>
         </div>
         <div class="stat">
           <div class="l">Market cap</div>
@@ -39,7 +39,7 @@ nav: overview
           <div class="v" data-live="shielded">—</div>
           <div class="d"><strong data-live="pct_shielded">—</strong> of ZEC</div>
           <div class="d"><strong data-live="shielded_usd">—</strong> USD</div>
-          <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over three years. Open pool data."><svg class="spark" id="spSh" aria-hidden="true"></svg><div class="sp-l">3 years</div></a>
+          <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over three years. Open pool data."><svg class="spark" id="spSh" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true">{{shielded_spark}}</svg><div class="sp-l">3 years</div></a>
         </div>
       </div>
     </div>
@@ -50,6 +50,31 @@ nav: overview
 
 <div class="zec-case" id="changes">
   <div class="wrap">
+    <aside class="zec-voices" id="perspectives" aria-label="Perspectives on Zcash" aria-roledescription="carousel">
+      <button type="button" class="zec-rotate" aria-label="Pause quote rotation" aria-controls="perspective-list">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="zec-pause-icon" d="M4.25 3h2.5v10h-2.5zM9.25 3h2.5v10h-2.5z"/><path class="zec-play-icon" d="M4 2.5 13 8l-9 5.5z"/></svg>
+      </button>
+      <button type="button" class="zec-prev" aria-label="Previous quote" aria-controls="perspective-list"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button>
+      <div class="zec-voices-track" id="perspective-list" aria-live="off" aria-atomic="true">
+        <figure>
+          <blockquote cite="https://github.com/anthropics/crypto-notes/blob/main/notes/000012-pq-zcash/README.md">“Zcash runs perhaps the most sophisticated cryptography ever deployed.”</blockquote>
+          <figcaption><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000012-pq-zcash/README.md">Claude</a><time datetime="2026"> · 2026</time>{{src:anthpqz}}<span class="zec-credit"> · AI model by Anthropic</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://bitcoin-takeover.com/transcripts/s16-e24-vitalik-buterin-on-the-future-of-bitcoin-ethereum/">“<span class="zec-quote-full">Ethereum’s privacy side is fully dependent on </span><span class="zec-quote-short">… </span>technology that [Zcash has] significantly helped to pioneer.”</blockquote>
+          <figcaption><a href="https://bitcoin-takeover.com/transcripts/s16-e24-vitalik-buterin-on-the-future-of-bitcoin-ethereum/">Vitalik Buterin</a><span class="zec-quote-topic"> on Ethereum</span><time datetime="2025"> · 2025</time>{{src:buterinzcash}}<span class="zec-credit"> · Early Zcash adviser{{src:wiredzerocoin}}</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://fortune.com/2022/04/28/edward-snowden-crypto-zcash/">“You can’t have truly free trade unless you have private trade.”</blockquote>
+          <figcaption><a href="https://fortune.com/2022/04/28/edward-snowden-crypto-zcash/">Edward Snowden</a><time datetime="2022"> · 2022</time>{{src:snowdenzcash}}<span class="zec-credit"> · Zcash setup participant</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://decrypt.co/342510/insurance-against-bitcoin">“Bitcoin is insurance against fiat. ZCash is insurance against Bitcoin.”</blockquote>
+          <figcaption><a href="https://decrypt.co/342510/insurance-against-bitcoin">Naval Ravikant</a><time datetime="2025"> · 2025</time>{{src:navalzcash}}<span class="zec-credit"> · Early Zcash backer{{src:wiredzerocoin}}</span></figcaption>
+        </figure>
+      </div>
+      <button type="button" class="zec-next" aria-label="Next quote" aria-controls="perspective-list"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button>
+    </aside>
     <div class="zec-tables">
       <section id="thesis" aria-labelledby="why-zcash-title">
         <h2 id="why-zcash-title">Why Zcash?</h2>
@@ -57,11 +82,11 @@ nav: overview
           <tbody>
             <tr>
               <th scope="row">Cash-like privacy</th>
-              <td>Zcash adds strong privacy to Bitcoin’s model of decentralized money. Anyone can verify a fully shielded payment without seeing who paid whom or how much.{{src:zecorigins,zdocsaddr,zksnark}}</td>
+              <td>Anyone can verify a fully shielded payment without seeing who paid whom or how much. Paying someone doesn’t reveal your balance.{{src:zecprivacy,zdocsaddr,zksnark}}</td>
             </tr>
             <tr>
-              <th scope="row">Crypto agility</th>
-              <td>Zcash keeps upgrading the cryptography behind the same currency. Orchard dropped the trusted setup in 2022. Quantum-resistant signatures, first discussed days after launch in 2016, went live for new transparent addresses in 2026.{{src:earlypq,upnu5,nu8live}}</td>
+              <th scope="row">Cryptographic agility</th>
+              <td>Zcash can change its cryptography without changing the currency. Developers first discussed quantum-resistant signatures days after launch in 2016. They went live for new transparent addresses in 2026.{{src:earlypq,nu8live}}</td>
             </tr>
             <tr>
               <th scope="row">The holy grail of digital cash</th>
@@ -75,17 +100,17 @@ nav: overview
               <th scope="row">Over a decade</th>
               <td>Zcash has been settling private payments since October 2016. Today its shielded pools hold <span data-live="shielded">—</span> ZEC<span id="shieldedValue"{{shielded_hidden}}> (<span data-live="shielded_usd">—</span>)</span>.{{src:zecstart,node,cg}}</td>
             </tr>
-            <tr>
+            <tr id="years-ahead">
               <th scope="row">Years ahead</th>
-              <td>In 2016, Zcash became the first widespread application of zk-SNARKs, a type of zero-knowledge proof. It’s now on its fourth generation of shielded payments.{{src:zlaunch,zksnark,iwengineering}}</td>
+              <td>Zcash was created by some of the world’s leading cryptographers, who <a href="#origins">pioneered the practical use of zero-knowledge proofs at scale</a> in 2016.{{src:zecorigteam,firstsnarks}} A decade later, many of those same cryptographers continue to advance the technology.{{src:zec10,iwengineering}}</td>
             </tr>
             <tr>
-              <th scope="row">Conviction in a bear market</th>
-              <td>ZEC <a href="history.html#yearly">fell more than 80%</a> from the end of 2021 to the end of 2023.{{src:zecyears}} Developers shipped Orchard in 2022 and the Zashi wallet in 2024.{{src:upnu5,zashistart}} Even after Zcash Community Grants suspended the Global Ambassador Program in 2024, former ambassadors kept making wallet tutorials.{{src:ambpause,ambwork}}</td>
+              <th scope="row">Building through bear markets</th>
+              <td>ZEC <a href="history.html#yearly">fell more than 80%</a> from the end of 2021 to the end of 2023.{{src:zecyears}} Developers launched Orchard in 2022.{{src:upnu5}} In 2026 alone, they delivered <a href="roadmap.html#history">four network upgrades</a>.{{src:zip257,nu63,zip259,zip280}}</td>
             </tr>
             <tr>
               <th scope="row">A life’s work</th>
-              <td>A decade after launch, nearly the entire original core team still worked on it full time, according to co-founder Zooko Wilcox.{{src:zec10}}</td>
+              <td>Many of the world’s leading cryptographers and engineers have spent a decade improving Zcash, even through challenging market conditions. Nearly the entire original core team still works on Zcash full time.{{src:zec10,iwengineering,iwbalance}}</td>
             </tr>
           </tbody>
         </table>
@@ -107,8 +132,8 @@ nav: overview
               <td>On a transparent blockchain, your payment history is permanent. Every new generation of AI gets another chance to put your name on it.{{src:gsprivacyai,chainrapid}}</td>
             </tr>
             <tr>
-              <th scope="row">Wallets caught up</th>
-              <td>Zashi’s 2024 launch made private payments simple on a phone. By 2025 you could swap Bitcoin or USDC for ZEC and shield it in the same app.{{src:zashistart,zashiswaps}}</td>
+              <th scope="row">Private money became practical</th>
+              <td>Zashi made shielded payments simple on a smartphone in 2024. Its integration with NEAR Intents in 2025 meant you could save in private money without needing the people you pay to <a href="#payment-privacy">accept ZEC</a>.{{src:zashistart,crosslaunch,zashiswaps}}</td>
             </tr>
             <tr>
               <th scope="row">Falling inflation</th>
@@ -120,15 +145,11 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">Development funding</th>
-              <td>In December 2026, Zcash ended automatic payouts to development groups. The full 20% development share now goes into on-chain lockboxes.{{src:zip1018,zip280}}</td>
-            </tr>
-            <tr>
-              <th scope="row">Past selling, on the record</th>
-              <td>The Zcash Foundation alone sold a net 306,168 ZEC in 2019–25, including 233,055 ZEC of sales in 2023–25. How much other early holders still hold is not public.{{src:zfsales20,zfsales21,zfsales23,zfsales25}}</td>
+              <td>In December 2026, Zcash ended automatic payouts to development groups. The full 20% development share now goes into on-chain lockboxes.{{src:zip1018,zip280}} <a href="tokenomics.html#past-selling">The Foundation’s sales history</a></td>
             </tr>
             <tr>
               <th scope="row">Political insurance</th>
-              <td>For savers concerned about asset freezes, capital controls or personal carbon budgets, ZEC offers private, portable savings outside the banking system.{{src:zechold,zecuse,capitalcontrols,carbonpolicy}}</td>
+              <td>Governments can freeze bank accounts, restrict capital flows and impose new controls on personal wealth. Zcash offers a form of savings you can hold yourself, carry across borders and transfer privately.{{src:canadafreeze,capitalcontrols,zechold,zecuse}}</td>
             </tr>
           </tbody>
         </table>
@@ -197,7 +218,7 @@ nav: overview
         <p>“The challenge is, how do you prove that no other spends exist?”</p>
         <cite>Satoshi Nakamoto · 11 Aug 2010{{src:satoshi10}}</cite>
       </blockquote>
-      <p>Bitcoin’s creator found it hard to see how zero-knowledge proofs could solve this. Six years later, anyone could download Zcash and verify those proofs.{{src:satoshi10,zerocash,zksnark}}</p>
+      <p>Satoshi explored how Bitcoin could prevent double spending while keeping amounts and the links between payments private. Six years later, Zcash used zero-knowledge proofs to do just that.{{src:satoshi10,zerocash,zksnark}}</p>
       <a class="textlink" href="ecosystem.html">Meet the community</a>
     </div>
     <ol aria-label="Milestones in private digital cash">
@@ -206,14 +227,17 @@ nav: overview
       <li><time>1994</time><div><b>DigiCash.</b> Chaum’s company puts eCash online. The system still needs an issuer. Zooko Wilcox works on DigiCash before leading the team that launches Zcash.{{src:chaum82,zookobio}}</div></li>
       <li><time>1998</time><div><b>b-money.</b> Wei Dai proposes that participants keep their own shared record of balances under pseudonyms.{{src:weidai}}</div></li>
       <li><time>2009</time><div><b>Bitcoin.</b> People can store value under their own control and send it worldwide without a central issuer. Addresses and amounts are public on the blockchain.{{src:btcfirst,btchold,btcpublic}}</div></li>
-      <li><time>2014</time><div><b>Monero.</b> Ring signatures hide which output a sender spends by grouping it with decoys. Monero begins hiding amounts in 2017. Its 2022 upgrade sets the ring size at 16 outputs, one real and 15 decoys.{{src:xmrorigin,xmrring,xmrup,xmrsize}}</div></li>
+      <li><time>2013</time><div><b>Zerocoin.</b> Johns Hopkins researchers propose a way to hide where a bitcoin payment came from. The amount would still be public.{{src:zerocoin,zerocash}}</div></li>
       <li><time>2014</time><div><b>Zerocash.</b> Researchers show how to verify a payment while hiding both parties and the amount. The paper wins a Test of Time Award a decade later.{{src:zerocash,zecaward}}</div></li>
-      <li class="zec-debut"><time>2016</time><div><b>Zcash goes live.</b> A fully shielded payment proves the funds came from the pool without revealing which earlier payment they came from. The possible sources can span the pool’s history, a much larger set than a small ring. Both addresses and the amount stay private.{{src:zlaunch,zksnark,protospec}}</div></li>
+      <li class="zec-debut"><time>2016</time><div><b>Zcash goes live.</b> Anyone can check that a shielded payment is valid. The proof keeps both addresses and the amount private, and hides which earlier payments funded it.{{src:zlaunch,zksnark,protospec}}</div></li>
     </ol>
     <div class="zec-generations">
-      <p><b>2018 · Sapling</b> Shielded payments become practical on phones.{{src:upsap}}</p>
-      <p><b>2022 · Orchard</b> Halo 2 removes the need for a trusted setup in the new pool.{{src:upnu5}}</p>
-      <p><b>2026 · Ironwood</b> Ironwood launches with a <a href="critiques.html#formal-verification">formal proof</a>. Under its assumptions, Ironwood’s rules exclude the kind of hidden-inflation flaw found in Sprout and Orchard.{{src:nu63,iwbalance,iwscope,iwcheck}}</p>
+      <p><b>2018 · Sapling</b> Sapling reduces the memory and time needed to make a shielded payment, opening the door to mobile wallets.{{src:upsap}}</p>
+      <p><b>2022 · Orchard</b> Orchard uses Halo 2 so users no longer need to trust participants in a setup ceremony.{{src:upnu5}}</p>
+      <p><b>2026 · Ironwood</b> Project Tachyon and its collaborators <a href="critiques.html#formal-verification">formally verify Ironwood’s balance rules</a>. Under the proof’s assumptions, those rules exclude the type of hidden-inflation flaw found in Sprout and Orchard.{{src:nu63,iwbalance,iwscope,iwengineering}}</p>
+      <p><b>2026 · Faster payments</b> NU7 cuts the target time between blocks from 75 to 25 seconds. In Zakura’s Pixel 7 benchmark, generating a shielded payment proof takes 0.55 seconds, down from 10.5 seconds.{{src:zip259,zakuramobile}}</p>
+      <p><b>2026 · Bonsai</b> NU8 adds Valar Group’s post-quantum signatures for transparent payments. Holders can opt in by moving ZEC to a <a href="roadmap.html#bonsai">new Bonsai address</a>.{{src:nu8live,zecquantum}}</p>
+      <p><b>2027 · Planned Ironwood upgrade</b> Developers <a href="roadmap.html#pq">target {{fv:pq_recovery_target}} for NU9</a>. The plan would let holders recover funds after a quantum attack and protect new payments against future decryption. Ironwood holders would keep their funds in place.{{src:saplingpause,nu9priv,zecquantum}}</p>
     </div>
   </div>
 </section>
@@ -222,8 +246,9 @@ nav: overview
   <div class="wrap">
     <div>
       <h2>Privacy between payments</h2>
-      <p>Pay rent with shielded ZEC and your landlord can confirm the payment without seeing your savings. You can keep that reserve in your own wallet and send money abroad from your own wallet.{{src:zechold,zecuse,zecprivacy}}</p>
-      <p class="zec-crosspay"><strong>What if your landlord wants USDC?</strong> Zodl’s <a href="https://support.zodl.com/article/24-using-crosspay-to-spend-zec">CrossPay</a> uses NEAR Intents to pay in stablecoins like USDC or another supported cryptocurrency. You spend only the shielded ZEC needed for rent and fees. The payout is visible on a public chain, but your remaining balance stays private.{{src:crosspay,crosslaunch}}</p>
+      <p>Pay rent with shielded ZEC and your landlord can confirm the payment without seeing your savings, your paycheck or the other people you pay.{{src:zechold,zecuse,zecprivacy}}</p>
+      <p class="zec-crosspay"><strong>What if your landlord wants USDC?</strong> You can keep your savings in shielded ZEC and use NEAR Intents to convert just enough for rent and fees. Your landlord receives USDC. The payout is public, but your remaining ZEC balance stays private.{{src:vizorpay,crosspay,crosslaunch}}</p>
+      <p class="zec-wallet-examples">See how it works in <a href="https://vizor.cash/blog/how-to-pay-usdc-with-zec/">Vizor Pay</a> · <a href="https://support.zodl.com/article/24-using-crosspay-to-spend-zec">Zodl CrossPay</a></p>
     </div>
     <details id="payment-example">
       <summary>Compare shielded and transparent payments</summary>
@@ -264,18 +289,13 @@ nav: overview
       </table>
     </div>
     <div class="zec-reading">
-      <p><strong>Why then?</strong> We think private money got easier to use just as new issuance slowed. Two halvings had cut daily issuance by 75%. In September, Zashi added cross-chain payments through NEAR Intents. In October, Zashi users could swap other coins into ZEC and then shield it. Coinbase also identified a short squeeze followed by momentum buying.{{src:eccfr,zip214,crosslaunch,zashiswaps,cbprivacy25}}</p>
+      <p><strong>Why then?</strong> We think easier access to private money helped fuel the rally. Two halvings had already cut daily issuance by 75%. In September, Zashi added cross-chain payments through NEAR Intents. In October, users could swap other coins into ZEC and shield it in the same app. Coinbase identified a short squeeze followed by momentum buying as the immediate drivers of the breakout.{{src:eccfr,zip214,crosslaunch,zashiswaps,cbprivacy25}}</p>
       <p>Shielded coins remain spendable. Rising balances can reflect existing holders seeking privacy as well as new buyers. ZEC later reached about $1,650 in 2026 before a <a href="faq.html#why-down">sharp decline</a>.{{src:zecuse,cyphdip}}</p>
       <details class="zec-basis">
         <summary>What else could explain the renewed interest?</summary>
         <p><strong>Demand for privacy.</strong> AI tools can link public payment histories to real people. Debates over wealth taxes, including the French proposal the Senate rejected in June 2025, may also make private, self-custodied savings more appealing. We can’t tell how much either concern drove buying.{{src:chainrapid,gsprivacyai,frwealth25}}</p>
         <p><strong>What changed in 2026?</strong> Zcash teams used AI to help audit Ironwood. <a href="critiques.html#hidden-supply">Formal verification of its balance rules</a> sharply reduced the risk of undetectable inflation. Ironwood also laid the groundwork to recover funds through a future post-quantum upgrade. These developments matter to long-term holders but came after the rally began.{{src:iwcheck,iwbalance,iwscope,iwengineering,zip2005}}</p>
         <p><strong>Why the pace matters.</strong> Zcash was testing post-quantum signatures for transparent addresses by 11 Dec 2026. Six days later they went live.{{src:nu8live}} Grayscale’s head of research, Zach Pandl, cited Zcash’s early preparation and experience shipping upgrades as advantages.{{src:gspq}} Richard Galvin, chief investment officer at Digital Asset Capital Management, told The Block that Zcash’s work on quantum resistance was one reason his firm invested in ZEC.{{src:dacmzec}} <a href="roadmap.html#pq">Follow the post-quantum roadmap</a></p>
-      </details>
-      <details class="zec-basis">
-        <summary>What do we know about sales by early recipients?</summary>
-        <p>The Founders’ Reward ended in 2020.{{src:eccfr,zip214}} We think much of the ZEC paid to early contributors has since changed hands. Individual sales aren’t publicly tracked.{{src:frdisclosure}}</p>
-        <p>One early recipient publishes audited accounts. From 2019 through 2025, the Zcash Foundation sold 369,346 ZEC and bought 63,178 ZEC. The difference is 306,168 ZEC. These are sales and purchases across the whole treasury, including funds received after the Founders’ Reward ended. We exclude grants and other distributions.{{src:zfsales20,zfsales21,zfsales23,zfsales25}}</p>
       </details>
     </div>
     <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px" id="mktGrid">
@@ -337,6 +357,97 @@ nav: overview
 </section>
 
 <script>
+// Quote rotation starts once the reader reaches the strip. Manual navigation stays put.
+{
+  const region = document.getElementById("perspectives");
+  const track = document.getElementById("perspective-list");
+  const slides = [...track.querySelectorAll("figure")];
+  const toggle = region.querySelector(".zec-rotate");
+  const prev = region.querySelector(".zec-prev");
+  const next = region.querySelector(".zec-next");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const observerSupported = "IntersectionObserver" in window;
+  let index = 0, timer;
+  let inView = !observerSupported, hovered = false, playing = !motion.matches;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && inView && !document.hidden && !hovered && slides.length > 1) {
+      timer = setTimeout(() => show(index + 1), index === 0 ? 10000 : 6000);
+    }
+  }
+
+  function play(on) {
+    playing = on;
+    toggle.setAttribute("aria-label", playing ? "Pause quote rotation" : "Play quote rotation");
+    toggle.title = toggle.getAttribute("aria-label");
+    toggle.classList.toggle("paused", !playing);
+    track.setAttribute("aria-live", playing ? "off" : "polite");
+    schedule();
+  }
+
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== index)));
+    schedule();
+  }
+
+  function step(delta) {
+    play(false);
+    show(index + delta);
+  }
+
+  if (slides.length > 1) {
+    slides.forEach((slide, i) => {
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-label", "Quote " + (i + 1) + " of " + slides.length);
+    });
+    show(0);
+    play(playing);
+    region.classList.add("ready");
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    toggle.addEventListener("click", () => {
+      hovered = false;
+      play(!playing);
+    });
+    region.addEventListener("focusin", (event) => {
+      if (event.target !== toggle) play(false);
+    });
+    region.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        if (track.contains(event.target)) (event.key === "ArrowLeft" ? prev : next).focus({ preventScroll: true });
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    region.addEventListener("mouseenter", () => { hovered = true; schedule(); });
+    region.addEventListener("mouseleave", () => { hovered = false; schedule(); });
+    let touch;
+    track.addEventListener("touchstart", (event) => {
+      touch = event.touches.length === 1 ? event.touches[0] : null;
+      clearTimeout(timer);
+    }, { passive: true });
+    track.addEventListener("touchend", (event) => {
+      const end = event.changedTouches[0];
+      if (touch && end) {
+        const dx = end.clientX - touch.clientX, dy = end.clientY - touch.clientY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      }
+      touch = null;
+      schedule();
+    }, { passive: true });
+    track.addEventListener("touchcancel", () => { touch = null; schedule(); }, { passive: true });
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", () => { if (motion.matches) play(false); });
+    if (observerSupported) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        schedule();
+      }, { threshold: 0.5 }).observe(region);
+    }
+  }
+}
 // Keep the dated build values if the snapshot is unavailable.
 document.addEventListener("zlive", ({ detail: L }) => {
   document.getElementById("shieldedValue").hidden = !(L.price > 0 && L.shielded != null);
@@ -374,24 +485,11 @@ paymentModes.forEach((button, i) => button.addEventListener("click", () => {
   document.querySelectorAll("#zec-payment samp").forEach((el) => { el.hidden = i === 0; });
 }));
 document.addEventListener("DOMContentLoaded", async () => {
-  const spark = (el, pts) => { if (!el || !pts || pts.length < 2) return; const W = 160, Hh = 34;
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const X = (x) => (x - x0) / (x1 - x0 || 1) * W, Y = (y) => Hh - 2 - (y - y0) / (y1 - y0 || 1) * (Hh - 4);
-    const d = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
-    const up = ys[ys.length - 1] >= ys[0];
-    el.setAttribute("viewBox", `0 0 ${W} ${Hh}`); el.setAttribute("preserveAspectRatio", "none");
-    el.innerHTML = `<path d="${d}L${W} ${Hh}L0 ${Hh}Z" fill="${up ? "rgba(211,149,0,.14)" : "rgba(179,38,30,.10)"}"/><path d="${d}" fill="none" stroke="${up ? "#d39500" : "#b3261e"}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`; };
-  const prices = ZGET("data/price.json").catch(() => null);
   const threeYears = P => {
     const start = new Date(P.at(-1)[0]);
     start.setUTCFullYear(start.getUTCFullYear() - 3);
     return P.filter(p => p[0] >= start.getTime());
   };
-  prices.then(P => {
-    if (P?.length) spark(document.getElementById("spPx"), threeYears(P));
-  });
-  const H = await ZGET("data/history.json").catch(() => null);
-  if (H?.shielded?.length) spark(document.getElementById("spSh"), threeYears(H.shielded));
   const EVENTS = [
     { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
     { x: Date.UTC(2022,4,31), label: "NU5: Halo 2, no trusted setup" },
@@ -406,7 +504,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     { x: Date.UTC(2026,10,6), label: "NU7: 25-second blocks" },
     { x: Date.UTC(2026,11,17), label: "NU8: post-quantum addresses" },
   ];
-  const PX = await prices;
+  const PX = await ZGET("data/price.json").catch(() => null);
   if (PX && PX.length) {
     const box = document.getElementById("priceChart");
     let H7 = null;

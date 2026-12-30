@@ -25,6 +25,7 @@ import datetime as dt
 import html
 import json
 import hashlib
+import math
 import os
 import pathlib
 import re
@@ -476,10 +477,12 @@ def render(text, ctx, cited):
     # includes first (allow nesting a few levels)
     for _ in range(4):
         text = re.sub(r"\{\{>\s*([\w-]+)\s*\}\}", lambda m: partial(m.group(1)), text)
-    # The overview has its own quotes and holder controls in the shared header.
+    # The price links to the overview chart. Only the overview hosts the alerts dialog.
     if "{{#overview}}" in text:
-        text = re.sub(r"\{\{#overview\}\}(.*?)\{\{else\}\}(.*?)\{\{/overview\}\}",
-                      lambda m: m[1] if ctx["stem"] == "index" else m[2], text, flags=re.S)
+        def overview_block(match):
+            home, _, other = match[1].partition("{{else}}")
+            return home if ctx["stem"] == "index" else other
+        text = re.sub(r"\{\{#overview\}\}(.*?)\{\{/overview\}\}", overview_block, text, flags=re.S)
     if "{{updates}}" in text:
         text = text.replace("{{updates}}", updates_html())
     if "{{bibliography}}" in text:
@@ -544,6 +547,34 @@ def source_list(cited):
     return '<ol class="sources">' + "".join(items) + "</ol>"
 
 
+def three_year_spark(filename, series=None):
+    """Render the trend from the same three calendar years as the interactive chart."""
+    try:
+        data = json.loads((OUT / "data" / filename).read_text())
+        rows = data[series] if series else data
+        points = [(x, y) for x, y in rows if isinstance(x, (int, float)) and isinstance(y, (int, float))
+                  and math.isfinite(x) and math.isfinite(y)]
+        if len(points) < 2:
+            return ""
+        end = dt.datetime.fromtimestamp(points[-1][0] / 1000, dt.timezone.utc)
+        # Match JS setUTCFullYear: February 29 rolls to March 1.
+        start = end.replace(year=end.year - 3, day=1) + dt.timedelta(days=end.day - 1)
+        points = [(x, y) for x, y in points if x >= start.timestamp() * 1000]
+    except (OSError, ValueError, TypeError, KeyError, OverflowError):
+        return ""
+    if len(points) < 2 or points[-1][0] <= points[0][0]:
+        return ""
+    xs, ys = zip(*points)
+    lo, hi = min(ys), max(ys)
+    xscale = 160 / (xs[-1] - xs[0])
+    yscale = 30 / (hi - lo) if hi > lo else 0
+    coords = [f"{(x - xs[0]) * xscale:.1f} {32 - (y - lo) * yscale if yscale else 17:.1f}" for x, y in points]
+    path = "M" + "L".join(coords)
+    color = "#d39500" if ys[-1] >= ys[0] else "#b3261e"
+    return (f'<path d="{path}L160 34L0 34Z" fill="{color}" fill-opacity=".14"/>'
+            f'<path d="{path}" fill="none" stroke="{color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>')
+
+
 def homepage_market():
     """Publish both ranks and their source links together, even without browser API access."""
     f = OUT / "data" / "live.json"
@@ -570,6 +601,7 @@ def homepage_market():
     # Use the same dated market cap as the top bar. Only round for display.
     btc = L.get("btc_mcap") if L.get("btc_time") else None
     ctx = dict(current_rank=current, prior_rank=prior, btc_billions="", btc_date="",
+               price_spark=three_year_spark("price.json"), shielded_spark=three_year_spark("history.json", "shielded"),
                shielded_hidden="" if L.get("price") and L.get("shielded") is not None else " hidden")
     if btc:
         day = dt.date.fromisoformat(L["btc_time"][:10])
@@ -638,6 +670,11 @@ def live_fallback(doc):
         "pct_ironwood_sh": lambda: f"{round(P['ironwood'] / sh * 100)}%" if P.get("ironwood") and sh else None,
         "zcg_runway": lambda: f"about {6 * pr / 1300:.1f} years" if lang == "en" else None,
     }
+    # Preserve the last known figures in the market bar and cards if a request fails.
+    stamps = dict.fromkeys(("supply", "pct_mined", "inflation_1y", "shielded", "pct_shielded", "shielded_usd"), "snapshot_time")
+    stamps.update(dict.fromkeys(("price", "chg24", "chg1y", "mcap"), "market_time"))
+    stamps["btc_share"] = "btc_time"
+
     def sub(m):
         fn = R.get(m.group(2))
         if not fn:
@@ -646,7 +683,11 @@ def live_fallback(doc):
             v = fn()
         except Exception:
             return m.group(0)
-        return m.group(1) + html.escape(v) + m.group(3) if v else m.group(0)
+        tag = m.group(1)
+        stamp = stamps.get(m.group(2))
+        if stamp and L.get(stamp):
+            tag = tag[:-1] + f' data-asof="{html.escape(L[stamp])}">'
+        return tag + html.escape(v) + m.group(3) if v else m.group(0)
     # fill every span we can compute, not just "—" placeholders: a figure typed into the page when it was written goes stale for print, previews and no-JS readers
     return re.sub(r'(<[a-z0-9]+ [^>]*data-live="(\w+)"[^>]*>)[^<]*(</)', sub, doc)
 

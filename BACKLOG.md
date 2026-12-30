@@ -236,7 +236,7 @@ Each iteration should ship a visible, substantive improvement: new investor cont
 
 ## Dated follow-ups
 - [ ] 23 Dec: Sapling-pause coinholder poll and ZCAP poll open → add how-to-vote (wallets, snapshot) to governance#sapling-poll and the home alert
-- [ ] 29 Dec 20:00 UTC: Q4 CCF vote results → rename the governance#votes tab "Open now: Q4 round" to "Q4 round: results"; governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
+- [ ] Q4 CCF vote closed 29 Dec 20:00 UTC (pages marked "closed" 30 Dec; results not yet confirmed from a primary source, forum t/60641 unreachable from cloud) → when confirmed, rename the governance#votes tab "Q4 round: closed" to "Q4 round: results"; governance table (replace the 'requested' ballot block with approved amounts), report Q4 highlights, holder update
 - [ ] 28 Dec: weekly ZCSH holdings from etfs.grayscale.com/zcsh (browser) → ETF chart point, facts, debate, FAQ
 - [ ] 29 Dec: weekly-change lines appear (holders panel, mining trend): check wording and numbers
 - [ ] When Quorint publishes the Zakura and shielded-voting reports (quorint.xyz audits page; forum t/60369): add the links and the fix status to risks#technical and the holder update
