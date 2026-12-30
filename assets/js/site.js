@@ -272,7 +272,8 @@ let (proof, instance) = Circuit::prove(&pk, &[circuit], &mut transcript)?;
   const EXPLORER = "https://mainnet.zcashexplorer.app/api/v1";
   const CG = "https://api.coingecko.com/api/v3";
   async function getJSON(url, ms = 9000) {
-    const key = "zir:" + url, hit = sessionStorage.getItem(key);
+    const key = "zir:" + url;
+    let hit = null; try { hit = sessionStorage.getItem(key); } catch (_) {}  // storage can be blocked (sandboxed frames, some private modes)
     if (hit) { const { t, d } = JSON.parse(hit); if (Date.now() - t < 90_000) return d; }
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
     try {
