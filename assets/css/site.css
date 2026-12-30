@@ -1858,7 +1858,7 @@ h1 em, .zec-pitch h1 em, .cq-intro h1 em { font-style: normal; }
 /* Header: brand tagline in sentence case. */
 .brand-name small { text-transform: none; letter-spacing: 0; font-size: .78rem; }
 /* Sitewide noise pass: sentence case instead of tracked capitals (nav and the
-   stat-strip labels keep z.cash's uppercase), no duplicate stats strip, no
+   market labels keep z.cash's uppercase), no
    clipped rays, shorter page heroes. */
 .btn, .textlink, .card .k, .facts th, table.data th, .tag, .upgrade-path li > span, .upgrade-path nav b,
 .timeline .when, .range button, .feed .d, .filters button, .risk .mit b, .subnav a, .site-foot h4,
@@ -1866,14 +1866,12 @@ h1 em, .zec-pitch h1 em, .cq-intro h1 em { font-style: normal; }
 .rp-body .lv3, .eco-t em, .gl-tip a, .srch-p, .clog time, .calc-in label, .migr-k .k,
 .calc-out dt, .chain .ck, .ps-shl, .hl-pre button, .sl-k, .nav-h, .gl-find label, .tabbar button,
 .rmore > summary, table.data.stack td[data-l]::before, .fold-btn, #market table.facts th,
-.riskmap .rm-k, .h-anchor, .wk-t tbody td::before, .bib-fl, .zec-quotes b, .zec-example figcaption span,
+.riskmap .rm-k, .h-anchor, .wk-t tbody td::before, .bib-fl, .zec-example figcaption span,
 .lv-card .k, .cq-kicker { text-transform: none; letter-spacing: 0; }
 .subnav a, .tabbar button, table.data th, .facts th, .filters button, .range button { font-size: .9rem; }
 .btn, .textlink { font-size: .9rem; }
 .tag { font-size: .75rem; }
-.banner .chain, .banner .zec-quotes, .pg-index .zec-quotes { display: none; }
-.bn-in, .pg-index .bn-in { justify-content: center; align-items: center; min-height: 30px; }
-.bn-t, .pg-index .bn-t { text-align: center; }
+.banner .chain { display: none; }
 .page-hero .burst, .hero .burst { display: none; }
 .page-hero { padding: clamp(36px, 5vw, 64px) 0 clamp(28px, 3.5vw, 44px); }
 /* Page freshness line, moved out of the hero by the build */
