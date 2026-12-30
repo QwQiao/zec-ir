@@ -1290,20 +1290,26 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 #payment-example summary { cursor: pointer; font: 500 1rem/1.5 var(--sans); background: white; padding: 16px 18px; border-left: 3px solid var(--gold); }
 .zec-example { background: var(--ink); color: white; margin: 0; padding: 24px 30px 20px; font: 400 .9rem/1.4 var(--sans); position: relative; isolation: isolate; overflow: hidden; }
 .zec-example::before { content: ""; position: absolute; z-index: -1; top: -270px; right: -206px; width: 480px; height: 480px; background: repeating-radial-gradient(ellipse at center, transparent 0 5px, #f3b72438 5.4px 6px, transparent 6.4px 8px); mask-image: linear-gradient(220deg, black 30%, transparent 72%); }
-.zec-example figcaption, #zec-payment div { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.zec-example figcaption { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .zec-example figcaption { font: 400 1.5rem/1.2 var(--serif); }
 .zec-example figcaption span { font: 500 .68rem/1 var(--mono); text-transform: uppercase; color: var(--gold); letter-spacing: .12em; }
-.zec-switch:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #8d797e; margin: 17px 0 8px; background: var(--ink); }
-.zec-switch button { background: none; color: #fff; border: 0; font: 500 .84rem/1.25 var(--sans); cursor: pointer; padding: 11px 3px; }
+.zec-switch:not([hidden]) { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; border: 1px solid #8d797e; margin: 17px 0 8px; background: var(--ink); }
+.zec-switch button { min-height: 44px; background: none; color: #fff; border: 0; font: 500 .84rem/1.25 var(--sans); cursor: pointer; padding: 11px 3px; }
 .zec-switch button:hover { color: var(--gold); }
 .zec-switch button[aria-pressed=true] { color: var(--ink); background: var(--gold); }
 .zec-example :focus-visible { outline-color: white; }
-#zec-payment { margin: 0; }
-#zec-payment div { border-bottom: 1px solid #ffffff29; padding: 11px 0; }
-#zec-payment dd { margin: 0; font: 400 .9rem/1.4 var(--mono); }
-#zec-payment dd span { color: #f6e8d8; }
-#zec-payment dd span::before { content: ""; display: inline-block; width: 54px; height: .8em; margin-right: 12px; background: repeating-linear-gradient(-60deg, transparent 0 3px, #b19686 3px 4px); }
-#zec-payment dd b { color: var(--gold); }
+html:has(#viewing-key:target) { scroll-behavior: auto; }
+#viewing-key { scroll-margin-top: 250px; }
+.zec-check { color: var(--gold); font-weight: 600; margin-right: 4px; white-space: nowrap; }
+#zec-payment table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+#zec-payment th, #zec-payment td { padding: 10px 0; border-bottom: 1px solid #ffffff29; text-align: right; }
+#zec-payment th { font-weight: 500; }
+#zec-payment th:first-child { text-align: left; }
+#zec-payment thead { color: #e2d4d8; font-size: .84rem; }
+#zec-payment [data-shared] { color: var(--gold); font-weight: 500; }
+#zec-payment td span { color: #f6e8d8; }
+#zec-payment td span::before { content: ""; display: inline-block; width: 36px; height: .8em; margin-right: 10px; background: repeating-linear-gradient(-60deg, transparent 0 3px, #b19686 3px 4px); }
+#zec-payment p { margin: 14px 0 0; color: white; font: 400 .9rem/1.5 var(--sans); }
 .zec-example p { margin: 13px 0 0; color: #d7cacf; font-size: .75rem; }
 .zec-example .src, .zec-example .src:hover { color: var(--gold); }
 .zec-snapshot .statstrip { margin: 0; grid-template-columns: 1.28fr 1fr 1fr 1.28fr; }
@@ -1546,7 +1552,7 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   .zec-example { padding: 14px 18px; }
   .zec-example figcaption { font-size: 1.35rem; }
   .zec-switch:not([hidden]) { margin: 10px 0 4px; }
-  #zec-payment div { padding: 5px 0; }
+  #zec-payment th, #zec-payment td { padding: 8px 0; }
   .zec-example p { margin-top: 10px; }
   .zec-snapshot .statstrip { grid-template-columns: 1fr 1fr; }
   .zec-snapshot .stat { padding: 14px; }
@@ -1560,7 +1566,7 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 }
 @media (max-width: 430px) {
   .zec-example figcaption span { font-size: .68rem; letter-spacing: 0; }
-  #zec-payment dd span::before { width: 32px; }
+  #zec-payment td span::before { width: 20px; margin-right: 6px; }
   .zec-snapshot .stat { padding: 12px; }
   .zec-snapshot .stat .d { font-size: .75rem; }
   .zec-snapshot .stat .v { font-size: 1.5rem; }
@@ -1568,7 +1574,9 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
   .zec-trend .sp-l { text-align: center; white-space: nowrap; }
 }
 @media (max-width: 370px) {
-  #zec-payment dd span::before { display: none; }
+  #zec-payment td span::before { display: none; }
+  #zec-payment table { font-size: .84rem; }
+  .zec-switch button { font-size: .75rem; }
   .zec-snapshot .stat { padding: 11px 8px; }
   .zec-snapshot .stat .d { font-size: .68rem; }
   .zec-snapshot .stat .v { font-size: 1.35rem; }
