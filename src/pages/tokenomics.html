@@ -10,7 +10,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <p class="eyebrow">Tokenomics</p>
     <h1>Fixed supply. Halvings. No company cut.</h1>
     <p class="lede">A 21 million cap and an issuance rate that halves about every four years, like Bitcoin. Since December 2026, no organization receives new coins directly.</p>
-    <p class="asof">Live figures read from a public Zebra node · facts checked <b>{{asof:max_supply}}</b></p>
+    <p class="asof">Facts checked <b>{{asof:max_supply}}</b></p>
   </div>
 </section>
 
@@ -47,7 +47,6 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       </table>
     </div>
     <div data-tab="How ZEC compares" id="compare">
-      <p class="small" style="margin:0 0 12px">ZEC shares Bitcoin's supply design and competes with Monero on privacy. Market figures are live from CoinGecko; protocol parameters come from each project's own rules.</p>
     <div class="tbl-wrap"><table class="data" id="compTable">
       <thead><tr><th></th><th class="n">Price</th><th class="n">Market cap</th><th class="n">Max supply</th><th class="n">Issued</th><th>Block time</th><th>Privacy</th><th>Consensus</th></tr></thead>
       <tbody>
@@ -57,7 +56,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         <tr data-id="litecoin"><td>Litecoin (LTC)</td><td class="n">—</td><td class="n">—</td><td class="n">84M</td><td class="n">—</td><td>2.5 min</td><td>Optional (MWEB extension blocks)</td><td>PoW (Scrypt)</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:10px">“Issued” is circulating supply as a share of max supply, where a cap exists. This comparison describes designs and is not a ranking.</p>
+    <p class="note" style="margin-top:10px">“Issued” is circulating supply as a share of max supply.</p>
     </div>
     </div>
   </div>
@@ -74,7 +73,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <div class="chart-card" id="supplyCard" style="padding-left:0;padding-right:0">
       <div class="legend"><span><i style="background:#d39500"></i>Issued (chain data)</span><span><i style="background:#257de0"></i>Projected (protocol schedule)</span></div>
       <div class="chart" id="supplyChart"></div>
-      <div class="chart-foot"><span>Projection assumes 25-second blocks (ZIP 218) and the current halving schedule (ZIP 237). It ignores re-issuance of removed fees, which is very small.</span></div>
+      <div class="chart-foot"><span>Projection assumes 25-second blocks and the current halving schedule.</span></div>
     </div>
     <div class="tbl-wrap" style="margin-top:32px">
       <table class="data">
@@ -88,7 +87,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         </tbody>
       </table>
     </div>
-    <p class="note" style="margin-top:12px">Sources: ZIP 208, ZIP 218, ZIP 237.{{src:zip218,zip237}} End-of-era supply is calculated from the schedule and rounded.</p>
+    <p class="note" style="margin-top:12px">End-of-era supply is calculated from the schedule and rounded.{{src:zip218,zip237}}</p>
     </div>
     <div data-tab="Dilution calculator" id="dilTab">
     <div class="card calc" id="dilution">
@@ -100,7 +99,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       </div>
       <dl class="calc-out" id="dlOut"><div><dt>Projected supply</dt><dd>—</dd></div><div><dt>New ZEC from today</dt><dd>—</dd></div><div><dt>Supply growth from today</dt><dd>—</dd></div><div><dt>Annual issuance rate then</dt><dd>—</dd></div></dl>
       <p class="small" id="dlShare" hidden></p>
-      <p class="small muted">Starts from today's issued supply (live chain data) and applies the protocol schedule: 1,800 ZEC a day until the next halving (≈25 Nov 2028), then half that every four years.{{src:zip218,zip237,node}} Halving dates are estimates, since halvings fall at fixed block heights. Until the next halving, 20% of new ZEC goes into lockboxes that cannot pay out yet, so new supply that can trade is lower; after it, all new ZEC goes to miners unless an upgrade changes that.{{src:zip1018,zip214}} Not modelled: the pending removal of 50,000 ZEC into the Network Sustainability Mechanism (≈0.3% of supply, due ≈16 Jan 2027) and the mechanism's slow re-issuance from ≈Feb 2031, which roughly offset each other by 2040.{{src:zip1018,zip237}} Your holding stays on this page; nothing is sent anywhere.</p>
+      <p class="small muted">1,800 ZEC a day until the next halving (≈25 Nov 2028), then half that every four years; dates are estimates.{{src:zip218,zip237,node}} Until then, 20% of new ZEC is locked and cannot trade.{{src:zip1018,zip214}} Not modelled: the pending 50,000 ZEC NSM removal and its later re-issuance, which roughly offset by 2040.{{src:zip1018,zip237}} Your holding stays on this page; nothing is sent anywhere.</p>
     </div>
     </div>
     </div>
@@ -116,7 +115,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     </div>
     <div class="chart-card" id="splitCard">
       <h3>Each block's reward, today</h3>
-      <p class="sub">Read from block data: 0.41667 + 0.0625 + 0.04167 = 0.52083 ZEC.{{src:node}}</p>
+      <p class="sub">0.41667 + 0.0625 + 0.04167 = 0.52083 ZEC.{{src:node}}</p>
       <div id="splitBar"></div>
     </div>
     <div class="grid g3 swipe" style="margin-top:24px" tabindex="0" role="region" aria-label="Where each block's reward goes">
@@ -140,12 +139,11 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
       <div class="card"><span class="k">Pending</span><p class="small">{{f:zcg_burn}}. Once that happens, the NSM balance will grow more than 100-fold.{{src:zip1018}}</p></div>
     </div>
     <div class="chart-card" id="nsmCard" style="margin-top:24px">
-      <h3>NSM balance since NU7</h3>
+      <h3>NSM balance since NU7{{src:zechubdata}}</h3>
       <p class="sub">The daily NSM balance starts at 368.58 ZEC. Fees and voluntary contributions add to it.{{src:zip237,zip235,zip233}} <span id="nsmGain"></span></p>
       <div id="nsmChart" class="chart"></div>
-      <div class="chart-foot"><span>Source: ZecHub dataset, from chain data.{{src:zechubdata}}</span></div>
     </div>
-    <p class="small muted" style="margin-top:24px">Context: fees are tiny (a median of about 2 cents in Dec 2026), so fee removal is not yet a big supply factor. It matters more as usage grows. Coinholders voted 98.9% to keep halvings rather than adopt issuance smoothing (ZIP 234).{{src:nu7vote,nu7results}}</p>
+    <p class="small muted" style="margin-top:24px">Fees are tiny (a median of about 2 cents in Dec 2026), so fee removal is not yet a big supply factor. Coinholders voted 98.9% to keep halvings (ZIP 234).{{src:nu7vote,nu7results}}</p>
   </div>
 </section>
 
@@ -167,7 +165,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
         <tr><td>Zcash Community Grants treasury</td><td class="n">≈91,453</td><td class="n">—</td><td>ZCG's committee; 50,000 ZEC of it must go to the NSM by ≈16 Jan 2027. Not live.{{src:zip1018}}</td></tr>
       </tbody>
     </table></div>
-    <p class="small muted" style="margin-top:8px">Fund and lockbox balances are live from the chain; USD at today's price. ZCG's funding address passes on everything it receives (its balance is zero), so ZCG's treasury cannot be read from the chain; its figure is the October 2026 snapshot cited in the draft ZIP that required the 50,000 ZEC transfer.{{src:zcg50k}}</p>
+    <p class="small muted" style="margin-top:8px">USD at today's price. ZCG's treasury cannot be read from the chain; its figure is an October 2026 snapshot.{{src:zcg50k}}</p>
     </div>
     <div data-tab="History since 2016" id="fundHist">
     <div class="tbl-wrap">
@@ -189,7 +187,7 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <div class="grid g2" data-tab="Lockboxes and grants" id="lockTab">
       <div class="chart-card" id="lockCard">
         <h3>Lockbox balances</h3>
-        <p class="sub">ZEC held in each fund, daily. Source: ZecHub dataset.</p>
+        <p class="sub">ZEC held in each fund, daily.{{src:zechubdata}}</p>
         <div class="legend"><span><i style="background:#d39500"></i>Coinholder-Controlled Fund lockbox</span><span><i style="background:#257de0"></i>Coinholder-Controlled Fund (multisig)</span><span><i style="background:#e0558f"></i>Future Dev &amp; Legal Defense</span></div>
         <div class="chart" id="lockChart"></div>
       </div>
@@ -214,23 +212,23 @@ search: max supply, supply cap, total supply, circulating supply, issuance, infl
     <div class="tabset" data-label="Holders and pools">
     <div class="chart-card" id="holdCard" data-tab="Known large holders">
       <div id="holdBars"></div>
-      <div class="chart-foot"><span>Share of issued supply. ETF and company figures are from their latest disclosures; fund balances are live from the chain.</span></div>
+      <div class="chart-foot"><span>Share of issued supply.</span></div>
     </div>
     <div data-tab="By pool" id="pools">
     <p class="small" style="margin:0 0 12px">Anyone can audit issuance and each pool’s net balance. Individual shielded balances stay private.{{src:zip209,zebrasnap}} Ironwood’s formal verification sharply reduces the risk of hidden inflation. Under the proof’s assumptions, its verified rules exclude the kind of counterfeiting flaw found in Sprout and Orchard.{{src:iwbalance,iwscope,iwcheck}} <a href="critiques.html#hidden-supply">How the supply check works</a>.</p>
     <div class="chart-card" id="poolsCard"><div id="poolsBar"></div>
       <div class="tbl-wrap"><table class="data" id="poolsTable"><thead><tr><th>Pool</th><th>Status</th><th class="n">ZEC</th><th class="n">Share</th></tr></thead><tbody></tbody></table></div>
     </div>
-    <p class="note" style="margin-top:12px">Live from a public Zebra node.{{src:node}} Sprout became unspendable at NU7, stranding about 12,224 ZEC; no recovery path has been agreed. Orchard is spend-only since NU6.3, and Sapling closed to new deposits at NU8.{{src:sproutfreeze,nu63z,zip280}}</p>
+    <p class="note" style="margin-top:12px">Sprout became unspendable at NU7, stranding about 12,224 ZEC; no recovery path has been agreed. Orchard is spend-only since NU6.3, and Sapling closed to new deposits at NU8.{{src:node,sproutfreeze,nu63z,zip280}}</p>
     </div>
     <div class="migr" id="rich" data-tab="Address concentration">
-      <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated</span><span class="small muted" id="richAsOf"></span></div>
+      <div class="migr-h"><span class="up-k">Transparent addresses: how concentrated{{src:blockchair}}</span><span class="small muted" id="richAsOf"></span></div>
       <div class="grid g3 migr-k">
         <div><span class="k">Largest single address</span><b id="rk1">—</b><span class="small muted" id="rk1s"></span></div>
         <div><span class="k">Top 10 addresses</span><b id="rk10">—</b><span class="small muted" id="rk10s"></span></div>
         <div><span class="k">Top 100 addresses</span><b id="rk100">—</b><span class="small muted" id="rk100s"></span></div>
       </div>
-      <p class="small" style="margin:14px 0 0">Balances of the largest public (transparent) addresses, from Blockchair, refreshed hourly.{{src:blockchair}} An address is not an owner: a large one may belong to an exchange or custodian holding many customers' coins, and one owner can use many addresses. Shielded balances cannot be ranked at all; that is the point of shielding.</p>
+      <p class="small" style="margin:14px 0 0">An address is not an owner: a large one may be an exchange holding many customers' coins. Shielded balances cannot be ranked.</p>
     </div>
     </div>
   </div>
