@@ -91,6 +91,14 @@ search: hashrate, mining, miners, pools, transactions, nodes, shielded share, on
       <div class="chart" id="shareChart"></div>
       <div class="chart-foot"></div>
     </div>
+    <div class="chart-card" id="shPxCard" data-tab="Shielded ZEC and price">
+      <h3>Shielded ZEC and the ZEC price</h3>
+      <p class="sub">Same timeline, weekly, since 2019. Two charts rather than one with two scales.</p>
+      <div class="chart" id="shPxSh"></div>
+      <div class="chart" id="shPxPx" style="margin-top:10px"></div>
+      <div class="chart-foot"><span>Shielded ZEC: all shielded pools.{{src:zechubdata,node}} Price in US dollars, log scale.{{src:cg}}</span></div>
+      <p class="small" style="margin:12px 0 0" id="shPxNote"></p>
+    </div>
     <div class="migr" id="migr" data-tab="Migration to Ironwood">
       <div class="migr-h"><span class="up-k">Migration to Ironwood</span><span class="small muted" id="migrAsOf"></span></div>
       <div class="grid g3 migr-k">
@@ -287,6 +295,16 @@ document.addEventListener("DOMContentLoaded", async () => {
   const tot = Object.fromEntries(H.total.map(p => [Math.round(p[0] / 6048e5), p[1]]));
   const share = H.shielded.map(p => [p[0], tot[Math.round(p[0] / 6048e5)] ? p[1] / tot[Math.round(p[0] / 6048e5)] * 100 : null]).filter(p => p[1] != null && p[0] >= Date.UTC(2019, 0, 1));
   ZCHART.lineChart(document.getElementById("shareChart"), [{ name: "Shielded share", color: "#d39500", points: share }], { height: 240, yMin: 0, axisFmt: v => v + "%", yFmt: v => v.toFixed(1) + "%", label: "Shielded share of supply" });
+  ZGET("data/price.json").then((PX) => { /* shielded supply and price, stacked on one timeline */
+    if (!PX || !PX.length) return;
+    const t0 = Date.UTC(2019, 0, 1), wk = (t) => Math.round(t / 6048e5);
+    const pw = {}; PX.forEach((p) => { pw[wk(p[0])] = p[1]; });
+    const sh = H.shielded.filter((p) => p[0] >= t0), px = sh.map((p) => [p[0], pw[wk(p[0])] ?? null]).filter((p) => p[1] != null);
+    ZCHART.lineChart(document.getElementById("shPxSh"), [{ name: "Shielded ZEC", color: "#d39500", points: sh }], { height: 200, left: 60, yMin: 0, axisFmt: (v) => v === 0 ? "0" : (v / 1e6).toFixed(1) + "M", yFmt: (v) => ZFMT.zec(v), label: "Shielded ZEC, weekly since 2019" });
+    ZCHART.lineChart(document.getElementById("shPxPx"), [{ name: "ZEC price", color: "#257de0", points: px }], { height: 200, left: 60, logY: true, axisFmt: (v) => "$" + ZFMT.int(v), yFmt: (v) => "$" + v.toFixed(2), label: "ZEC price in US dollars, weekly since 2019, log scale" });
+    ZCHART.addTable(document.getElementById("shPxCard"), ["Week", "Shielded ZEC", "ZEC price"], sh.filter((_, i) => i % 13 === 0 || i === sh.length - 1).map((p) => [ZFMT.date(p[0]), ZFMT.int(p[1]), pw[wk(p[0])] != null ? "$" + pw[wk(p[0])].toFixed(2) : "—"]));
+    document.getElementById("shPxNote").textContent = "Since 2022 the two have tended to rise and fall in the same weeks, but a rise in shielded ZEC has not reliably been followed by a higher price in the next one to three months. Read it as context, not a trading signal.";
+  });
   ZCHART.addTable(document.getElementById("transCard"), ["Week", "Shielded %"], share.filter((_, i) => i % 13 === 0 || i === share.length - 1).map(p => [ZFMT.date(p[0]), p[1].toFixed(1) + "%"]));
 });
 

@@ -1830,5 +1830,13 @@
  "leodexzec": {
   "t": "LeoDex — Zcash (ZEC) is live on LeoDex: trade native ZEC with other L1 assets via Maya Protocol (30 May 2025)",
   "u": "https://leodex.io/blog/zcash-zec-is-live-on-leodex-trade-native-zec-with-other-l1-assets-j2c"
+ },
+ "iwfvrepo": {
+  "t": "GitHub — zcash/ironwood pull requests: Ironwood formal verification (Lean), with contributions from ZODL (Daira-Emma Hopwood), Project Tachyon (Tal Derei) and others",
+  "u": "https://github.com/zcash/ironwood/pulls?q=is%3Apr"
+ },
+ "zalletsl": {
+  "t": "Zcash Community Forum — Zallet finds a new home at Shielded Labs (30 Dec 2026): responsibility for Zallet transitions from ZODL to Shielded Labs",
+  "u": "https://forum.zcashcommunity.com/t/zallet-finds-a-new-home-at-shielded-labs/60690"
  }
 }
