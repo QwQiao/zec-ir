@@ -1822,5 +1822,13 @@
  "edgemaya": {
   "t": "Edge — Edge now offers private Zcash swaps through Maya Protocol (8 Dec 2025)",
   "u": "https://edge.app/blog/company-news/private-zcash-swaps-edge-maya-protocol/"
+ },
+ "swapkitzec": {
+  "t": "SwapKit — Zcash integration: cross-chain swaps via Maya Protocol and NEAR Intents (28 Aug 2025; transparent addresses at launch, shielded under evaluation)",
+  "u": "https://swapkit.dev/blog/swapkit-zcash-integration/"
+ },
+ "leodexzec": {
+  "t": "LeoDex — Zcash (ZEC) is live on LeoDex: trade native ZEC with other L1 assets via Maya Protocol (30 May 2025)",
+  "u": "https://leodex.io/blog/zcash-zec-is-live-on-leodex-trade-native-zec-with-other-l1-assets-j2c"
  }
 }
