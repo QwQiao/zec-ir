@@ -1858,5 +1858,53 @@
  "cbuaept": {
   "t": "CMS — The new CBUAE Payment Token Services Regulation: 10 things you need to know (Circular 2/2024; bars issuing or servicing privacy tokens in or directed to the UAE)",
   "u": "https://cms.law/en/are/legal-updates/the-new-cbuae-payment-token-services-regulation-10-things-you-need-to-know"
+ },
+ "ccfq4res": {
+  "t": "Financial Privacy Foundation (forum, 29 Dec 2026) — Q4 2026 coinholder-directed retroactive grants: results (11 of 55 approved, $1,771,880 of $5,867,355)",
+  "u": "https://forum.zcashcommunity.com/t/60272/32"
+ },
+ "zebraadv": {
+  "t": "Zcash Foundation — Zebra security advisories (GitHub; 69 published in 2026)",
+  "u": "https://github.com/ZcashFoundation/zebra/security/advisories"
+ },
+ "cve41583": {
+  "t": "Zcash Foundation — GHSA-8m29-fpq5-89jj / CVE-2026-41583: consensus divergence in transparent sighash handling; critical; fixed in zebrad 4.3.1 (17 Apr 2026)",
+  "u": "https://github.com/ZcashFoundation/zebra/security/advisories/GHSA-8m29-fpq5-89jj"
+ },
+ "cve34377": {
+  "t": "Zcash Foundation — GHSA-3vmh-33xr-9cqh / CVE-2026-34377: malicious miner could induce a consensus split; high; fixed in zebrad 4.3.0 (27 Mar 2026)",
+  "u": "https://github.com/ZcashFoundation/zebra/security/advisories/GHSA-3vmh-33xr-9cqh"
+ },
+ "clarity": {
+  "t": "Congress.gov — H.R. 3633, CLARITY Act: all actions (House passed 17 Jul 2025, 294–134; Senate cloture on motion to proceed not invoked 49–50, 15 Sep 2026)",
+  "u": "https://www.congress.gov/bill/119th-congress/house-bill/3633/all-actions"
+ },
+ "claritynew": {
+  "t": "crypto.news — The CLARITY Act faces a new Congress after its 49–50 Senate defeat (30 Nov 2026)",
+  "u": "https://crypto.news/the-clarity-act-faces-a-new-congress-after-its-49-50-senate-defeat/"
+ },
+ "dcgfortitude": {
+  "t": "DCG (Business Wire) — DCG launches Fortitude Mining; names Grayscale, Foundry and Fortitude among its subsidiaries (29 Jan 2025)",
+  "u": "https://www.businesswire.com/news/home/20250129138884/en"
+ },
+ "cyph10q": {
+  "t": "Cypherpunk Technologies — Form 10-Q for the quarter ended 30 Sep 2026 (filed 16 Nov 2026): Winklevoss Capital beneficially owns ~19.9%, right to designate two directors",
+  "u": "https://www.sec.gov/Archives/edgar/data/1509745/000110465926127609/cyph-20260930x10q.htm"
+ },
+ "cyphzodl": {
+  "t": "Cypherpunk (PR Newswire) — Cypherpunk makes $5M investment into Zcash Open Development Lab (9 Mar 2026)",
+  "u": "https://www.prnewswire.com/in/news-releases/cypherpunk-makes-5m-investment-into-zcash-open-development-lab-zodl-302708170.html"
+ },
+ "cyphzooko": {
+  "t": "Cypherpunk (Cision) — Cypherpunk taps Zcash founder Zooko as strategic advisor (9 Dec 2025)",
+  "u": "https://www.aap.com.au/aapreleases/cision20251209ae42238"
+ },
+ "cyphjosh": {
+  "t": "Cypherpunk (Cision) — Josh Swihart, ECC CEO, joins Cypherpunk as strategic advisor (19 Dec 2025)",
+  "u": "https://www.aap.com.au/aapreleases/cision20251219ae51202"
+ },
+ "winks1a": {
+  "t": "Winklevoss Zcash ETF — Form S-1/A, Amendment No. 1 (23 Dec 2026)",
+  "u": "https://www.sec.gov/Archives/edgar/data/0002158471/000110465926140643/tm2626975-2_s1a.htm"
  }
 }
