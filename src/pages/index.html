@@ -87,7 +87,7 @@ nav: overview
           <tbody>
             <tr>
               <th scope="row">Cash-like privacy</th>
-              <td>Anyone can verify a fully shielded payment without seeing who paid whom or how much. No bank or payment company needs to keep a central record of everyone’s transactions.{{src:zecprivacy,zksnark,zerocash}}</td>
+              <td>Anyone can verify a fully shielded payment without a central recordkeeper. The blockchain leaves out both addresses and the amount, giving AI tools less to trace.{{src:zecprivacy,zksnark,zerocash,gsprivacyai}} <a href="critiques.html#transaction-metadata">What stays visible</a></td>
             </tr>
             <tr>
               <th scope="row">Cryptographic agility</th>
@@ -138,7 +138,7 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">AI changes the stakes</th>
-              <td>On a transparent blockchain, your payment history is permanent. A data breach or a social media post can put your name on years of payments.{{src:cbdisclosure,publiclinks}} AI makes that history easier to trace.{{src:chainrapid}}</td>
+              <td>A data breach or a social media post can link your name to a transparent address.{{src:cbdisclosure,publiclinks}} AI tools can then trace payments you made with it years earlier.{{src:chainrapid}}</td>
             </tr>
             <tr>
               <th scope="row">Private money became practical</th>
@@ -497,6 +497,8 @@ document.addEventListener("zlive", ({ detail: L }) => {
 }, { once: true });
 
 const paymentSwitch = document.querySelector(".zec-switch");
+// Show the example alongside the text on desktop. Keep it collapsible at every width.
+if (!matchMedia("(max-width: 920px)").matches) document.getElementById("payment-example").open = true;
 const paymentModes = paymentSwitch.querySelectorAll("button");
 const payment = document.getElementById("zec-payment");
 function showPayment(mode) {
