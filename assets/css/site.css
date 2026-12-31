@@ -729,6 +729,10 @@ table.cx td.n { white-space: nowrap; }
 .nu8-tabs button { font: 500 .84rem/1.2 var(--sans); padding: 9px 14px; border: 1px solid #c9c1bb; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
 .nu8-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 .nu8-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.nu8 [role=tabpanel] p + p, .nu8 [role=tabpanel] p + details { margin-top: .7em; }
+.nu8-more { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 10px; }
+.nu8-more summary { cursor: pointer; font: 500 .92rem/1.4 var(--sans); color: var(--ink); }
+.nu8-more p { font-size: .95em; }
 .nu8 [role="tabpanel"] p { margin: 0; max-width: 72ch; }
 /* Shared market strip and disclosure */
 .banner { text-align: left; padding: 0 var(--pad); }
