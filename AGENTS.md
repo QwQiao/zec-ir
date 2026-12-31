@@ -5,7 +5,7 @@ Static HTML built by stdlib Python. No frameworks, no npm, no trackers, no cooki
 
 ## Setup (macOS/Linux, Python 3.10+)
 ```
-git clone https://github.com/QwQiao/zec-ir.git && cd zec-ir
+git clone https://github.com/zecdesk/zecdesk.git && cd zecdesk
 python3 scripts/update.py          # fetch live data into site/data/ (~90 s, public APIs, no keys)
 python3 scripts/build.py           # render src/ -> site/ ; must print "built N pages" with no ERRORS
 cd site && python3 -m http.server 8765   # open http://localhost:8765
@@ -80,7 +80,7 @@ Add a line here whenever you make a deliberate call (date, who, what).
 - The hourly refresh runs on GitHub Actions (`.github/workflows/refresh.yml`) and commits `data/archive/` to `main`, so `git pull` before working. Run it by hand with `gh workflow run refresh.yml`.
 - Only the owner runs `scripts/deploy.sh` (it force-pushes `gh-pages`). After a PR is merged the owner's next hourly refresh publishes it.
 
-- Agents without access to the Zcash forum or other GitHub repos (e.g. cloud sessions) can read what the hourly job fetched from the `gh-pages` branch: `gh api -H 'Accept: application/vnd.github.raw' 'repos/QwQiao/zec-ir/contents/data/<file>?ref=gh-pages'`. Useful files: `news.json` (forum topics, ZIP merges, node and wallet releases, org blogs), `watch.json` (the latest 5 posts of key forum threads, e.g. t/60414 Sapling-pause proposal and polls; edit `WATCH_TOPICS` in scripts/update.py to add threads), `wallets.json`, `live.json`, `status.json`.
+- Agents without access to the Zcash forum or other GitHub repos (e.g. cloud sessions) can read what the hourly job fetched from the `gh-pages` branch: `gh api -H 'Accept: application/vnd.github.raw' 'repos/zecdesk/zecdesk/contents/data/<file>?ref=gh-pages'`. Useful files: `news.json` (forum topics, ZIP merges, node and wallet releases, org blogs), `watch.json` (the latest 5 posts of key forum threads, e.g. t/60414 Sapling-pause proposal and polls; edit `WATCH_TOPICS` in scripts/update.py to add threads), `wallets.json`, `live.json`, `status.json`.
 - Home-page PRs (owner, 24 Dec 2026): no special hold any more. Review them like any other PR (sources, figures, no trackers or third-party scripts) and merge if accurate and safe.
 - Languages: the overview and holding guide exist in English plus es, pt, tr, zh, ja, ko, ru, de, fr (list in `LANGS` in scripts/build.py, which also generates the hreflang tags and the `<!--langlinks-->` / `<!--footerlangs-->` links). Interface strings for each language live in assets/js/site.js (LOC, QL, address checker, stale-data banner, POOL_T).
 - **Translations are part of every PR (owner, 29 Dec 2026).** Whenever a merged change (any PR, any author, and any agent's own commit or `stale/` PR) adds or changes English text that also appears in a translated page (the `<lang>.html` overviews or `guide-<lang>.html` guides, for all 9 languages in `LANGS`), the same change goes into all 9 translations, with the same `{{src:...}}` citations. PRs an agent opens include the translations in the PR itself. For a PR someone else wrote, the agent that merges it adds the translations in a follow-up commit straight after the merge (the daily task also checks PRs merged since its last run and adds any that are missing). Translations only mirror the English: never change the English line, and never translate into pages that have no translated version (risks, roadmap, history, etc. are English-only). Interface strings that a PR adds to site.js need entries in every language table too.

@@ -225,7 +225,7 @@ def changelog_html(limit=120):
             break
     for d, items in days.items():
         fixre = re.compile(r"accura|correct|\bfix|wrong|fact-?check|audit|guard|reappear", re.I)
-        lis = "".join(f'<li{' class="fix"' if fixre.search(m) else ''}>{html.escape(m)} <a class="textlink" href="https://github.com/QwQiao/zec-ir/commit/{h}" rel="noopener">{h}</a></li>' for h, m in items)
+        lis = "".join(f'<li{' class="fix"' if fixre.search(m) else ''}>{html.escape(m)} <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/{h}" rel="noopener">{h}</a></li>' for h, m in items)
         rows.append(f'<div class="clog"><time datetime="{d}">{fmt_date(d)}</time><ul>{lis}</ul></div>')
     return "".join(rows)
 

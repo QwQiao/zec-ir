@@ -25,7 +25,7 @@ def git(*a):
     return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
 
 
-REPO = os.environ.get("GITHUB_REPOSITORY", "QwQiao/zec-ir")
+REPO = os.environ.get("GITHUB_REPOSITORY", "zecdesk/zecdesk")
 
 
 def robustus_ok(sha):
