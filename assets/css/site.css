@@ -1286,8 +1286,10 @@ table.data.wv-t th,table.data.wv-t td{padding:8px 12px 8px 0}
 .zec-snapshot { grid-column: 1 / -1; }
 .zec-privacy { padding: clamp(32px, 4vw, 56px) 0; }
 .zec-privacy h2 { font-size: clamp(1.6rem, 2.6vw, 2rem); }
-/* Privacy between payments: copy full width, the comparison below it (owner, 31 Dec 2026). */
-.zec-privacy .wrap { grid-template-columns: 1fr; align-items: start; }
+.zec-privacy .wrap { align-items: start; }
+@media (max-width: 920px) {
+  .zec-privacy .wrap { grid-template-columns: minmax(0, 1fr); max-width: calc(38rem + 2 * var(--pad)); }
+}
 .zec-privacy p { margin-bottom: 0; }
 #payment-example { scroll-margin-top: 120px; }
 #payment-example summary { cursor: pointer; font: 500 1rem/1.5 var(--sans); background: white; padding: 16px 18px; border-left: 3px solid var(--gold); }
@@ -1546,7 +1548,7 @@ html:has(#viewing-key:target) { scroll-behavior: auto; }
   .zec-trend { width: 30%; }
 }
 @media (max-width: 790px) {
-  .zec-intro .wrap, .zec-privacy .wrap, .zec-story .wrap, .zec-links { grid-template-columns: 1fr; }
+  .zec-intro .wrap, .zec-story .wrap, .zec-links { grid-template-columns: 1fr; }
   .zec-intro { padding-top: 18px; }
   .zec-intro .wrap { gap: 16px; }
   .zec-pitch .eyebrow { margin-bottom: 10px; }

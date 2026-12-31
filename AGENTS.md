@@ -60,6 +60,7 @@ If such a change looks needed, open a pull request (or note it in the run summar
 
 Add a line here whenever you make a deliberate call (date, who, what).
 
+- Keep the payment privacy explanation and example side by side on desktop. Stack them in a readable column on narrower screens (robustus, 31 Dec 2026).
 - Keep the rotating homepage quotes on a compact soft gold background above “Why Zcash?” and “Why now?” (robustus, 30 Dec 2026).
 - Use the homepage market bar on every page (ZEC price and 24h change, market cap, share of BTC market cap, shielded USD). Keep the price out of the navigation row (robustus, 29 Dec 2026).
 - Keep Project Tachyon visible below the dated Calendar entries until a public date or activation height is available. Leave it out of calendar exports until then (robustus, 28 Dec 2026).
