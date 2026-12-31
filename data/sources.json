@@ -1814,5 +1814,13 @@
  "navalzcash": {
   "t": "Naval Ravikant on Bitcoin and Zcash — original post reproduced in Decrypt (1 Oct 2025)",
   "u": "https://decrypt.co/342510/insurance-against-bitcoin"
+ },
+ "eccmaya": {
+  "t": "Electric Coin Co. — Zcash + Maya: Privacy, Self-Sovereignty, and Decentralization (21 May 2025; ZEC live on Maya Protocol)",
+  "u": "https://zodl.com/zcash-maya-privacy-self-sovereignty-and-decentralization"
+ },
+ "edgemaya": {
+  "t": "Edge — Edge now offers private Zcash swaps through Maya Protocol (8 Dec 2025)",
+  "u": "https://edge.app/blog/company-news/private-zcash-swaps-edge-maya-protocol/"
  }
 }
