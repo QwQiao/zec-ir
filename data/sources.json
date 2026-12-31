@@ -1838,5 +1838,25 @@
  "zalletsl": {
   "t": "Zcash Community Forum — Zallet finds a new home at Shielded Labs (30 Dec 2026): responsibility for Zallet transitions from ZODL to Shielded Labs",
   "u": "https://forum.zcashcommunity.com/t/zallet-finds-a-new-home-at-shielded-labs/60690"
+ },
+ "nydfsgemini": {
+  "t": "NYDFS — DFS authorizes Gemini Trust Company to offer custody and trading of Zcash (press release, 14 May 2018)",
+  "u": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr1805141"
+ },
+ "eccgeminiw": {
+  "t": "Electric Coin Co. — Gemini becomes first regulated institution to support shielded Zcash withdrawals, with prior NYDFS approval (29 Sep 2020)",
+  "u": "https://zodl.com/gemini-becomes-first-regulated-institution-to-support-shielded-zcash-withdrawals"
+ },
+ "cbny": {
+  "t": "The Block (via Yahoo Finance) — New York residents can now trade USDC and Zcash on Coinbase (10 Feb 2020)",
+  "u": "https://finance.yahoo.com/news/york-residents-now-trade-usdc-194057790.html"
+ },
+ "cmauae": {
+  "t": "Hadef & Partners — UAE Capital Market Authority issues 2026 virtual assets framework (Decision 04/RM/2026, effective 13 Feb 2026): privacy tokens and privacy-enhancing devices fully prohibited (6 May 2026)",
+  "u": "https://hadefpartners.com/news-insights/insights/uae-capital-markets-authority-issues-2026-virtual-assets-framework-key-considerations-for-market-participants/"
+ },
+ "cbuaept": {
+  "t": "CMS — The new CBUAE Payment Token Services Regulation: 10 things you need to know (Circular 2/2024; bars issuing or servicing privacy tokens in or directed to the UAE)",
+  "u": "https://cms.law/en/are/legal-updates/the-new-cbuae-payment-token-services-regulation-10-things-you-need-to-know"
  }
 }
