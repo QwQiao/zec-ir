@@ -2018,5 +2018,13 @@
  "pqannounce": {
   "t": "Zakura — Hinoki and the transition for Ironwood holders",
   "u": "https://zakura.com/announcements/hinoki/"
+ },
+ "mixprivacy": {
+  "t": "Electric Coin Co. — Comparing mixers, decoys and shielded payments",
+  "u": "https://zodl.com/not-private-enough-mixers-and-decoys-wont-protect-you-for-long/"
+ },
+ "valueclues": {
+  "t": "Electric Coin Co. — Transaction linkability and public amounts",
+  "u": "https://zodl.com/transaction-linkability/"
  }
 }
