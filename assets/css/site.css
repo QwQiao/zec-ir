@@ -5,6 +5,9 @@
 @font-face { font-family: "Inter"; src: url("../fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "DM Serif Display"; src: url("../fonts/dmserif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DM Serif Display"; src: url("../fonts/dmserif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-var-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "DM Serif Display"; src: url("../fonts/dmserif-ext.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "DM Serif Display"; src: url("../fonts/dmserif-italic-ext.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 /* Type scale (rem): .68 label · .75 caption · .84 small · .9 table · 1 ui · 1.0625 body · 1.15 lead · 1.35 h3 · 1.5+ display. Use these steps only. */
 :root {
@@ -1638,6 +1641,7 @@ html:has(#viewing-key:target) { scroll-behavior: auto; }
 /* Phones (24 Dec 2026): long words (German, Russian, French…) hyphenate instead of widening grids */
 :lang(de) :is(p, li, h1, h2, h3, h4, dd, dt, summary, .l, .k, .d, .s), :lang(ru) :is(p, li, h1, h2, h3, h4, dd, dt, summary, .l, .k, .d, .s),
 :lang(fr) :is(p, li, h1, h2, h3, h4, dd, summary, .l, .k), :lang(tr) :is(p, li, h1, h2, h3, h4, .l, .k), :lang(pt) :is(p, li, h1, h2, h3, .l, .k), :lang(es) :is(p, li, h1, h2, h3, .l, .k) { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+:lang(sk) :is(p, li, h2, h3, h4, dd, summary, .l, .k), :lang(cs) :is(p, li, h2, h3, h4, dd, summary, .l, .k) { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 @media (max-width: 760px) {
   .statstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statstrip .stat { padding: 22px 10px 20px; min-width: 0; }
