@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
+  function readChoice() {
+    if (gpc) return 'denied';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
+  gtag('consent', 'default', {
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('changelog' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const select = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
+    }
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
+      apply(value);
+      if (value === 'regional') location.reload();
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · ZEC Desk (independently run)</title>
+<meta name="description" content="Every change to this independently run Zcash investor-relations site, newest first, generated from its public commit history, with a filter for corrections.">
+<meta property="og:title" content="Changelog · ZEC Desk">
+<meta property="og:description" content="Every change to this independently run Zcash investor-relations site, newest first, generated from its public commit history, with a filter for corrections.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zecdesk.com/assets/img/og.png">
+<meta property="og:url" content="https://zecdesk.com/changelog.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zecdesk.com/assets/img/og.png">
+<link rel="canonical" href="https://zecdesk.com/changelog.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=b22953a3d3">
+<script src="assets/js/site.js?v=ba4362e93e" defer></script>
+</head>
+<body data-page="about" class="pg-changelog">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="index.html#market"><b>ZEC</b> <span data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994.24</span> <span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1.6%</span> <small>24h</small></a>
+    <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share" data-asof="2027-01-01T23:43:41+00:00">1.79%</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</span></a>
+  </div>
+  <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a> · <a href="about.html#privacy">Privacy</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Desk home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name" lang="en">ZEC Desk<small>For prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <div class="understand-links">
+          <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+          <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+          <a href="pqai.html" data-nav="pqai"><b>PQAI readiness</b><span>Post-quantum and AI safety</span></a>
+          <a href="shielded-pools.html" data-nav="shielded-pools"><b>Shielded pools</b><span>From Sprout to Ironwood</span></a>
+          <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+          <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+          <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+          <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+          <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+          <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+        </div>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+    </nav>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">About this site</p>
+    <h1>Changelog</h1>
+    <p class="lede">Every change to the site, newest first, generated from its public commit history. Hourly data refreshes are left out. For what we got wrong and how we fixed it, see <a href="about.html#corrections">corrections</a>.</p>
+  </div>
+</section>
+<section class="white" id="changelog">
+  <div class="wrap">
+        <div class="range" role="group" aria-label="Filter changes" id="clogFilter" style="margin-bottom:18px"><button aria-pressed="true" data-f="all">All changes</button><button aria-pressed="false" data-f="fix">Corrections only <span id="fixN"></span></button></div>
+    <div id="clogList" data-more="15" data-more-item=".clog li" data-more-unit="changes" data-more-off="#clogFilter"><div class="clog"><time datetime="2027-01-01">1 January 2027</time><ul><li>Merge pull request #46 from zecdesk/shielded-labs-epoch <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/62dc1a5" rel="noopener">62dc1a5</a></li><li>Governance: drop the zero-indexer sentence for now <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c549335" rel="noopener">c549335</a></li><li>Merge remote-tracking branch &#x27;origin/main&#x27; into shielded-labs-epoch <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d954147" rel="noopener">d954147</a></li><li>Governance: Shielded Labs card covers Ironwood, the NSM and zero-indexer <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/15607ae" rel="noopener">15607ae</a></li><li>Shielded Labs: add Epoch to the ecosystem map, Governance and glossary <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/cf2dbc4" rel="noopener">cf2dbc4</a></li><li>Merge pull request #45 from zecdesk/glossary-tip-names <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/a70a67a" rel="noopener">a70a67a</a></li><li>Glossary tooltips: skip terms inside names (Shielded Labs, Zcash Shielded Assets) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/aeb1ee0" rel="noopener">aeb1ee0</a></li><li>Merge pull request #44 from robustus/regional-ga-defaults <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/23b2dc6" rel="noopener">23b2dc6</a></li><li>Use regional defaults for Google Analytics without a cookie banner <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/e058edb" rel="noopener">e058edb</a></li><li>Merge pull request #43 from robustus/add-google-analytics <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/1b21598" rel="noopener">1b21598</a></li><li>Add cookieless Google Analytics by default with optional cookies in the footer <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/fdcc399" rel="noopener">fdcc399</a></li><li>Merge pull request #42 from robustus/add-fortitude-to-ecosystem <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/610369e" rel="noopener">610369e</a></li><li>Merge pull request #41 from robustus/refine-pqai-and-shielded-pools <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/5abaf10" rel="noopener">5abaf10</a></li><li>Add Fortitude Mining to the Zcash ecosystem map <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/e78085e" rel="noopener">e78085e</a></li><li>Clarify PQAI milestones and the history of Zcash shielded pools <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d918965" rel="noopener">d918965</a></li></ul></div><div class="clog"><time datetime="2026-12-31">31 December 2026</time><ul><li>Merge pull request #40 from robustus/pqai-and-shielded-pools <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/44fe9c6" rel="noopener">44fe9c6</a></li><li>Sync the Ironwood target and wallet guidance across nine languages <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/4c68b55" rel="noopener">4c68b55</a></li><li>Add PQAI readiness and shielded pools guides to Understand <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/a7a77df" rel="noopener">a7a77df</a></li><li>Research log: spell Zcash consistently in the Naval quote (#38) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/6d4f11b" rel="noopener">6d4f11b</a></li><li>Homepage quotes: caption Balaji as name and year, like the others (#37) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/b215d46" rel="noopener">b215d46</a></li><li>Merge pull request #36 from robustus/privacy-ai-and-ironwood-credits <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/54a7743" rel="noopener">54a7743</a></li><li>Clarify AI privacy and Ironwood credits, and restore the two-column rent comparison <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c714e7d" rel="noopener">c714e7d</a></li><li>Merge pull request #35 from zecdesk/reader-recs <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ad83b1c" rel="noopener">ad83b1c</a></li><li class="fix">Reader review fixes: Q4 grant results, Zebra advisories, CLARITY Act, DCG/Foundry, Cypherpunk ties, CoinShares ETP, filings, node-client and Tachyon consistency <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/bb4f154" rel="noopener">bb4f154</a></li><li>Merge pull request #33 from zecdesk/debate-regulators <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ae09483" rel="noopener">ae09483</a></li><li>Debate/regulators: NYDFS and Gemini/Coinbase in the bull case; UAE 2026 federal ban in the bear case and the regulation table <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/1b81244" rel="noopener">1b81244</a></li><li>Merge pull request #32 from zecdesk/guide-scrub <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/7dd9c4d" rel="noopener">7dd9c4d</a></li><li>Guide scrub translated into 9 languages; address checker always visible; Network: shielded ZEC and price on one timeline <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d6b084c" rel="noopener">d6b084c</a></li><li>Guide: plainer what-to-do tabs (English); Governance: ZIP editors incl. ZODL, FV credit, Zallet to Shielded Labs, Valar funding wording <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c7b1469" rel="noopener">c7b1469</a></li><li>Merge pull request #30 from zecdesk/ecosystem-maya <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/679f2a7" rel="noopener">679f2a7</a></li><li>Merge pull request #31 from zecdesk/turnstile-findable <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/a34f861" rel="noopener">a34f861</a></li><li>Make the turnstile explanation findable: search terms and a Tokenomics link (for robustus review) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/007e689" rel="noopener">007e689</a></li><li>Ecosystem: drop Maya tile (it lives in the Buy &amp; hold exchanges table) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ae2c810" rel="noopener">ae2c810</a></li><li>Buy &amp; hold: add Maya Protocol beside NEAR Intents in the exchanges table <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/22d9e02" rel="noopener">22d9e02</a></li><li>Ecosystem: add Maya Protocol, clarify THORChain; plainer exchange withdrawal tip (10 languages); Balaji quote without &#x27;I believe that&#x27; <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/202878f" rel="noopener">202878f</a></li><li>Merge pull request #27 from zecdesk/org-move-links <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/aa28242" rel="noopener">aa28242</a></li><li>Merge pull request #29 from zecdesk/declutter-disclaimers <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/58404af" rel="noopener">58404af</a></li><li>Remove repeated disclaimers; privacy section copy full width with comparison below <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/9445632" rel="noopener">9445632</a></li><li>Merge pull request #28 from zecdesk/quote-balaji <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/b6971f3" rel="noopener">b6971f3</a></li><li>Homepage quotes: add Balaji Srinivasan (TOKEN2049 Singapore, Oct 2026) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/5cb51de" rel="noopener">5cb51de</a></li><li>Point repo links at zecdesk/zecdesk after the move to the org <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/b4ee29e" rel="noopener">b4ee29e</a></li></ul></div><div class="clog"><time datetime="2026-12-30">30 December 2026</time><ul><li>Merge pull request #26 from QwQiao/lede-paragraphs <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/8a9de8b" rel="noopener">8a9de8b</a></li><li>Homepage intro: split into three paragraphs (what it is, new to ZEC, already hold) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/e635b1a" rel="noopener">e635b1a</a></li><li>Merge pull request #17 from QwQiao/lede-audiences <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/a7ca219" rel="noopener">a7ca219</a></li><li>Merge pull request #20 from QwQiao/home-trim <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/29bc03e" rel="noopener">29bc03e</a></li><li>Merge remote-tracking branch &#x27;origin/main&#x27; into home-trim <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/fa64795" rel="noopener">fa64795</a></li><li>Merge pull request #22 from QwQiao/research-claude-note <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d521423" rel="noopener">d521423</a></li><li>Merge pull request #19 from QwQiao/design-pass <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/8acc561" rel="noopener">8acc561</a></li><li>Merge pull request #25 from robustus/homepage-privacy-and-verification <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/9406ae4" rel="noopener">9406ae4</a></li><li>Explain formal verification and illustrate selective disclosure on the homepage <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/9aa7ead" rel="noopener">9aa7ead</a></li><li>Merge pull request #24 from robustus/remove-duplicate-nav-price <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ff55ea1" rel="noopener">ff55ea1</a></li><li>Merge pull request #23 from robustus/keep-market-bar-design <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d4bcf30" rel="noopener">d4bcf30</a></li><li>Keep the sitewide ZEC market bar visible in the redesign <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/19da09f" rel="noopener">19da09f</a></li><li>Remove the duplicate ZEC price from the navigation <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c30ce5c" rel="noopener">c30ce5c</a></li><li>Research: add Claude&#x27;s Anthropic crypto-note to the Voices table <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/898f940" rel="noopener">898f940</a></li><li>Merge pull request #21 from robustus/homepage-soft-gold-quotes <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/7017aed" rel="noopener">7017aed</a></li><li>Highlight homepage quotes with a compact soft gold background <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/6d9521f" rel="noopener">6d9521f</a></li><li>Merge main (#18) into home-trim; pool-split sanity check only when the homepage strip is present <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/8dc5403" rel="noopener">8dc5403</a></li><li>Merge remote-tracking branch &#x27;origin/main&#x27; into home-trim <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/b7418c1" rel="noopener">b7418c1</a></li><li>Merge remote-tracking branch &#x27;origin/main&#x27; into lede-audiences <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/07a1bac" rel="noopener">07a1bac</a></li><li>Merge remote-tracking branch &#x27;origin/main&#x27; into design-pass <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/38b85fb" rel="noopener">38b85fb</a></li><li>Merge pull request #18 from robustus/homepage-investment-case-dec30 <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/5caef81" rel="noopener">5caef81</a></li><li>Note trims: restore attribution and qualifiers where the cut changed meaning; keep calculator privacy line <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/e3ee198" rel="noopener">e3ee198</a></li><li>Merge pull request #16 from robustus/sitewide-market-bar <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/63c14cf" rel="noopener">63c14cf</a></li><li>Trim clutter notes sitewide (owner feedback): shorter captions and method notes, no repeated disclaimers or data-plumbing notes <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/8553370" rel="noopener">8553370</a></li><li>Q4 coinholder grants vote: mark as closed (29 Dec 2026, 20:00 UTC) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/97325dd" rel="noopener">97325dd</a></li><li>Homepage: drop the &#x27;Where all ZEC sits&#x27; pool strip (stays on Network data; shielded share is in the stats strip) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/770c36a" rel="noopener">770c36a</a></li><li>Intro proposal: drop the mobile Why Zcash / Why now jump links, now in the intro itself <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/da0b2ae" rel="noopener">da0b2ae</a></li><li>Less page noise: chart &#x27;Source: …&#x27; credits become citation markers; drop &#x27;refreshed hourly&#x27;/&#x27;read live from&#x27; notes <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/dca24b7" rel="noopener">dca24b7</a></li><li class="fix">Less page noise: move hero freshness lines to a quiet line at page end; drop the duplicate recent-corrections block (full log stays on About) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/838bf47" rel="noopener">838bf47</a></li><li class="fix">Fix: guard sessionStorage in getJSON so blocked storage doesn&#x27;t blank all live numbers <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/4a8f29d" rel="noopener">4a8f29d</a></li><li>Design pass: sitewide noise (sentence-case labels, no duplicate stats strip, no clipped rays, shorter page heroes) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/08d4ab7" rel="noopener">08d4ab7</a></li><li>Design pass: remove default-AI design tells (style only, no wording changes) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/0efedac" rel="noopener">0efedac</a></li><li>Homepage: drop the snapshot/source/links row under the stats strip (noise) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/cfc348a" rel="noopener">cfc348a</a></li><li>Intro proposal: cite the cap/encryption sentence, not the end of the link list <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/2b5a1b9" rel="noopener">2b5a1b9</a></li><li>Homepage: replace alerts, calendar cards and news feed with 4 key milestones <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/1961741" rel="noopener">1961741</a></li><li>Refresh the Zcash investment case, add sourced perspectives and preserve market snapshots <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c9550a1" rel="noopener">c9550a1</a></li></ul></div><div class="clog"><time datetime="2026-12-29">29 December 2026</time><ul><li>Intro proposal: new investors pointed to the total addressable market instead of who builds it (owner feedback) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/fb1ce3b" rel="noopener">fb1ce3b</a></li><li>Invest: move &quot;Where access is restricted&quot; to the end of the page <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/42fd908" rel="noopener">42fd908</a></li><li>Intro proposal: holders&#x27; list points to coinholder votes instead of ETF flows (owner feedback) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/6fce8e5" rel="noopener">6fce8e5</a></li><li>Invest subnav: &quot;Funds &amp; fees&quot; -&gt; &quot;Exchange-traded products&quot; to match the section heading <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/b6b191a" rel="noopener">b6b191a</a></li><li>Homepage intro: split pointers for prospective vs current holders <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ebb0b69" rel="noopener">ebb0b69</a></li><li>Invest: move listed stocks out of Exchanges; section renamed &quot;Publicly traded stocks&quot; <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/68101ab" rel="noopener">68101ab</a></li><li>Invest: list every publicly traded ZEC vehicle, by type <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/0074b87" rel="noopener">0074b87</a></li><li>Merge pull request #15 from QwQiao/brand-zecdesk <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/b4f077b" rel="noopener">b4f077b</a></li><li>Rebrand to &quot;ZEC Desk&quot; and move the site to zecdesk.com <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c52d5ec" rel="noopener">c52d5ec</a></li><li>Use the homepage market bar across the site <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/3f28938" rel="noopener">3f28938</a></li><li class="fix">Wallets: list Zodl before Vizor (longer track record; Vizor&#x27;s audit is still planned) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ee663eb" rel="noopener">ee663eb</a></li><li>Ecosystem: move Zingo Labs from Build the protocol to Hold ZEC (wallet, zingolib, Zaino) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/089bac4" rel="noopener">089bac4</a></li><li>Ecosystem: Zcash Labs runs a shielded-vote validator and is building lightwalletd and full-node infrastructure (per its Aug 2026 announcement) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/1c796d0" rel="noopener">1c796d0</a></li><li>Wallets: show Vizor level with Zodl; note Zcash Labs&#x27; TypeScript wallet SDK <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/dfb18bf" rel="noopener">dfb18bf</a></li><li>Ecosystem and governance: stop calling Zebra &quot;the main node&quot;; Zakura now runs most mining <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/6d7c137" rel="noopener">6d7c137</a></li><li class="fix">AGENTS.md: daily upkeep now checks accuracy site-wide (owner, 29 Dec 2026) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d10313d" rel="noopener">d10313d</a></li><li>Merge pull request #7 from robustus/homepage-privacy-and-crypto-agility <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/ca1e11b" rel="noopener">ca1e11b</a></li><li>Merge pull request #12 from robustus/featured-critiques-and-navigation <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/14d3973" rel="noopener">14d3973</a></li><li>Merge pull request #14 from robustus/clarify-tachyon-pause <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/df16fcf" rel="noopener">df16fcf</a></li><li>Invest: show NEAR Intents as a row in the exchanges table instead of a separate note <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/632007f" rel="noopener">632007f</a></li><li>Clarify the Tachyon rollout pause on the calendar and roadmap <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/40c170c" rel="noopener">40c170c</a></li><li>Invest: note on swapping into shielded ZEC via NEAR Intents (Zodl Swap), no exchange account needed <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d1861d6" rel="noopener">d1861d6</a></li><li>Cite the shielded pool comparison and balance the case for holding ZEC <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/7ef63e3" rel="noopener">7ef63e3</a></li><li>Merge upstream main into the Critiques branch to share the FAQ sources <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/6a79e31" rel="noopener">6a79e31</a></li><li>Ecosystem and governance: list Project Tachyon and Valar Group (Zakura) first <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/adf5f33" rel="noopener">adf5f33</a></li><li>Address the five homepage review points with direct sources <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/2f4af7a" rel="noopener">2f4af7a</a></li><li>Merge upstream main into the homepage branch <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/86bf376" rel="noopener">86bf376</a></li><li>Restructure for clarity (owner-approved; no robustus lines changed) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/154ced8" rel="noopener">154ced8</a></li><li class="fix">Holder updates: coinholder Sapling-pause poll closes 18:00 UTC on 5 Jan (ZCAP 23:59); log correction and guard <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/64e1764" rel="noopener">64e1764</a></li><li>Remove the orphaned New-to-ZEC step bar (its home-page entry was removed in the 24 Dec redesign) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/2440bc0" rel="noopener">2440bc0</a></li><li>Holder updates: fold every letter&#x27;s points, newest included <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/57d0026" rel="noopener">57d0026</a></li><li>Declutter (owner-approved, non-robustus sections): move daily ZCSH chart to ETF flows; remove duplicate cards, callouts and notes on Invest, Network, Tokenomics, Leverage, Governance, Data, About and Sources <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/92db0e6" rel="noopener">92db0e6</a></li><li>Network: group tabs by topic (Shielded activity under Private activity, All transactions under Usage over time); remove Exchange volume tab (on Leverage) and the signpost note <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/9c8354b" rel="noopener">9c8354b</a></li><li>Network: remove the November 2026 two-mining-companies callout (one month, going stale; concentration covered on Risks) <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/3d077a8" rel="noopener">3d077a8</a></li><li>Footer: language links on their own line <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/8c04a6d" rel="noopener">8c04a6d</a></li><li>Translate PR #8 premine FAQ answer into the 9 language overviews <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/c80e2c3" rel="noopener">c80e2c3</a></li><li>Locale-aware percent format: %28,7 in Turkish, 28,7 % in es/fr/de/ru <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/3823443" rel="noopener">3823443</a></li><li class="fix">Translations audit: sync es/pt/tr guides with English (Sapling tab, Ironwood tab, walletNote), fix wording and terminology in all 9 languages, add hreflang to English links <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/0190679" rel="noopener">0190679</a></li><li>AGENTS.md: translations are part of every PR <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/401a17b" rel="noopener">401a17b</a></li><li>Translate PR #10 custody line into the 9 language guides <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/5b68482" rel="noopener">5b68482</a></li></ul></div><div class="clog"><time datetime="2026-12-28">28 December 2026</time><ul><li>Merge PR #11 from robustus/tachyon-calendar-status: Add Project Tachyon to the calendar and update its roadmap status <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/2648a3c" rel="noopener">2648a3c</a></li><li>Merge PR #10 from robustus/guide-custody-risk: Note custody risks in the introduction to Holding ZEC safely <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/1e70e3a" rel="noopener">1e70e3a</a></li><li>Merge PR #9 from robustus/data-charts-and-historical-returns: Show historical USD transfers, clarify drawdown and add shareable ZEC returns <a class="textlink" href="https://github.com/zecdesk/zecdesk/commit/d9c0ff4" rel="noopener">d9c0ff4</a></li></ul></div></div>
+  </div>
+</section>
+<script>
+/* Changelog filter: corrections only */
+(() => {
+  const g = document.getElementById("clogFilter"), list = document.getElementById("clogList"); if (!g) return;
+  document.getElementById("fixN").textContent = "(" + list.querySelectorAll("li.fix").length + ")";
+  g.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    list.classList.toggle("only-fix", b.dataset.f === "fix");
+    list.querySelectorAll(".clog").forEach((d) => { d.hidden = b.dataset.f === "fix" && !d.querySelector("li.fix"); });
+  });
+  
+})();
+</script>
+</main>
+<footer class="site-foot" lang="en">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">ZEC Desk<small style="color:#8f8580">For prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a></p>
+        <p class="small" style="max-width:30em"><a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="pqai.html">PQAI readiness</a></li><li><a href="shielded-pools.html">Shielded pools</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Independently run.</b> ZEC holders built this site for fellow holders and prospective investors. We are not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation. We use it only to name the network.</p>
+      <p><b>Not investment advice.</b> ZecDesk.com and any related websites and social accounts provide information for educational purposes only. We offer no financial, legal or tax advice and make no offer or solicitation to buy or sell any asset. ZEC has been highly volatile. You could lose your entire investment. Risk only what you can afford to lose. Do your own research and weigh each decision against your financial circumstances and tolerance for risk.</p>
+      We cite and date our sources, but information can be wrong or out of date. Check the primary source before relying on it. Live figures from public services including CoinGecko, a public Zcash node explorer and Blockchair may lag or be unavailable.
+      <br>Last built <span class="num">1 January 2027</span>.<br>
+      <div id="analytics-settings" hidden>
+        <label for="analytics-cookies"></label>
+        <select id="analytics-cookies" autocomplete="off" aria-describedby="analytics-note"></select>
+        <span id="analytics-note"></span> <a href="about.html#privacy"></a>
+      </div>
+      <a href="https://github.com/zecdesk/zecdesk/issues/new?title=Error%20on%20changelog.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
+  function readChoice() {
+    if (gpc) return 'denied';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
+  gtag('consent', 'default', {
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('shielded-pools' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const select = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
+    }
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
+      apply(value);
+      if (value === 'regional') location.reload();
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shielded pools · From Sprout to Ironwood · ZEC Desk (independently run)</title>
+<meta name="zsearch" content="shielded pools, shielded pool timeline, largest pool, dominant pool, pool balances, sprout, sapling, orchard, ironwood, inflation bugs, counterfeiting, turnstile, hidden inflation, formal verification, balance integrity, quantum recoverability">
+<meta name="description" content="How private Zcash payments became practical on phones, when each pool held the most ZEC and how turnstiles and formal verification protect the supply.">
+<meta property="og:title" content="Shielded pools · From Sprout to Ironwood · ZEC Desk">
+<meta property="og:description" content="How private Zcash payments became practical on phones, when each pool held the most ZEC and how turnstiles and formal verification protect the supply.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zecdesk.com/assets/img/og.png">
+<meta property="og:url" content="https://zecdesk.com/shielded-pools.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zecdesk.com/assets/img/og.png">
+<link rel="canonical" href="https://zecdesk.com/shielded-pools.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=b22953a3d3">
+<script src="assets/js/site.js?v=ba4362e93e" defer></script>
+</head>
+<body data-page="shielded-pools" class="pg-shielded-pools">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="index.html#market"><b>ZEC</b> <span data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994.24</span> <span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1.6%</span> <small>24h</small></a>
+    <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share" data-asof="2027-01-01T23:43:41+00:00">1.79%</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</span></a>
+  </div>
+  <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a> · <a href="about.html#privacy">Privacy</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Desk home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name" lang="en">ZEC Desk<small>For prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <div class="understand-links">
+          <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+          <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+          <a href="pqai.html" data-nav="pqai"><b>PQAI readiness</b><span>Post-quantum and AI safety</span></a>
+          <a href="shielded-pools.html" data-nav="shielded-pools" aria-current="page"><b>Shielded pools</b><span>From Sprout to Ironwood</span></a>
+          <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+          <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+          <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+          <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+          <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+          <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+        </div>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+    </nav>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<div class="wrap field-guide">
+  <header class="fg-intro">
+    <div>
+      <p class="eyebrow">Understand Zcash <span>/</span> 1 Jan 2027</p>
+      <h1>Shielded pools</h1>
+      <p class="lede">When Zcash launched in 2016, it combined a fork of Bitcoin’s code with a breakthrough in privacy technology that made “shielded pools” possible. Anyone could verify a fully shielded payment. The sender’s address, the recipient’s address and the amount sent all stayed off the public record.<a class="src" href="#src-zlaunch" title="Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016">2</a><span class="src-sep">,</span><a class="src" href="#src-firstsnarks" title="Zcash Foundation — The first production-scale deployment of zk-SNARKs">3</a><span class="src-sep">,</span><a class="src" href="#src-zecprivacy" title="Z.cash — Shielded and transparent Zcash">4</a></p>
+      <p><strong>This went well beyond the “mixing” techniques used on other blockchains.</strong> Mixers make a public trail of transactions harder to untangle. Zcash was the first blockchain to use a type of zero-knowledge proof called a zk-SNARK at scale. When you receive and spend ZEC within a shielded pool, the blockchain records no direct link between those two payments.<a class="src" href="#src-mixprivacy" title="Electric Coin Co. — Comparing mixers, decoys and shielded payments">5</a><span class="src-sep">,</span><a class="src" href="#src-firstsnarks" title="Zcash Foundation — The first production-scale deployment of zk-SNARKs">3</a><span class="src-sep">,</span><a class="src" href="#src-valueclues" title="Electric Coin Co. — Transaction linkability and public amounts">6</a></p>
+      <p>Over four generations, private payments became practical on phones, shed the trusted setup and gained a machine-checked proof against hidden inflation.<a class="src" href="#src-upsap" title="z.cash — Network upgrade: Sapling">7</a><span class="src-sep">,</span><a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">8</a><span class="src-sep">,</span><a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">9</a></p>
+      <p>A <b>pool</b> is the set of private funds governed by one version of the rules. ZEC is the same currency in all four pools. The network can track the total entering and leaving each pool without publishing individual balances.<a class="src" href="#src-iwturn" title="Project Tachyon — Ironwood and the Orchard supply audit">10</a><span class="src-sep">,</span><a class="src" href="#src-zecprivacy" title="Z.cash — Shielded and transparent Zcash">4</a></p>
+    </div>
+    <aside class="pool-tally">
+      <div><b>Shielded ZEC</b><strong data-live="shielded" data-asof="2027-01-01T23:43:41+00:00">4.90M</strong></div>
+      <a href="#sprout"><span>Sprout</span><b data-live="sprout">12.2K</b></a>
+      <a href="#sapling"><span>Sapling</span><b data-live="sapling">226.2K</b></a>
+      <a href="#orchard"><span>Orchard</span><b data-live="orchard">222.9K</b></a>
+      <a href="#ironwood"><span>Ironwood</span><b data-live="ironwood">4.44M</b></a>
+      <p>Rounded pool balances, including frozen Sprout funds.<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">12</a> <a href="network.html#pools">View the historical chart →</a></p>
+    </aside>
+  </header>
+  <nav aria-label="Four generations of shielded payments" class="pool-epochs">
+    <a href="#sprout"><time datetime="2016-10">2016</time><b>Sprout</b><span>Private payments</span><span class="pool-lead"><small>Largest pool</small>Oct 2016 – Jun 2019</span></a>
+    <a href="#sapling"><time datetime="2018-10">2018</time><b>Sapling</b><span>Mobile wallets</span><span class="pool-lead"><small>Largest pool</small>Jun 2019 – Jan 2025</span></a>
+    <a href="#orchard"><time datetime="2022-05">2022</time><b>Orchard</b><span>No trusted setup</span><span class="pool-lead"><small>Largest pool</small>Jan 2025 – Aug 2026</span></a>
+    <a href="#ironwood"><time datetime="2026-07">2026</time><b>Ironwood</b><span>Verified balance rules</span><span class="pool-lead"><small>Largest pool</small>Aug 2026 – present</span></a>
+  </nav>
+  <div class="pool-method">
+    <p>The largest pool is the one that held the most shielded ZEC. Dates are rounded to the month.<a class="src" href="#src-pooldays" title="ZecHub — Daily balances for Sprout, Sapling, Orchard and Ironwood through 31 Dec 2026 (four supply files)">13</a></p>
+    <details>
+      <summary>How we calculated the dates</summary>
+      <p>We compared each active pool’s last reported balance on days when ZecHub had data for all of them, through 31 Dec 2026. Each range starts or ends in the month the lead changed hands. We omit brief reversals.<a class="src" href="#src-pooldays" title="ZecHub — Daily balances for Sprout, Sapling, Orchard and Ironwood through 31 Dec 2026 (four supply files)">13</a></p>
+    </details>
+  </div>
+  <div class="fg-layout">
+    <nav class="fg-nav" aria-label="On this page">
+      <b>Pool history</b>
+      <a href="#sprout">Sprout</a>
+      <a href="#sapling">Sapling</a>
+      <a href="#orchard">Orchard</a>
+      <a href="#ironwood">Ironwood</a>
+      <b>Supply integrity</b>
+      <a href="#accounting">How turnstiles work</a>
+    </nav>
+    <div class="fg-text">
+      <section id="sprout">
+        <p class="eyebrow">28 Oct 2016 <span>/</span> Spending disabled</p>
+        <h2>Sprout made private payments possible</h2>
+        <p>Zcash launched with Sprout, its first shielded pool. A sender could use a zero-knowledge proof to show that a payment was valid without revealing who paid whom or how much changed hands.<a class="src" href="#src-zlaunch" title="Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016">2</a><span class="src-sep">,</span><a class="src" href="#src-zecprivacy" title="Z.cash — Shielded and transparent Zcash">4</a></p>
+        <p><strong>One payment could take minutes to prepare.</strong> In a test just before launch, a laptop limited to 4 GB of memory took nearly two minutes to generate a single proof. Even a year later, researchers estimated about 40 seconds on a desktop and 3 GB of memory. Those memory demands made shielded payments impractical on phones.<a class="src" href="#src-sproutbench" title="Electric Coin Co. — Hardware requirements and a timed Sprout test payment, 19 Oct 2016">14</a><span class="src-sep">,</span><a class="src" href="#src-sproutmobile" title="Eran Tromer — Desktop proving time and phone memory limits, 30 Sep 2017">15</a></p>
+        <p><strong>A counterfeiting bug is detected.</strong> In March 2018, researchers discovered a flaw in Sprout’s proof system that could have let someone create unauthorized ZEC. The October 2018 Sapling upgrade replaced the affected system and fixed the flaw in Sprout. Developers disclosed it in February 2019 and reported no evidence of exploitation.<a class="src" href="#src-cq2018" title="Z.cash — Disclosure of the vulnerability fixed with Sapling">16</a></p>
+        <p><strong>A separate software bug</strong> affected Sprout in March 2026. Mining pools deployed the patch within three days. Sprout’s <a href="#accounting">turnstile</a> limited how much could leave the pool. In November 2026, NU7 disabled the last transaction format that could spend Sprout funds. The remaining balance is frozen.<a class="src" href="#src-sproutbug" title="Zcash Community Forum — Security disclosure: remediated a vulnerability in Sprout (2026)">17</a><span class="src-sep">,</span><a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">12</a><span class="src-sep">,</span><a class="src" href="#src-nu7block" title="The Block — Zcash&#x27;s NU7 goes live">18</a></p>
+      </section>
+      <section id="sapling">
+        <p class="eyebrow">29 Oct 2018 <span>/</span> Closed to new deposits</p>
+        <h2>Sapling put shielding within reach of phones</h2>
+        <p>With Sapling, a wallet could prepare a shielded payment in as little as a few seconds using just 40 MB of memory. That made it practical for a phone to generate the proof itself. A full viewing key also let owners share payment records with an auditor while keeping sole control over spending.<a class="src" href="#src-upsap" title="z.cash — Network upgrade: Sapling">7</a></p>
+        <p><strong>Why retire it?</strong> Sapling lacks the recovery feature built into Ironwood. If a quantum computer or an AI-assisted discovery defeated today’s cryptography, Sapling owners could be exposed to theft. Zcash stopped new deposits on 17 Dec 2026 to limit how much ZEC faces that risk. Holders can still move to Ironwood, which also has formally verified balance rules.<a class="src" href="#src-zip219" title="ZIP 219 — Closing Sapling to new value">19</a><span class="src-sep">,</span><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">20</a><span class="src-sep">,</span><a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">9</a></p>
+        <p><strong>What holders can do.</strong> Existing funds can still move within Sapling or leave it. A separate proposal would pause Sapling withdrawals from <b>12 Jan 2027</b> until a recovery method is available. The advisory polls close on 5 Jan. This proposed pause applies only to Sapling.<a class="src" href="#src-zip219" title="ZIP 219 — Closing Sapling to new value">19</a><span class="src-sep">,</span><a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">21</a><span class="src-sep">,</span><a class="src" href="#src-slgov" title="Shielded Labs governance portal — Sapling pause polls: coinholders close 5 Jan, 18:00 UTC; ZCAP and panels 5 Jan, 23:59 UTC (checked 26 Dec 2026)">22</a> <a href="pqai.html#older-pools">How to move older balances</a></p>
+      </section>
+      <section id="orchard">
+        <p class="eyebrow">31 May 2022 <span>/</span> No new deposits or payments to others</p>
+        <h2>Orchard removed the trusted setup</h2>
+        <p>Earlier proof systems needed a special ceremony to generate public parameters. That <a href="critiques.html#trusted-setup">trusted setup was one of the biggest criticisms of early Zcash</a>. Holders had to trust that at least one participant had destroyed their share of the secret material. With Halo 2, Orchard no longer needed a ceremony.<a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">8</a><span class="src-sep">,</span><a class="src" href="#src-halopaper" title="Bowe, Grigg and Hopwood — Halo: Recursive Proof Composition without a Trusted Setup (2019)">23</a><span class="src-sep">,</span><a class="src" href="#src-orchardreview" title="Shielded Labs — Four questions about the Orchard vulnerability">24</a></p>
+        <p>The same upgrade introduced Unified Addresses. One address could offer several ways to receive ZEC, and the sender’s wallet could choose the most private one it supported.<a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">8</a><span class="src-sep">,</span><a class="src" href="#src-zip316" title="ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)">25</a></p>
+        <p><strong>Shielded use took off in 2025.</strong> The Zashi wallet, now called Zodl, used Orchard by default. People could send private payments from a phone without having to choose a pool or understand how the proofs worked. Just before Orchard launched, Sprout and Sapling together held about 837,000 ZEC. By the end of 2025, Orchard alone held more than five times that much.<a class="src" href="#src-zashistart" title="Electric Coin Co. — Meet Zashi, a new mobile wallet for Zcash (2024)">26</a><span class="src-sep">,</span><a class="src" href="#src-zodlrename" title="ZODL — Zashi is becoming Zodl">27</a><span class="src-sep">,</span><a class="src" href="#src-ironwoodmove" title="Zodl support — Moving your funds to Ironwood">28</a><span class="src-sep">,</span><a class="src" href="#src-pooldays" title="ZecHub — Daily balances for Sprout, Sapling, Orchard and Ironwood through 31 Dec 2026 (four supply files)">13</a></p>
+        <figure class="pool-growth">
+          <table aria-label="Orchard balance and transaction growth in 2025">
+            <thead><tr><th scope="col">Orchard</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">Growth</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ZEC at year-end</th><td>938,735</td><td>4.41M</td><td>4.7×</td></tr>
+              <tr><th scope="row">Transactions</th><td>6,721</td><td>30,754</td><td>4.6×</td></tr>
+            </tbody>
+          </table>
+          <figcaption>We counted transactions involving Orchard in the final four reporting weeks of each year. One person can make many payments, so these counts show how much use grew without revealing how many people used the pool.<a class="src" href="#src-pooldays" title="ZecHub — Daily balances for Sprout, Sapling, Orchard and Ironwood through 31 Dec 2026 (four supply files)">13</a><span class="src-sep">,</span><a class="src" href="#src-orchardactivity" title="ZecHub — Weekly Zcash metrics, Total_Orchard_TXs, last four reporting weeks of 2024 and 2025">29</a></figcaption>
+        </figure>
+        <p><strong>The second counterfeiting bug.</strong> An AI-assisted review uncovered a flaw in Orchard’s payment rules on 29 May 2026. The network paused Orchard on 2 Jun and reopened it with corrected rules on 3 Jun. When Ironwood launched in July, the network stopped new deposits and payments between Orchard users. Owners can still withdraw.<a class="src" href="#src-orchardpost" title="Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)">30</a><span class="src-sep">,</span><a class="src" href="#src-zip257" title="ZIP 257: NU6.2 deployment (Orchard fix)">31</a><span class="src-sep">,</span><a class="src" href="#src-orchardzf" title="Zcash Foundation — Zebra 4.5.3 and 5.0.0: emergency soft fork and NU6.2">32</a><span class="src-sep">,</span><a class="src" href="#src-zip2006" title="ZIP 2006 — Restricting transfers into Orchard">33</a><span class="src-sep">,</span><a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">34</a></p>
+        <aside class="fg-note">
+          <h3>Why researchers think exploitation was unlikely</h3>
+          <p>Shielded Labs and Project Tachyon both judged prior exploitation unlikely. The flaw eluded experts for years. Finding it took a dedicated review with custom tools, and developers worked with miners to close it within days. Anyone who had already created counterfeit ZEC had a strong incentive to cash out quickly. Yet Orchard’s balance grew for much of the time the bug existed.<a class="src" href="#src-orchardreview" title="Shielded Labs — Four questions about the Orchard vulnerability">24</a><span class="src-sep">,</span><a class="src" href="#src-iwturn" title="Project Tachyon — Ironwood and the Orchard supply audit">10</a><span class="src-sep">,</span><a class="src" href="#src-iwcheck" title="Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood">35</a></p>
+          <p><strong>A large counterfeit payout looks especially unlikely.</strong> Between 26 Jul and 28 Dec 2026, Orchard’s balance fell roughly 94%.<a class="src" href="#src-orchardhistory" title="ZecHub and Zebra — Orchard balances, 26 Jul and 28 Dec 2026 (UTC), archived 28 Dec">1</a> With deposits closed, a large counterfeit withdrawal would have made it more likely that the pool would run dry while honest owners still had money in it. The public totals alone can’t prove that every withdrawal was legitimate.<a class="src" href="#src-iwturn" title="Project Tachyon — Ironwood and the Orchard supply audit">10</a><span class="src-sep">,</span><a class="src" href="#src-orchardreview" title="Shielded Labs — Four questions about the Orchard vulnerability">24</a> <a href="#accounting">How the limit works</a></p>
+        </aside>
+      </section>
+      <section id="ironwood">
+        <p class="eyebrow">28 Jul 2026 <span>/</span> Open for deposits and payments</p>
+        <h2>Ironwood added formal verification</h2>
+        <p>Ironwood relaunched Orchard’s corrected design in a new pool with a starting balance of zero. It kept Halo 2 and added <a href="critiques.html#formal-verification">formal verification</a>. Researchers wrote the payment rules in mathematical form and used a computer to check a proof that no sequence of valid payments can create extra ZEC inside the pool.<a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">34</a><span class="src-sep">,</span><a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">9</a><span class="src-sep">,</span><a class="src" href="#src-iwscope" title="The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions">36</a><span class="src-sep">,</span><a class="src" href="#src-iwcheck" title="Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood">35</a></p>
+        <p>As long as the proof’s assumptions hold, <strong>Ironwood’s verified rules can’t contain the kind of flaw that allowed undetectable counterfeiting in Sprout and Orchard.</strong> If a coding error lets an invalid proof through, the public blockchain keeps the evidence. A fundamental break in the underlying cryptography could undermine those guarantees. That’s why Zcash is working on <a href="pqai.html">PQAI protection</a>.<a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">9</a><span class="src-sep">,</span><a class="src" href="#src-iwcheck" title="Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood">35</a><span class="src-sep">,</span><a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">37</a></p>
+        <p><strong>Quantum recoverability was built in from day one.</strong> Ironwood now holds <strong data-live="pct_ironwood_sh">91%</strong> of shielded ZEC. Even the first payment you received there carries the information you’ll need, along with your keys, to prove ownership under the proposed new rules. Once the network switches, a compatible wallet can update your spending keys when you’re ready to spend. You won’t need to move your savings by a deadline.<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">38</a><span class="src-sep">,</span><a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">37</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">39</a> <a href="pqai.html#wallet">What your wallet will do</a></p>
+      </section>
+      <section id="accounting">
+        <p class="eyebrow">Public accounting</p>
+        <h2>How does a turnstile protect the supply?</h2>
+        <p>Each shielded pool has a public running balance. Anyone can add up what went in and subtract what came out. The network rejects a block if it would take any pool below zero. That rule is called the <strong>turnstile</strong>. Money that changes hands inside the pool still counts toward the same total.<a class="src" href="#src-zip209" title="ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances">40</a><span class="src-sep">,</span><a class="src" href="#src-iwturn" title="Project Tachyon — Ironwood and the Orchard supply audit">10</a></p>
+        <figure class="pool-math" aria-label="Example of a pool with a counterfeit withdrawal">
+          <div><span>Deposited</span><b>100 ZEC</b></div>
+          <span aria-hidden="true">−</span>
+          <div><span>False claim paid</span><b>10 ZEC</b></div>
+          <span aria-hidden="true">=</span>
+          <div><span>Left to withdraw</span><b>90 ZEC</b></div>
+          <figcaption>Suppose 100 ZEC entered a pool and nothing else came in. At most 100 ZEC could ever leave, even if a bug created additional private claims.</figcaption>
+        </figure>
+        <p><strong>Who would bear the loss?</strong> If a counterfeit claim took 10 ZEC first, honest owners would still have claims for 100 ZEC but could withdraw only 90 ZEC between them. The turnstile limits the damage to the pool. It can’t tell which claims inside are genuine or how much anyone lost in the past.<a class="src" href="#src-iwturn" title="Project Tachyon — Ironwood and the Orchard supply audit">10</a><span class="src-sep">,</span><a class="src" href="#src-orchardreview" title="Shielded Labs — Four questions about the Orchard vulnerability">24</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-orchardhistory"><a href="https://github.com/QwQiao/zec-ir/blob/b109c8c27839cfff8968d30bd6ae7d47e1c7c011/data/history.json" rel="noopener" target="_blank">ZecHub and Zebra — Orchard balances, 26 Jul and 28 Dec 2026 (UTC), archived 28 Dec</a></li><li id="src-zlaunch"><a href="https://zodl.com/zcash-sprout-launch/" rel="noopener" target="_blank">Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016</a></li><li id="src-firstsnarks"><a href="https://zfnd.org/a-new-network-stack-for-zcash/" rel="noopener" target="_blank">Zcash Foundation — The first production-scale deployment of zk-SNARKs</a></li><li id="src-zecprivacy"><a href="https://z.cash/learn/what-is-the-difference-between-shielded-and-transparent-zcash/" rel="noopener" target="_blank">Z.cash — Shielded and transparent Zcash</a></li><li id="src-mixprivacy"><a href="https://zodl.com/not-private-enough-mixers-and-decoys-wont-protect-you-for-long/" rel="noopener" target="_blank">Electric Coin Co. — Comparing mixers, decoys and shielded payments</a></li><li id="src-valueclues"><a href="https://zodl.com/transaction-linkability/" rel="noopener" target="_blank">Electric Coin Co. — Transaction linkability and public amounts</a></li><li id="src-upsap"><a href="https://z.cash/upgrade/sapling/" rel="noopener" target="_blank">z.cash — Network upgrade: Sapling</a></li><li id="src-upnu5"><a href="https://z.cash/upgrade/nu5/" rel="noopener" target="_blank">z.cash — Network upgrade: NU5</a></li><li id="src-iwbalance"><a href="https://tachyon.z.cash/blog/ironwood-verification-complete/" rel="noopener" target="_blank">Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)</a></li><li id="src-iwturn"><a href="https://tachyon.z.cash/blog/auditing-orchard-supply/" rel="noopener" target="_blank">Project Tachyon — Ironwood and the Orchard supply audit</a></li><li id="src-node"><a href="https://mainnet.zcashexplorer.app/api" rel="noopener" target="_blank">Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)</a> — Primary chain data, read live</li><li id="src-zip259"><a href="https://zips.z.cash/zip-0259" rel="noopener" target="_blank">ZIP 259: NU7 deployment</a></li><li id="src-pooldays"><a href="https://github.com/ZecHub/zechub-wiki/tree/0caaf7eb359d05d6d0bbc5e3be1ca318f0e5d244/public/data/zcash" rel="noopener" target="_blank">ZecHub — Daily balances for Sprout, Sapling, Orchard and Ironwood through 31 Dec 2026 (four supply files)</a></li><li id="src-sproutbench"><a href="https://zodl.com/software-usability-and-hardware-requirements/" rel="noopener" target="_blank">Electric Coin Co. — Hardware requirements and a timed Sprout test payment, 19 Oct 2016</a></li><li id="src-sproutmobile"><a href="https://github.com/ZcashFoundation/GrantProposals-2017Q4/issues/16" rel="noopener" target="_blank">Eran Tromer — Desktop proving time and phone memory limits, 30 Sep 2017</a></li><li id="src-cq2018"><a href="https://z.cash/zcash-counterfeiting-vulnerability-successfully-remediated/" rel="noopener" target="_blank">Z.cash — Disclosure of the vulnerability fixed with Sapling</a> — 5 Feb 2019</li><li id="src-sproutbug"><a href="https://forum.zcashcommunity.com/t/security-disclosure-we-remediated-a-vulnerability-in-sprout/55180" rel="noopener" target="_blank">Zcash Community Forum — Security disclosure: remediated a vulnerability in Sprout (2026)</a></li><li id="src-nu7block"><a href="https://www.theblock.co/news/defi/2026-11-06-zcashs-nu7-goes-live-435807" rel="noopener" target="_blank">The Block — Zcash&#x27;s NU7 goes live</a></li><li id="src-zip219"><a href="https://zips.z.cash/zip-0219" rel="noopener" target="_blank">ZIP 219 — Closing Sapling to new value</a></li><li id="src-zip280"><a href="https://zips.z.cash/zip-0280" rel="noopener" target="_blank">ZIP 280: NU8 deployment</a></li><li id="src-saplingpause"><a href="https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414" rel="noopener" target="_blank">Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)</a></li><li id="src-slgov"><a href="https://governance.shieldedlabs.net/" rel="noopener" target="_blank">Shielded Labs governance portal — Sapling pause polls: coinholders close 5 Jan, 18:00 UTC; ZCAP and panels 5 Jan, 23:59 UTC (checked 26 Dec 2026)</a></li><li id="src-halopaper"><a href="https://eprint.iacr.org/2019/1021" rel="noopener" target="_blank">Bowe, Grigg and Hopwood — Halo: Recursive Proof Composition without a Trusted Setup (2019)</a></li><li id="src-orchardreview"><a href="https://shieldedlabs.net/four-questions-about-the-orchard-vulnerability/" rel="noopener" target="_blank">Shielded Labs — Four questions about the Orchard vulnerability</a></li><li id="src-zip316"><a href="https://zips.z.cash/zip-0316" rel="noopener" target="_blank">ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)</a></li><li id="src-zashistart"><a href="https://zodl.com/meet-zashi-eccs-new-mobile-wallet-for-zcash/" rel="noopener" target="_blank">Electric Coin Co. — Meet Zashi, a new mobile wallet for Zcash (2024)</a></li><li id="src-zodlrename"><a href="https://zodl.com/zashi-is-becoming-zodl/" rel="noopener" target="_blank">ZODL — Zashi is becoming Zodl</a></li><li id="src-ironwoodmove"><a href="https://support.zodl.com/article/42-moving-your-funds-to-ironwood" rel="noopener" target="_blank">Zodl support — Moving your funds to Ironwood</a></li><li id="src-orchardactivity"><a href="https://github.com/ZecHub/zechub-wiki/blob/0caaf7eb359d05d6d0bbc5e3be1ca318f0e5d244/public/data/zcash/ZecHubWeeklyZECmetrics.csv" rel="noopener" target="_blank">ZecHub — Weekly Zcash metrics, Total_Orchard_TXs, last four reporting weeks of 2024 and 2025</a></li><li id="src-orchardpost"><a href="https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015" rel="noopener" target="_blank">Zcash Forum — Zooko Wilcox, Jason McGee, Taylor Hornby: The Orchard Counterfeiting Vulnerability, and Next Steps (4 Jun 2026)</a></li><li id="src-zip257"><a href="https://zips.z.cash/zip-0257" rel="noopener" target="_blank">ZIP 257: NU6.2 deployment (Orchard fix)</a></li><li id="src-orchardzf"><a href="https://zfnd.org/zebra-4-5-3-and-5-0-0-emergency-soft-fork-and-nu6-2-activation/" rel="noopener" target="_blank">Zcash Foundation — Zebra 4.5.3 and 5.0.0: emergency soft fork and NU6.2</a></li><li id="src-zip2006"><a href="https://zips.z.cash/zip-2006" rel="noopener" target="_blank">ZIP 2006 — Restricting transfers into Orchard</a></li><li id="src-nu63"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — Network Upgrade 6.3 (Ironwood)</a></li><li id="src-iwcheck"><a href="https://tachyon.z.cash/blog/detecting-counterfeiting-in-zcash/" rel="noopener" target="_blank">Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood</a></li><li id="src-iwscope"><a href="https://zcash.github.io/ironwood/formal-verification/guide.html" rel="noopener" target="_blank">The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions</a></li><li id="src-pqplan"><a href="https://zakura.com/pq/" rel="noopener" target="_blank">Zakura — Post-quantum Zcash, the NU9 plan and target</a></li><li id="src-zip2005"><a href="https://zips.z.cash/zip-2005" rel="noopener" target="_blank">ZIP 2005: Ironwood Quantum Recoverability</a></li><li id="src-pqhinoki"><a href="https://zakura.com/pq/hinoki/" rel="noopener" target="_blank">Zakura — Hinoki, key switches and note encryption</a></li><li id="src-zip209"><a href="https://zips.z.cash/zip-0209" rel="noopener" target="_blank">ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances</a> — Defines each shielded pool&#x27;s balance as the negated sum of the per-transaction valueBalance fields (valueBalanceSapling etc.), which are public in every transaction</li></ol></div></section>
+</main>
+<footer class="site-foot" lang="en">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">ZEC Desk<small style="color:#8f8580">For prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a></p>
+        <p class="small" style="max-width:30em"><a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="pqai.html">PQAI readiness</a></li><li><a href="shielded-pools.html">Shielded pools</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Independently run.</b> ZEC holders built this site for fellow holders and prospective investors. We are not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation. We use it only to name the network.</p>
+      <p><b>Not investment advice.</b> ZecDesk.com and any related websites and social accounts provide information for educational purposes only. We offer no financial, legal or tax advice and make no offer or solicitation to buy or sell any asset. ZEC has been highly volatile. You could lose your entire investment. Risk only what you can afford to lose. Do your own research and weigh each decision against your financial circumstances and tolerance for risk.</p>
+      We cite and date our sources, but information can be wrong or out of date. Check the primary source before relying on it. Live figures from public services including CoinGecko, a public Zcash node explorer and Blockchair may lag or be unavailable.
+      <br>Last built <span class="num">1 January 2027</span>.<br>
+      <div id="analytics-settings" hidden>
+        <label for="analytics-cookies"></label>
+        <select id="analytics-cookies" autocomplete="off" aria-describedby="analytics-note"></select>
+        <span id="analytics-note"></span> <a href="about.html#privacy"></a>
+      </div>
+      <a href="https://github.com/zecdesk/zecdesk/issues/new?title=Error%20on%20shielded-pools.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

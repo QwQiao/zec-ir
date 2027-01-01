@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
+  function readChoice() {
+    if (gpc) return 'denied';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
+  gtag('consent', 'default', {
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('index' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const select = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
+    }
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
+      apply(value);
+      if (value === 'regional') location.reload();
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>
+
+<link rel="alternate" hreflang="en" href="https://zecdesk.com/">
+<link rel="alternate" hreflang="es" href="https://zecdesk.com/es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://zecdesk.com/pt.html">
+<link rel="alternate" hreflang="tr" href="https://zecdesk.com/tr.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://zecdesk.com/zh.html">
+<link rel="alternate" hreflang="ja" href="https://zecdesk.com/ja.html">
+<link rel="alternate" hreflang="ko" href="https://zecdesk.com/ko.html">
+<link rel="alternate" hreflang="ru" href="https://zecdesk.com/ru.html">
+<link rel="alternate" hreflang="de" href="https://zecdesk.com/de.html">
+<link rel="alternate" hreflang="fr" href="https://zecdesk.com/fr.html">
+<link rel="alternate" hreflang="x-default" href="https://zecdesk.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · ZEC Desk (independently run)</title>
+<meta name="description" content="Why Zcash, and why now? Explore private digital cash, live market data, the supply schedule, network upgrades and risks.">
+<meta property="og:title" content="Overview · ZEC Desk">
+<meta property="og:description" content="Why Zcash, and why now? Explore private digital cash, live market data, the supply schedule, network upgrades and risks.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zecdesk.com/assets/img/og/index.png">
+<meta property="og:url" content="https://zecdesk.com/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zecdesk.com/assets/img/og/index.png">
+<link rel="canonical" href="https://zecdesk.com/">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=b22953a3d3">
+<script src="assets/js/site.js?v=ba4362e93e" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZEC Desk (independently run)","url":"https://zecdesk.com/","description":"Independently run, unaffiliated investor-relations site for Zcash (ZEC). Not investment advice."}</script>
+</head>
+<body data-page="overview" class="pg-index">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="#market"><b>ZEC</b> <span data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994.24</span> <span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1.6%</span> <small>24h</small></a>
+    <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share" data-asof="2027-01-01T23:43:41+00:00">1.79%</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</span></a>
+  </div>
+  <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a> · <a href="about.html#privacy">Privacy</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Desk home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name" lang="en">ZEC Desk<small>For prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index" aria-current="page">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <div class="understand-links">
+          <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+          <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+          <a href="pqai.html" data-nav="pqai"><b>PQAI readiness</b><span>Post-quantum and AI safety</span></a>
+          <a href="shielded-pools.html" data-nav="shielded-pools"><b>Shielded pools</b><span>From Sprout to Ironwood</span></a>
+          <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+          <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+          <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+          <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+          <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+          <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+        </div>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+    </nav>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="zec-intro" id="start">
+  <div class="wrap">
+    <div class="zec-pitch">
+      <p class="eyebrow">Zcash · ZEC · Since 2016</p>
+      <h1>Encrypted money <em>for the world</em></h1>
+    </div>
+    <div class="zec-intro-copy">
+      <p class="lede">Zcash (ZEC) is encrypted digital cash. Like Bitcoin, it has a supply cap of 21&nbsp;million coins. You can choose between public and shielded payments.<a class="src" href="#src-eccfr" title="Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)">3</a><span class="src-sep">,</span><a class="src" href="#src-zecprivacy" title="Z.cash — Shielded and transparent Zcash">4</a></p>
+      <p class="lede">New to ZEC? Start with <a href="#thesis">why Zcash</a> and <a href="#why-now">why now</a>, then see <a href="#opportunity">the total addressable market</a>, <a href="critiques.html">the common critiques</a> and <a href="invest.html">how to get exposure</a>.</p>
+      <p class="lede">Already hold it? Follow <a href="network.html">the network numbers</a>, <a href="roadmap.html">the roadmap</a>, <a href="governance.html#process">coinholder votes</a> and <a href="calendar.html">upcoming dates</a>.</p>
+    </div>
+    <div class="zec-snapshot">
+      <div class="statstrip">
+        <div class="stat">
+          <div class="l">Price · USD</div>
+          <div class="v" data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994.24</div>
+          <div class="d"><span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1.6%</span> 24h</div>
+          <div class="d"><span data-live="chg1y" data-asof="2027-01-01T23:42:55.000Z">+89.7%</span> 1y</div>
+          <a class="zec-trend" href="#market" aria-label="Price over three years. Open price chart."><svg class="spark" id="spPx" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 31.8L0.1 31.8L0.3 31.9L0.4 31.9L0.6 31.9L0.7 31.9L0.9 31.9L1.0 31.9L1.2 32.0L1.3 31.9L1.5 31.9L1.6 31.9L1.8 31.9L1.9 31.9L2.0 31.9L2.2 31.9L2.3 31.9L2.5 31.9L2.6 31.9L2.8 31.9L2.9 31.9L3.1 31.9L3.2 31.9L3.4 31.9L3.5 31.9L3.6 31.9L3.8 31.9L3.9 31.9L4.1 31.9L4.2 31.9L4.4 31.9L4.5 31.9L4.7 31.9L4.8 31.9L5.0 31.9L5.1 31.9L5.3 32.0L5.4 32.0L5.5 32.0L5.7 31.9L5.8 32.0L6.0 32.0L6.1 31.9L6.3 32.0L6.4 31.9L6.6 31.9L6.7 31.9L6.9 31.9L7.0 31.9L7.2 31.8L7.3 31.9L7.4 31.9L7.6 31.8L7.7 31.8L7.9 31.8L8.0 31.8L8.2 31.8L8.3 31.8L8.5 31.8L8.6 31.8L8.8 31.8L8.9 31.7L9.1 31.8L9.2 31.7L9.3 31.8L9.5 31.7L9.6 31.7L9.8 31.7L9.9 31.7L10.1 31.7L10.2 31.7L10.4 31.7L10.5 31.7L10.7 31.7L10.8 31.8L10.9 31.8L11.1 31.8L11.2 31.8L11.4 31.9L11.5 31.8L11.7 31.8L11.8 31.8L12.0 31.8L12.1 31.8L12.3 31.8L12.4 31.8L12.6 31.8L12.7 31.8L12.8 31.8L13.0 31.8L13.1 31.8L13.3 31.8L13.4 31.8L13.6 31.8L13.7 31.8L13.9 31.8L14.0 31.8L14.2 31.8L14.3 31.8L14.5 31.8L14.6 31.8L14.7 31.8L14.9 31.9L15.0 32.0L15.2 31.9L15.3 31.9L15.5 31.9L15.6 31.9L15.8 31.9L15.9 31.9L16.1 31.9L16.2 31.9L16.4 31.9L16.5 31.9L16.6 31.9L16.8 31.9L16.9 31.9L17.1 31.9L17.2 31.9L17.4 31.9L17.5 31.9L17.7 31.9L17.8 31.9L18.0 31.9L18.1 31.9L18.2 31.9L18.4 31.9L18.5 31.9L18.7 31.9L18.8 31.9L19.0 31.9L19.1 31.9L19.3 31.9L19.4 31.9L19.6 31.9L19.7 31.9L19.9 31.9L20.0 31.9L20.1 31.9L20.3 31.9L20.4 31.9L20.6 31.9L20.7 31.9L20.9 31.9L21.0 31.8L21.2 31.8L21.3 31.8L21.5 31.8L21.6 31.8L21.8 31.8L21.9 31.8L22.0 31.8L22.2 31.8L22.3 31.9L22.5 31.9L22.6 31.8L22.8 31.8L22.9 31.8L23.1 31.9L23.2 31.9L23.4 31.9L23.5 31.9L23.6 31.9L23.8 31.9L23.9 31.9L24.1 31.9L24.2 31.9L24.4 31.9L24.5 31.9L24.7 32.0L24.8 32.0L25.0 32.0L25.1 32.0L25.3 32.0L25.4 32.0L25.5 32.0L25.7 32.0L25.8 32.0L26.0 32.0L26.1 32.0L26.3 32.0L26.4 32.0L26.6 32.0L26.7 32.0L26.9 32.0L27.0 32.0L27.2 32.0L27.3 32.0L27.4 32.0L27.6 32.0L27.7 31.9L27.9 31.9L28.0 31.9L28.2 31.9L28.3 31.8L28.5 31.8L28.6 31.8L28.8 31.8L28.9 31.8L29.1 31.8L29.2 31.8L29.3 31.8L29.5 31.7L29.6 31.8L29.8 31.8L29.9 31.8L30.1 31.8L30.2 31.7L30.4 31.8L30.5 31.7L30.7 31.7L30.8 31.7L30.9 31.7L31.1 31.7L31.2 31.7L31.4 31.7L31.5 31.8L31.7 31.8L31.8 31.8L32.0 31.7L32.1 31.7L32.3 31.6L32.4 31.6L32.6 31.6L32.7 31.5L32.8 31.6L33.0 31.6L33.1 31.5L33.3 31.6L33.4 31.5L33.6 31.6L33.7 31.6L33.9 31.6L34.0 31.6L34.2 31.6L34.3 31.6L34.5 31.5L34.6 31.6L34.7 31.7L34.9 31.7L35.0 31.7L35.2 31.7L35.3 31.7L35.5 31.7L35.6 31.8L35.8 31.8L35.9 31.8L36.1 31.8L36.2 31.8L36.4 31.8L36.5 31.8L36.6 31.8L36.8 31.8L36.9 31.8L37.1 31.8L37.2 31.8L37.4 31.8L37.5 31.8L37.7 31.8L37.8 31.8L38.0 31.8L38.1 31.8L38.2 31.8L38.4 31.8L38.5 31.8L38.7 31.8L38.8 31.8L39.0 31.8L39.1 31.8L39.3 31.8L39.4 31.8L39.6 31.8L39.7 31.8L39.9 31.8L40.0 31.8L40.1 31.9L40.3 31.9L40.4 31.8L40.6 31.8L40.7 31.8L40.9 31.8L41.0 31.8L41.2 31.8L41.3 31.7L41.5 31.7L41.6 31.7L41.8 31.7L41.9 31.7L42.0 31.6L42.2 31.7L42.3 31.7L42.5 31.7L42.6 31.7L42.8 31.7L42.9 31.6L43.1 31.6L43.2 31.6L43.4 31.7L43.5 31.7L43.6 31.7L43.8 31.6L43.9 31.6L44.1 31.6L44.2 31.6L44.4 31.7L44.5 31.6L44.7 31.7L44.8 31.7L45.0 31.7L45.1 31.6L45.3 31.5L45.4 31.5L45.5 31.5L45.7 31.5L45.8 31.5L46.0 31.5L46.1 31.6L46.3 31.6L46.4 31.7L46.6 31.6L46.7 31.5L46.9 31.5L47.0 31.5L47.2 31.6L47.3 31.6L47.4 31.5L47.6 31.5L47.7 31.4L47.9 31.4L48.0 31.5L48.2 31.4L48.3 31.3L48.5 31.3L48.6 31.3L48.8 31.2L48.9 31.2L49.1 31.0L49.2 31.0L49.3 31.1L49.5 31.0L49.6 31.0L49.8 31.0L49.9 31.0L50.1 31.3L50.2 31.3L50.4 31.2L50.5 31.2L50.7 31.2L50.8 31.3L50.9 31.3L51.1 31.3L51.2 31.3L51.4 31.4L51.5 31.4L51.7 31.3L51.8 31.4L52.0 31.3L52.1 31.1L52.3 31.1L52.4 31.0L52.6 31.1L52.7 31.2L52.8 31.2L53.0 31.2L53.1 31.3L53.3 31.3L53.4 31.3L53.6 31.2L53.7 31.2L53.9 31.2L54.0 31.3L54.2 31.2L54.3 31.4L54.5 31.4L54.6 31.5L54.7 31.4L54.9 31.4L55.0 31.5L55.2 31.4L55.3 31.4L55.5 31.3L55.6 31.3L55.8 31.3L55.9 31.4L56.1 31.5L56.2 31.5L56.4 31.4L56.5 31.4L56.6 31.4L56.8 31.5L56.9 31.5L57.1 31.5L57.2 31.5L57.4 31.6L57.5 31.6L57.7 31.5L57.8 31.5L58.0 31.6L58.1 31.7L58.2 31.7L58.4 31.7L58.5 31.7L58.7 31.8L58.8 31.8L59.0 31.8L59.1 31.7L59.3 31.7L59.4 31.7L59.6 31.7L59.7 31.7L59.9 31.7L60.0 31.7L60.1 31.7L60.3 31.7L60.4 31.7L60.6 31.7L60.7 31.7L60.9 31.7L61.0 31.7L61.2 31.7L61.3 31.7L61.5 31.7L61.6 31.7L61.8 31.7L61.9 31.6L62.0 31.6L62.2 31.6L62.3 31.7L62.5 31.7L62.6 31.7L62.8 31.7L62.9 31.7L63.1 31.7L63.2 31.8L63.4 31.8L63.5 31.8L63.6 31.8L63.8 31.8L63.9 31.7L64.1 31.7L64.2 31.7L64.4 31.7L64.5 31.7L64.7 31.7L64.8 31.7L65.0 31.8L65.1 31.8L65.3 31.8L65.4 31.7L65.5 31.7L65.7 31.6L65.8 31.6L66.0 31.7L66.1 31.7L66.3 31.6L66.4 31.6L66.6 31.6L66.7 31.6L66.9 31.6L67.0 31.6L67.2 31.6L67.3 31.7L67.4 31.7L67.6 31.7L67.7 31.7L67.9 31.7L68.0 31.7L68.2 31.7L68.3 31.8L68.5 31.8L68.6 31.8L68.8 31.8L68.9 31.8L69.1 31.8L69.2 31.8L69.3 31.8L69.5 31.8L69.6 31.7L69.8 31.7L69.9 31.7L70.1 31.7L70.2 31.7L70.4 31.7L70.5 31.7L70.7 31.7L70.8 31.7L70.9 31.6L71.1 31.7L71.2 31.7L71.4 31.7L71.5 31.7L71.7 31.6L71.8 31.6L72.0 31.6L72.1 31.6L72.3 31.5L72.4 31.5L72.6 31.5L72.7 31.5L72.8 31.6L73.0 31.6L73.1 31.6L73.3 31.6L73.4 31.6L73.6 31.6L73.7 31.6L73.9 31.6L74.0 31.4L74.2 31.5L74.3 31.4L74.5 31.3L74.6 31.3L74.7 31.4L74.9 31.4L75.0 31.4L75.2 31.5L75.3 31.4L75.5 31.4L75.6 31.3L75.8 31.3L75.9 31.4L76.1 31.5L76.2 31.5L76.4 31.4L76.5 31.4L76.6 31.4L76.8 31.4L76.9 31.4L77.1 31.5L77.2 31.5L77.4 31.5L77.5 31.5L77.7 31.5L77.8 31.6L78.0 31.6L78.1 31.6L78.2 31.6L78.4 31.6L78.5 31.6L78.7 31.6L78.8 31.6L79.0 31.6L79.1 31.6L79.3 31.6L79.4 31.6L79.6 31.6L79.7 31.6L79.9 31.7L80.0 31.6L80.1 31.6L80.3 31.6L80.4 31.6L80.6 31.6L80.7 31.6L80.9 31.5L81.0 31.6L81.2 31.6L81.3 31.6L81.5 31.6L81.6 31.6L81.8 31.5L81.9 31.5L82.0 31.5L82.2 31.5L82.3 31.5L82.5 31.5L82.6 31.5L82.8 31.5L82.9 31.5L83.1 31.6L83.2 31.6L83.4 31.6L83.5 31.6L83.6 31.6L83.8 31.6L83.9 31.6L84.1 31.6L84.2 31.7L84.4 31.7L84.5 31.7L84.7 31.7L84.8 31.7L85.0 31.7L85.1 31.7L85.3 31.6L85.4 31.6L85.5 31.6L85.7 31.6L85.8 31.7L86.0 31.6L86.1 31.6L86.3 31.7L86.4 31.7L86.6 31.7L86.7 31.7L86.9 31.7L87.0 31.7L87.2 31.6L87.3 31.6L87.4 31.5L87.6 31.5L87.7 31.6L87.9 31.6L88.0 31.5L88.2 31.6L88.3 31.6L88.5 31.6L88.6 31.6L88.8 31.6L88.9 31.6L89.1 31.6L89.2 31.6L89.3 31.6L89.5 31.6L89.6 31.5L89.8 31.4L89.9 31.4L90.1 31.4L90.2 31.5L90.4 31.5L90.5 31.4L90.7 31.4L90.8 31.4L90.9 31.4L91.1 31.4L91.2 31.4L91.4 31.4L91.5 31.4L91.7 31.4L91.8 31.4L92.0 31.4L92.1 31.3L92.3 31.3L92.4 31.3L92.6 31.3L92.7 31.3L92.8 31.2L93.0 31.0L93.1 31.0L93.3 30.2L93.4 29.9L93.6 30.0L93.7 29.4L93.9 29.3L94.0 29.5L94.2 30.0L94.3 29.1L94.5 28.5L94.6 28.0L94.7 27.0L94.9 27.6L95.0 27.8L95.2 27.8L95.3 28.1L95.5 28.5L95.6 28.3L95.8 28.3L95.9 28.0L96.1 27.4L96.2 27.5L96.4 28.0L96.5 27.9L96.6 27.4L96.8 27.3L96.9 26.2L97.1 26.1L97.2 26.6L97.4 25.9L97.5 26.0L97.7 24.9L97.8 24.7L98.0 24.7L98.1 24.5L98.2 24.2L98.4 23.5L98.5 22.6L98.7 20.4L98.8 21.3L99.0 21.1L99.1 22.7L99.3 24.0L99.4 23.0L99.6 22.7L99.7 21.3L99.9 19.9L100.0 19.5L100.1 21.0L100.3 20.9L100.4 20.0L100.6 19.9L100.7 22.4L100.9 22.8L101.0 21.8L101.2 22.7L101.3 23.0L101.5 22.6L101.6 23.4L101.8 24.0L101.9 23.9L102.0 24.4L102.2 26.0L102.3 26.5L102.5 26.1L102.6 25.6L102.8 25.8L102.9 26.1L103.1 26.1L103.2 24.9L103.4 24.4L103.5 24.9L103.6 24.0L103.8 23.9L103.9 24.2L104.1 24.9L104.2 24.8L104.4 24.9L104.5 25.4L104.7 25.2L104.8 24.2L105.0 24.1L105.1 24.2L105.3 24.2L105.4 24.4L105.5 24.7L105.7 24.1L105.8 24.3L106.0 24.1L106.1 22.9L106.3 22.6L106.4 22.4L106.6 22.6L106.7 23.0L106.9 22.7L107.0 23.4L107.2 22.9L107.3 23.1L107.4 23.1L107.6 23.1L107.7 23.7L107.9 24.6L108.0 24.7L108.2 25.5L108.3 25.4L108.5 24.9L108.6 24.9L108.8 24.1L108.9 24.8L109.1 24.8L109.2 25.0L109.3 25.6L109.5 25.6L109.6 25.9L109.8 25.8L109.9 25.6L110.1 25.6L110.2 25.7L110.4 26.3L110.5 25.6L110.7 25.0L110.8 25.5L110.9 25.9L111.1 26.1L111.2 26.8L111.4 26.7L111.5 26.9L111.7 27.4L111.8 27.7L112.0 28.5L112.1 27.9L112.3 27.9L112.4 28.0L112.6 27.9L112.7 28.0L112.8 27.9L113.0 28.1L113.1 27.4L113.3 26.4L113.4 26.9L113.6 26.9L113.7 26.9L113.9 27.5L114.0 27.5L114.2 27.6L114.3 27.6L114.5 28.1L114.6 28.0L114.7 27.9L114.9 27.9L115.0 28.0L115.2 28.3L115.3 28.3L115.5 28.4L115.6 28.2L115.8 28.3L115.9 27.9L116.1 28.2L116.2 28.5L116.4 28.7L116.5 28.7L116.6 28.4L116.8 28.3L116.9 28.4L117.1 28.5L117.2 28.5L117.4 28.4L117.5 28.1L117.7 27.3L117.8 27.3L118.0 27.8L118.1 28.0L118.2 28.0L118.4 28.4L118.5 28.3L118.7 28.1L118.8 27.9L119.0 28.1L119.1 28.3L119.3 28.4L119.4 28.4L119.6 28.4L119.7 28.2L119.9 27.8L120.0 27.7L120.1 27.9L120.3 28.0L120.4 27.7L120.6 27.8L120.7 27.7L120.9 26.4L121.0 26.4L121.2 25.6L121.3 25.5L121.5 25.5L121.6 25.7L121.8 25.6L121.9 25.8L122.0 26.0L122.2 26.1L122.3 26.3L122.5 26.4L122.6 26.8L122.8 26.6L122.9 26.5L123.1 26.5L123.2 26.0L123.4 25.7L123.5 25.7L123.6 25.8L123.8 25.8L123.9 26.2L124.1 26.3L124.2 25.9L124.4 25.3L124.5 25.2L124.7 24.8L124.8 24.6L125.0 22.9L125.1 22.2L125.3 21.8L125.4 21.1L125.5 21.4L125.7 21.5L125.8 22.1L126.0 21.9L126.1 22.7L126.3 22.0L126.4 22.9L126.6 23.0L126.7 22.5L126.9 22.0L127.0 21.8L127.2 20.0L127.3 20.2L127.4 21.6L127.6 20.8L127.7 20.2L127.9 20.4L128.0 21.9L128.2 22.4L128.3 22.3L128.5 22.6L128.6 22.6L128.8 21.9L128.9 22.4L129.1 21.2L129.2 20.9L129.3 23.9L129.5 25.2L129.6 25.7L129.8 24.3L129.9 23.9L130.1 24.5L130.2 24.8L130.4 24.5L130.5 24.8L130.7 24.6L130.8 23.7L130.9 22.8L131.1 23.1L131.2 23.6L131.4 24.0L131.5 23.6L131.7 23.7L131.8 24.4L132.0 24.2L132.1 24.7L132.3 24.7L132.4 24.7L132.6 24.7L132.7 25.1L132.8 25.4L133.0 24.9L133.1 25.0L133.3 24.7L133.4 24.4L133.6 23.9L133.7 23.8L133.9 23.9L134.0 24.0L134.2 23.5L134.3 23.8L134.5 23.5L134.6 23.2L134.7 23.0L134.9 22.5L135.0 23.2L135.2 22.0L135.3 21.9L135.5 22.7L135.6 22.3L135.8 22.1L135.9 22.3L136.1 22.4L136.2 22.6L136.4 22.9L136.5 23.1L136.6 23.4L136.8 23.4L136.9 23.0L137.1 23.6L137.2 23.8L137.4 23.8L137.5 23.7L137.7 23.9L137.8 23.9L138.0 23.4L138.1 23.5L138.2 23.1L138.4 22.9L138.5 23.1L138.7 23.0L138.8 23.0L139.0 23.0L139.1 23.2L139.3 23.5L139.4 23.3L139.6 23.3L139.7 23.3L139.9 23.4L140.0 23.4L140.1 22.9L140.3 23.0L140.4 22.0L140.6 21.9L140.7 18.9L140.9 17.6L141.0 16.7L141.2 17.1L141.3 18.2L141.5 17.4L141.6 17.5L141.8 17.6L141.9 16.9L142.0 17.0L142.2 16.8L142.3 17.1L142.5 17.4L142.6 14.9L142.8 13.6L142.9 13.5L143.1 9.8L143.2 11.4L143.4 10.7L143.5 9.5L143.6 12.5L143.8 11.0L143.9 11.8L144.1 12.8L144.2 11.0L144.4 12.0L144.5 7.8L144.7 5.4L144.8 3.7L145.0 5.4L145.1 4.6L145.3 5.3L145.4 2.5L145.5 4.8L145.7 4.0L145.8 3.8L146.0 2.0L146.1 3.2L146.3 5.1L146.4 6.3L146.6 5.9L146.7 7.8L146.9 8.5L147.0 8.4L147.2 7.5L147.3 7.8L147.4 7.3L147.6 8.0L147.7 10.6L147.9 10.2L148.0 10.0L148.2 8.9L148.3 10.9L148.5 10.0L148.6 11.3L148.8 9.9L148.9 11.3L149.1 11.7L149.2 11.6L149.3 11.2L149.5 9.3L149.6 8.2L149.8 10.0L149.9 10.7L150.1 10.2L150.2 10.1L150.4 9.7L150.5 8.4L150.7 8.3L150.8 9.9L150.9 9.0L151.1 9.4L151.2 9.7L151.4 11.5L151.5 10.0L151.7 8.6L151.8 8.9L152.0 8.1L152.1 9.2L152.3 10.1L152.4 11.0L152.6 13.2L152.7 14.7L152.8 14.8L153.0 15.2L153.1 16.5L153.3 15.5L153.4 15.7L153.6 14.6L153.7 15.6L153.9 15.9L154.0 18.4L154.2 18.0L154.3 17.7L154.5 18.1L154.6 18.8L154.7 18.2L154.9 19.8L155.0 18.9L155.2 19.1L155.3 18.6L155.5 16.9L155.6 17.2L155.8 18.2L155.9 15.0L156.1 15.6L156.2 17.2L156.4 17.3L156.5 18.8L156.6 18.2L156.8 17.7L156.9 18.6L157.1 19.2L157.2 19.2L157.4 19.1L157.5 20.7L157.7 21.0L157.8 20.4L158.0 20.3L158.1 20.0L158.2 19.9L158.4 20.1L158.5 21.1L158.7 18.0L158.8 19.3L159.0 17.5L159.1 17.5L159.3 17.6L159.4 17.7L159.6 17.3L159.7 16.5L159.9 14.5L160.0 14.1L160 34L0 34Z" fill="#d39500" fill-opacity=".14"/><path d="M0.0 31.8L0.1 31.8L0.3 31.9L0.4 31.9L0.6 31.9L0.7 31.9L0.9 31.9L1.0 31.9L1.2 32.0L1.3 31.9L1.5 31.9L1.6 31.9L1.8 31.9L1.9 31.9L2.0 31.9L2.2 31.9L2.3 31.9L2.5 31.9L2.6 31.9L2.8 31.9L2.9 31.9L3.1 31.9L3.2 31.9L3.4 31.9L3.5 31.9L3.6 31.9L3.8 31.9L3.9 31.9L4.1 31.9L4.2 31.9L4.4 31.9L4.5 31.9L4.7 31.9L4.8 31.9L5.0 31.9L5.1 31.9L5.3 32.0L5.4 32.0L5.5 32.0L5.7 31.9L5.8 32.0L6.0 32.0L6.1 31.9L6.3 32.0L6.4 31.9L6.6 31.9L6.7 31.9L6.9 31.9L7.0 31.9L7.2 31.8L7.3 31.9L7.4 31.9L7.6 31.8L7.7 31.8L7.9 31.8L8.0 31.8L8.2 31.8L8.3 31.8L8.5 31.8L8.6 31.8L8.8 31.8L8.9 31.7L9.1 31.8L9.2 31.7L9.3 31.8L9.5 31.7L9.6 31.7L9.8 31.7L9.9 31.7L10.1 31.7L10.2 31.7L10.4 31.7L10.5 31.7L10.7 31.7L10.8 31.8L10.9 31.8L11.1 31.8L11.2 31.8L11.4 31.9L11.5 31.8L11.7 31.8L11.8 31.8L12.0 31.8L12.1 31.8L12.3 31.8L12.4 31.8L12.6 31.8L12.7 31.8L12.8 31.8L13.0 31.8L13.1 31.8L13.3 31.8L13.4 31.8L13.6 31.8L13.7 31.8L13.9 31.8L14.0 31.8L14.2 31.8L14.3 31.8L14.5 31.8L14.6 31.8L14.7 31.8L14.9 31.9L15.0 32.0L15.2 31.9L15.3 31.9L15.5 31.9L15.6 31.9L15.8 31.9L15.9 31.9L16.1 31.9L16.2 31.9L16.4 31.9L16.5 31.9L16.6 31.9L16.8 31.9L16.9 31.9L17.1 31.9L17.2 31.9L17.4 31.9L17.5 31.9L17.7 31.9L17.8 31.9L18.0 31.9L18.1 31.9L18.2 31.9L18.4 31.9L18.5 31.9L18.7 31.9L18.8 31.9L19.0 31.9L19.1 31.9L19.3 31.9L19.4 31.9L19.6 31.9L19.7 31.9L19.9 31.9L20.0 31.9L20.1 31.9L20.3 31.9L20.4 31.9L20.6 31.9L20.7 31.9L20.9 31.9L21.0 31.8L21.2 31.8L21.3 31.8L21.5 31.8L21.6 31.8L21.8 31.8L21.9 31.8L22.0 31.8L22.2 31.8L22.3 31.9L22.5 31.9L22.6 31.8L22.8 31.8L22.9 31.8L23.1 31.9L23.2 31.9L23.4 31.9L23.5 31.9L23.6 31.9L23.8 31.9L23.9 31.9L24.1 31.9L24.2 31.9L24.4 31.9L24.5 31.9L24.7 32.0L24.8 32.0L25.0 32.0L25.1 32.0L25.3 32.0L25.4 32.0L25.5 32.0L25.7 32.0L25.8 32.0L26.0 32.0L26.1 32.0L26.3 32.0L26.4 32.0L26.6 32.0L26.7 32.0L26.9 32.0L27.0 32.0L27.2 32.0L27.3 32.0L27.4 32.0L27.6 32.0L27.7 31.9L27.9 31.9L28.0 31.9L28.2 31.9L28.3 31.8L28.5 31.8L28.6 31.8L28.8 31.8L28.9 31.8L29.1 31.8L29.2 31.8L29.3 31.8L29.5 31.7L29.6 31.8L29.8 31.8L29.9 31.8L30.1 31.8L30.2 31.7L30.4 31.8L30.5 31.7L30.7 31.7L30.8 31.7L30.9 31.7L31.1 31.7L31.2 31.7L31.4 31.7L31.5 31.8L31.7 31.8L31.8 31.8L32.0 31.7L32.1 31.7L32.3 31.6L32.4 31.6L32.6 31.6L32.7 31.5L32.8 31.6L33.0 31.6L33.1 31.5L33.3 31.6L33.4 31.5L33.6 31.6L33.7 31.6L33.9 31.6L34.0 31.6L34.2 31.6L34.3 31.6L34.5 31.5L34.6 31.6L34.7 31.7L34.9 31.7L35.0 31.7L35.2 31.7L35.3 31.7L35.5 31.7L35.6 31.8L35.8 31.8L35.9 31.8L36.1 31.8L36.2 31.8L36.4 31.8L36.5 31.8L36.6 31.8L36.8 31.8L36.9 31.8L37.1 31.8L37.2 31.8L37.4 31.8L37.5 31.8L37.7 31.8L37.8 31.8L38.0 31.8L38.1 31.8L38.2 31.8L38.4 31.8L38.5 31.8L38.7 31.8L38.8 31.8L39.0 31.8L39.1 31.8L39.3 31.8L39.4 31.8L39.6 31.8L39.7 31.8L39.9 31.8L40.0 31.8L40.1 31.9L40.3 31.9L40.4 31.8L40.6 31.8L40.7 31.8L40.9 31.8L41.0 31.8L41.2 31.8L41.3 31.7L41.5 31.7L41.6 31.7L41.8 31.7L41.9 31.7L42.0 31.6L42.2 31.7L42.3 31.7L42.5 31.7L42.6 31.7L42.8 31.7L42.9 31.6L43.1 31.6L43.2 31.6L43.4 31.7L43.5 31.7L43.6 31.7L43.8 31.6L43.9 31.6L44.1 31.6L44.2 31.6L44.4 31.7L44.5 31.6L44.7 31.7L44.8 31.7L45.0 31.7L45.1 31.6L45.3 31.5L45.4 31.5L45.5 31.5L45.7 31.5L45.8 31.5L46.0 31.5L46.1 31.6L46.3 31.6L46.4 31.7L46.6 31.6L46.7 31.5L46.9 31.5L47.0 31.5L47.2 31.6L47.3 31.6L47.4 31.5L47.6 31.5L47.7 31.4L47.9 31.4L48.0 31.5L48.2 31.4L48.3 31.3L48.5 31.3L48.6 31.3L48.8 31.2L48.9 31.2L49.1 31.0L49.2 31.0L49.3 31.1L49.5 31.0L49.6 31.0L49.8 31.0L49.9 31.0L50.1 31.3L50.2 31.3L50.4 31.2L50.5 31.2L50.7 31.2L50.8 31.3L50.9 31.3L51.1 31.3L51.2 31.3L51.4 31.4L51.5 31.4L51.7 31.3L51.8 31.4L52.0 31.3L52.1 31.1L52.3 31.1L52.4 31.0L52.6 31.1L52.7 31.2L52.8 31.2L53.0 31.2L53.1 31.3L53.3 31.3L53.4 31.3L53.6 31.2L53.7 31.2L53.9 31.2L54.0 31.3L54.2 31.2L54.3 31.4L54.5 31.4L54.6 31.5L54.7 31.4L54.9 31.4L55.0 31.5L55.2 31.4L55.3 31.4L55.5 31.3L55.6 31.3L55.8 31.3L55.9 31.4L56.1 31.5L56.2 31.5L56.4 31.4L56.5 31.4L56.6 31.4L56.8 31.5L56.9 31.5L57.1 31.5L57.2 31.5L57.4 31.6L57.5 31.6L57.7 31.5L57.8 31.5L58.0 31.6L58.1 31.7L58.2 31.7L58.4 31.7L58.5 31.7L58.7 31.8L58.8 31.8L59.0 31.8L59.1 31.7L59.3 31.7L59.4 31.7L59.6 31.7L59.7 31.7L59.9 31.7L60.0 31.7L60.1 31.7L60.3 31.7L60.4 31.7L60.6 31.7L60.7 31.7L60.9 31.7L61.0 31.7L61.2 31.7L61.3 31.7L61.5 31.7L61.6 31.7L61.8 31.7L61.9 31.6L62.0 31.6L62.2 31.6L62.3 31.7L62.5 31.7L62.6 31.7L62.8 31.7L62.9 31.7L63.1 31.7L63.2 31.8L63.4 31.8L63.5 31.8L63.6 31.8L63.8 31.8L63.9 31.7L64.1 31.7L64.2 31.7L64.4 31.7L64.5 31.7L64.7 31.7L64.8 31.7L65.0 31.8L65.1 31.8L65.3 31.8L65.4 31.7L65.5 31.7L65.7 31.6L65.8 31.6L66.0 31.7L66.1 31.7L66.3 31.6L66.4 31.6L66.6 31.6L66.7 31.6L66.9 31.6L67.0 31.6L67.2 31.6L67.3 31.7L67.4 31.7L67.6 31.7L67.7 31.7L67.9 31.7L68.0 31.7L68.2 31.7L68.3 31.8L68.5 31.8L68.6 31.8L68.8 31.8L68.9 31.8L69.1 31.8L69.2 31.8L69.3 31.8L69.5 31.8L69.6 31.7L69.8 31.7L69.9 31.7L70.1 31.7L70.2 31.7L70.4 31.7L70.5 31.7L70.7 31.7L70.8 31.7L70.9 31.6L71.1 31.7L71.2 31.7L71.4 31.7L71.5 31.7L71.7 31.6L71.8 31.6L72.0 31.6L72.1 31.6L72.3 31.5L72.4 31.5L72.6 31.5L72.7 31.5L72.8 31.6L73.0 31.6L73.1 31.6L73.3 31.6L73.4 31.6L73.6 31.6L73.7 31.6L73.9 31.6L74.0 31.4L74.2 31.5L74.3 31.4L74.5 31.3L74.6 31.3L74.7 31.4L74.9 31.4L75.0 31.4L75.2 31.5L75.3 31.4L75.5 31.4L75.6 31.3L75.8 31.3L75.9 31.4L76.1 31.5L76.2 31.5L76.4 31.4L76.5 31.4L76.6 31.4L76.8 31.4L76.9 31.4L77.1 31.5L77.2 31.5L77.4 31.5L77.5 31.5L77.7 31.5L77.8 31.6L78.0 31.6L78.1 31.6L78.2 31.6L78.4 31.6L78.5 31.6L78.7 31.6L78.8 31.6L79.0 31.6L79.1 31.6L79.3 31.6L79.4 31.6L79.6 31.6L79.7 31.6L79.9 31.7L80.0 31.6L80.1 31.6L80.3 31.6L80.4 31.6L80.6 31.6L80.7 31.6L80.9 31.5L81.0 31.6L81.2 31.6L81.3 31.6L81.5 31.6L81.6 31.6L81.8 31.5L81.9 31.5L82.0 31.5L82.2 31.5L82.3 31.5L82.5 31.5L82.6 31.5L82.8 31.5L82.9 31.5L83.1 31.6L83.2 31.6L83.4 31.6L83.5 31.6L83.6 31.6L83.8 31.6L83.9 31.6L84.1 31.6L84.2 31.7L84.4 31.7L84.5 31.7L84.7 31.7L84.8 31.7L85.0 31.7L85.1 31.7L85.3 31.6L85.4 31.6L85.5 31.6L85.7 31.6L85.8 31.7L86.0 31.6L86.1 31.6L86.3 31.7L86.4 31.7L86.6 31.7L86.7 31.7L86.9 31.7L87.0 31.7L87.2 31.6L87.3 31.6L87.4 31.5L87.6 31.5L87.7 31.6L87.9 31.6L88.0 31.5L88.2 31.6L88.3 31.6L88.5 31.6L88.6 31.6L88.8 31.6L88.9 31.6L89.1 31.6L89.2 31.6L89.3 31.6L89.5 31.6L89.6 31.5L89.8 31.4L89.9 31.4L90.1 31.4L90.2 31.5L90.4 31.5L90.5 31.4L90.7 31.4L90.8 31.4L90.9 31.4L91.1 31.4L91.2 31.4L91.4 31.4L91.5 31.4L91.7 31.4L91.8 31.4L92.0 31.4L92.1 31.3L92.3 31.3L92.4 31.3L92.6 31.3L92.7 31.3L92.8 31.2L93.0 31.0L93.1 31.0L93.3 30.2L93.4 29.9L93.6 30.0L93.7 29.4L93.9 29.3L94.0 29.5L94.2 30.0L94.3 29.1L94.5 28.5L94.6 28.0L94.7 27.0L94.9 27.6L95.0 27.8L95.2 27.8L95.3 28.1L95.5 28.5L95.6 28.3L95.8 28.3L95.9 28.0L96.1 27.4L96.2 27.5L96.4 28.0L96.5 27.9L96.6 27.4L96.8 27.3L96.9 26.2L97.1 26.1L97.2 26.6L97.4 25.9L97.5 26.0L97.7 24.9L97.8 24.7L98.0 24.7L98.1 24.5L98.2 24.2L98.4 23.5L98.5 22.6L98.7 20.4L98.8 21.3L99.0 21.1L99.1 22.7L99.3 24.0L99.4 23.0L99.6 22.7L99.7 21.3L99.9 19.9L100.0 19.5L100.1 21.0L100.3 20.9L100.4 20.0L100.6 19.9L100.7 22.4L100.9 22.8L101.0 21.8L101.2 22.7L101.3 23.0L101.5 22.6L101.6 23.4L101.8 24.0L101.9 23.9L102.0 24.4L102.2 26.0L102.3 26.5L102.5 26.1L102.6 25.6L102.8 25.8L102.9 26.1L103.1 26.1L103.2 24.9L103.4 24.4L103.5 24.9L103.6 24.0L103.8 23.9L103.9 24.2L104.1 24.9L104.2 24.8L104.4 24.9L104.5 25.4L104.7 25.2L104.8 24.2L105.0 24.1L105.1 24.2L105.3 24.2L105.4 24.4L105.5 24.7L105.7 24.1L105.8 24.3L106.0 24.1L106.1 22.9L106.3 22.6L106.4 22.4L106.6 22.6L106.7 23.0L106.9 22.7L107.0 23.4L107.2 22.9L107.3 23.1L107.4 23.1L107.6 23.1L107.7 23.7L107.9 24.6L108.0 24.7L108.2 25.5L108.3 25.4L108.5 24.9L108.6 24.9L108.8 24.1L108.9 24.8L109.1 24.8L109.2 25.0L109.3 25.6L109.5 25.6L109.6 25.9L109.8 25.8L109.9 25.6L110.1 25.6L110.2 25.7L110.4 26.3L110.5 25.6L110.7 25.0L110.8 25.5L110.9 25.9L111.1 26.1L111.2 26.8L111.4 26.7L111.5 26.9L111.7 27.4L111.8 27.7L112.0 28.5L112.1 27.9L112.3 27.9L112.4 28.0L112.6 27.9L112.7 28.0L112.8 27.9L113.0 28.1L113.1 27.4L113.3 26.4L113.4 26.9L113.6 26.9L113.7 26.9L113.9 27.5L114.0 27.5L114.2 27.6L114.3 27.6L114.5 28.1L114.6 28.0L114.7 27.9L114.9 27.9L115.0 28.0L115.2 28.3L115.3 28.3L115.5 28.4L115.6 28.2L115.8 28.3L115.9 27.9L116.1 28.2L116.2 28.5L116.4 28.7L116.5 28.7L116.6 28.4L116.8 28.3L116.9 28.4L117.1 28.5L117.2 28.5L117.4 28.4L117.5 28.1L117.7 27.3L117.8 27.3L118.0 27.8L118.1 28.0L118.2 28.0L118.4 28.4L118.5 28.3L118.7 28.1L118.8 27.9L119.0 28.1L119.1 28.3L119.3 28.4L119.4 28.4L119.6 28.4L119.7 28.2L119.9 27.8L120.0 27.7L120.1 27.9L120.3 28.0L120.4 27.7L120.6 27.8L120.7 27.7L120.9 26.4L121.0 26.4L121.2 25.6L121.3 25.5L121.5 25.5L121.6 25.7L121.8 25.6L121.9 25.8L122.0 26.0L122.2 26.1L122.3 26.3L122.5 26.4L122.6 26.8L122.8 26.6L122.9 26.5L123.1 26.5L123.2 26.0L123.4 25.7L123.5 25.7L123.6 25.8L123.8 25.8L123.9 26.2L124.1 26.3L124.2 25.9L124.4 25.3L124.5 25.2L124.7 24.8L124.8 24.6L125.0 22.9L125.1 22.2L125.3 21.8L125.4 21.1L125.5 21.4L125.7 21.5L125.8 22.1L126.0 21.9L126.1 22.7L126.3 22.0L126.4 22.9L126.6 23.0L126.7 22.5L126.9 22.0L127.0 21.8L127.2 20.0L127.3 20.2L127.4 21.6L127.6 20.8L127.7 20.2L127.9 20.4L128.0 21.9L128.2 22.4L128.3 22.3L128.5 22.6L128.6 22.6L128.8 21.9L128.9 22.4L129.1 21.2L129.2 20.9L129.3 23.9L129.5 25.2L129.6 25.7L129.8 24.3L129.9 23.9L130.1 24.5L130.2 24.8L130.4 24.5L130.5 24.8L130.7 24.6L130.8 23.7L130.9 22.8L131.1 23.1L131.2 23.6L131.4 24.0L131.5 23.6L131.7 23.7L131.8 24.4L132.0 24.2L132.1 24.7L132.3 24.7L132.4 24.7L132.6 24.7L132.7 25.1L132.8 25.4L133.0 24.9L133.1 25.0L133.3 24.7L133.4 24.4L133.6 23.9L133.7 23.8L133.9 23.9L134.0 24.0L134.2 23.5L134.3 23.8L134.5 23.5L134.6 23.2L134.7 23.0L134.9 22.5L135.0 23.2L135.2 22.0L135.3 21.9L135.5 22.7L135.6 22.3L135.8 22.1L135.9 22.3L136.1 22.4L136.2 22.6L136.4 22.9L136.5 23.1L136.6 23.4L136.8 23.4L136.9 23.0L137.1 23.6L137.2 23.8L137.4 23.8L137.5 23.7L137.7 23.9L137.8 23.9L138.0 23.4L138.1 23.5L138.2 23.1L138.4 22.9L138.5 23.1L138.7 23.0L138.8 23.0L139.0 23.0L139.1 23.2L139.3 23.5L139.4 23.3L139.6 23.3L139.7 23.3L139.9 23.4L140.0 23.4L140.1 22.9L140.3 23.0L140.4 22.0L140.6 21.9L140.7 18.9L140.9 17.6L141.0 16.7L141.2 17.1L141.3 18.2L141.5 17.4L141.6 17.5L141.8 17.6L141.9 16.9L142.0 17.0L142.2 16.8L142.3 17.1L142.5 17.4L142.6 14.9L142.8 13.6L142.9 13.5L143.1 9.8L143.2 11.4L143.4 10.7L143.5 9.5L143.6 12.5L143.8 11.0L143.9 11.8L144.1 12.8L144.2 11.0L144.4 12.0L144.5 7.8L144.7 5.4L144.8 3.7L145.0 5.4L145.1 4.6L145.3 5.3L145.4 2.5L145.5 4.8L145.7 4.0L145.8 3.8L146.0 2.0L146.1 3.2L146.3 5.1L146.4 6.3L146.6 5.9L146.7 7.8L146.9 8.5L147.0 8.4L147.2 7.5L147.3 7.8L147.4 7.3L147.6 8.0L147.7 10.6L147.9 10.2L148.0 10.0L148.2 8.9L148.3 10.9L148.5 10.0L148.6 11.3L148.8 9.9L148.9 11.3L149.1 11.7L149.2 11.6L149.3 11.2L149.5 9.3L149.6 8.2L149.8 10.0L149.9 10.7L150.1 10.2L150.2 10.1L150.4 9.7L150.5 8.4L150.7 8.3L150.8 9.9L150.9 9.0L151.1 9.4L151.2 9.7L151.4 11.5L151.5 10.0L151.7 8.6L151.8 8.9L152.0 8.1L152.1 9.2L152.3 10.1L152.4 11.0L152.6 13.2L152.7 14.7L152.8 14.8L153.0 15.2L153.1 16.5L153.3 15.5L153.4 15.7L153.6 14.6L153.7 15.6L153.9 15.9L154.0 18.4L154.2 18.0L154.3 17.7L154.5 18.1L154.6 18.8L154.7 18.2L154.9 19.8L155.0 18.9L155.2 19.1L155.3 18.6L155.5 16.9L155.6 17.2L155.8 18.2L155.9 15.0L156.1 15.6L156.2 17.2L156.4 17.3L156.5 18.8L156.6 18.2L156.8 17.7L156.9 18.6L157.1 19.2L157.2 19.2L157.4 19.1L157.5 20.7L157.7 21.0L157.8 20.4L158.0 20.3L158.1 20.0L158.2 19.9L158.4 20.1L158.5 21.1L158.7 18.0L158.8 19.3L159.0 17.5L159.1 17.5L159.3 17.6L159.4 17.7L159.6 17.3L159.7 16.5L159.9 14.5L160.0 14.1" fill="none" stroke="#d39500" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="sp-l">3 years</div></a>
+        </div>
+        <div class="stat">
+          <div class="l">Market cap</div>
+          <div class="v" data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</div>
+          <div class="d">Rank <span id="rankNow"><strong>#10</strong> <a class="zec-provider" href="https://coinmarketcap.com/currencies/zcash/" title="CoinMarketCap rank on 1 Jan 2027 at 23:37 UTC">CMC</a></span></div>
+          <div class="d">Rank 3y ago <span id="rankPast"><strong>#121</strong> <a class="zec-provider" href="https://coinmarketcap.com/historical/20240101/" title="CoinMarketCap rank on 1 Jan 2024">CMC</a></span></div>
+        </div>
+        <div class="stat zec-supply">
+          <div>
+            <div class="l"><a href="tokenomics.html">Issued ZEC</a></div>
+            <div class="v" data-live="supply" data-asof="2027-01-01T23:43:41+00:00">17.13M</div>
+            <div class="d"><strong data-live="pct_mined" data-asof="2027-01-01T23:43:41+00:00">81.6%</strong> of 21M</div>
+            <div class="d" title="Projected gross issuance over 365 days at the target block time, divided by today's issued supply"><strong data-live="inflation_1y" data-asof="2027-01-01T23:43:41+00:00">3.84%</strong> inflation next 1y</div>
+          </div>
+          <div>
+            <div class="l"><a href="shielded-pools.html">Shielded ZEC</a></div>
+            <div class="v" data-live="shielded" data-asof="2027-01-01T23:43:41+00:00">4.90M</div>
+            <div class="d"><strong data-live="pct_shielded" data-asof="2027-01-01T23:43:41+00:00">28.6%</strong> of ZEC</div>
+            <div class="d"><strong data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</strong> USD</div>
+            <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over three years. Open pool data."><svg class="spark" id="spSh" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 31.4L1.0 31.5L2.1 31.5L3.1 31.5L4.1 31.5L5.1 31.4L6.2 31.5L7.2 31.9L8.2 32.0L9.2 32.0L10.3 31.9L11.4 31.9L12.3 31.9L13.4 31.2L14.4 31.3L15.6 31.1L17.8 31.3L19.4 31.3L20.3 30.3L22.0 30.0L23.2 29.9L24.1 29.9L25.5 29.9L26.6 29.5L27.4 27.3L28.6 29.1L29.7 29.2L31.0 29.5L32.6 30.1L33.5 30.1L34.8 29.9L35.2 29.9L36.8 29.7L37.9 29.7L38.9 29.5L39.9 29.0L41.0 28.7L41.4 28.6L43.0 28.1L44.0 28.0L45.1 27.3L46.1 28.2L47.1 27.8L48.1 27.7L49.0 27.7L50.2 27.6L51.2 27.0L52.3 26.2L53.3 26.2L54.3 26.1L55.3 26.7L56.4 26.7L57.4 26.6L58.4 26.4L59.5 26.4L60.5 26.0L61.5 25.2L62.5 22.3L63.6 22.0L64.6 21.6L65.6 20.6L66.6 20.0L67.7 20.0L68.7 20.1L69.7 20.1L70.8 19.5L71.8 18.9L72.8 18.6L73.8 17.9L74.9 17.5L75.9 17.4L76.9 17.2L77.9 17.3L79.0 17.2L80.0 17.2L80.9 17.2L82.1 17.1L83.1 17.0L84.1 16.8L85.1 15.2L86.2 14.2L87.2 13.1L88.2 12.9L89.2 12.4L90.3 12.3L91.2 12.4L92.3 12.2L93.4 12.4L94.4 8.2L95.4 5.9L96.4 3.9L97.5 3.5L98.5 4.5L99.5 4.7L100.6 4.7L101.6 4.8L102.6 4.7L103.6 4.7L104.7 4.6L105.7 2.9L106.7 4.4L107.7 4.3L108.8 3.9L109.8 3.5L110.8 3.0L111.9 3.1L112.9 3.2L113.8 3.1L114.8 3.0L116.0 3.1L117.0 2.3L118.0 2.2L119.0 2.2L120.1 2.1L121.1 2.1L121.8 2.0L123.2 2.1L124.2 2.2L125.2 2.3L126.2 2.2L127.3 2.2L128.3 2.5L128.6 2.4L130.3 8.1L131.4 8.3L132.4 7.7L133.4 7.8L134.5 8.0L135.5 8.0L136.5 8.0L137.5 8.3L138.6 8.1L139.5 8.0L140.6 5.8L141.7 4.5L142.7 4.4L143.7 4.2L144.7 4.0L145.8 4.2L146.6 3.9L147.8 3.6L148.8 3.6L149.7 3.6L150.9 3.6L151.6 3.5L153.0 3.5L154.0 3.9L154.9 4.3L156.0 3.9L157.1 3.9L158.1 4.0L159.1 4.0L159.9 4.1L160.0 4.1L160 34L0 34Z" fill="#d39500" fill-opacity=".14"/><path d="M0.0 31.4L1.0 31.5L2.1 31.5L3.1 31.5L4.1 31.5L5.1 31.4L6.2 31.5L7.2 31.9L8.2 32.0L9.2 32.0L10.3 31.9L11.4 31.9L12.3 31.9L13.4 31.2L14.4 31.3L15.6 31.1L17.8 31.3L19.4 31.3L20.3 30.3L22.0 30.0L23.2 29.9L24.1 29.9L25.5 29.9L26.6 29.5L27.4 27.3L28.6 29.1L29.7 29.2L31.0 29.5L32.6 30.1L33.5 30.1L34.8 29.9L35.2 29.9L36.8 29.7L37.9 29.7L38.9 29.5L39.9 29.0L41.0 28.7L41.4 28.6L43.0 28.1L44.0 28.0L45.1 27.3L46.1 28.2L47.1 27.8L48.1 27.7L49.0 27.7L50.2 27.6L51.2 27.0L52.3 26.2L53.3 26.2L54.3 26.1L55.3 26.7L56.4 26.7L57.4 26.6L58.4 26.4L59.5 26.4L60.5 26.0L61.5 25.2L62.5 22.3L63.6 22.0L64.6 21.6L65.6 20.6L66.6 20.0L67.7 20.0L68.7 20.1L69.7 20.1L70.8 19.5L71.8 18.9L72.8 18.6L73.8 17.9L74.9 17.5L75.9 17.4L76.9 17.2L77.9 17.3L79.0 17.2L80.0 17.2L80.9 17.2L82.1 17.1L83.1 17.0L84.1 16.8L85.1 15.2L86.2 14.2L87.2 13.1L88.2 12.9L89.2 12.4L90.3 12.3L91.2 12.4L92.3 12.2L93.4 12.4L94.4 8.2L95.4 5.9L96.4 3.9L97.5 3.5L98.5 4.5L99.5 4.7L100.6 4.7L101.6 4.8L102.6 4.7L103.6 4.7L104.7 4.6L105.7 2.9L106.7 4.4L107.7 4.3L108.8 3.9L109.8 3.5L110.8 3.0L111.9 3.1L112.9 3.2L113.8 3.1L114.8 3.0L116.0 3.1L117.0 2.3L118.0 2.2L119.0 2.2L120.1 2.1L121.1 2.1L121.8 2.0L123.2 2.1L124.2 2.2L125.2 2.3L126.2 2.2L127.3 2.2L128.3 2.5L128.6 2.4L130.3 8.1L131.4 8.3L132.4 7.7L133.4 7.8L134.5 8.0L135.5 8.0L136.5 8.0L137.5 8.3L138.6 8.1L139.5 8.0L140.6 5.8L141.7 4.5L142.7 4.4L143.7 4.2L144.7 4.0L145.8 4.2L146.6 3.9L147.8 3.6L148.8 3.6L149.7 3.6L150.9 3.6L151.6 3.5L153.0 3.5L154.0 3.9L154.9 4.3L156.0 3.9L157.1 3.9L158.1 4.0L159.1 4.0L159.9 4.1L160.0 4.1" fill="none" stroke="#d39500" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="sp-l">3 years</div></a>
+          </div>
+        </div>
+        <a class="stat zec-pq" href="pqai.html" aria-label="PQAI readiness. Protection for new t-addresses live since 17 December 2026. Full PQAI soundness in Ironwood targeted for mid-January 2027. Read the guide.">
+          <span class="l">PQAI readiness <span aria-hidden="true">→</span></span>
+          <span class="pq-step is-live"><span class="pq-marker" aria-hidden="true"></span><span><b>t-address protection</b><small>Live · 17 Dec<span class="pq-year"> 2026</span></small></span></span>
+          <span class="pq-step is-target"><span class="pq-marker" aria-hidden="true"></span><span><b>Ironwood upgrade</b><small>Target · Mid-Jan<span class="pq-year"> 2027</span></small></span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<div class="zec-case" id="changes">
+  <div class="wrap">
+    <aside class="zec-voices" id="perspectives" aria-label="Perspectives on Zcash" aria-roledescription="carousel">
+      <button type="button" class="zec-rotate" aria-label="Pause quote rotation" aria-controls="perspective-list">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="zec-pause-icon" d="M4.25 3h2.5v10h-2.5zM9.25 3h2.5v10h-2.5z"/><path class="zec-play-icon" d="M4 2.5 13 8l-9 5.5z"/></svg>
+      </button>
+      <button type="button" class="zec-prev" aria-label="Previous quote" aria-controls="perspective-list"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button>
+      <div class="zec-voices-track" id="perspective-list" aria-live="off" aria-atomic="true">
+        <figure>
+          <blockquote cite="https://github.com/anthropics/crypto-notes/blob/main/notes/000012-pq-zcash/README.md"><span class="zec-quote-mark" aria-hidden="true">“</span>Zcash runs perhaps the most sophisticated cryptography ever deployed.<span class="zec-quote-mark" aria-hidden="true">”</span></blockquote>
+          <figcaption><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000012-pq-zcash/README.md">Claude</a><time datetime="2026"> · 2026</time><a class="src" href="#src-anthpqz" title="Anthropic crypto-notes — 000012: Exploring post-quantum cryptography through Zcash (by Claude; published 22 Dec 2026; &#x27;not a proposal for Zcash&#x27;)">5</a><span class="zec-credit"> · AI model by Anthropic</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://bitcoin-takeover.com/transcripts/s16-e24-vitalik-buterin-on-the-future-of-bitcoin-ethereum/"><span class="zec-quote-mark" aria-hidden="true">“</span><span class="zec-quote-full">Ethereum’s privacy side is fully dependent on </span><span class="zec-quote-short">… </span>technology that [Zcash has] significantly helped to pioneer.<span class="zec-quote-mark" aria-hidden="true">”</span></blockquote>
+          <figcaption><a href="https://bitcoin-takeover.com/transcripts/s16-e24-vitalik-buterin-on-the-future-of-bitcoin-ethereum/">Vitalik Buterin</a><span class="zec-quote-topic"> on Ethereum</span><time datetime="2025"> · 2025</time><a class="src" href="#src-buterinzcash" title="Vitalik Buterin on Zcash’s influence on Ethereum privacy — Bitcoin Takeover (May 2025, 1:24:31)">6</a><span class="zec-credit"> · Early Zcash adviser<a class="src" href="#src-wiredzerocoin" title="Wired — Zerocoin startup revives the dream of truly anonymous money (Nov 2015; $715,000 round incl. Naval Ravikant)">7</a></span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://fortune.com/2022/04/28/edward-snowden-crypto-zcash/"><span class="zec-quote-mark" aria-hidden="true">“</span>You can’t have truly free trade unless you have private trade.<span class="zec-quote-mark" aria-hidden="true">”</span></blockquote>
+          <figcaption><a href="https://fortune.com/2022/04/28/edward-snowden-crypto-zcash/">Edward Snowden</a><time datetime="2022"> · 2022</time><a class="src" href="#src-snowdenzcash" title="Edward Snowden on private trade and his role in the 2016 Zcash ceremony — Zcash Media interview, quoted in Fortune (28 Apr 2022)">8</a><span class="zec-credit"> · Zcash setup participant</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://decrypt.co/342510/insurance-against-bitcoin"><span class="zec-quote-mark" aria-hidden="true">“</span>Bitcoin is insurance against fiat. ZCash is insurance against Bitcoin.<span class="zec-quote-mark" aria-hidden="true">”</span></blockquote>
+          <figcaption><a href="https://decrypt.co/342510/insurance-against-bitcoin">Naval Ravikant</a><time datetime="2025"> · 2025</time><a class="src" href="#src-navalzcash" title="Naval Ravikant on Bitcoin and Zcash — original post reproduced in Decrypt (1 Oct 2025)">9</a><span class="zec-credit"> · Early Zcash backer<a class="src" href="#src-wiredzerocoin" title="Wired — Zerocoin startup revives the dream of truly anonymous money (Nov 2015; $715,000 round incl. Naval Ravikant)">7</a></span></figcaption>
+        </figure>
+        <figure>
+          <blockquote cite="https://finance.yahoo.com/markets/crypto/articles/zcash-dips-hackers-turn-privacy-163742127.html"><span class="zec-quote-mark" aria-hidden="true">“</span>Bitcoin becomes a reserve currency of Western institutions. Zcash is the currency of Western individuals.<span class="zec-quote-mark" aria-hidden="true">”</span></blockquote>
+          <figcaption><a href="https://finance.yahoo.com/markets/crypto/articles/zcash-dips-hackers-turn-privacy-163742127.html">Balaji Srinivasan</a><time datetime="2026"> · 2026</time><a class="src" href="#src-balajitoken" title="Stocktwits (via Yahoo Finance) — Balaji Srinivasan at TOKEN2049 Singapore: Bitcoin for Western institutions, Zcash for Western individuals (17 Oct 2026)">10</a><span class="zec-credit"> · Former Coinbase CTO</span></figcaption>
+        </figure>
+      </div>
+      <button type="button" class="zec-next" aria-label="Next quote" aria-controls="perspective-list"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button>
+    </aside>
+    <div class="zec-tables">
+      <section id="thesis" aria-labelledby="why-zcash-title">
+        <h2 id="why-zcash-title">Why Zcash?</h2>
+        <table aria-labelledby="why-zcash-title">
+          <tbody>
+            <tr>
+              <th scope="row">Cash-like privacy</th>
+              <td>Anyone can verify a fully shielded payment without a central recordkeeper. The blockchain leaves out both addresses and the amount, giving AI tools less to trace.<a class="src" href="#src-zecprivacy" title="Z.cash — Shielded and transparent Zcash">4</a><span class="src-sep">,</span><a class="src" href="#src-zksnark" title="z.cash — What are zk-SNARKs?">11</a><span class="src-sep">,</span><a class="src" href="#src-zerocash" title="Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)">12</a><span class="src-sep">,</span><a class="src" href="#src-gsprivacyai" title="Grayscale Research — &quot;Zcash: Financial Privacy in the Age of AI&quot;">13</a> <a href="critiques.html#transaction-metadata">What stays visible</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Cryptographic agility</th>
+              <td>Zcash can change its cryptography without changing the currency. Developers first discussed quantum-resistant signatures days after launch in 2016. They went live for new transparent addresses in 2026.<a class="src" href="#src-earlypq" title="Zcash issue #1789 — Discussing quantum-resistant signatures after launch (Nov 2016)">14</a><span class="src-sep">,</span><a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">15</a></td>
+            </tr>
+            <tr id="ai-security">
+              <th scope="row">Security in the age of AI</th>
+              <td>In 2026, an AI-assisted audit uncovered a flaw in Orchard.<a class="src" href="#src-zip257" title="ZIP 257: NU6.2 deployment (Orchard fix)">16</a> Zcash teams used AI to audit its successor, Ironwood.<a class="src" href="#src-iwcheck" title="Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood">17</a> Through <a href="critiques.html#formal-verification">formal verification</a>, they produced a machine-checked proof that Ironwood’s rules prevent hidden inflation under the stated assumptions.<a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">18</a></td>
+            </tr>
+            <tr>
+              <th scope="row">The holy grail of digital cash</th>
+              <td>Since the 1980s, cryptographers have pursued a way to pay online with the privacy of a banknote. Zcash makes that possible without a central issuer.<a class="src" href="#src-chaum82" title="David Chaum — Blind Signatures for Untraceable Payments and the history of eCash">19</a><span class="src-sep">,</span><a class="src" href="#src-zerocash" title="Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)">12</a></td>
+            </tr>
+            <tr>
+              <th scope="row">World-class cryptographers</th>
+              <td>Zcash researchers invented Halo, solving a problem that had eluded cryptographers for nearly a decade.<a class="src" href="#src-halopaper" title="Bowe, Grigg and Hopwood — Halo: Recursive Proof Composition without a Trusted Setup (2019)">20</a><span class="src-sep">,</span><a class="src" href="#src-zechalo" title="Z.cash — What is Halo for Zcash?">21</a> All three authors later contributed to Ironwood’s design for recovering funds after a quantum attack.<a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">22</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Over a decade</th>
+              <td>Zcash has been settling private payments since October 2016. Today its shielded pools hold <span data-live="shielded" data-asof="2027-01-01T23:43:41+00:00">4.90M</span> ZEC<span id="shieldedValue"> (<span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</span>)</span>.<a class="src" href="#src-zecstart" title="Electric Coin Co. — Zcash begins (28 Oct 2016)">23</a><span class="src-sep">,</span><a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">24</a><span class="src-sep">,</span><a class="src" href="#src-cg" title="CoinGecko — Zcash market data">2</a></td>
+            </tr>
+            <tr id="years-ahead">
+              <th scope="row">Years ahead</th>
+              <td>Zcash was created by some of the world’s leading cryptographers, who <a href="#origins">pioneered the practical use of zero-knowledge proofs at scale</a> in 2016.<a class="src" href="#src-zecorigteam" title="Zooko Wilcox — The founding Zcash team and its mathematical advances (20 Jan 2016)">25</a><span class="src-sep">,</span><a class="src" href="#src-firstsnarks" title="Zcash Foundation — The first production-scale deployment of zk-SNARKs">26</a> A decade later, many of those same cryptographers continue to advance the technology.<a class="src" href="#src-zec10" title="Zooko Wilcox — A decade of Zcash, remarks on the original team (28 Oct 2026)">27</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">22</a><span class="src-sep">,</span><a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">18</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Building through bear markets</th>
+              <td>ZEC <a href="history.html#yearly">fell more than 80%</a> from the end of 2021 to the end of 2023.<a class="src" href="#src-zecyears" title="CoinGlass — ZEC Price by Year, closing prices for 2021–2023">28</a> Developers launched Orchard in 2022.<a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">29</a> In 2026 alone, they delivered <a href="roadmap.html#history">four network upgrades</a>.<a class="src" href="#src-zip257" title="ZIP 257: NU6.2 deployment (Orchard fix)">16</a><span class="src-sep">,</span><a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">30</a><span class="src-sep">,</span><a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">31</a><span class="src-sep">,</span><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">32</a></td>
+            </tr>
+            <tr>
+              <th scope="row">A life’s work</th>
+              <td>Many of the world’s leading cryptographers and engineers have spent a decade improving Zcash, even through challenging market conditions. At Zcash’s tenth anniversary, nearly the entire original core team still worked on it full time.<a class="src" href="#src-zec10" title="Zooko Wilcox — A decade of Zcash, remarks on the original team (28 Oct 2026)">27</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="why-now" aria-labelledby="why-now-title">
+        <h2 id="why-now-title">Why now?</h2>
+        <table aria-labelledby="why-now-title">
+          <tbody>
+            <tr>
+              <th scope="row">Two halvings</th>
+              <td>After halvings in 2020 and 2024, Zcash issues ≈1,800 ZEC per day. That’s 75% less new supply for the market to absorb.<a class="src" href="#src-eccfr" title="Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)">3</a><span class="src-sep">,</span><a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">33</a><span class="src-sep">,</span><a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">34</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Quantum and AI risks</th>
+              <td>On 2 Dec 2026, the NSA cited AI advances in urging a faster transition to post-quantum security for U.S. national security systems.<a class="src" href="#src-nsadec" title="NSA — Accelerating the transition to post-quantum cryptography for US national security systems (2 Dec 2026)">35</a><span class="src-sep">,</span><a class="src" href="#src-nsapqc" title="Breaking Defense (Dec 2026) — NSA urges immediate shift to post-quantum encryption for national security systems">36</a> On 17 Dec, Zcash activated opt-in post-quantum signatures for transparent addresses.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">15</a> The <a href="pqai.html#ironwood">Ironwood upgrade</a> targets mid-January 2027 for protection against theft and counterfeiting.<a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">1</a></td>
+            </tr>
+            <tr>
+              <th scope="row">AI changes the stakes</th>
+              <td>A data breach or a social media post can link your name to a transparent address.<a class="src" href="#src-cbdisclosure" title="Coinbase — Customer data exposure, including names and transaction histories (15 May 2025)">37</a><span class="src-sep">,</span><a class="src" href="#src-publiclinks" title="Al Jawaheri et al. — Linking public Bitcoin transactions to social media accounts (2018)">38</a> AI tools can then trace payments you made with it years earlier.<a class="src" href="#src-chainrapid" title="Chainalysis — Rapid, AI-assisted analysis of wallet ownership and payment histories">39</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Private money became practical</th>
+              <td>Zashi made shielded payments simple on a smartphone in 2024. Its integration with NEAR Intents in 2025 meant you could save in private money without needing the people you pay to <a href="#payment-privacy">accept ZEC</a>.<a class="src" href="#src-zashistart" title="Electric Coin Co. — Meet Zashi, a new mobile wallet for Zcash (2024)">40</a><span class="src-sep">,</span><a class="src" href="#src-crosslaunch" title="Electric Coin Co. — Private cross-chain payments with Zashi CrossPay (16 Sep 2025)">41</a><span class="src-sep">,</span><a class="src" href="#src-zashiswaps" title="Electric Coin Co. — Zashi 2.4 adds swaps and shielding in one wallet (2025)">42</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Falling inflation</th>
+              <td>Zcash has issued <span data-live="pct_mined" data-asof="2027-01-01T23:43:41+00:00">81.6%</span> of its 21 million coins. Supply growth is ≈3.8% a year and should fall to ≈1.8% a year after the 2028 halving.<a class="src" href="#src-node" title="Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)">24</a><span class="src-sep">,</span><a class="src" href="#src-zip218" title="ZIP 218: 25-second Block Target Spacing">34</a><span class="src-sep">,</span><a class="src" href="#src-zip237" title="ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance">43</a></td>
+            </tr>
+            <tr>
+              <th scope="row">No trusted setup</th>
+              <td>One of the biggest early objections to Zcash is gone. New shielded payments no longer depend on anyone destroying secret setup data.<a class="src" href="#src-zksnark" title="z.cash — What are zk-SNARKs?">11</a><span class="src-sep">,</span><a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">29</a><span class="src-sep">,</span><a class="src" href="#src-iwscope" title="The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions">44</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Development funding</th>
+              <td>In December 2026, Zcash ended automatic payouts to development groups. The full 20% development share now goes into on-chain lockboxes.<a class="src" href="#src-zip1018" title="ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism">45</a><span class="src-sep">,</span><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">32</a> <a href="tokenomics.html#past-selling">The Foundation’s sales history</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Political insurance</th>
+              <td>Governments can freeze bank accounts, restrict capital flows and impose new controls on personal wealth. Zcash offers a form of savings you can hold yourself, carry across borders and transfer privately.<a class="src" href="#src-canadafreeze" title="Department of Finance Canada — Emergency measures and account freezes (Jun 2022)">46</a><span class="src-sep">,</span><a class="src" href="#src-capitalcontrols" title="IMF — Greece, restrictions on withdrawals and transfers abroad, 2018 country report">47</a><span class="src-sep">,</span><a class="src" href="#src-zechold" title="Placeholder — Zcash thesis, Chris Burniske (2020, investor perspective)">48</a><span class="src-sep">,</span><a class="src" href="#src-zecuse" title="Z.cash — How to use Zcash">49</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="zec-tam" id="opportunity" aria-labelledby="tamTitle">
+  <div class="wrap">
+    <div class="zec-tam-head">
+      <div>
+        <p class="eyebrow">Total addressable market</p>
+        <h2 id="tamTitle">The market for<br> private money</h2>
+      </div>
+      <p>How large is the potential market for private savings? The EU Tax Observatory estimates that households held $13 trillion offshore in 2023. For scale, <strong>1% of that wealth</strong> is <strong>$130 billion</strong>.<a class="src" href="#src-offshore23" title="EU Tax Observatory — Global Offshore Wealth, 2001–2023, §3.1 (household financial assets)">50</a></p>
+    </div>
+    <div class="zec-tam-bar">
+      <div><h3 id="tamCaption">Implied ZEC market cap</h3><span>Current cap <b data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</b></span></div>
+      <div class="zec-units" role="group" aria-label="Scenario units" hidden>
+        <button type="button" aria-controls="tamTable" aria-pressed="true">USD</button>
+        <button type="button" aria-controls="tamTable" aria-pressed="false">× current cap</button>
+      </div>
+    </div>
+    <table id="tamTable" aria-labelledby="tamCaption" aria-describedby="tamNote">
+      <thead><tr><th scope="col">Benchmark</th><th scope="col">Market size</th><th scope="col">1% share</th><th scope="col">5% share</th><th scope="col">10% share</th></tr></thead>
+      <tbody>
+        <tr data-billions="13000">
+          <th scope="row">Offshore wealth <small>Household financial assets · 2023<a class="src" href="#src-offshore23" title="EU Tax Observatory — Global Offshore Wealth, 2001–2023, §3.1 (household financial assets)">50</a></small></th>
+          <td>$13T</td><td data-share="1">$130B</td><td data-share="5">$650B</td><td data-share="10">$1.3T</td>
+        </tr>
+        <tr data-billions="8160">
+          <th scope="row">Physical cash <small>Notes and coins in 20 economies · 2024<a class="src" href="#src-biscash" title="BIS Red Book — CT2, banknotes and coins in circulation, USD billions (2024)">51</a></small></th>
+          <td>$8.16T</td><td data-share="1">$81.6B</td><td data-share="5">$408B</td><td data-share="10">$816B</td>
+        </tr>
+        <tr data-billions="31000">
+          <th scope="row">Gold <small>All above-ground gold · end 2025<a class="src" href="#src-goldstock" title="World Gold Council — Gold Market Primer, all above-ground gold at end-2025 (Figure 1)">52</a></small></th>
+          <td>$31T</td><td data-share="1">$310B</td><td data-share="5">$1.55T</td><td data-share="10">$3.1T</td>
+        </tr>
+        <tr id="tamBtc" data-billions="951.0494223244859">
+          <th scope="row">Bitcoin <small>Market cap<span id="tamBtcDate"> · 1 Jan 2027</span><a class="src" href="#src-cgbtc" title="CoinGecko — Bitcoin market capitalization in USD">53</a></small></th>
+          <td>$951.05B</td><td data-share="1">$9.51B</td><td data-share="5">$47.55B</td><td data-share="10">$95.10B</td>
+        </tr>
+      </tbody>
+    </table>
+    <p id="tamNote">Illustrations, not forecasts. The markets overlap.</p>
+    <details class="zec-basis">
+      <summary>How do you size a market for money?</summary>
+      <p>Money can change hands many times a year. That’s why we compare the value people <strong>keep</strong> in each form of money, regardless of how often they spend it.</p>
+      <p><strong>Offshore wealth.</strong> The EU Tax Observatory estimates how much households hold offshore in bank deposits and securities. Much of that wealth earns interest or dividends, so only a fraction might move to ZEC.<a class="src" href="#src-offshore23" title="EU Tax Observatory — Global Offshore Wealth, 2001–2023, §3.1 (household financial assets)">50</a></p>
+      <p><strong>Physical cash.</strong> We added the 20 available end-2024 figures in the Bank for International Settlements’ table of banknotes and coins, counting the euro area once. That gives $8.157 trillion, a partial measure of cash worldwide.<a class="src" href="#src-biscash" title="BIS Red Book — CT2, banknotes and coins in circulation, USD billions (2024)">51</a></p>
+      <p><strong>Gold.</strong> Jewelry can double as savings. We use the World Gold Council’s estimate for all the gold above ground, including jewelry, bars, coins, central bank reserves and industrial uses. We count the metal once, even when a fund holds it for investors.<a class="src" href="#src-goldstock" title="World Gold Council — Gold Market Primer, all above-ground gold at end-2025 (Figure 1)">52</a></p>
+      <p><strong>Bitcoin.</strong> Bitcoin shows the scale a decentralized store of value has already reached. We use its market cap from the same CoinGecko snapshot used to calculate ZEC’s share of Bitcoin’s value at the top of the page.<a class="src" href="#src-btchold" title="Bitcoin.org — Self-custody and international payments">54</a><span class="src-sep">,</span><a class="src" href="#src-cgbtc" title="CoinGecko — Bitcoin market capitalization in USD">53</a></p>
+      <p>The estimates use different dates. The table shows how much all ZEC would be worth in each scenario. It does not estimate how much buying would move the price. <a href="network.html#pools">Track shielded balances</a> · <a href="debate.html#money">Read the debate</a> · <a href="risks.html">Investment risks</a></p>
+    </details>
+  </div>
+</section>
+
+<section class="zec-story white" id="origins">
+  <div class="wrap">
+    <div class="zec-origin">
+      <p class="eyebrow">A history of private cash</p>
+      <h2>From research to practice</h2>
+      <p>Could digital payments be as private as cash? Could money work without a central issuer? In 2016, 34 years after David Chaum’s first paper on private payments, Zcash brought the two ideas together.<a class="src" href="#src-chaum82" title="David Chaum — Blind Signatures for Untraceable Payments and the history of eCash">19</a><span class="src-sep">,</span><a class="src" href="#src-zlaunch" title="Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016">55</a></p>
+      <blockquote>
+        <p>“The challenge is, how do you prove that no other spends exist?”</p>
+        <cite>Satoshi Nakamoto · 11 Aug 2010<a class="src" href="#src-satoshi10" title="Satoshi Nakamoto — BitcoinTalk discussion of double spending and zero-knowledge proofs (11 Aug 2010)">56</a></cite>
+      </blockquote>
+      <p>Satoshi explored how Bitcoin could prevent double spending while keeping amounts and the links between payments private. Six years later, Zcash used zero-knowledge proofs to do just that.<a class="src" href="#src-satoshi10" title="Satoshi Nakamoto — BitcoinTalk discussion of double spending and zero-knowledge proofs (11 Aug 2010)">56</a><span class="src-sep">,</span><a class="src" href="#src-zerocash" title="Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)">12</a><span class="src-sep">,</span><a class="src" href="#src-zksnark" title="z.cash — What are zk-SNARKs?">11</a></p>
+      <a class="textlink" href="ecosystem.html">Meet the community</a>
+    </div>
+    <ol aria-label="Milestones in private digital cash">
+      <li><time>1982</time><div><b>Private electronic payments.</b> David Chaum shows how a bank could verify digital cash without being able to link a purchase to a withdrawal.<a class="src" href="#src-chaum82" title="David Chaum — Blind Signatures for Untraceable Payments and the history of eCash">19</a></div></li>
+      <li><time>1988</time><div><b>Trade without identities.</b> Timothy May imagines strangers doing business online without revealing their legal names.<a class="src" href="#src-may88" title="Timothy C. May — The Crypto Anarchist Manifesto (1988)">57</a></div></li>
+      <li><time>1994</time><div><b>DigiCash.</b> Chaum’s company puts eCash online. The system still needs an issuer. Zooko Wilcox works on DigiCash before leading the team that launches Zcash.<a class="src" href="#src-chaum82" title="David Chaum — Blind Signatures for Untraceable Payments and the history of eCash">19</a><span class="src-sep">,</span><a class="src" href="#src-zookobio" title="Electric Coin Co. — Zooko and a new focus for Zcash resilience">58</a></div></li>
+      <li><time>1998</time><div><b>b-money.</b> Wei Dai proposes that participants keep their own shared record of balances under pseudonyms.<a class="src" href="#src-weidai" title="Wei Dai — b-money (November 1998)">59</a></div></li>
+      <li><time>2009</time><div><b>Bitcoin.</b> People can store value under their own control and send it worldwide without a central issuer. Addresses and amounts are public on the blockchain.<a class="src" href="#src-btcfirst" title="Satoshi Nakamoto — Bitcoin v0.1 released (January 2009)">60</a><span class="src-sep">,</span><a class="src" href="#src-btchold" title="Bitcoin.org — Self-custody and international payments">54</a><span class="src-sep">,</span><a class="src" href="#src-btcpublic" title="Bitcoin.org — Protect your privacy, public Bitcoin transactions">61</a></div></li>
+      <li><time>2013</time><div><b>Zerocoin.</b> Johns Hopkins researchers propose a way to hide where a bitcoin payment came from. The amount would still be public.<a class="src" href="#src-zerocoin" title="Miers, Garman, Green and Rubin — Zerocoin: Anonymous Distributed E-Cash from Bitcoin (IEEE, 2013)">62</a><span class="src-sep">,</span><a class="src" href="#src-zerocash" title="Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)">12</a></div></li>
+      <li><time>2014</time><div><b>Zerocash.</b> Researchers show how to verify a payment while hiding both parties and the amount. The paper wins a Test of Time Award a decade later.<a class="src" href="#src-zerocash" title="Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)">12</a><span class="src-sep">,</span><a class="src" href="#src-zecaward" title="MIT Digital Currency Initiative — IEEE Symposium on Security and Privacy Test of Time Award for Zerocash">63</a></div></li>
+      <li class="zec-debut"><time>2016</time><div><b>Zcash goes live.</b> Anyone can check that a shielded payment is valid. The proof keeps both addresses and the amount private, and hides which earlier payments funded it.<a class="src" href="#src-zlaunch" title="Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016">55</a><span class="src-sep">,</span><a class="src" href="#src-zksnark" title="z.cash — What are zk-SNARKs?">11</a><span class="src-sep">,</span><a class="src" href="#src-protospec" title="Zcash Protocol Specification (current version, PDF)">64</a></div></li>
+    </ol>
+    <div class="zec-generations">
+      <p><b>2018 · Sapling</b> Sapling reduces the memory and time needed to make a shielded payment, opening the door to mobile wallets.<a class="src" href="#src-upsap" title="z.cash — Network upgrade: Sapling">65</a></p>
+      <p><b>2022 · Orchard</b> Orchard uses Halo 2 so users no longer need to trust participants in a setup ceremony.<a class="src" href="#src-upnu5" title="z.cash — Network upgrade: NU5">29</a></p>
+      <p><b>2026 · <a href="shielded-pools.html#ironwood">Ironwood</a></b> Project Tachyon and its collaborators <a href="critiques.html#formal-verification">formally verify Ironwood’s balance rules</a>. Under the proof’s assumptions, those rules exclude the type of hidden-inflation flaw found in Sprout and Orchard.<a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">30</a><span class="src-sep">,</span><a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">18</a><span class="src-sep">,</span><a class="src" href="#src-iwscope" title="The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions">44</a></p>
+      <p><b>2026 · Faster payments</b> NU7 cuts the target time between blocks from 75 to 25 seconds. In Zakura’s Pixel 7 benchmark, generating a shielded payment proof takes 0.55 seconds, down from 10.5 seconds.<a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">31</a><span class="src-sep">,</span><a class="src" href="#src-zakuramobile" title="Zakura 1.4.0 — Mobile proof generation benchmarks, including Pixel 7 (10 Sep 2026)">66</a></p>
+      <p><b>2026 · Bonsai</b> NU8 adds Valar Group’s post-quantum signatures for transparent payments. Holders can opt in by moving ZEC to a <a href="roadmap.html#bonsai">new Bonsai address</a>.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">15</a><span class="src-sep">,</span><a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">67</a></p>
+      <p><b>2027 · Planned Ironwood upgrade</b> The proposed <a href="pqai.html">NU9 upgrade</a> would protect shielded funds and the supply in place. Upgrading encryption for new payment details is a separate step.<a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">1</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">68</a><span class="src-sep">,</span><a class="src" href="#src-pqpayload" title="Zcash ZIPs — Draft proposal for encrypted Ironwood payloads">69</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="payment-privacy" class="zec-privacy">
+  <div class="wrap">
+    <div>
+      <h2>Privacy between payments</h2>
+      <p>Pay rent with shielded ZEC and your landlord can confirm the payment without seeing your savings, your paycheck or the other people you pay.<a class="src" href="#src-zechold" title="Placeholder — Zcash thesis, Chris Burniske (2020, investor perspective)">48</a><span class="src-sep">,</span><a class="src" href="#src-zecuse" title="Z.cash — How to use Zcash">49</a><span class="src-sep">,</span><a class="src" href="#src-zecprivacy" title="Z.cash — Shielded and transparent Zcash">4</a></p>
+      <p class="zec-crosspay"><strong>What about your accountant?</strong> A full <a href="#viewing-key">viewing key</a> gives your accountant read-only access to a shielded account. They can see past and future payments, but they can’t spend your ZEC. The public still sees none of those details.<a class="src" href="#src-zdocsaddr" title="Zcash documentation — Addresses and viewing keys">70</a><span class="src-sep">,</span><a class="src" href="#src-zip316" title="ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)">71</a></p>
+      <p class="zec-crosspay"><strong>What if your landlord wants USDC?</strong> You can keep your savings in shielded ZEC and use NEAR Intents to convert just enough for rent and fees. Your landlord receives USDC. The payout is public, but your remaining ZEC balance stays private.<a class="src" href="#src-vizorpay" title="Vizor — How to pay in USDC with shielded ZEC using Vizor Pay">72</a><span class="src-sep">,</span><a class="src" href="#src-crosspay" title="Zodl Support — Using CrossPay to spend shielded ZEC through NEAR Intents">73</a><span class="src-sep">,</span><a class="src" href="#src-crosslaunch" title="Electric Coin Co. — Private cross-chain payments with Zashi CrossPay (16 Sep 2025)">41</a></p>
+      <p class="zec-wallet-examples">See how it works in <a href="https://vizor.cash/blog/how-to-pay-usdc-with-zec/">Vizor Pay</a> · <a href="https://support.zodl.com/article/24-using-crosspay-to-spend-zec">Zodl CrossPay</a></p>
+    </div>
+    <details id="payment-example">
+      <summary>Compare payment privacy and viewing keys</summary>
+      <figure class="zec-example">
+        <figcaption>Who sees the rent payment? <span>Example</span></figcaption>
+        <noscript>Shielded payment</noscript>
+        <div class="zec-switch" hidden role="group" aria-label="Rent payment example">
+          <button type="button" data-mode="shielded" aria-pressed="true" aria-controls="zec-payment">Shielded</button>
+          <button type="button" data-mode="transparent" aria-pressed="false" aria-controls="zec-payment">Transparent</button>
+          <button type="button" id="viewing-key" data-mode="shared" aria-pressed="false" aria-controls="zec-payment">Viewing key</button>
+        </div>
+        <div id="zec-payment" aria-live="polite" aria-atomic="true">
+          <table aria-label="Visibility of rent payment details">
+            <thead>
+              <tr><th scope="col">Payment</th><th scope="col">Public</th><th scope="col" data-shared hidden>Accountant</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">From</th><td><span>Hidden</span><samp hidden>t1J7…w6Km</samp></td><td data-shared hidden>Your account</td></tr>
+              <tr><th scope="row">To</th><td><span>Hidden</span><samp hidden>t1B4…y8Nq</samp></td><td data-shared hidden><samp>u1qy…8mnk</samp></td></tr>
+              <tr><th scope="row">Amount</th><td><span>Hidden</span><samp hidden>2.50 ZEC</samp></td><td data-shared hidden>2.50 ZEC</td></tr>
+            </tbody>
+          </table>
+          <p data-view="shielded">Your landlord sees the payment. The public can verify it without seeing either address or the amount.</p>
+          <p data-view="transparent" hidden>Anyone can see both addresses and the amount. The addresses alone don’t identify you by name.</p>
+          <p data-view="shared" hidden>Your accountant can see where you sent the rent and how much you paid. The payment stays shielded on the public blockchain.</p>
+        </div>
+        <p><b class="zec-check">✓ Verified</b> The network checks every payment. Fees and block times are public in all three examples.<a class="src" href="#src-protospec" title="Zcash Protocol Specification (current version, PDF)">64</a><span class="src-sep">,</span><a class="src" href="#src-zip316" title="ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)">71</a><span class="src-sep">,</span><a class="src" href="#src-zdocsaddr" title="Zcash documentation — Addresses and viewing keys">70</a></p>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<section class="white tight rule" id="market">
+  <div class="wrap">
+    <div class="zec-rally">
+      <div>
+        <p class="eyebrow">Market</p>
+        <h2>Price and performance</h2>
+        <p><strong>Shielded balances nearly doubled before the 2025 rally.</strong> From January to August, the price fell 31% while holders moved another 1.78 million ZEC into shielded pools on net. In the next nine weeks, the price rose more than tenfold.<a class="src" href="#src-zhsupply" title="ZecHub dataset — shielded and total ZEC supply, weekly">74</a><span class="src-sep">,</span><a class="src" href="#src-coinmetrics" title="Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)">75</a><span class="src-sep">,</span><a class="src" href="#src-rally2025" title="CryptoSlate — Zcash soars 1,486% in 3 months (Nov 2025)">76</a></p>
+      </div>
+      <table class="zec-record" aria-label="Shielded balances and ZEC prices in 2025">
+        <thead><tr><th scope="col">2025</th><th scope="col">Shielded ZEC</th><th scope="col">ZEC price</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5 Jan</th><td>1.96M</td><td>$58.60</td></tr>
+          <tr><th scope="row">31 Aug</th><td>3.74M</td><td>$40.62</td></tr>
+          <tr><th scope="row">2 Nov</th><td>4.98M</td><td>$414.63</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="zec-reading">
+      <p><strong>Why then?</strong> We think easier access to private money helped fuel the rally. Two halvings had already cut daily issuance by 75%. In September, Zashi added cross-chain payments through NEAR Intents. In October, users could swap other coins into ZEC and shield it in the same app. Coinbase identified a short squeeze followed by momentum buying as the immediate drivers of the breakout.<a class="src" href="#src-eccfr" title="Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)">3</a><span class="src-sep">,</span><a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">33</a><span class="src-sep">,</span><a class="src" href="#src-crosslaunch" title="Electric Coin Co. — Private cross-chain payments with Zashi CrossPay (16 Sep 2025)">41</a><span class="src-sep">,</span><a class="src" href="#src-zashiswaps" title="Electric Coin Co. — Zashi 2.4 adds swaps and shielding in one wallet (2025)">42</a><span class="src-sep">,</span><a class="src" href="#src-cbprivacy25" title="Coinbase Institutional — Zcash, Demand for Privacy (18 Oct 2025)">77</a></p>
+      <p>Shielded coins remain spendable. Rising balances can reflect existing holders seeking privacy as well as new buyers. ZEC later reached about $1,650 in 2026 before a <a href="faq.html#why-down">sharp decline</a>.<a class="src" href="#src-zecuse" title="Z.cash — How to use Zcash">49</a><span class="src-sep">,</span><a class="src" href="#src-cyphdip" title="The Block — Winklevoss-backed Cypherpunk buys Zcash dip (Nov 2026)">78</a></p>
+      <details class="zec-basis">
+        <summary>What else could explain the renewed interest?</summary>
+        <p><strong>Demand for privacy.</strong> AI tools can link public payment histories to real people. Debates over wealth taxes, including the French proposal the Senate rejected in June 2025, may also make private, self-custodied savings more appealing. We can’t tell how much either concern drove buying.<a class="src" href="#src-chainrapid" title="Chainalysis — Rapid, AI-assisted analysis of wallet ownership and payment histories">39</a><span class="src-sep">,</span><a class="src" href="#src-gsprivacyai" title="Grayscale Research — &quot;Zcash: Financial Privacy in the Age of AI&quot;">13</a><span class="src-sep">,</span><a class="src" href="#src-frwealth25" title="French Senate — Proposed 2% minimum tax on very large fortunes, vote of 12 Jun 2025">79</a></p>
+        <p><strong>What changed in 2026?</strong> Zcash teams used AI to help audit Ironwood.<a class="src" href="#src-iwcheck" title="Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood">17</a> <a href="critiques.html#hidden-supply">Formal verification of its balance rules</a> sharply reduced the risk of undetectable inflation.<a class="src" href="#src-iwbalance" title="Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)">18</a><span class="src-sep">,</span><a class="src" href="#src-iwscope" title="The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions">44</a> Ironwood also laid the groundwork to recover funds through a future post-quantum upgrade.<a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">22</a> These developments matter to long-term holders but came after the rally began.</p>
+        <p><strong>Why the pace matters.</strong> Zcash was testing post-quantum signatures for transparent addresses by 11 Dec 2026. Six days later they went live.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">15</a> Grayscale’s head of research, Zach Pandl, cited Zcash’s early preparation and experience shipping upgrades as advantages.<a class="src" href="#src-gspq" title="Grayscale — Zcash Fast-Tracks Its Post-Quantum Upgrade (17 Dec 2026)">80</a> Richard Galvin, chief investment officer at Digital Asset Capital Management, told The Block that Zcash’s work on quantum resistance was one reason his firm invested in ZEC.<a class="src" href="#src-dacmzec" title="The Block — The quantum sell-off and what&#x27;s next for crypto liquid funds (15 Dec 2026, Richard Galvin on ZEC)">81</a> <a href="roadmap.html#pq">Follow the post-quantum roadmap</a></p>
+      </details>
+    </div>
+    <div class="grid" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px" id="mktGrid">
+      <div class="chart-card" id="priceCard" style="padding-left:0;padding-right:0;padding-top:0">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+          <h3 style="margin:0" id="pxTitle">ZEC / USD, daily</h3>
+          <div class="range" role="group" aria-label="Time range" id="pxRange"><button aria-pressed="false" data-d="7">7D</button><button aria-pressed="false" data-d="30">30D</button><button aria-pressed="false" data-d="90">90D</button><button aria-pressed="false" data-d="365">1Y</button><button aria-pressed="true" data-d="1096">3Y</button><button aria-pressed="false" data-d="1826">5Y</button><button aria-pressed="false" data-d="9999">All</button></div>
+        </div>
+        <div class="chart" id="priceChart"></div>
+        <ol class="marks" id="pxMarks" aria-label="Events marked on the chart"></ol>
+        <p class="small muted" style="margin:6px 0 0">Event dates <a class="src" href="#src-zip1014" title="ZIP 1014: Establishing a Dev Fund for ECC, ZF and Major Grants (2020–2024)">82</a><span class="src-sep">,</span><a class="src" href="#src-zip214" title="ZIP 214: Consensus rules for a Zcash Development Fund">33</a><span class="src-sep">,</span><a class="src" href="#src-crosslaunch" title="Electric Coin Co. — Private cross-chain payments with Zashi CrossPay (16 Sep 2025)">41</a><span class="src-sep">,</span><a class="src" href="#src-zashiswaps" title="Electric Coin Co. — Zashi 2.4 adds swaps and shielding in one wallet (2025)">42</a><span class="src-sep">,</span><a class="src" href="#src-eccquit" title="CoinDesk — Zcash developer team behind ECC quits after governance clash">83</a><span class="src-sep">,</span><a class="src" href="#src-secclosed" title="The Block — Zcash Foundation says SEC has closed years-long probe">84</a><span class="src-sep">,</span><a class="src" href="#src-orchardblockhead" title="Blockhead — Critical Orchard flaw fixed by emergency hard fork">85</a><span class="src-sep">,</span><a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">30</a><span class="src-sep">,</span><a class="src" href="#src-zcsh8k" title="Grayscale Zcash Trust 8-K (NYSE Arca listing), 21 Aug 2026">86</a><span class="src-sep">,</span><a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">31</a><span class="src-sep">,</span><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">32</a></p>
+        <div class="chart-foot"><span>Daily price in US dollars (7D view hourly).<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">2</a><span class="src-sep">,</span><a class="src" href="#src-coinmetrics" title="Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)">75</a></span></div>
+      </div>
+      <table class="facts" style="align-self:start">
+        <tr><th>7 days</th><td data-live="chg7">+22.0%</td></tr>
+        <tr><th>30 days</th><td data-live="chg30">+28.1%</td></tr>
+        <tr><th>1 year</th><td data-live="chg1y" data-asof="2027-01-01T23:42:55.000Z">+89.7%</td></tr>
+        <tr><th>52-week range</th><td id="range52">—</td></tr>
+        <tr><th>Volatility, 1 year</th><td><span id="vol1y">—</span> <a class="small" href="leverage.html#risk-stats">vs Bitcoin →</a></td></tr>
+        <tr><th>24h volume</th><td data-live="vol24">$640.64M</td></tr>
+        <tr><th>All-time high</th><td><span data-live="ath">$3,192</span> · 2016<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">2</a></td></tr>
+        <tr><th>From ATH</th><td data-live="ath_chg">—</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="explore" class="tight">
+  <div class="wrap">
+    <p class="eyebrow">Investor resources</p>
+    <h2>Explore Zcash</h2>
+    <div class="zec-links">
+      <div><h3>Understand the market</h3><a href="leverage.html">Leverage and volatility</a><a href="invest.html">ETFs, exchanges and custody</a><a href="history.html">Historical price</a></div>
+      <div><h3>Follow development</h3><a href="roadmap.html">Post-quantum roadmap</a><a href="governance.html">Funding and governance</a><a href="updates.html">Holder updates</a></div>
+      <div><h3>Take a closer look</h3><a href="documents.html">Filings and documents</a><a href="research.html">Research reports</a></div>
+    </div>
+  </div>
+</section>
+<section class="white tight" id="milestones" aria-labelledby="msTitle">
+  <div class="wrap">
+    <!-- Keep 3–5 items: the latest milestones an investor should know, newest dated events first. Replace items as they go stale. -->
+    <h2 id="msTitle">Key milestones</h2>
+    <ol class="ms">
+      <li><time datetime="2026-11-17">17 Nov 2026</time><b>Bitwise files for a spot Zcash ETF</b><span>It follows the Winklevoss Zcash ETF filing in October. Neither fund is trading yet.<a class="src" href="#src-bitwises1" title="Bitwise Zcash ETF — Form S-1, 17 Nov 2026">87</a><span class="src-sep">,</span><a class="src" href="#src-winks1" title="Winklevoss Zcash ETF — Form S-1, 6 Oct 2026">88</a></span></li>
+      <li><time datetime="2026-12-17">17 Dec 2026</time><b>NU8: first post-quantum defenses</b><span>Opt-in quantum-resistant signatures went live for transparent addresses.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">15</a></span></li>
+      <li><time datetime="2026-12-29">29 Dec 2026</time><b>Hinoki announced</b><span>Zakura’s post-quantum proof system for Ironwood shielded payments, planned for NU9. Developers are targeting January.<a class="src" href="#src-hinokicd" title="CoinDesk — Zcash unveils &#x27;Hinoki&#x27; upgrade to further protect private payments from quantum computers (29 Dec 2026)">89</a></span></li>
+      <li id="sapling-alert"><time datetime="2027-01-12">12 Jan 2027 · proposed</time><b>Sapling withdrawal pause</b><span>Ten Zcash groups proposed pausing Sapling withdrawals until a post-quantum recovery method is ready. Polls close 5 Jan. <a href="guide.html#nu8">Move Sapling funds</a> before 12 January.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">90</a></span></li>
+    </ol>
+    <p class="ms-more"><a class="textlink" href="calendar.html">Full calendar</a> <a class="textlink" href="signal.html">All news</a> <a class="textlink" href="updates.html">Holder updates</a></p>
+  </div>
+</section>
+
+
+<section class="tight">
+  <div class="wrap">
+    <h3 class="eyebrow">Sources</h3>
+    <ol class="sources"><li id="src-pqplan"><a href="https://zakura.com/pq/" rel="noopener" target="_blank">Zakura — Post-quantum Zcash, the NU9 plan and target</a></li><li id="src-cg"><a href="https://www.coingecko.com/en/coins/zcash" rel="noopener" target="_blank">CoinGecko — Zcash market data</a> — Live</li><li id="src-eccfr"><a href="https://electriccoin.co/blog/funding/" rel="noopener" target="_blank">Electric Coin Co. — Funding, incentives and governance: the Founders&#x27; Reward (2016)</a></li><li id="src-zecprivacy"><a href="https://z.cash/learn/what-is-the-difference-between-shielded-and-transparent-zcash/" rel="noopener" target="_blank">Z.cash — Shielded and transparent Zcash</a></li><li id="src-anthpqz"><a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash" rel="noopener" target="_blank">Anthropic crypto-notes — 000012: Exploring post-quantum cryptography through Zcash (by Claude; published 22 Dec 2026; &#x27;not a proposal for Zcash&#x27;)</a></li><li id="src-buterinzcash"><a href="https://bitcoin-takeover.com/transcripts/s16-e24-vitalik-buterin-on-the-future-of-bitcoin-ethereum/" rel="noopener" target="_blank">Vitalik Buterin on Zcash’s influence on Ethereum privacy — Bitcoin Takeover (May 2025, 1:24:31)</a> — Buterin discusses his collaboration with Zcash. In the next exchange he distinguishes the technology’s value from the value of the coin.</li><li id="src-wiredzerocoin"><a href="https://www.wired.com/2015/11/zerocoin-startup-revives-the-dream-of-truly-anonymous-money/" rel="noopener" target="_blank">Wired — Zerocoin startup revives the dream of truly anonymous money (Nov 2015; $715,000 round incl. Naval Ravikant)</a></li><li id="src-snowdenzcash"><a href="https://fortune.com/2022/04/28/edward-snowden-crypto-zcash/" rel="noopener" target="_blank">Edward Snowden on private trade and his role in the 2016 Zcash ceremony — Zcash Media interview, quoted in Fortune (28 Apr 2022)</a></li><li id="src-navalzcash"><a href="https://decrypt.co/342510/insurance-against-bitcoin" rel="noopener" target="_blank">Naval Ravikant on Bitcoin and Zcash — original post reproduced in Decrypt (1 Oct 2025)</a></li><li id="src-balajitoken"><a href="https://finance.yahoo.com/markets/crypto/articles/zcash-dips-hackers-turn-privacy-163742127.html" rel="noopener" target="_blank">Stocktwits (via Yahoo Finance) — Balaji Srinivasan at TOKEN2049 Singapore: Bitcoin for Western institutions, Zcash for Western individuals (17 Oct 2026)</a></li><li id="src-zksnark"><a href="https://z.cash/learn/what-are-zk-snarks/" rel="noopener" target="_blank">z.cash — What are zk-SNARKs?</a></li><li id="src-zerocash"><a href="http://zerocash-project.org/media/pdf/zerocash-extended-20140518.pdf" rel="noopener" target="_blank">Ben-Sasson et al. — Zerocash: Decentralized Anonymous Payments from Bitcoin (2014)</a></li><li id="src-gsprivacyai"><a href="https://research.grayscale.com/reports/zcash-financial-privacy-in-the-age-of-ai" rel="noopener" target="_blank">Grayscale Research — &quot;Zcash: Financial Privacy in the Age of AI&quot;</a></li><li id="src-earlypq"><a href="https://github.com/zcash/zcash/issues/1789" rel="noopener" target="_blank">Zcash issue #1789 — Discussing quantum-resistant signatures after launch (Nov 2016)</a></li><li id="src-nu8live"><a href="https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/" rel="noopener" target="_blank">Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)</a></li><li id="src-zip257"><a href="https://zips.z.cash/zip-0257" rel="noopener" target="_blank">ZIP 257: NU6.2 deployment (Orchard fix)</a></li><li id="src-iwcheck"><a href="https://tachyon.z.cash/blog/detecting-counterfeiting-in-zcash/" rel="noopener" target="_blank">Project Tachyon — Detecting Counterfeiting after Zcash’s Ironwood</a></li><li id="src-iwbalance"><a href="https://tachyon.z.cash/blog/ironwood-verification-complete/" rel="noopener" target="_blank">Project Tachyon — Formal Verification of Zcash Ironwood Completed (28 Jul 2026)</a></li><li id="src-chaum82"><a href="https://chaum.com/ecash/" rel="noopener" target="_blank">David Chaum — Blind Signatures for Untraceable Payments and the history of eCash</a></li><li id="src-halopaper"><a href="https://eprint.iacr.org/2019/1021" rel="noopener" target="_blank">Bowe, Grigg and Hopwood — Halo: Recursive Proof Composition without a Trusted Setup (2019)</a></li><li id="src-zechalo"><a href="https://z.cash/learn/what-is-halo-for-zcash/" rel="noopener" target="_blank">Z.cash — What is Halo for Zcash?</a></li><li id="src-zip2005"><a href="https://zips.z.cash/zip-2005" rel="noopener" target="_blank">ZIP 2005: Ironwood Quantum Recoverability</a></li><li id="src-zecstart"><a href="https://zodl.com/zcash-begins/" rel="noopener" target="_blank">Electric Coin Co. — Zcash begins (28 Oct 2016)</a></li><li id="src-node"><a href="https://mainnet.zcashexplorer.app/api" rel="noopener" target="_blank">Zcash Explorer — public Zebra node API (pools, upgrades, blockchain-info)</a> — Primary chain data, read live</li><li id="src-zecorigteam"><a href="https://zodl.com/helloworld/" rel="noopener" target="_blank">Zooko Wilcox — The founding Zcash team and its mathematical advances (20 Jan 2016)</a></li><li id="src-firstsnarks"><a href="https://zfnd.org/a-new-network-stack-for-zcash/" rel="noopener" target="_blank">Zcash Foundation — The first production-scale deployment of zk-SNARKs</a></li><li id="src-zec10"><a href="https://forum.zcashcommunity.com/t/happy-birthday-zcashers-one-and-all/58561" rel="noopener" target="_blank">Zooko Wilcox — A decade of Zcash, remarks on the original team (28 Oct 2026)</a></li><li id="src-zecyears"><a href="https://www.coinglass.com/currencies/ZEC/historical-data" rel="noopener" target="_blank">CoinGlass — ZEC Price by Year, closing prices for 2021–2023</a></li><li id="src-upnu5"><a href="https://z.cash/upgrade/nu5/" rel="noopener" target="_blank">z.cash — Network upgrade: NU5</a></li><li id="src-nu63"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — Network Upgrade 6.3 (Ironwood)</a></li><li id="src-zip259"><a href="https://zips.z.cash/zip-0259" rel="noopener" target="_blank">ZIP 259: NU7 deployment</a></li><li id="src-zip280"><a href="https://zips.z.cash/zip-0280" rel="noopener" target="_blank">ZIP 280: NU8 deployment</a></li><li id="src-zip214"><a href="https://zips.z.cash/zip-0214" rel="noopener" target="_blank">ZIP 214: Consensus rules for a Zcash Development Fund</a></li><li id="src-zip218"><a href="https://zips.z.cash/zip-0218" rel="noopener" target="_blank">ZIP 218: 25-second Block Target Spacing</a></li><li id="src-nsadec"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener" target="_blank">NSA — Accelerating the transition to post-quantum cryptography for US national security systems (2 Dec 2026)</a></li><li id="src-nsapqc"><a href="https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/" rel="noopener" target="_blank">Breaking Defense (Dec 2026) — NSA urges immediate shift to post-quantum encryption for national security systems</a></li><li id="src-cbdisclosure"><a href="https://www.coinbase.com/blog/protecting-our-customers-standing-up-to-extortionists" rel="noopener" target="_blank">Coinbase — Customer data exposure, including names and transaction histories (15 May 2025)</a></li><li id="src-publiclinks"><a href="https://arxiv.org/abs/1801.07501" rel="noopener" target="_blank">Al Jawaheri et al. — Linking public Bitcoin transactions to social media accounts (2018)</a></li><li id="src-chainrapid"><a href="https://www.chainalysis.com/product/rapid/" rel="noopener" target="_blank">Chainalysis — Rapid, AI-assisted analysis of wallet ownership and payment histories</a></li><li id="src-zashistart"><a href="https://zodl.com/meet-zashi-eccs-new-mobile-wallet-for-zcash/" rel="noopener" target="_blank">Electric Coin Co. — Meet Zashi, a new mobile wallet for Zcash (2024)</a></li><li id="src-crosslaunch"><a href="https://zodl.com/private-cross-chain-payments-with-zashi-crosspay/" rel="noopener" target="_blank">Electric Coin Co. — Private cross-chain payments with Zashi CrossPay (16 Sep 2025)</a></li><li id="src-zashiswaps"><a href="https://zodl.com/zashi-swaps-decentralized-on-ramp-is-live/" rel="noopener" target="_blank">Electric Coin Co. — Zashi 2.4 adds swaps and shielding in one wallet (2025)</a></li><li id="src-zip237"><a href="https://zips.z.cash/zip-0237" rel="noopener" target="_blank">ZIP 237: Network Sustainability Mechanism: Halving-preserving issuance</a></li><li id="src-iwscope"><a href="https://zcash.github.io/ironwood/formal-verification/guide.html" rel="noopener" target="_blank">The Ironwood Book — Guide to the Ironwood Formalization, scope and assumptions</a></li><li id="src-zip1018"><a href="https://zips.z.cash/zip-1018" rel="noopener" target="_blank">ZIP 1018: Future Dev and Legal Defense Fund Lockbox, and Removal of 50,000 ZEC of ZCG Funds to the Network Sustainability Mechanism</a></li><li id="src-canadafreeze"><a href="https://www.canada.ca/en/department-finance/news/2022/06/remarks-by-the-deputy-prime-minister-and-minister-of-finance.html" rel="noopener" target="_blank">Department of Finance Canada — Emergency measures and account freezes (Jun 2022)</a></li><li id="src-capitalcontrols"><a href="https://www.imf.org/-/media/Files/Publications/CR/2018/cr18248.ashx#page=45" rel="noopener" target="_blank">IMF — Greece, restrictions on withdrawals and transfers abroad, 2018 country report</a></li><li id="src-zechold"><a href="https://www.placeholder.vc/blog/2020/9/15/zcash-thesis" rel="noopener" target="_blank">Placeholder — Zcash thesis, Chris Burniske (2020, investor perspective)</a></li><li id="src-zecuse"><a href="https://z.cash/learn/how-to-use-zcash/" rel="noopener" target="_blank">Z.cash — How to use Zcash</a></li><li id="src-offshore23"><a href="https://www.taxobservatory.eu/www-site/uploads/2025/12/Global-Offshore-Wealth-20012023.pdf" rel="noopener" target="_blank">EU Tax Observatory — Global Offshore Wealth, 2001–2023, §3.1 (household financial assets)</a></li><li id="src-biscash"><a href="https://data.bis.org/topics/CPMI_CT/tables-and-dashboards/BIS,CPMI_CT2_M1,1.0" rel="noopener" target="_blank">BIS Red Book — CT2, banknotes and coins in circulation, USD billions (2024)</a></li><li id="src-goldstock"><a href="https://www.gold.org/goldhub/research/market-primer/gold-market-primer-market-size-and-structure" rel="noopener" target="_blank">World Gold Council — Gold Market Primer, all above-ground gold at end-2025 (Figure 1)</a></li><li id="src-cgbtc"><a href="https://www.coingecko.com/en/coins/bitcoin" rel="noopener" target="_blank">CoinGecko — Bitcoin market capitalization in USD</a></li><li id="src-btchold"><a href="https://bitcoin.org/en/bitcoin-for-individuals" rel="noopener" target="_blank">Bitcoin.org — Self-custody and international payments</a></li><li id="src-zlaunch"><a href="https://zodl.com/zcash-sprout-launch/" rel="noopener" target="_blank">Electric Coin Co. — Zcash Sprout launch, 28 Oct 2016</a></li><li id="src-satoshi10"><a href="https://satoshi.nakamotoinstitute.org/posts/bitcointalk/threads/174/?view=satoshi" rel="noopener" target="_blank">Satoshi Nakamoto — BitcoinTalk discussion of double spending and zero-knowledge proofs (11 Aug 2010)</a></li><li id="src-may88"><a href="https://nakamotoinstitute.org/library/crypto-anarchist-manifesto/" rel="noopener" target="_blank">Timothy C. May — The Crypto Anarchist Manifesto (1988)</a></li><li id="src-zookobio"><a href="https://zodl.com/zooko-and-a-new-focus-for-zcash-resilience/" rel="noopener" target="_blank">Electric Coin Co. — Zooko and a new focus for Zcash resilience</a></li><li id="src-weidai"><a href="https://nakamotoinstitute.org/library/b-money/" rel="noopener" target="_blank">Wei Dai — b-money (November 1998)</a></li><li id="src-btcfirst"><a href="https://satoshi.nakamotoinstitute.org/emails/cryptography/16/" rel="noopener" target="_blank">Satoshi Nakamoto — Bitcoin v0.1 released (January 2009)</a></li><li id="src-btcpublic"><a href="https://bitcoin.org/en/protect-your-privacy" rel="noopener" target="_blank">Bitcoin.org — Protect your privacy, public Bitcoin transactions</a></li><li id="src-zerocoin"><a href="https://spar.isi.jhu.edu/~mgreen/ZerocoinOakland.pdf" rel="noopener" target="_blank">Miers, Garman, Green and Rubin — Zerocoin: Anonymous Distributed E-Cash from Bitcoin (IEEE, 2013)</a></li><li id="src-zecaward"><a href="https://www.dci.mit.edu/posts/special-announcement-madars-virza-awarded-at-ieee-symposium" rel="noopener" target="_blank">MIT Digital Currency Initiative — IEEE Symposium on Security and Privacy Test of Time Award for Zerocash</a></li><li id="src-protospec"><a href="https://zips.z.cash/protocol/protocol.pdf" rel="noopener" target="_blank">Zcash Protocol Specification (current version, PDF)</a></li><li id="src-upsap"><a href="https://z.cash/upgrade/sapling/" rel="noopener" target="_blank">z.cash — Network upgrade: Sapling</a></li><li id="src-zakuramobile"><a href="https://zakura.com/announcements/zakura-1-4-0/" rel="noopener" target="_blank">Zakura 1.4.0 — Mobile proof generation benchmarks, including Pixel 7 (10 Sep 2026)</a></li><li id="src-zecquantum"><a href="https://zcash.com/quantum" rel="noopener" target="_blank">Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade</a></li><li id="src-pqhinoki"><a href="https://zakura.com/pq/hinoki/" rel="noopener" target="_blank">Zakura — Hinoki, key switches and note encryption</a></li><li id="src-pqpayload"><a href="https://github.com/zcash/zips/pull/1605" rel="noopener" target="_blank">Zcash ZIPs — Draft proposal for encrypted Ironwood payloads</a></li><li id="src-zdocsaddr"><a href="https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html" rel="noopener" target="_blank">Zcash documentation — Addresses and viewing keys</a></li><li id="src-zip316"><a href="https://zips.z.cash/zip-0316" rel="noopener" target="_blank">ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)</a></li><li id="src-vizorpay"><a href="https://vizor.cash/blog/how-to-pay-usdc-with-zec/" rel="noopener" target="_blank">Vizor — How to pay in USDC with shielded ZEC using Vizor Pay</a></li><li id="src-crosspay"><a href="https://support.zodl.com/article/24-using-crosspay-to-spend-zec" rel="noopener" target="_blank">Zodl Support — Using CrossPay to spend shielded ZEC through NEAR Intents</a></li><li id="src-zhsupply"><a href="https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash" rel="noopener" target="_blank">ZecHub dataset — shielded and total ZEC supply, weekly</a></li><li id="src-coinmetrics"><a href="https://github.com/coinmetrics/data/blob/master/csv/zec.csv" rel="noopener" target="_blank">Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)</a></li><li id="src-rally2025"><a href="https://cryptoslate.com/zcash-soars-1486-in-3-months-and-reaches-highest-price-since-2018/" rel="noopener" target="_blank">CryptoSlate — Zcash soars 1,486% in 3 months (Nov 2025)</a></li><li id="src-cbprivacy25"><a href="https://www.coinbase.com/institutional/research-insights/research/tokenomics-review/privacy_coins_zcash" rel="noopener" target="_blank">Coinbase Institutional — Zcash, Demand for Privacy (18 Oct 2025)</a></li><li id="src-cyphdip"><a href="https://www.theblock.co/news/business/2026-11-16-winklevoss-cypherpunk-buys-zcash-dip-mining-debut-delivers-2-6-million-operating-profit-441392" rel="noopener" target="_blank">The Block — Winklevoss-backed Cypherpunk buys Zcash dip (Nov 2026)</a></li><li id="src-frwealth25"><a href="https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/proposition-de-loi-instaurant-un-impot-plancher-de-2-sur-le-patrimoine-des-ultrariches.html" rel="noopener" target="_blank">French Senate — Proposed 2% minimum tax on very large fortunes, vote of 12 Jun 2025</a></li><li id="src-gspq"><a href="https://www.grayscale.com/the-stack/zcash-fast-tracks-its-post-quantum-upgrade" rel="noopener" target="_blank">Grayscale — Zcash Fast-Tracks Its Post-Quantum Upgrade (17 Dec 2026)</a></li><li id="src-dacmzec"><a href="https://www.theblock.co/newsletters/the-funding/2026-12-15-quantum-sell-off-whats-next-for-crypto-liquid-funds-455072" rel="noopener" target="_blank">The Block — The quantum sell-off and what&#x27;s next for crypto liquid funds (15 Dec 2026, Richard Galvin on ZEC)</a></li><li id="src-zip1014"><a href="https://zips.z.cash/zip-1014" rel="noopener" target="_blank">ZIP 1014: Establishing a Dev Fund for ECC, ZF and Major Grants (2020–2024)</a></li><li id="src-eccquit"><a href="https://www.coindesk.com/tech/2026/01/08/zcash-developer-team-behind-ecc-quits-after-governance-clash-with-bootstrap-board" rel="noopener" target="_blank">CoinDesk — Zcash developer team behind ECC quits after governance clash</a></li><li id="src-secclosed"><a href="https://www.theblock.co/news/regulation/2026-01-14-zcash-foundation-says-sec-has-closed-book-on-years-long-probe-385629" rel="noopener" target="_blank">The Block — Zcash Foundation says SEC has closed years-long probe</a></li><li id="src-orchardblockhead"><a href="https://www.blockhead.co/2026/06/05/zcash-founder-discloses-critical-orchard-forgery-flaw-fixed-by-emergency-hard-fork/" rel="noopener" target="_blank">Blockhead — Critical Orchard flaw fixed by emergency hard fork</a></li><li id="src-zcsh8k"><a href="https://www.sec.gov/Archives/edgar/data/0001720265/000119312526361075/zcsh-20260821.htm" rel="noopener" target="_blank">Grayscale Zcash Trust 8-K (NYSE Arca listing), 21 Aug 2026</a> — SEC EDGAR</li><li id="src-bitwises1"><a href="https://www.sec.gov/Archives/edgar/data/2152975/000119312526465692/ck0002152975-20261117.htm" rel="noopener" target="_blank">Bitwise Zcash ETF — Form S-1, 17 Nov 2026</a> — SEC EDGAR</li><li id="src-winks1"><a href="https://www.sec.gov/Archives/edgar/data/0002158471/000110465926113940/tm2626975-1_s1.htm" rel="noopener" target="_blank">Winklevoss Zcash ETF — Form S-1, 6 Oct 2026</a> — SEC EDGAR</li><li id="src-hinokicd"><a href="https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers" rel="noopener" target="_blank">CoinDesk — Zcash unveils &#x27;Hinoki&#x27; upgrade to further protect private payments from quantum computers (29 Dec 2026)</a></li><li id="src-saplingpause"><a href="https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414" rel="noopener" target="_blank">Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)</a></li></ol>
+  </div>
+</section>
+
+<script>
+// Quote rotation starts once the reader reaches the strip. Manual navigation stays put.
+{
+  const region = document.getElementById("perspectives");
+  const track = document.getElementById("perspective-list");
+  const slides = [...track.querySelectorAll("figure")];
+  const toggle = region.querySelector(".zec-rotate");
+  const prev = region.querySelector(".zec-prev");
+  const next = region.querySelector(".zec-next");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const observerSupported = "IntersectionObserver" in window;
+  let index = 0, timer;
+  let inView = !observerSupported, hovered = false, playing = !motion.matches;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && inView && !document.hidden && !hovered && slides.length > 1) {
+      timer = setTimeout(() => show(index + 1), index === 0 ? 10000 : 6000);
+    }
+  }
+
+  function play(on) {
+    playing = on;
+    toggle.setAttribute("aria-label", playing ? "Pause quote rotation" : "Play quote rotation");
+    toggle.title = toggle.getAttribute("aria-label");
+    toggle.classList.toggle("paused", !playing);
+    track.setAttribute("aria-live", playing ? "off" : "polite");
+    schedule();
+  }
+
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.setAttribute("aria-hidden", String(i !== index)));
+    schedule();
+  }
+
+  function step(delta) {
+    play(false);
+    show(index + delta);
+  }
+
+  if (slides.length > 1) {
+    slides.forEach((slide, i) => {
+      slide.setAttribute("role", "group");
+      slide.setAttribute("aria-label", "Quote " + (i + 1) + " of " + slides.length);
+    });
+    show(0);
+    play(playing);
+    region.classList.add("ready");
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    toggle.addEventListener("click", () => {
+      hovered = false;
+      play(!playing);
+    });
+    region.addEventListener("focusin", (event) => {
+      if (event.target !== toggle) play(false);
+    });
+    region.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        if (track.contains(event.target)) (event.key === "ArrowLeft" ? prev : next).focus({ preventScroll: true });
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+    region.addEventListener("mouseenter", () => { hovered = true; schedule(); });
+    region.addEventListener("mouseleave", () => { hovered = false; schedule(); });
+    let touch;
+    track.addEventListener("touchstart", (event) => {
+      touch = event.touches.length === 1 ? event.touches[0] : null;
+      clearTimeout(timer);
+    }, { passive: true });
+    track.addEventListener("touchend", (event) => {
+      const end = event.changedTouches[0];
+      if (touch && end) {
+        const dx = end.clientX - touch.clientX, dy = end.clientY - touch.clientY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      }
+      touch = null;
+      schedule();
+    }, { passive: true });
+    track.addEventListener("touchcancel", () => { touch = null; schedule(); }, { passive: true });
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", () => { if (motion.matches) play(false); });
+    if (observerSupported) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.5;
+        schedule();
+      }, { threshold: 0.5 }).observe(region);
+    }
+  }
+}
+// Keep the dated build values if the snapshot is unavailable.
+document.addEventListener("zlive", ({ detail: L }) => {
+  document.getElementById("shieldedValue").hidden = !(L.price > 0 && L.shielded != null);
+  const btc = document.getElementById("tamBtc");
+  if (L.btc_mcap > 0 && Number.isFinite(Date.parse(L.btc_time))) {
+    btc.dataset.billions = L.btc_mcap / 1e9;
+    document.getElementById("tamBtcDate").textContent = " · " + ZFMT.date(L.btc_time);
+    btc.cells[1].textContent = ZFMT.compact(L.btc_mcap, "$");
+    for (const cell of btc.querySelectorAll("[data-share]")) {
+      cell.textContent = ZFMT.compact(L.btc_mcap * Number(cell.dataset.share) / 100, "$");
+    }
+  }
+  if (!(L.mcap > 0)) return;
+  const units = document.querySelector(".zec-units");
+  const values = Array.from(document.querySelectorAll("#tamTable [data-share]"), cell => {
+    const usd = Number(cell.parentElement.dataset.billions) * 1e9 * Number(cell.dataset.share) / 100;
+    const ratio = usd / L.mcap;
+    return { cell, dollars: cell.textContent, multiple: usd > 0 ? ratio.toFixed(ratio < 1 ? 2 : 1) + "×" : "—" };
+  });
+  const buttons = units.querySelectorAll("button");
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+    for (const v of values) v.cell.textContent = i ? v.multiple : v.dollars;
+    document.getElementById("tamCaption").textContent = i ? "Multiple of current ZEC market cap" : "Implied ZEC market cap";
+  }));
+  units.hidden = false;
+}, { once: true });
+
+const paymentSwitch = document.querySelector(".zec-switch");
+// Show the example alongside the text on desktop. Keep it collapsible at every width.
+if (!matchMedia("(max-width: 920px)").matches) document.getElementById("payment-example").open = true;
+const paymentModes = paymentSwitch.querySelectorAll("button");
+const payment = document.getElementById("zec-payment");
+function showPayment(mode) {
+  paymentModes.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+  payment.querySelectorAll("[data-shared]").forEach(el => { el.hidden = mode !== "shared"; });
+  payment.querySelectorAll("td span").forEach(el => { el.hidden = mode === "transparent"; });
+  payment.querySelectorAll("td:not([data-shared]) samp").forEach(el => { el.hidden = mode !== "transparent"; });
+  payment.querySelectorAll("[data-view]").forEach(el => { el.hidden = el.dataset.view !== mode; });
+}
+paymentModes.forEach(b => b.addEventListener("click", () => showPayment(b.dataset.mode)));
+paymentSwitch.hidden = false;
+function openViewingKey() {
+  const example = document.getElementById("payment-example");
+  example.open = true;
+  showPayment("shared");
+  example.scrollIntoView({ block: "start", behavior: "instant" });
+}
+document.querySelector('a[href="#viewing-key"]').addEventListener("click", openViewingKey);
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#viewing-key") openViewingKey();
+});
+if (location.hash === "#viewing-key") {
+  openViewingKey();
+  // Fonts and the tables above can shift the example after the first anchor jump.
+  window.addEventListener("load", () => document.fonts.ready.then(() => {
+    if (location.hash === "#viewing-key" && document.getElementById("payment-example").open) {
+      document.getElementById("payment-example").scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }), { once: true });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const threeYears = P => {
+    const start = new Date(P.at(-1)[0]);
+    start.setUTCFullYear(start.getUTCFullYear() - 3);
+    return P.filter(p => p[0] >= start.getTime());
+  };
+  const EVENTS = [
+    { x: Date.UTC(2020,10,18), label: "Canopy: Founders' Reward ends" },
+    { x: Date.UTC(2022,4,31), label: "NU5: Halo 2, no trusted setup" },
+    { x: Date.UTC(2024,10,23), label: "Second halving and NU6" },
+    { x: Date.UTC(2025,8,16), label: "Zashi launches CrossPay" },
+    { x: Date.UTC(2025,9,1), label: "Zashi swaps into ZEC" },
+    { x: Date.UTC(2026,0,7), label: "ECC team resigns" },
+    { x: Date.UTC(2026,0,14), label: "SEC closes Zcash Foundation probe" },
+    { x: Date.UTC(2026,5,2), label: "Orchard bug: pool paused" },
+    { x: Date.UTC(2026,6,28), label: "Ironwood launches" },
+    { x: Date.UTC(2026,7,25), label: "Grayscale ZCSH lists on NYSE Arca" },
+    { x: Date.UTC(2026,10,6), label: "NU7: 25-second blocks" },
+    { x: Date.UTC(2026,11,17), label: "NU8: post-quantum addresses" },
+  ];
+  const PX = await ZGET("data/price.json").catch(() => null);
+  if (PX && PX.length) {
+    const box = document.getElementById("priceChart");
+    let H7 = null;
+    const ttl = document.getElementById("pxTitle");
+    const draw = async (d) => {
+      let pts = d === 1096 ? threeYears(PX) : PX.filter(p => p[0] >= Date.now() - d * 864e5), hourly = false;
+      if (d === 7) { H7 = H7 || await ZGET("data/price_7d.json").catch(() => null); if (H7 && H7.length > 24) { pts = H7; hourly = true; } }
+      ttl.textContent = hourly ? "ZEC / USD, hourly" : "ZEC / USD, daily";
+      ZCHART.lineChart(box, [{ name: "ZEC", color: "#d39500", points: pts }], { ...(hourly ? { tipX: t => new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC" } : {}), area: !hourly, height: 300, yMin: hourly ? Math.floor(Math.min(...pts.map(p => p[1])) * 0.97 / 50) * 50 : 0, yFmt: v => ZFMT.usd(v), axisFmt: v => "$" + v.toLocaleString("en-US"), label: "ZEC price in USD", marks: EVENTS, stackMarks: true, marksList: document.getElementById("pxMarks") });
+    };
+    draw(1096);
+    document.querySelectorAll("#pxRange button").forEach(b => b.onclick = () => { document.querySelectorAll("#pxRange button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(+b.dataset.d); });
+    const y = PX.filter(p => p[0] >= Date.now() - 365 * 864e5).map(p => p[1]);
+    document.getElementById("range52").textContent = ZFMT.usd(Math.min(...y)) + " – " + ZFMT.usd(Math.max(...y));
+    if (y.length > 100) { const r = y.slice(1).map((v, i) => Math.log(v / y[i])), m = r.reduce((a, v) => a + v, 0) / r.length;
+      document.getElementById("vol1y").textContent = (Math.sqrt(r.reduce((a, v) => a + (v - m) ** 2, 0) / (r.length - 1)) * Math.sqrt(365) * 100).toFixed(0) + "% a year"; }
+    ZCHART.addTable(document.getElementById("priceCard"), ["Month", "Close (USD)"], PX.filter((p, i) => i === PX.length - 1 || new Date(p[0]).getUTCDate() === 1).map(p => [ZFMT.date(p[0]), ZFMT.usd(p[1])]));
+  }
+});
+
+</script>
+</main>
+<footer class="site-foot" lang="en">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">ZEC Desk<small style="color:#8f8580">For prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a></p>
+        <p class="small" style="max-width:30em"><a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="pqai.html">PQAI readiness</a></li><li><a href="shielded-pools.html">Shielded pools</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Independently run.</b> ZEC holders built this site for fellow holders and prospective investors. We are not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation. We use it only to name the network.</p>
+      <p><b>Not investment advice.</b> ZecDesk.com and any related websites and social accounts provide information for educational purposes only. We offer no financial, legal or tax advice and make no offer or solicitation to buy or sell any asset. ZEC has been highly volatile. You could lose your entire investment. Risk only what you can afford to lose. Do your own research and weigh each decision against your financial circumstances and tolerance for risk.</p>
+      We cite and date our sources, but information can be wrong or out of date. Check the primary source before relying on it. Live figures from public services including CoinGecko, a public Zcash node explorer and Blockchair may lag or be unavailable.
+      <br>This page was fact-checked claim by claim against primary sources on <span class="num">22 December 2026</span>; <a href="about.html?page=index#corrections">9 corrections logged</a>.<br>Last built <span class="num">1 January 2027</span>.<br>
+      <div id="analytics-settings" hidden>
+        <label for="analytics-cookies"></label>
+        <select id="analytics-cookies" autocomplete="off" aria-describedby="analytics-note"></select>
+        <span id="analytics-note"></span> <a href="about.html#privacy"></a>
+      </div>
+      <a href="https://github.com/zecdesk/zecdesk/issues/new?title=Error%20on%20index.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
+  function readChoice() {
+    if (gpc) return 'denied';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
+  gtag('consent', 'default', {
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('guide-es' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const select = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
+    }
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
+      apply(value);
+      if (value === 'regional') location.reload();
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>
+
+<link rel="alternate" hreflang="en" href="https://zecdesk.com/guide.html">
+<link rel="alternate" hreflang="es" href="https://zecdesk.com/guide-es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://zecdesk.com/guide-pt.html">
+<link rel="alternate" hreflang="tr" href="https://zecdesk.com/guide-tr.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://zecdesk.com/guide-zh.html">
+<link rel="alternate" hreflang="ja" href="https://zecdesk.com/guide-ja.html">
+<link rel="alternate" hreflang="ko" href="https://zecdesk.com/guide-ko.html">
+<link rel="alternate" hreflang="ru" href="https://zecdesk.com/guide-ru.html">
+<link rel="alternate" hreflang="de" href="https://zecdesk.com/guide-de.html">
+<link rel="alternate" hreflang="fr" href="https://zecdesk.com/guide-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://zecdesk.com/guide.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo guardar ZEC de forma segura · ZEC Desk (independently run)</title>
+<meta name="description" content="Guía en lenguaje sencillo para guardar Zcash (ZEC) de forma segura: elegir entre un ETF, un exchange y la autocustodia, escoger una cartera blindada, hacer copias de seguridad, retirar de exchanges, mover fondos antiguos, claves de visualización y cómo evitar estafas.">
+<meta property="og:title" content="Cómo guardar ZEC de forma segura · ZEC Desk">
+<meta property="og:description" content="Guía en lenguaje sencillo para guardar Zcash (ZEC) de forma segura: elegir entre un ETF, un exchange y la autocustodia, escoger una cartera blindada, hacer copias de seguridad, retirar de exchanges, mover fondos antiguos, claves de visualización y cómo evitar estafas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zecdesk.com/assets/img/og/guide-es.png">
+<meta property="og:url" content="https://zecdesk.com/guide-es.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zecdesk.com/assets/img/og/guide-es.png">
+<link rel="canonical" href="https://zecdesk.com/guide-es.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=b22953a3d3">
+<script src="assets/js/site.js?v=ba4362e93e" defer></script>
+</head>
+<body data-page="invest" class="pg-guide-es">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="index.html#market"><b>ZEC</b> <span data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994,24</span> <span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1,6%</span> <small>24h</small></a>
+    <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16,99B</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share" data-asof="2027-01-01T23:43:41+00:00">1,79%</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4,87B</span></a>
+  </div>
+  <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a> · <a href="about.html#privacy">Privacy</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Desk home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name" lang="en">ZEC Desk<small>For prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <div class="understand-links">
+          <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+          <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+          <a href="pqai.html" data-nav="pqai"><b>PQAI readiness</b><span>Post-quantum and AI safety</span></a>
+          <a href="shielded-pools.html" data-nav="shielded-pools"><b>Shielded pools</b><span>From Sprout to Ironwood</span></a>
+          <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+          <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+          <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+          <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+          <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+          <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+        </div>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+    </nav>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Guía</p>
+    <h1>Cómo guardar ZEC de forma segura.</h1>
+    <p class="lede">Siete pasos para pasar de "quiero exposición" a "mis ZEC son privados, tienen copia de seguridad y son míos". Omite lo que no te aplique. Esto es información general, no asesoramiento financiero ni de seguridad para tu situación.</p>
+    <p class="lede">Todas las formas de custodia tienen sus propios riesgos.<a class="src" href="#src-igcustody" title="Investor.gov (SEC) — Crypto Asset Custody Basics for Retail Investors (12 Dec 2025)">1</a></p>
+    <p class="small">Las páginas detalladas enlazadas desde aquí están en inglés.</p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">Desde NU8 (17 dic 2026)</span>
+      <h2 class="lv3">¿Qué debo hacer? Depende de dónde estén tus ZEC.</h2>
+      <div class="nu8-tabs" role="tablist" aria-label="Dónde están tus ZEC"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">En un exchange</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">En un ETF o ETP</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Blindado antiguo (Sapling, dirección «zs»)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">Transparente, en tu propia cartera</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood (blindado actual)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">No lo sé</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>No tienes que hacer nada mientras sigan en el exchange. Al retirar, envíalos a una dirección de una billetera actualizada. Evita las direcciones blindadas antiguas que empiezan por «zs»: desde la actualización NU8 ya no pueden recibir ZEC.<a class="src" href="#src-zechubnu8" title="ZecHub — NU8, explained simply (status as of 19 Dec 2026)">2</a><span class="src-sep">,</span><a class="src" href="#src-zdocsaddr" title="Zcash documentation — Addresses and viewing keys">3</a> ¿Dudas con una dirección? Pégala en el <a href="#addrcheck">verificador de direcciones</a> de abajo. <a href="invest.html#exchanges">Notas sobre exchanges (inglés) →</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>Nada que hacer. El custodio del fondo guarda los ZEC y se encarga de las actualizaciones. Quienes invierten en el fondo no pueden participar en las votaciones de poseedores, que han exigido ZEC en tu propia cartera Ironwood.<a class="src" href="#src-nu7vote" title="Forum — NU7 coinholder vote">4</a></p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>Los saldos transparentes son públicos. Tienes dos opciones. Blinda tus ZEC en Ironwood para tener privacidad y voz en las votaciones de poseedores,<a class="src" href="#src-nu7vote" title="Forum — NU7 coinholder vote">4</a> o mantenlos transparentes y muévelos a una nueva dirección transparente poscuántica (Bonsai). Zodl 3.23 lo permite, y ZODL lo recomienda para fondos transparentes antiguos. Solo las monedas que se mueven obtienen la protección.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">5</a><span class="src-sep">,</span><a class="src" href="#src-pqblock" title="The Block — Zcash launches quantum-resistant transparent addresses">6</a></p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>Tus ZEC siguen siendo gastables, pero no puede entrar nada nuevo en Sapling.<a class="src" href="#src-zechubnu8" title="ZecHub — NU8, explained simply (status as of 19 Dec 2026)">2</a><span class="src-sep">,</span><a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">5</a> Además, una propuesta pausaría todas las retiradas de Sapling a partir del 12 de enero de 2027, hasta que entre en funcionamiento un método de recuperación poscuántico. No está decidido: las encuestas de la comunidad y de los poseedores cierran el 5 de enero, y los mineros también tienen que estar de acuerdo.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">7</a><span class="src-sep">,</span><a class="src" href="#src-zfsappoll" title="Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)">8</a><span class="src-sep">,</span><a class="src" href="#src-zecblocksap" title="ZecBlock (independent Zcash explorer) — coinholder poll “Temporarily Disable Sapling Withdrawals”: closes 5 Jan 2027, 18:00 UTC; snapshot block 3,685,010; vote in Zodl, Vizor or Zkool (checked 26 Dec 2026)">9</a></p><p><b>Qué hacer:</b> actualiza tu cartera y mueve tus ZEC de Sapling a Ironwood antes del 12 de enero. Zodl 3.24.0 para Android y iPhone lo hace en un solo paso, y Zkool también puede hacerlo.<a class="src" href="#src-zodl3240" title="ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow">10</a><span class="src-sep">,</span><a class="src" href="#src-zodlios3240" title="Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;">11</a><span class="src-sep">,</span><a class="src" href="#src-zkoolsapvid" title="YouTube (Shielded Labs) — How to Move Zcash from Sapling to Ironwood via Zkool (linked in forum t/60414, 22 Dec 2026)">12</a> Moverlo todo en una sola transferencia deja ese importe a la vista en la cadena.<a class="src" href="#src-zip209" title="ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances">13</a><span class="src-sep">,</span><a class="src" href="#src-zodl3240" title="ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow">10</a> Si no puedes moverlos a tiempo, se espera que los fondos de carteras estándar con frase semilla puedan recuperarse cuando se reabran las retiradas.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">7</a></p><p><b>Cuidado con las estafas:</b> nadie necesita tu frase semilla ni tus claves para ayudarte, y nadie puede desbloquear fondos pausados por ti.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">7</a></p><details class="nu8-more"><summary>Claves antiguas, multifirma y herramientas de rescate</summary><p>Muévelos ya si tus fondos de Sapling no están respaldados por una frase semilla que todavía tengas. Las claves exportadas desde zcashd pueden no ser recuperables; el 24 de diciembre, el desarrollador str4d las calificó de gran problema para el diseño de la recuperación.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">7</a><span class="src-sep">,</span><a class="src" href="#src-str4dkeys" title="str4d on zcashd Sapling key exports and post-quantum recovery, forum, 24 Dec 2026">14</a> Revisa carteras antiguas, instalaciones de zcashd y copias de seguridad en busca de saldos olvidados.<a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">7</a></p><p>Uno de los diseñadores del protocolo de Zcash enumera los casos de mayor riesgo: claves de gasto sueltas exportadas desde carteras, claves de generadores de direcciones personalizadas (vanity) que no siguieron la especificación y claves multifirma FROST.<a class="src" href="#src-dairasap" title="Zcash Community Forum — reply by daira (Daira-Emma Hopwood) on the Sapling-pause proposal: which keys may not be recoverable (22 Dec 2026)">15</a> La Zcash Foundation pide a quien tenga ZEC en una multifirma FROST que los mueva ya a una cuenta Ironwood normal o a una dirección transparente poscuántica (lo que hace públicos los fondos), porque el primer método de recuperación no admitirá claves FROST.<a class="src" href="#src-frostqsk" title="Forum reply on FROST and post-quantum recovery (use_qsk), 23 Dec 2026">16</a><span class="src-sep">,</span><a class="src" href="#src-zffrost" title="Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)">17</a> Afecta a poca gente: solo unas pocas carteras, en su mayoría software de prueba, han ofrecido FROST. Konclave 0.27.3 permite que las bóvedas existentes muevan sus fondos a una cartera blindada corriente; los titulares de bóvedas que la app marca como Open deben contactar con el desarrollador.<a class="src" href="#src-zffrost" title="Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)">17</a><span class="src-sep">,</span><a class="src" href="#src-konclave0273" title="Konclave v0.27.3 release notes (FROST multisig wallet), 24 Dec 2026">18</a></p><p>La cartera de rescate Argos, de Sovright, recupera semillas antiguas de ZecWallet Lite, archivos wallet.dat de zcashd y claves Sapling sueltas, y transfiere los fondos a una dirección Zcash moderna.<a class="src" href="#src-argos" title="Sovright — Argos Rescue Wallet (recovers ZecWallet Lite seeds, zcashd wallet.dat files and standalone Sapling keys; sweeps to a modern Zcash address)">19</a> Un borrador de ZIP permitiría a la red congelar los pools blindados si un ataque cuántico fuera inminente.<a class="src" href="#src-freezezippr" title="zcash/zips PR #1540 — Add draft ZIP: Emergency Freeze of Shielded Pools (merged 20 Dec 2026)">20</a><span class="src-sep">,</span><a class="src" href="#src-freezedraft" title="zcash/zips — draft ZIP: Emergency Freeze of Shielded Pools (merged as a draft 20 Dec 2026, PR #1540)">21</a></p></details></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>Muévelos a Ironwood con el traslado guiado de Zodl. Si puedes esperar, elige “Migrate with privacy”: la opción más rápida envía todo tu saldo en una sola transacción, lo que es menos privado. Por defecto, Zodl deja un pequeño resto sin mover. Solo los ZEC en Ironwood han contado en las votaciones de poseedores.<a class="src" href="#src-zodlios" title="Zodl support — Migrating to Ironwood: iOS walkthrough (updated 11 Aug 2026)">22</a><span class="src-sep">,</span><a class="src" href="#src-zodlandroid" title="Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)">23</a><span class="src-sep">,</span><a class="src" href="#src-nu7vote" title="Forum — NU7 coinholder vote">4</a></p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>Si tienes una cuenta estándar de Ironwood, la actualización propuesta te permitiría dejar tus ZEC donde están. Cuando vayas a gastar fondos recibidos antes de la actualización, las carteras compatibles podrán cambiar la clave de gasto por ti. Los desarrolladores se han fijado como objetivo activar la protección contra el robo y la falsificación a mediados de enero de 2027.<a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">24</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">25</a><span class="src-sep">,</span><a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">26</a> <a href="pqai.html#wallet" hreflang="en">Cómo funcionará la actualización en tu cartera (en inglés) →</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>Primero actualiza tu cartera; carteras como Zodl te avisan para mover los fondos de Orchard.<a class="src" href="#src-zodlios" title="Zodl support — Migrating to Ironwood: iOS walkthrough (updated 11 Aug 2026)">22</a><span class="src-sep">,</span><a class="src" href="#src-zodlandroid" title="Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)">23</a> También puedes pegar una dirección de recepción en el <a href="#addrcheck">verificador de direcciones</a> de abajo. Nunca sigas un enlace de “migración” que alguien te envíe: mira el <a href="#scams">paso 7</a>.</p></div>
+    <div id="addrcheck" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
+      <span class="k">Comprobar dirección</span>
+      <h2 class="lv3">¿No sabes qué tipo de dirección tienes?</h2>
+      <p class="small">Pega una dirección de recepción (nunca una frase semilla ni una clave privada). La comprobación se hace solo en tu navegador; no se envía nada. Una dirección indica adónde irían los fondos nuevos, no dónde están los actuales: la pantalla de saldo de tu cartera es la referencia.</p>
+      <label for="addrIn" class="small muted">Dirección de Zcash</label>
+      <input id="addrIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">Prefijos según la especificación del protocolo, ZIP 316 y ZIP 320.<a class="src" href="#src-protospec" title="Zcash Protocol Specification (current version, PDF)">27</a><span class="src-sep">,</span><a class="src" href="#src-zip316" title="ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)">28</a><span class="src-sep">,</span><a class="src" href="#src-zip320" title="ZIP 320 — Defining an Address Type to which funds can only be sent from Transparent Addresses (TEX)">29</a></p>
+    </div>
+</div>
+    </div>
+  
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));if(location.hash==="#addrcheck"){const u=document.getElementById("nu8t-unsure");if(u){u.click();setTimeout(()=>document.getElementById("addrcheck").scrollIntoView(),50);}}});</script>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Decide cómo quieres tenerlo</h2>
+        <p>Si solo quieres exposición al precio en una cuenta de jubilación o de bróker, un producto cotizado es lo más sencillo; no tendrás ZEC reales ni usarás su privacidad. Si quieres usar Zcash, o votar en las consultas de poseedores, necesitas una cartera que controles tú. Mucha gente hace ambas cosas.</p>
+        <div class="tbl-wrap" style="margin:14px 0"><table class="data">
+      <thead><tr><th>Cómo lo guardas</th><th>Controlas las claves</th><th>Privacidad</th><th>Puedes votar</th><th>Riesgo principal</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> en una cuenta de bróker (ZCSH, ZCASH, Valour)</td><td>No</td><td>Ninguna</td><td>No</td><td>Comisiones (2,5 % anual en ZCSH) y error de seguimiento<a class="src" href="#src-zcsh424" title="The Zcash ETF — prospectus 424B3, 25 Aug 2026">30</a></td></tr>
+        <tr><td><b>Cuenta en un exchange</b></td><td>No</td><td>Ninguna mientras esté en el exchange</td><td>No</td><td>Quiebra del exchange, congelaciones o exclusión de la cotización<a class="src" href="#src-krakenindia" title="Kraken — Asset delistings: India">31</a></td></tr>
+        <tr><td><b>Cartera blindada</b> que tú controlas</td><td>Sí</td><td>Total, cuando está blindado</td><td>Sí (Ironwood)</td><td>Perder tu frase de recuperación</td></tr>
+      </tbody>
+    </table></div>
+        <p class="small"><a href="invest.html" hreflang="en">Todas las formas de obtener exposición (inglés) →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Elige una cartera blindada</h2>
+        <p>Usa una cartera actual que blinde por defecto, como <b>Zodl</b> (del antiguo equipo de ECC). Otras carteras de Zcash son Zingo, Edge, Unstoppable y Vizor; comprueba antes en sus notas de versión que admitan Ironwood, porque Ironwood es ahora el único pool blindado que acepta depósitos.<a class="src" href="#src-nu63z" title="z.cash — NU6.3 Ironwood upgrade">32</a><span class="src-sep">,</span><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">33</a> Para importes mayores, una cartera de hardware mantiene tus claves sin conexión: <b>Ledger</b> (blindado en escritorio; en móvil, próximamente) y <b>Keystone</b> admiten ZEC blindado en Ironwood; Trezor solo admite ZEC transparente.<a class="src" href="#src-zodlrename" title="ZODL — Zashi is becoming Zodl">34</a><span class="src-sep">,</span><a class="src" href="#src-ledger" title="Ledger — Native shielded Zcash support">35</a><span class="src-sep">,</span><a class="src" href="#src-keystoneiw" title="Live Bitcoin News — Keystone announces day-one Ironwood support (Jun 2026)">36</a><span class="src-sep">,</span><a class="src" href="#src-keystonefw" title="Zodl support — Upgrading Keystone firmware for shielded ZEC">37</a><span class="src-sep">,</span><a class="src" href="#src-trezorzec" title="Trezor — Zcash (ZEC) support: transparent addresses only">38</a></p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Últimas versiones para iPhone</h3>
+          <table class="data wv-t"><thead><tr><th>Cartera</th><th>Versión</th><th>Publicada</th><th>¿Desde NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 se activó el 17 de diciembre de 2026. Una cartera sin versión nueva desde entonces puede seguir funcionando, pero revisa sus notas de versión antes de mover fondos. Se comprueba a diario en las fichas de la App Store.<a class="src" href="#src-appstorewallets" title="Apple App Store (US) listings via Apple&#x27;s public lookup service — latest iPhone version and release date of Zodl, Zkool, Zingo, Edge, Unstoppable and Vizor (checked daily)">39</a><span class="src-sep">,</span><a class="src" href="#src-nu8bankless" title="Bankless: Zcash ships its first quantum defenses on mainnet with NU8 (17 Dec 2026)">40</a><span class="src-sep">,</span><a class="src" href="#src-zebra800" title="Zebra v8.0.0 release notes (NU8 activation; end-of-support heights; consensus.shielded_pool_freeze_heights setting for emergency freezes, none set by default)">41</a></p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const fmt = (x) => new Date(x + "T12:00:00Z").toLocaleDateString("es-ES", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, x.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= "2026-12-17" ? "Sí" : "<b>No</b>"}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>Comprueba:</b> descarga carteras solo desde el sitio web del propio desarrollador o desde su ficha oficial en la tienda de aplicaciones. Las apps de cartera falsas son una estafa habitual.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Haz una copia de tu frase de recuperación, sin conexión</h2>
+        <p>Tu cartera muestra una frase de recuperación (normalmente de 24 palabras) una sola vez. Escríbela en papel o metal, guárdala en un lugar seguro y nunca la introduzcas en un sitio web ni en un chat, ni le hagas una foto. Quien tenga la frase controla los fondos; sin ella, perder el teléfono significa perder tus ZEC. Anota también la <b>altura de nacimiento</b> (birthday height) de tu cartera, para que la restauración sea rápida.</p>
+        <div class="gs-tip"><b>Pruébala:</b> antes de enviar un importe grande, restaura la cartera a partir de la frase en un segundo dispositivo con un saldo pequeño y luego bórrala de ese dispositivo para que solo quede tu copia de seguridad.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Retira del exchange y luego blinda</h2>
+        <p>Cada exchange es distinto. Gemini admite retiradas blindadas y, desde noviembre de 2026, depósitos blindados. Coinbase solo retira a direcciones transparentes, así que retira a la dirección transparente de tu cartera y después usa la opción <b>blindar</b> (shield) de la cartera para mover los fondos al pool blindado.<a class="src" href="#src-gemini" title="Gemini — Shielded Zcash deposits are now available (24 Nov 2026)">42</a><span class="src-sep">,</span><a class="src" href="#src-cbzec" title="Coinbase — Zcash">43</a></p>
+        <div class="gs-tip"><b>Consejo:</b> envía primero una pequeña cantidad de prueba y espera a que llegue antes de enviar el resto.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Pon al día los fondos antiguos</h2>
+        <p>Si tienes ZEC en una cartera antigua, actualízala. Desde NU8 (diciembre de 2026), el pool Sapling ya no acepta depósitos; los fondos existentes en Sapling siguen pudiendo gastarse. Zodl recomienda sacarlos: su herramienta de Orchard a Ironwood ya funciona y Zodl 3.24.0 para Android y iPhone (22 dic 2026) añadió la migración de Sapling a Ironwood en un solo paso.<a class="src" href="#src-zodl3240" title="ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow">10</a><span class="src-sep">,</span><a class="src" href="#src-zodlios3240" title="Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;">11</a> En las votaciones de poseedores anteriores solo contaron los ZEC en Ironwood.<a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">33</a><span class="src-sep">,</span><a class="src" href="#src-sapling41" title="The Defiant — Zcash&#x27;s Sapling pool shrinks 41%, mostly before NU8">44</a><span class="src-sep">,</span><a class="src" href="#src-ironwoodmove" title="Zodl support — Moving your funds to Ironwood">45</a><span class="src-sep">,</span><a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">5</a><span class="src-sep">,</span><a class="src" href="#src-nu7vote" title="Forum — NU7 coinholder vote">4</a></p>
+        <p class="small">¿Tienes ZEC transparentes a largo plazo? Desde NU8 pueden pasar a una dirección transparente poscuántica (Bonsai); Zodl 3.23 ya lo permite y ZODL lo recomienda para fondos transparentes antiguos. Mover allí ZEC blindados los haría públicos.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">5</a><span class="src-sep">,</span><a class="src" href="#src-pqblock" title="The Block — Zcash launches quantum-resistant transparent addresses">6</a> <a href="network.html#pq" hreflang="en">Seguimiento de la migración (inglés) →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Aprende a mostrar tu historial</h2>
+        <p>Blindado no significa que no puedas rendir cuentas. Una <b>clave de visualización</b> (viewing key) te permite compartir acceso de solo lectura a tus transacciones con un contable, un auditor o la autoridad fiscal, sin dar a nadie la capacidad de gastar.<a class="src" href="#src-zdocsaddr" title="Zcash documentation — Addresses and viewing keys">3</a> Compartirla no tiene vuelta atrás: quien la tenga puede seguir viendo la actividad de esa cartera, así que considera usar una cartera aparte para los fondos que debas declarar. Guarda registros de compras y transferencias a efectos fiscales, como harías con cualquier activo.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Ignora a cualquiera que te contacte primero</h2>
+        <p>Ninguna organización de Zcash te enviará mensajes sobre tus fondos, te pedirá tu frase de recuperación ni te ofrecerá un "airdrop" o una "migración" para la que debas conectar una cartera. Las actualizaciones se hacen en el software de cartera que ya usas. Si tienes dudas, consulta el <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">foro de la comunidad</a> o las <a href="signal.html" hreflang="en">noticias recientes (inglés)</a>.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">El soporte de carteras y exchanges cambia a menudo. Consulta la documentación actual de cada proveedor antes de mover fondos. Ver también (en inglés): <a href="invest.html#where" hreflang="en">dónde está restringido el acceso</a> y <a href="risks.html" hreflang="en">factores de riesgo</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Fuentes</h3><ol class="sources"><li id="src-igcustody"><a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0" rel="noopener" target="_blank">Investor.gov (SEC) — Crypto Asset Custody Basics for Retail Investors (12 Dec 2025)</a></li><li id="src-zechubnu8"><a href="https://zechub.wiki/zcash-tech/nu8" rel="noopener" target="_blank">ZecHub — NU8, explained simply (status as of 19 Dec 2026)</a></li><li id="src-zdocsaddr"><a href="https://zcash.readthedocs.io/en/latest/rtd_pages/addresses.html" rel="noopener" target="_blank">Zcash documentation — Addresses and viewing keys</a></li><li id="src-nu7vote"><a href="https://forum.zcashcommunity.com/t/nu7-coinholder-vote/56912" rel="noopener" target="_blank">Forum — NU7 coinholder vote</a></li><li id="src-zodlnu8"><a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener" target="_blank">ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)</a></li><li id="src-pqblock"><a href="https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903" rel="noopener" target="_blank">The Block — Zcash launches quantum-resistant transparent addresses</a></li><li id="src-saplingpause"><a href="https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414" rel="noopener" target="_blank">Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)</a></li><li id="src-zfsappoll"><a href="https://forum.zcashcommunity.com/t/60477" rel="noopener" target="_blank">Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)</a></li><li id="src-zecblocksap"><a href="https://zecblock.com/governance/58b1da994f3d3cf5f45db33e289aac9692191340408eddb15c6dc6710275c104" rel="noopener" target="_blank">ZecBlock (independent Zcash explorer) — coinholder poll “Temporarily Disable Sapling Withdrawals”: closes 5 Jan 2027, 18:00 UTC; snapshot block <span class="mono">3,685,010</span>; vote in Zodl, Vizor or Zkool (checked 26 Dec 2026)</a></li><li id="src-zodl3240"><a href="https://github.com/zodl-inc/zodl-android/releases/tag/3.24.0-4530" rel="noopener" target="_blank">ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow</a></li><li id="src-zodlios3240"><a href="https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439" rel="noopener" target="_blank">Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;</a></li><li id="src-zkoolsapvid"><a href="https://www.youtube.com/watch?v=1VNInLaUKyg" rel="noopener" target="_blank">YouTube (Shielded Labs) — How to Move Zcash from Sapling to Ironwood via Zkool (linked in forum t/60414, 22 Dec 2026)</a></li><li id="src-zip209"><a href="https://zips.z.cash/zip-0209" rel="noopener" target="_blank">ZIP 209 — Prohibit Negative Shielded Chain Value Pool Balances</a> — Defines each shielded pool&#x27;s balance as the negated sum of the per-transaction valueBalance fields (valueBalanceSapling etc.), which are public in every transaction</li><li id="src-str4dkeys"><a href="https://forum.zcashcommunity.com/t/60414/19" rel="noopener" target="_blank">str4d on zcashd Sapling key exports and post-quantum recovery, forum, 24 Dec 2026</a> — Says zcashd exposing Sapling private-key backup is a major problem for the post-quantum recovery circuit that is still being worked out; all modern wallets can recover from a seed phrase</li><li id="src-dairasap"><a href="https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414/5" rel="noopener" target="_blank">Zcash Community Forum — reply by daira (Daira-Emma Hopwood) on the Sapling-pause proposal: which keys may not be recoverable (22 Dec 2026)</a></li><li id="src-frostqsk"><a href="https://forum.zcashcommunity.com/t/60479/4" rel="noopener" target="_blank">Forum reply on FROST and post-quantum recovery (use_qsk), 23 Dec 2026</a> — The recovery circuit must ship as soon as possible and there is no time to make it work for use_qsk = true (the setting FROST requires); it could possibly be supported eventually</li><li id="src-zffrost"><a href="https://forum.zcashcommunity.com/t/60479" rel="noopener" target="_blank">Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)</a></li><li id="src-konclave0273"><a href="https://github.com/deegalabs/konclave/releases/tag/v0.27.3" rel="noopener" target="_blank">Konclave v0.27.3 release notes (FROST multisig wallet), 24 Dec 2026</a> — Closes creation of new vaults; existing vaults can move funds out with a normal payment to a single-signature shielded wallet; vaults marked Open cannot sign a payment in this version</li><li id="src-argos"><a href="https://argos.sovright.com" rel="noopener" target="_blank">Sovright — Argos Rescue Wallet (recovers ZecWallet Lite seeds, zcashd wallet.dat files and standalone Sapling keys; sweeps to a modern Zcash address)</a></li><li id="src-freezezippr"><a href="https://github.com/zcash/zips/pull/1540" rel="noopener" target="_blank">zcash/zips PR #1540 — Add draft ZIP: Emergency Freeze of Shielded Pools (merged 20 Dec 2026)</a></li><li id="src-freezedraft"><a href="https://github.com/zcash/zips/blob/main/zips/draft-alchemydc-emergency-shielded-pool-freeze.md" rel="noopener" target="_blank">zcash/zips — draft ZIP: Emergency Freeze of Shielded Pools (merged as a draft 20 Dec 2026, PR #1540)</a></li><li id="src-zodlios"><a href="https://support.zodl.com/article/60-migrating-to-ironwood-ios" rel="noopener" target="_blank">Zodl support — Migrating to Ironwood: iOS walkthrough (updated 11 Aug 2026)</a></li><li id="src-zodlandroid"><a href="https://support.zodl.com/article/61-migrating-to-ironwood-android" rel="noopener" target="_blank">Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)</a></li><li id="src-pqplan"><a href="https://zakura.com/pq/" rel="noopener" target="_blank">Zakura — Post-quantum Zcash, the NU9 plan and target</a></li><li id="src-pqhinoki"><a href="https://zakura.com/pq/hinoki/" rel="noopener" target="_blank">Zakura — Hinoki, key switches and note encryption</a></li><li id="src-zecquantum"><a href="https://zcash.com/quantum" rel="noopener" target="_blank">Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade</a></li><li id="src-protospec"><a href="https://zips.z.cash/protocol/protocol.pdf" rel="noopener" target="_blank">Zcash Protocol Specification (current version, PDF)</a></li><li id="src-zip316"><a href="https://zips.z.cash/zip-0316" rel="noopener" target="_blank">ZIP 316 — Unified Addresses and Unified Viewing Keys (address prefixes u, zu, tu)</a></li><li id="src-zip320"><a href="https://zips.z.cash/zip-0320" rel="noopener" target="_blank">ZIP 320 — Defining an Address Type to which funds can only be sent from Transparent Addresses (TEX)</a></li><li id="src-zcsh424"><a href="https://www.sec.gov/Archives/edgar/data/0001720265/000119312526364568/zcsh__424b3_08.25.2026.htm" rel="noopener" target="_blank">The Zcash ETF — prospectus 424B3, 25 Aug 2026</a> — SEC EDGAR</li><li id="src-krakenindia"><a href="https://support.kraken.com/articles/asset-delistings-india" rel="noopener" target="_blank">Kraken — Asset delistings: India</a></li><li id="src-nu63z"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — NU6.3 Ironwood upgrade</a></li><li id="src-zip280"><a href="https://zips.z.cash/zip-0280" rel="noopener" target="_blank">ZIP 280: NU8 deployment</a></li><li id="src-zodlrename"><a href="https://zodl.com/zashi-is-becoming-zodl/" rel="noopener" target="_blank">ZODL — Zashi is becoming Zodl</a></li><li id="src-ledger"><a href="https://www.ledger.com/blog-native-shielded-zcash-support" rel="noopener" target="_blank">Ledger — Native shielded Zcash support</a></li><li id="src-keystoneiw"><a href="https://www.livebitcoinnews.com/zcash-ironwood-upgrade-gets-keystone-day-one-support-after-orchard-patch-fast/" rel="noopener" target="_blank">Live Bitcoin News — Keystone announces day-one Ironwood support (Jun 2026)</a></li><li id="src-keystonefw"><a href="https://support.zodl.com/article/49-upgrading-keystone-firmware" rel="noopener" target="_blank">Zodl support — Upgrading Keystone firmware for shielded ZEC</a></li><li id="src-trezorzec"><a href="https://trezor.io/coins/wallet/zcash" rel="noopener" target="_blank">Trezor — Zcash (ZEC) support: transparent addresses only</a></li><li id="src-appstorewallets"><a href="https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439" rel="noopener" target="_blank">Apple App Store (US) listings via Apple&#x27;s public lookup service — latest iPhone version and release date of Zodl, Zkool, Zingo, Edge, Unstoppable and Vizor (checked daily)</a></li><li id="src-nu8bankless"><a href="https://www.bankless.com/read/news/zcash-ships-its-first-quantum-defenses-on-mainnet-with-nu8" rel="noopener" target="_blank">Bankless: Zcash ships its first quantum defenses on mainnet with NU8 (17 Dec 2026)</a></li><li id="src-zebra800"><a href="https://github.com/ZcashFoundation/zebra/releases/tag/v8.0.0" rel="noopener" target="_blank">Zebra v8.0.0 release notes (NU8 activation; end-of-support heights; consensus.shielded_pool_freeze_heights setting for emergency freezes, none set by default)</a></li><li id="src-gemini"><a href="https://gemini.com/blog/shielded-zcash-deposits-are-now-available-on-gemini" rel="noopener" target="_blank">Gemini — Shielded Zcash deposits are now available (24 Nov 2026)</a></li><li id="src-cbzec"><a href="https://www.coinbase.com/price/zcash" rel="noopener" target="_blank">Coinbase — Zcash</a></li><li id="src-sapling41"><a href="https://thedefiant.io/news/blockchains/zcash-s-sapling-pool-shrinks-41-mostly-before-nu8" rel="noopener" target="_blank">The Defiant — Zcash&#x27;s Sapling pool shrinks 41%, mostly before NU8</a></li><li id="src-ironwoodmove"><a href="https://support.zodl.com/article/42-moving-your-funds-to-ironwood" rel="noopener" target="_blank">Zodl support — Moving your funds to Ironwood</a></li></ol></div></section>
+<div class="wrap page-info"><p class="asof">Última actualización: <b>31 de diciembre de 2026</b></p></div>
+</main>
+<footer class="site-foot" lang="en">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">ZEC Desk<small style="color:#8f8580">For prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a></p>
+        <p class="small" style="max-width:30em"><a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="pqai.html">PQAI readiness</a></li><li><a href="shielded-pools.html">Shielded pools</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Independently run.</b> ZEC holders built this site for fellow holders and prospective investors. We are not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation. We use it only to name the network.</p>
+      <p><b>Not investment advice.</b> ZecDesk.com and any related websites and social accounts provide information for educational purposes only. We offer no financial, legal or tax advice and make no offer or solicitation to buy or sell any asset. ZEC has been highly volatile. You could lose your entire investment. Risk only what you can afford to lose. Do your own research and weigh each decision against your financial circumstances and tolerance for risk.</p>
+      We cite and date our sources, but information can be wrong or out of date. Check the primary source before relying on it. Live figures from public services including CoinGecko, a public Zcash node explorer and Blockchair may lag or be unavailable.
+      <br>This page was fact-checked claim by claim against primary sources on <span class="num">22 December 2026</span>.<br>Last built <span class="num">1 January 2027</span>.<br>
+      <div id="analytics-settings" hidden>
+        <label for="analytics-cookies"></label>
+        <select id="analytics-cookies" autocomplete="off" aria-describedby="analytics-note"></select>
+        <span id="analytics-note"></span> <a href="about.html#privacy"></a>
+      </div>
+      <a href="https://github.com/zecdesk/zecdesk/issues/new?title=Error%20on%20guide-es.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

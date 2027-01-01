@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
+  function readChoice() {
+    if (gpc) return 'denied';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
+  gtag('consent', 'default', {
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('history' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const select = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
+    }
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
+      apply(value);
+      if (value === 'regional') location.reload();
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical price · ZEC Desk (independently run)</title>
+<meta name="zsearch" content="price history, historical price, past price, chart, all-time high, ath, zec btc, yearly returns, return calculator, what if I bought, csv download">
+<meta name="description" content="ZEC's price history since launch on 29 Oct 2016, in US dollars and in bitcoin: interactive chart, highs and lows, year-by-year returns against bitcoin, a look-up for any date with a return calculator, and a CSV download.">
+<meta property="og:title" content="Historical price · ZEC Desk">
+<meta property="og:description" content="ZEC's price history since launch on 29 Oct 2016, in US dollars and in bitcoin: interactive chart, highs and lows, year-by-year returns against bitcoin, a look-up for any date with a return calculator, and a CSV download.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zecdesk.com/assets/img/og/history.png">
+<meta property="og:url" content="https://zecdesk.com/history.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zecdesk.com/assets/img/og/history.png">
+<link rel="canonical" href="https://zecdesk.com/history.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=b22953a3d3">
+<script src="assets/js/site.js?v=ba4362e93e" defer></script>
+</head>
+<body data-page="history" class="pg-history">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="index.html#market"><b>ZEC</b> <span data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994.24</span> <span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1.6%</span> <small>24h</small></a>
+    <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share" data-asof="2027-01-01T23:43:41+00:00">1.79%</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</span></a>
+  </div>
+  <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a> · <a href="about.html#privacy">Privacy</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Desk home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name" lang="en">ZEC Desk<small>For prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <div class="understand-links">
+          <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+          <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+          <a href="pqai.html" data-nav="pqai"><b>PQAI readiness</b><span>Post-quantum and AI safety</span></a>
+          <a href="shielded-pools.html" data-nav="shielded-pools"><b>Shielded pools</b><span>From Sprout to Ironwood</span></a>
+          <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+          <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+          <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+          <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+          <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+          <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+        </div>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history" aria-current="page"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+    </nav>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="burst" data-lines="90" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Historical price</p>
+    <h1>ZEC's price, every day since launch.</h1>
+    <p class="lede">Daily closing prices in dollars and in bitcoin since 29 October 2016: chart them, compare years, or look up any date. CoinGecko for the last year, Coin Metrics' reference rate before that.<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">1</a><span class="src-sep">,</span><a class="src" href="#src-coinmetrics" title="Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)">2</a></p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="statstrip">
+    <div class="stat"><div class="v" id="pNow">—</div><div class="l">Latest daily close</div><div class="d" id="pNowS">—</div></div>
+    <div class="stat"><div class="v" id="pAth">—</div><div class="l">Highest close since 2017</div><div class="d" id="pAthS">—</div></div>
+    <div class="stat"><div class="v" id="pYr">—</div><div class="l">Past-year range</div><div class="d" id="pYrS">—</div></div>
+    <div class="stat"><div class="v" id="pFrom">—</div><div class="l">Below the high</div><div class="d" id="pFromS">latest close vs highest</div></div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#chart">Chart</a><a href="#yearly">Year by year</a><a href="#lookup">Look up a date</a><a href="#method">Method</a>
+</div></nav>
+
+<section id="chart">
+  <div class="wrap">
+    <div class="chart-card" id="pxCard">
+      <div class="hl-pre" role="group" aria-label="Time range" id="pxRange" style="margin:0 0 12px">
+        <button type="button" data-d="30" aria-pressed="false">1M</button>
+        <button type="button" data-d="90" aria-pressed="false">3M</button>
+        <button type="button" data-d="365" aria-pressed="true">1Y</button>
+        <button type="button" data-d="1096" aria-pressed="false">3Y</button>
+        <button type="button" data-d="1826" aria-pressed="false">5Y</button>
+        <button type="button" data-d="0" aria-pressed="false">Since 2017</button>
+        <label class="small" style="display:inline-flex;align-items:center;gap:6px;margin-left:8px"><input type="checkbox" id="pxLog"> Log scale</label></div>
+      <h2 class="lv3" style="margin:6px 0 4px">In US dollars</h2>
+      <div class="chart" id="pxChart"></div>
+      <h2 class="lv3" style="margin:22px 0 4px">In bitcoin (BTC per ZEC)</h2>
+      <p class="sub" style="margin:0 0 4px">A rising line means ZEC outperformed bitcoin over that stretch.</p>
+      <div class="chart" id="pbChart"></div>
+      <div class="chart-foot"><span>Daily closes. "Since 2017" leaves out the thin-volume launch weeks.<a class="src" href="#src-coinmetrics" title="Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)">2</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="white" id="yearly">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Year by year</p><h2>ZEC and bitcoin, each calendar year</h2></div><p>Change in US-dollar price over each calendar year: from CoinGecko's 1 January 00:00 UTC price (the close of 31 December) to the same point a year later. The current year runs to the latest daily price. Our calculation; past returns do not predict future ones.<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">1</a></p></div>
+    <div class="tbl-wrap"><table class="data wk" id="yrTable" style="max-width:720px"><thead><tr><th>Year</th><th class="n">ZEC</th><th class="n">Bitcoin</th><th class="n">ZEC in BTC</th></tr></thead><tbody><tr><td colspan="4" class="muted">Loading…</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="white" id="lookup">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Any day</p><h2>Look up a date</h2></div><p>Pick a day to see ZEC's closing price then and now, and what an investment made that day would be worth today, against the same money put into bitcoin.</p></div>
+    <div class="hl-ctl">
+      <label for="hlDate"><span class="up-k">Date</span><input type="date" id="hlDate" min="2016-10-29"></label>
+      <div class="hl-pre" role="group" aria-label="Jump to a date" id="hlPre"></div>
+    </div>
+    <div class="hl-share" id="hlShare" aria-live="polite" aria-atomic="true" hidden>
+      <div class="hl-price">On <span id="hlThen"></span>,<br>1 ZEC was worth <span class="hl-gold"><span id="hlPrice"></span>.</span></div>
+      <div class="hl-gain"><b id="hlRoi"></b> ROI if held to <span id="hlEnd"></span></div>
+      <div class="hl-stamp"><span><span id="hlQuote"></span> per ZEC · <time id="hlTime"></time></span><b>zecdesk.com</b></div>
+    </div>
+    <div class="hl-ret" id="hlRet" aria-live="polite">
+      <label for="hlAmt"><span class="up-k">If you had invested</span><span class="hl-amt">$<input type="number" id="hlAmt" value="1000" min="1" step="100" inputmode="decimal"></span></label>
+      <div class="hl-r"><span class="up-k">ZEC bought</span><b id="hlZ">—</b></div>
+      <div class="hl-r"><span class="up-k" id="hlWorth">Worth today</span><b id="hlV">—</b><span class="small" id="hlVp"></span></div>
+      <div class="hl-r"><span class="up-k">Same money in bitcoin</span><b id="hlB">—</b><span class="small" id="hlBp"></span></div>
+    </div>
+    <div class="tbl-wrap"><table class="data hl-t" id="hlT" aria-live="polite">
+      <thead><tr><th>Metric</th><th id="hlH1">Then</th><th id="hlH2">Today</th><th>Change</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small muted" id="hlNote" style="margin-top:12px"></p>
+    <p style="margin-top:16px"><button class="btn ghost" id="hlCsv" type="button">Download this comparison (CSV)</button> <a class="textlink" href="data/zec-price-daily.csv" download style="margin-left:14px">Every daily price since launch (CSV)</a></p>
+  </div>
+</section>
+
+<section class="tight" id="method">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Method</p><h2>Where the figures come from</h2></div></div>
+    <ul class="small" style="line-height:1.9">
+      <li><b>Price:</b> daily close in US dollars and in bitcoin. CoinGecko for the last year, Coin Metrics' reference rate before that. The two can differ by a few percent on the same day.<a class="src" href="#src-cg" title="CoinGecko — Zcash market data">1</a><span class="src-sep">,</span><a class="src" href="#src-coinmetrics" title="Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)">2</a></li>
+      <li><b>Bitcoin price:</b> implied by the ZEC/USD and ZEC/BTC series on the same day, so both always use identical days.</li>
+      <li><b>Value of issued ZEC:</b> price × issued supply (ZecHub's dataset, nearest reading on or before the date). Market-data sites quote a "market cap" that can use a slightly different supply figure.<a class="src" href="#src-zechubdata" title="ZecHub open dataset (pool sizes, hashrate, lockbox)">3</a></li>
+      <li><b>Return calculator:</b> compares the selected day's USD price with the latest available quote. Returns exclude trading fees, spreads, custody costs and taxes. Past returns say nothing about future ones.</li>
+      <li>Supply, shielded pools and hashrate over time are charted on <a href="network.html">Network data</a>; futures and volatility on <a href="leverage.html">Leverage</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-cg"><a href="https://www.coingecko.com/en/coins/zcash" rel="noopener" target="_blank">CoinGecko — Zcash market data</a> — Live</li><li id="src-coinmetrics"><a href="https://github.com/coinmetrics/data/blob/master/csv/zec.csv" rel="noopener" target="_blank">Coin Metrics — Daily ZEC prices in US dollars and bitcoin (CSV, PriceUSD and PriceBTC columns)</a></li><li id="src-zechubdata"><a href="https://github.com/ZecHub/zechub-wiki/tree/main/public/data/zcash" rel="noopener" target="_blank">ZecHub open dataset (pool sizes, hashrate, lockbox)</a></li></ol></div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const F = ZFMT, D = 864e5, el = (id) => document.getElementById(id);
+  const [PX, PB, H, L] = await Promise.all([ZGET("data/price.json").catch(() => []), ZGET("data/price_btc.json").catch(() => []), ZGET("data/history.json").catch(() => ({})), ZLIVE().catch(() => null)]);
+  const iso = (t) => new Date(t).toISOString().slice(0, 10);
+  const at = (ser, t, maxAge) => { if (!ser || !ser.length) return null; let lo = 0, hi = ser.length - 1, r = null;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (ser[m][0] <= t + D - 1) { r = ser[m]; lo = m + 1; } else hi = m - 1; }
+    return r && t - r[0] <= maxAge * D ? r : null; };
+  // Keep the observation's own date if the selected day has no close.
+  const snap = (t) => {
+    const p = at(PX, t, 3), b = p && at(PB, p[0], 0), tot = at(H?.total, p ? p[0] : t, 10);
+    return { price: p && p[1], time: p && p[0], btc: b && b[1], supply: tot && tot[1], poolDay: tot && tot[0] };
+  };
+  const quoteTime = Date.parse(L?.market_time);
+  const quoteDay = Math.floor(quoteTime / D) * D;
+  const now = { price: L?.price, time: quoteTime, btc: L?.price_btc ?? at(PB, quoteDay, 0)?.[1], supply: L?.supply };
+  const v = (x, f) => x == null ? "—" : f(x);
+  const chg = (a, b) => { if (!(typeof a === "number" && typeof b === "number" && a > 0)) return ""; const r = b / a;
+    return r >= 11 ? "×" + (r >= 100 ? Math.round(r).toLocaleString("en-US") : r.toFixed(1)) : F.signed((r - 1) * 100, 0); };
+  const usd = (x) => F.usd(x, 2);
+  const showShare = (a, b, roi, end) => {
+    el("hlShare").hidden = !roi;
+    el("hlRoi").textContent = roi;
+    if (!roi) {
+      for (const id of ["hlThen", "hlPrice", "hlQuote", "hlTime", "hlEnd"]) el(id).textContent = "";
+      el("hlTime").removeAttribute("datetime");
+      return;
+    }
+    el("hlThen").textContent = F.date(a.time);
+    el("hlPrice").textContent = usd(a.price);
+    el("hlRoi").className = roi === "0%" ? "" : b.price < a.price ? "neg" : "pos";
+    el("hlEnd").textContent = end;
+    el("hlQuote").textContent = usd(b.price);
+    el("hlTime").dateTime = new Date(b.time).toISOString();
+    el("hlTime").textContent = F.date(b.time) + ", " + el("hlTime").dateTime.slice(11, 16) + " UTC";
+  };
+  let rows = [];
+  const render = (t) => {
+    const a = snap(t), b = now;
+    const valid = Number.isFinite(a.price) && a.price > 0 && Number.isFinite(b.price) && b.price > 0 && b.time >= t;
+    const change = valid ? (b.price / a.price - 1) * 100 : null;
+    const roi = valid ? (Math.abs(change) < 0.05 ? "0%" : F.signed(change, 1)) : "";
+    const dated = Number.isFinite(b.time) && (iso(b.time) !== iso(Date.now()) || Date.now() - b.time >= 6 * 36e5);
+    const end = dated ? F.date(b.time) : "today";
+    showShare(a, b, roi, end);
+    el("hlWorth").textContent = dated ? "Worth on " + end : "Worth today";
+    el("hlH2").textContent = dated ? end : "Today";
+    rows = [
+      ["Price (USD)", v(a.price, usd), v(b.price, usd), roi],
+      ["Price (BTC)", v(a.btc, x => x.toFixed(5) + " BTC"), v(b.btc, x => x.toFixed(5) + " BTC"), chg(a.btc, b.btc)],
+      ["Bitcoin price (USD)", (a.price && a.btc) ? F.usd(a.price / a.btc, 0) : "—", (b.price && b.btc) ? F.usd(b.price / b.btc, 0) : "—", (a.price && a.btc && b.price && b.btc) ? chg(a.price / a.btc, b.price / b.btc) : ""],
+      ["Value of issued ZEC", (a.price && a.supply) ? F.compact(a.price * a.supply, "$") : "—", (b.price && b.supply) ? F.compact(b.price * b.supply, "$") : "—", chg(a.price * a.supply, b.price * b.supply)],
+    ];
+    el("hlH1").textContent = F.date(a.time || t);
+    document.querySelector("#hlT tbody").innerHTML = rows.map((r, i) => `<tr><th>${r[0]}</th><td class="mono">${r[1]}</td><td class="mono">${r[2]}</td><td class="mono ${r[3].startsWith("−") ? "neg" : r[3] && r[3] !== "0%" ? "pos" : ""}">${r[3]}</td></tr>`).join("");
+    const notes = [];
+    if (!valid) notes.push("No price comparison is available for this date.");
+    if (a.time && iso(a.time) !== iso(t)) notes.push("Using the nearest earlier price, from " + F.date(a.time) + ".");
+    if (a.poolDay && iso(a.poolDay) !== iso(t)) notes.push("Issued supply is from " + F.date(a.poolDay) + ".");
+    el("hlNote").textContent = notes.join(" ");
+    history.replaceState(null, "", "?d=" + iso(t) + location.hash);
+    cur = { a, b, t, roi, end }; ret();
+  };
+  let cur = null;
+  const ret = () => {
+    const amt = +el("hlAmt").value, { a, b, roi } = cur;
+    const ok = roi && amt > 0;
+    el("hlZ").textContent = ok ? (amt / a.price).toLocaleString("en-US", { maximumFractionDigits: 4 }) + " ZEC" : "—";
+    el("hlV").textContent = ok ? F.usd(amt / a.price * b.price, 0) : "—";
+    el("hlVp").textContent = ok ? roi : "";
+    el("hlVp").className = "small " + el("hlRoi").className;
+    const btcThen = a.btc ? a.price / a.btc : null, btcNow = b.btc ? b.price / b.btc : null;
+    const okb = ok && btcThen && btcNow;
+    el("hlB").textContent = okb ? F.usd(amt / btcThen * btcNow, 0) : "—";
+    el("hlBp").textContent = okb ? F.signed((btcNow / btcThen - 1) * 100, 0) : "";
+    el("hlBp").className = "small " + (okb && btcNow < btcThen ? "neg" : "pos");
+  };
+  document.getElementById("hlAmt").oninput = ret;
+  const inp = document.getElementById("hlDate"), today = iso(Date.now());
+  inp.max = today;
+  const ath = (PX || []).reduce((m, p) => p[1] > m[1] && p[0] > Date.UTC(2017, 0, 1) ? p : m, [0, 0]);
+  const pre = [["1 year ago", iso(Date.now() - 365 * D)], ["5 years ago", iso(Date.now() - 1826 * D)], ["Canopy", "2020-11-18"], ["NU5", "2022-05-31"], ["NU6 lockbox", "2024-11-23"], ["Post-2017 high", ath[0] && iso(ath[0])], ["Ironwood", "2026-07-28"]];
+  document.getElementById("hlPre").innerHTML = pre.filter(([, d]) => d).map(([n, d]) => `<button type="button" data-d="${d}">${n}</button>`).join("");
+  const go = (d) => { inp.value = d; if (inp.value && inp.validity.valid) render(inp.valueAsNumber); };
+  document.getElementById("hlPre").onclick = (e) => { const b = e.target.closest("button"); if (b) go(b.dataset.d); };
+  inp.onchange = () => { if (inp.value && inp.validity.valid) go(inp.value); else inp.value = iso(cur.t); };
+  const q = new URLSearchParams(location.search).get("d");
+  inp.value = /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : "";
+  go(inp.value && inp.validity.valid ? inp.value : iso(Date.now() - 365 * D));
+  document.getElementById("hlCsv").onclick = () => {
+    const esc = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+    const start = iso(cur.a.time || cur.t), end = cur.end === "today" ? "today" : iso(cur.b.time);
+    const csv = [["metric", start, end, "change"], ...rows].map(r => r.map(esc).join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `zec-${start}-vs-${end}.csv`; a.click();
+  };
+});
+
+
+/* Price chart and headline figures */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [PX, PB] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  if (!PX || !PX.length) { document.getElementById("pxCard").hidden = true; return; }
+  const F = ZFMT, last = PX[PX.length - 1], y17 = Date.UTC(2017, 0, 1);
+  const post = PX.filter((p) => p[0] >= y17), ath = post.reduce((m, p) => p[1] > m[1] ? p : m), yr = PX.filter((p) => p[0] >= last[0] - 365 * 864e5);
+  const lo = yr.reduce((m, p) => p[1] < m[1] ? p : m), hi = yr.reduce((m, p) => p[1] > m[1] ? p : m);
+  const bAt = (t) => { const m = (PB || []).find((p) => Math.floor(p[0] / 864e5) === Math.floor(t / 864e5)); return m ? m[1].toFixed(5) + " BTC" : ""; };
+  const bpost = (PB || []).filter((p) => p[0] >= y17), bath = bpost.length ? bpost.reduce((m, p) => p[1] > m[1] ? p : m) : null;
+  document.getElementById("pNow").textContent = F.usd(last[1], 0); document.getElementById("pNowS").textContent = bAt(last[0]) + " · " + F.date(last[0]);
+  document.getElementById("pAth").textContent = F.usd(ath[1], 0); document.getElementById("pAthS").textContent = F.date(ath[0]) + (bath ? " · in BTC: " + bath[1].toFixed(4) + " (" + F.date(bath[0]) + ")" : "");
+  document.getElementById("pYr").textContent = F.usd(lo[1], 0) + "–" + F.usd(hi[1], 0); document.getElementById("pYrS").textContent = "low " + F.date(lo[0]) + " · high " + F.date(hi[0]);
+  document.getElementById("pFrom").textContent = "−" + Math.round((1 - last[1] / ath[1]) * 100) + "%";
+  // Use three calendar years from the last USD close, including any leap day.
+  const threeYears = new Date(last[0]);
+  threeYears.setUTCFullYear(threeYears.getUTCFullYear() - 3);
+  let days = 365;
+  const one = (id, S, name, fy, fa, h, ef) => {
+    const from = days === 1096 ? threeYears.getTime() : days ? last[0] - days * 864e5 : y17;
+    const pts = (S || []).filter(([t, v]) => t >= Math.max(from, y17) && t <= last[0] && v > 0);
+    const log = document.getElementById("pxLog").checked;
+    ZCHART.lineChart(document.getElementById(id), [{ name, color: "#d39500", points: pts }], { area: !log, height: h, logY: log, yMin: log ? undefined : 0, right: 92, tipY: fy, axisFmt: fa, endFmt: ef || fy, label: name + ", daily close" });
+  };
+  const draw = () => {
+    one("pxChart", PX, "ZEC/USD", (v) => F.usd(v, v < 10 ? 2 : 0), (v) => "$" + (v >= 1000 ? +(v / 1000).toFixed(1) + "K" : +v.toFixed(v < 10 ? 1 : 0)), 300);
+    one("pbChart", PB, "ZEC/BTC", (v) => v.toFixed(5) + " BTC", (v) => +v.toFixed(4) + "", 240, (v) => v.toFixed(4));
+  };
+  draw();
+  ZCHART.addTable(document.getElementById("pxCard"), ["Date", "US$", "BTC"], (() => { const bm = new Map((PB || []).map((p) => [Math.floor(p[0] / 864e5), p[1]])); return PX.slice(-90).reverse().map((p) => [F.date(p[0]), F.usd(p[1], 2), bm.has(Math.floor(p[0] / 864e5)) ? bm.get(Math.floor(p[0] / 864e5)).toFixed(5) : "—"]); })());
+  document.querySelectorAll("#pxRange button").forEach((b) => b.onclick = () => { days = +b.dataset.d; document.querySelectorAll("#pxRange button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  document.getElementById("pxLog").onchange = draw;
+  let rw; addEventListener("resize", () => { clearTimeout(rw); rw = setTimeout(draw, 150); });
+});
+
+/* Calendar-year returns */
+document.addEventListener("DOMContentLoaded", async () => {
+  const [Z, R] = await Promise.all([ZGET("data/price.json").catch(() => null), ZGET("data/price_btc.json").catch(() => null)]);
+  const tb = document.querySelector("#yrTable tbody");
+  if (!Z?.length || !R?.length) { document.getElementById("yrTable").closest(".tbl-wrap").hidden = true; return; }
+  const day = (t) => Math.floor(t / 864e5), rm = new Map(R.map(([t, r]) => [day(t), r]));
+  const ye = new Map();
+  for (const [t, v] of Z) { const r = rm.get(day(t)); if (!r) continue; const dt = new Date(t), y = dt.getUTCFullYear() - 1; if (dt.getUTCMonth() === 0 && dt.getUTCDate() <= 2 && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
+  { const [t, v] = Z.at(-1), r = rm.get(day(t)); const y = new Date(t).getUTCFullYear(); if (r && !ye.has(y)) ye.set(y, { t, z: v, b: v / r }); }
+  const ys = [...ye.keys()].sort((a, b) => b - a), lastY = ys[0];
+  const cell = (v) => { const r = Math.round(v); return `<td class="n ${r < 0 ? "neg" : r > 0 ? "pos" : ""}">${r > 0 ? "+" : r < 0 ? "−" : ""}${ZFMT.int ? ZFMT.int(Math.abs(r)) : Math.abs(r).toLocaleString("en-US")}%</td>`; };
+  tb.innerHTML = ys.filter((y) => ye.has(y - 1)).map((y) => {
+    const a = ye.get(y - 1), b = ye.get(y), z = (b.z / a.z - 1) * 100, bt = (b.b / a.b - 1) * 100, rel = ((b.z / b.b) / (a.z / a.b) - 1) * 100;
+    const lab = y === lastY ? `${y}<br><span class="muted small">to ${new Date(b.t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</span>` : y;
+    return `<tr><td>${lab}</td>${cell(z)}${cell(bt)}${cell(rel)}</tr>`;
+  }).join("");
+});
+
+</script>
+</main>
+<footer class="site-foot" lang="en">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">ZEC Desk<small style="color:#8f8580">For prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a></p>
+        <p class="small" style="max-width:30em"><a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="pqai.html">PQAI readiness</a></li><li><a href="shielded-pools.html">Shielded pools</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Independently run.</b> ZEC holders built this site for fellow holders and prospective investors. We are not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation. We use it only to name the network.</p>
+      <p><b>Not investment advice.</b> ZecDesk.com and any related websites and social accounts provide information for educational purposes only. We offer no financial, legal or tax advice and make no offer or solicitation to buy or sell any asset. ZEC has been highly volatile. You could lose your entire investment. Risk only what you can afford to lose. Do your own research and weigh each decision against your financial circumstances and tolerance for risk.</p>
+      We cite and date our sources, but information can be wrong or out of date. Check the primary source before relying on it. Live figures from public services including CoinGecko, a public Zcash node explorer and Blockchair may lag or be unavailable.
+      <br>This page was fact-checked claim by claim against primary sources on <span class="num">22 December 2026</span>.<br>Last built <span class="num">1 January 2027</span>.<br>
+      <div id="analytics-settings" hidden>
+        <label for="analytics-cookies"></label>
+        <select id="analytics-cookies" autocomplete="off" aria-describedby="analytics-note"></select>
+        <span id="analytics-note"></span> <a href="about.html#privacy"></a>
+      </div>
+      <a href="https://github.com/zecdesk/zecdesk/issues/new?title=Error%20on%20history.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

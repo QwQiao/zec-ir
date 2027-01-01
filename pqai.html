@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
+  function readChoice() {
+    if (gpc) return 'denied';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
+  gtag('consent', 'default', {
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('pqai' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const select = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
+    }
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
+      apply(value);
+      if (value === 'regional') location.reload();
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Quantum and AI (PQAI) readiness · ZEC Desk (independently run)</title>
+<meta name="zsearch" content="pqai, pqai readiness, pqai soundness, pqai privacy, q1 2027, post quantum, post-quantum, post-ai, quantum computing, ecc break, quantum recoverability, ironwood migration, bonsai lite, hinoki, nu9, key switch, note encryption, sapling withdrawal, transparent zec">
+<meta name="description" content="What to do with Ironwood, transparent and older shielded ZEC. How Zcash plans to protect spending, the supply and the privacy of new payments.">
+<meta property="og:title" content="Post-Quantum and AI (PQAI) readiness · ZEC Desk">
+<meta property="og:description" content="What to do with Ironwood, transparent and older shielded ZEC. How Zcash plans to protect spending, the supply and the privacy of new payments.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://zecdesk.com/assets/img/og.png">
+<meta property="og:url" content="https://zecdesk.com/pqai.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zecdesk.com/assets/img/og.png">
+<link rel="canonical" href="https://zecdesk.com/pqai.html">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="ZEC IR holder updates" href="updates.xml">
+<meta name="theme-color" content="#F3F1EF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dmserif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=b22953a3d3">
+<script src="assets/js/site.js?v=ba4362e93e" defer></script>
+</head>
+<body data-page="pqai" class="pg-pqai">
+<a class="skip" href="#main">Skip to content</a>
+<div class="banner"><div class="bn-in">
+  <div class="zec-quotes" lang="en" role="group" aria-label="Zcash market snapshot">
+    <a href="index.html#market"><b>ZEC</b> <span data-live="price" data-asof="2027-01-01T23:42:55.000Z">$994.24</span> <span data-live="chg24" data-asof="2027-01-01T23:42:55.000Z">−1.6%</span> <small>24h</small></a>
+    <a href="tokenomics.html"><b>Market cap</b> <span data-live="mcap" data-asof="2027-01-01T23:42:55.000Z">$16.99B</span></a>
+    <a href="https://www.coingecko.com/en/coins/bitcoin" title="Zcash market cap as a share of Bitcoin’s market cap"><span data-live="btc_share" data-asof="2027-01-01T23:43:41+00:00">1.79%</span> <b>of BTC</b></a>
+    <a href="network.html#pools"><b>Shielded</b> <span data-live="shielded_usd" data-asof="2027-01-01T23:43:41+00:00">$4.87B</span></a>
+  </div>
+  <span class="bn-t" lang="en">Independently run, unaffiliated with any Zcash organization. Not investment advice. <a href="about.html">About</a> · <a href="about.html#privacy">Privacy</a></span>
+</div></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="ZEC Desk home">
+      <span class="brand-mark" aria-hidden="true">ZEC</span>
+      <span class="brand-name" lang="en">ZEC Desk<small>For prospective and current investors</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="index.html" data-nav="index">Overview</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np0">Understand</button><div class="nav-p" id="np0">
+        <div class="understand-links">
+          <a href="tokenomics.html" data-nav="tokenomics"><b>Tokenomics</b><span>Supply, issuance, halvings, fees</span></a>
+          <a href="roadmap.html" data-nav="roadmap"><b>Roadmap</b><span>What's shipped and what's next</span></a>
+          <a href="pqai.html" data-nav="pqai" aria-current="page"><b>PQAI readiness</b><span>Post-quantum and AI safety</span></a>
+          <a href="shielded-pools.html" data-nav="shielded-pools"><b>Shielded pools</b><span>From Sprout to Ironwood</span></a>
+          <a href="governance.html" data-nav="governance"><b>Governance</b><span>Who builds Zcash and how votes work</span></a>
+          <a href="ecosystem.html" data-nav="ecosystem"><b>Ecosystem map</b><span>Teams, wallets, venues and funds</span></a>
+          <a href="debate.html" data-nav="debate"><b>Bull vs bear</b><span>The case for and against, sourced</span></a>
+          <a href="risks.html" data-nav="risks"><b>Risk factors</b><span>What could go wrong</span></a>
+          <a href="faq.html" data-nav="faq"><b>FAQ</b><span>Common questions from investors</span></a>
+          <a href="glossary.html" data-nav="glossary"><b>Glossary</b><span>Every term, in plain English</span></a>
+        </div>
+      </div></div>
+      <a href="critiques.html" data-nav="critiques">Critiques</a>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np1">Data</button><div class="nav-p" id="np1">
+        <a href="network.html" data-nav="network"><b>Network data</b><span>Live chain metrics and quantum tracker</span></a>
+        <a href="leverage.html" data-nav="leverage"><b>Leverage</b><span>Open interest, funding and positioning</span></a>
+        <a href="etf-flows.html" data-nav="etf-flows"><b>ETF flows</b><span>Daily money in and out of ZCSH</span></a>
+        <a href="history.html" data-nav="history"><b>Historical price</b><span>Every daily close since launch</span></a>
+        <a href="data.html" data-nav="data"><b>Follow and open data</b><span>RSS, calendar, JSON and CSV</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np2">Invest</button><div class="nav-p" id="np2">
+        <a href="invest.html" data-nav="invest"><b>Ways to get exposure</b><span>ETFs, exchanges, wallets, restrictions</span></a>
+        <a href="guide.html" data-nav="guide"><b>Holding ZEC safely</b><span>Custody, backups and shielding in 7 steps</span></a>
+      </div></div>
+      <div class="nav-g"><button class="nav-b" type="button" aria-expanded="false" aria-controls="np3">News &amp; reports</button><div class="nav-p" id="np3">
+        <a href="updates.html" data-nav="updates"><b>Holder updates</b><span>What changed and what to do, dated</span></a>
+        <a href="signal.html" data-nav="signal"><b>News and voices</b><span>News feed and what developers say</span></a>
+        <a href="calendar.html" data-nav="calendar"><b>Calendar</b><span>Upcoming upgrades and votes</span></a>
+        <a href="research.html" data-nav="research"><b>Research coverage</b><span>Reports on ZEC, and who paid</span></a>
+        <a href="documents.html" data-nav="documents"><b>Filings and documents</b><span>SEC filings, ZIPs, specs</span></a>
+      </div></div>
+    </nav>
+    <button class="search-btn" type="button" aria-label="Search this site (press /)" title="Search (/)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search" hidden>
+  <div class="srch-box">
+    <div class="srch-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="srchQ" type="search" aria-label="Search this site" placeholder="Search: halving, ETF, quantum, lockbox…" autocomplete="off" aria-controls="srchR"><kbd>Esc</kbd></div>
+    <ol class="srch-r" id="srchR" role="listbox"></ol>
+  </div>
+</div>
+
+<div class="wrap field-guide">
+  <header class="fg-intro">
+    <div>
+      <p class="eyebrow">Understand Zcash <span>/</span> 1 Jan 2027</p>
+      <h1>Post-Quantum and AI (PQAI) readiness</h1>
+      <p class="lede">Zcash’s <a href="glossary.html#pqai">PQAI</a> upgrade is rolling out in phases. <strong>New transparent addresses can already use Bonsai’s post-quantum signatures.</strong> The next phase aims to protect Ironwood, Zcash’s main shielded pool, against theft and counterfeiting by <strong>mid-January 2027</strong>.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">1</a><span class="src-sep">,</span><a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">2</a><span class="src-sep">,</span><a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">3</a><span class="src-sep">,</span><a class="src" href="#src-pqjan" title="Zcash — January 2027 target for post-quantum private payments, 30 Dec 2026">4</a> Zcash aims to <a href="#transition">complete the transition</a> in <strong>early 2027</strong> by making post-quantum, post-AI protection available across the network.<a class="src" href="#src-pqswihart" title="Josh Swihart (ZODL) — Timing for post-quantum soundness and privacy, 17 Dec 2026">5</a><span class="src-sep">,</span><a class="src" href="#src-pqestimate" title="Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026">6</a><span class="src-sep">,</span><a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">2</a></p>
+      <p><strong>Ordinary Ironwood holders can stay put.</strong> Under the proposed upgrade, your wallet can <a href="#ironwood">switch keys inside Ironwood</a> before you spend. You won’t need to rush to move your ZEC by a deadline.<a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">2</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">7</a><span class="src-sep">,</span><a class="src" href="#src-pqalpha" title="Zakura wallet libraries — Alpha release preparation for key switches and hybrid payments, 31 Dec 2026">8</a></p>
+      <p><strong>What about privacy?</strong> Zcash also aims to keep new payments private even if a quantum computer breaks elliptic-curve cryptography (ECC). Wallets could start offering <a href="#encryption">stronger encryption</a> in early 2027, after the network upgrades its defenses against theft and counterfeiting.<a class="src" href="#src-pqestimate" title="Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026">6</a><span class="src-sep">,</span><a class="src" href="#src-pqwalletdraft" title="Zcash Labs — Draft wallet specification for hybrid Ironwood encryption">9</a><span class="src-sep">,</span><a class="src" href="#src-pqpayload" title="Zcash ZIPs — Draft proposal for encrypted Ironwood payloads">10</a></p>
+      <p>In the meantime, an ECC break alone wouldn’t expose the whole shielded pool. Someone who already knew your receiving address, perhaps from an exchange’s off-chain records, could <a href="#privacy">identify incoming payments</a> to that account. That alone wouldn’t reveal where you spent the money.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a></p>
+    </div>
+    <nav class="fg-rail" aria-label="PQAI milestones">
+      <a class="pq-step is-live" href="#bonsai"><span class="pq-marker" aria-hidden="true"></span><span><small>Live · 17 Dec 2026</small><b>New transparent address protection</b><em>Bonsai · NU8</em></span></a>
+      <a class="pq-step is-target" href="#q1-2027"><span class="pq-marker" aria-hidden="true"></span><span><small>Target · mid-January 2027</small><b>Full PQAI soundness in Ironwood</b><em>Theft and counterfeit protection · NU9</em></span></a>
+      <a class="pq-step" href="#encryption"><span class="pq-marker" aria-hidden="true"></span><span><small>Estimate · early 2027</small><b>Post-quantum payment privacy</b><em>Wallets roll out new receiving addresses</em></span></a>
+      <a class="pq-step" href="#transition"><span class="pq-marker" aria-hidden="true"></span><span><small>Goal · early 2027</small><b>PQAI transition complete</b><em>New t-addresses, and Ironwood protected</em></span></a>
+    </nav>
+  </header>
+  <div class="fg-layout">
+    <nav class="fg-nav" aria-label="On this page">
+      <b>On this page</b>
+      <a href="#today">Where Zcash stands today</a>
+      <a href="#q1-2027">Q1 2027 outlook</a>
+      <a href="#wallet">Do I need to move my ZEC?</a>
+      <a class="fg-sub" href="#ironwood">Ironwood</a>
+      <a class="fg-sub" href="#bonsai">Transparent addresses</a>
+      <a class="fg-sub" href="#older-pools">Older shielded pools</a>
+      <a href="#privacy">What could become visible?</a>
+      <a href="#encryption">The privacy upgrade</a>
+    </nav>
+    <div class="fg-text">
+      <section id="today">
+        <p class="eyebrow">Live on mainnet</p>
+        <h2>Where does Zcash stand today?</h2>
+        <p><strong>Transparent ZEC already has a post-quantum option.</strong> Since 17 Dec, anyone with a supporting wallet can move funds to a new <a href="#bonsai">Bonsai address</a>. Older transparent addresses keep their existing exposure.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">1</a><span class="src-sep">,</span><a class="src" href="#src-zip280" title="ZIP 280: NU8 deployment">13</a><span class="src-sep">,</span><a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a></p>
+        <p><strong>Ironwood was built for recovery.</strong> Since July, every private receipt in Ironwood has carried the information its owner will need, along with their keys, to prove ownership under new rules. Even though Ironwood still uses ECC today, ordinary holders will be able to switch to PQAI-protected payments when they next spend, without a migration deadline.<a class="src" href="#src-nu63" title="z.cash — Network Upgrade 6.3 (Ironwood)">14</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">7</a><span class="src-sep">,</span><a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">2</a></p>
+        <p><strong>Timing matters for the network.</strong> To keep existing funds safe, Zcash must retire Ironwood’s current spending rules before anyone can exploit a break in ECC. No one has publicly demonstrated such a break against Ironwood. To prevent counterfeiting, Zcash also needs to replace the proofs it uses to check payments. The team is targeting mid-January 2027 for both changes.<a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a><span class="src-sep">,</span><a class="src" href="#src-zfsappoll" title="Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)">15</a><span class="src-sep">,</span><a class="src" href="#src-zffrost" title="Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)">16</a><span class="src-sep">,</span><a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">3</a></p>
+      </section>
+      <section id="q1-2027">
+        <p class="eyebrow">Mainnet outlook</p>
+        <h2>Where will Zcash likely be in Q1 2027?</h2>
+        <p><strong>If NU9 activates as planned in mid-January, an ECC break alone would no longer compromise Ironwood’s monetary integrity.</strong> NU9 would disable the old ECC-based spending rules in Ironwood and replace them with Hinoki proofs and Bonsai Lite signatures. Breaking ECC would no longer be enough to steal funds or create extra ZEC in the pool, whether the breakthrough came from a quantum computer or AI-assisted research.<a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">3</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">7</a><span class="src-sep">,</span><a class="src" href="#src-pqlite" title="Zakura — Bonsai Lite for shielded payments">17</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a></p>
+        <p><strong>Payment privacy follows at the wallet level.</strong> The proposed network rules let wallets add stronger encryption for new payments without another network upgrade. The first compatible wallets could support it in Q1. Each wallet sets its own release date.<a class="src" href="#src-pqwalletdraft" title="Zcash Labs — Draft wallet specification for hybrid Ironwood encryption">9</a><span class="src-sep">,</span><a class="src" href="#src-pqdevwallet" title="Dev (@zkDragon) — Reply to Laura Shin on receiving wallets and post-quantum encryption, 30 Dec 2026">18</a><span class="src-sep">,</span><a class="src" href="#src-pqestimate" title="Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026">6</a><span class="src-sep">,</span><a class="src" href="#src-pqalpha" title="Zakura wallet libraries — Alpha release preparation for key switches and hybrid payments, 31 Dec 2026">8</a></p>
+      </section>
+      <section id="wallet">
+        <p class="eyebrow">Your wallet</p>
+        <h2>Do I need to move my ZEC?</h2>
+        <p>Check where your wallet holds each part of your balance. You can have ZEC in more than one pool.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a><span class="src-sep">,</span><a class="src" href="#src-zodlpqmove" title="Zodl Support — Moving funds to a post-quantum transparent address, wallet steps and fees">19</a></p>
+        <ol class="fg-steps wallet-cases">
+          <li id="ironwood">
+            <h3>Ironwood</h3>
+            <p><strong>No move needed for an ordinary account.</strong> The upgrade would happen in place. Your ZEC stays in the same pool, including funds you received before the upgrade.<a class="src" href="#src-zecquantum" title="Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade">2</a><span class="src-sep">,</span><a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">3</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a></p>
+            <p>Before you spend ZEC you received under the old rules, your wallet will need to switch it to a new spending key. A compatible wallet can do this for several payments at once in a single shielded transaction. You may need an app update or a confirmation on a hardware wallet.<a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">7</a><span class="src-sep">,</span><a class="src" href="#src-pqannounce" title="Zakura — Hinoki and the transition for Ironwood holders">20</a><span class="src-sep">,</span><a class="src" href="#src-pqalpha" title="Zakura wallet libraries — Alpha release preparation for key switches and hybrid payments, 31 Dec 2026">8</a></p>
+            <p><strong>One exception is FROST multisig.</strong> The Zcash Foundation advises people using these shared accounts to move to a standard Ironwood account or a post-quantum transparent address. The planned recovery method won’t support FROST keys.<a class="src" href="#src-zffrost" title="Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)">16</a><span class="src-sep">,</span><a class="src" href="#src-frostqsk" title="Forum reply on FROST and post-quantum recovery (use_qsk), 23 Dec 2026">21</a></p>
+          </li>
+          <li id="bonsai">
+            <h3>Transparent addresses</h3>
+            <p><strong>To get post-quantum protection today, move your transparent ZEC to a new Bonsai address.</strong> Bonsai uses hash-based signatures to check that you approved a payment. Old addresses don’t upgrade automatically. If your balance is already in a post-quantum transparent address, you’ve done this step.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">1</a><span class="src-sep">,</span><a class="src" href="#src-zip274" title="ZIP 274: Bonsai, a post-quantum transparent signature scheme">22</a><span class="src-sep">,</span><a class="src" href="#src-pqbonsai" title="Valar Group — Bonsai signatures for transparent ZEC">23</a></p>
+            <p><strong>The tradeoffs.</strong> Balances and payments remain public. Spending from Bonsai can cost more, and some wallets and exchanges can’t send to these addresses yet. Moving shielded funds here would make the amount public.<a class="src" href="#src-zodlpqmove" title="Zodl Support — Moving funds to a post-quantum transparent address, wallet steps and fees">19</a><span class="src-sep">,</span><a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a> <a href="network.html#pq">Track Bonsai adoption</a></p>
+          </li>
+          <li id="older-pools">
+            <h3>Older shielded pools</h3>
+            <p><strong>For Sapling and Orchard, Zodl recommends migrating.</strong> Moving into Ironwood keeps your funds shielded and gives them the recovery feature those older pools lack. The net amount crossing between pools is public, so a single transfer of your whole balance can reveal its size.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip219" title="ZIP 219 — Closing Sapling to new value">24</a><span class="src-sep">,</span><a class="src" href="#src-ironwoodmove" title="Zodl support — Moving your funds to Ironwood">25</a></p>
+            <p><strong>Sapling.</strong> Zodl 3.24 supports a one-step move to Ironwood on Android and iPhone. A proposal would pause Sapling withdrawals from <b>12 Jan 2027</b> until recovery is available. The proposal is still under review. Advisory polls close on 5 Jan.<a class="src" href="#src-zodl3240" title="ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow">26</a><span class="src-sep">,</span><a class="src" href="#src-zodlios3240" title="Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;">27</a><span class="src-sep">,</span><a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">28</a><span class="src-sep">,</span><a class="src" href="#src-slgov" title="Shielded Labs governance portal — Sapling pause polls: coinholders close 5 Jan, 18:00 UTC; ZCAP and panels 5 Jan, 23:59 UTC (checked 26 Dec 2026)">29</a></p>
+            <p><strong>Orchard.</strong> Zodl offers a guided move to Ironwood. Its “Migrate with privacy” option spreads transfers over time to make the full amount harder to link. The proposed Sapling pause doesn’t apply here.<a class="src" href="#src-zodlios" title="Zodl support — Migrating to Ironwood: iOS walkthrough (updated 11 Aug 2026)">30</a><span class="src-sep">,</span><a class="src" href="#src-zodlandroid" title="Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)">31</a><span class="src-sep">,</span><a class="src" href="#src-saplingpause" title="Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)">28</a></p>
+            <p><strong>Sprout.</strong> Spending was disabled in November 2026. Funds still in Sprout can’t move under the current rules.<a class="src" href="#src-zip259" title="ZIP 259: NU7 deployment">32</a><span class="src-sep">,</span><a class="src" href="#src-nu7block" title="The Block — Zcash&#x27;s NU7 goes live">33</a></p>
+          </li>
+        </ol>
+        <p><a href="guide.html#nu8">Check other wallets, exchange balances and older keys</a></p>
+      </section>
+      <section id="privacy">
+        <p class="eyebrow">The remaining ECC dependency</p>
+        <h2>Would a break expose every private payment?</h2>
+        <p><strong>No.</strong> Imagine withdrawing ZEC from an exchange to your Ironwood account. The exchange knows the receiving address you supplied. Someone who later obtained that address and could break the relevant elliptic-curve cryptography would have information that a person looking at the blockchain alone lacks.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a></p>
+        <dl class="fg-ledger">
+          <div><dt>Potentially visible</dt><dd>Past incoming payments, including amounts and memos. One exposed receiving address could identify receipts sent to <b>other external addresses in the same account</b>. Even an address shared privately could count.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a></dd></div>
+          <div><dt>Still private from that alone</dt><dd>The receipts don’t reveal where you spent the funds, your unexposed internal change, your current balance or unrelated accounts. The chain doesn’t identify the payer from those receipts alone, though a memo could name them.<a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a><span class="src-sep">,</span><a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a></dd></div>
+        </dl>
+        <p>That distinction matters even if you never publish an address. A payment service can retain a record of it. Conversely, breaking ECC alone would give someone scanning the chain no universal list of senders, recipients and amounts.<a class="src" href="#src-zodlnu8" title="ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)">11</a><span class="src-sep">,</span><a class="src" href="#src-zip2005" title="ZIP 2005: Ironwood Quantum Recoverability">12</a></p>
+      </section>
+      <section id="encryption">
+        <p class="eyebrow">The privacy upgrade</p>
+        <h2>When will new payments have post-quantum privacy?</h2>
+        <p><strong>The working estimate is early 2027.</strong> On 17 Dec, ZODL founder Josh Swihart said the team was aiming for both soundness and privacy very early in the new year. On 30 Dec, <a href="https://x.com/zkDragon/status/2138309579972706528">Dev explained in a reply to Laura Shin</a> that the receiving wallet will choose which kind of address to offer. He gave no specific release date.<a class="src" href="#src-pqswihart" title="Josh Swihart (ZODL) — Timing for post-quantum soundness and privacy, 17 Dec 2026">5</a><span class="src-sep">,</span><a class="src" href="#src-pqestimate" title="Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026">6</a><span class="src-sep">,</span><a class="src" href="#src-pqdevwallet" title="Dev (@zkDragon) — Reply to Laura Shin on receiving wallets and post-quantum encryption, 30 Dec 2026">18</a></p>
+        <p><strong>What changes after NU9?</strong> The proposed upgrade gives wallets space in each payment for stronger encryption. A compatible wallet can then issue a new receiving address that combines today’s encryption with a post-quantum method called ML-KEM. With support at both ends, knowing the address and breaking ECC alone would no longer be enough to read those receipts or memos.<a class="src" href="#src-pqpayload" title="Zcash ZIPs — Draft proposal for encrypted Ironwood payloads">10</a><span class="src-sep">,</span><a class="src" href="#src-pqwalletdraft" title="Zcash Labs — Draft wallet specification for hybrid Ironwood encryption">9</a><span class="src-sep">,</span><a class="src" href="#src-pqhybridin" title="Zakura Common — Experimental support for receiving encrypted Ironwood notes, 30 Dec 2026">34</a><span class="src-sep">,</span><a class="src" href="#src-pqhybridout" title="Zakura wallet libraries — Sending hybrid payments and change, 30 Dec 2026">35</a></p>
+        <p><strong>What’s already built?</strong> On 30 Dec, Zakura merged experimental support for sending and receiving these payments. On 31 Dec, the team prepared an early test version of its wallet software libraries. The next milestone for holders is a wallet release that lets them give out the new address and receive a protected payment.<a class="src" href="#src-pqhybridin" title="Zakura Common — Experimental support for receiving encrypted Ironwood notes, 30 Dec 2026">34</a><span class="src-sep">,</span><a class="src" href="#src-pqhybridout" title="Zakura wallet libraries — Sending hybrid payments and change, 30 Dec 2026">35</a><span class="src-sep">,</span><a class="src" href="#src-pqalpha" title="Zakura wallet libraries — Alpha release preparation for key switches and hybrid payments, 31 Dec 2026">8</a></p>
+        <aside id="transition" class="fg-note">
+          <h3>When is the PQAI transition complete?</h3>
+          <p>New Bonsai t-addresses already use post-quantum signatures to authorize spending. The January target covers theft and counterfeiting in Ironwood. The final step is privacy for new Ironwood payments, expected in early 2027 when both wallets use the new address format. Each wallet sets its own release date.<a class="src" href="#src-nu8live" title="Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)">1</a><span class="src-sep">,</span><a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">3</a><span class="src-sep">,</span><a class="src" href="#src-pqwalletdraft" title="Zcash Labs — Draft wallet specification for hybrid Ironwood encryption">9</a><span class="src-sep">,</span><a class="src" href="#src-pqestimate" title="Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026">6</a><span class="src-sep">,</span><a class="src" href="#src-pqdevwallet" title="Dev (@zkDragon) — Reply to Laura Shin on receiving wallets and post-quantum encryption, 30 Dec 2026">18</a></p>
+          <p><b>Older receipts keep their original encryption.</b> Switching spending keys protects ownership. It can’t change the payment records already on the blockchain.<a class="src" href="#src-pqplan" title="Zakura — Post-quantum Zcash, the NU9 plan and target">3</a><span class="src-sep">,</span><a class="src" href="#src-pqhinoki" title="Zakura — Hinoki, key switches and note encryption">7</a><span class="src-sep">,</span><a class="src" href="#src-nu9priv" title="Zcash protocol developers — NU9 privacy goal for new Ironwood payments, issue #28">36</a></p>
+        </aside>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Sources</h3><ol class="sources"><li id="src-nu8live"><a href="https://zfnd.org/nu8-is-live-post-quantum-signatures-arrive-on-zcash-mainnet/" rel="noopener" target="_blank">Zcash Foundation — NU8 activation, opt-in addresses and testnet timeline (17 Dec 2026)</a></li><li id="src-zecquantum"><a href="https://zcash.com/quantum" rel="noopener" target="_blank">Zcash — Post-quantum roadmap, Valar Group’s Bonsai signatures and the in-place Ironwood upgrade</a></li><li id="src-pqplan"><a href="https://zakura.com/pq/" rel="noopener" target="_blank">Zakura — Post-quantum Zcash, the NU9 plan and target</a></li><li id="src-pqjan"><a href="https://www.globenewswire.com/news-release/2026/12/30/3428644/0/en/zcash-targets-january-2027-for-post-quantum-private-payments.html" rel="noopener" target="_blank">Zcash — January 2027 target for post-quantum private payments, 30 Dec 2026</a></li><li id="src-pqswihart"><a href="https://x.com/jswihart/status/2133443946571550783" rel="noopener" target="_blank">Josh Swihart (ZODL) — Timing for post-quantum soundness and privacy, 17 Dec 2026</a></li><li id="src-pqestimate"><a href="https://unchainedcrypto.com/zcash-turns-on-quantum-resistant-addresses-in-nu8-upgrade-shielded-pool-next/" rel="noopener" target="_blank">Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026</a></li><li id="src-pqhinoki"><a href="https://zakura.com/pq/hinoki/" rel="noopener" target="_blank">Zakura — Hinoki, key switches and note encryption</a></li><li id="src-pqalpha"><a href="https://github.com/zakura-core/wallet-libraries/pull/761" rel="noopener" target="_blank">Zakura wallet libraries — Alpha release preparation for key switches and hybrid payments, 31 Dec 2026</a></li><li id="src-pqwalletdraft"><a href="https://github.com/zcashlabs/zips/pull/5" rel="noopener" target="_blank">Zcash Labs — Draft wallet specification for hybrid Ironwood encryption</a></li><li id="src-pqpayload"><a href="https://github.com/zcash/zips/pull/1605" rel="noopener" target="_blank">Zcash ZIPs — Draft proposal for encrypted Ironwood payloads</a></li><li id="src-zodlnu8"><a href="https://forum.zcashcommunity.com/t/navigating-nu8-with-zodl/60295" rel="noopener" target="_blank">ZODL — Navigating NU8 with Zodl: recommendations for transparent, Sapling, Orchard and Ironwood funds (18 Dec 2026)</a></li><li id="src-zip2005"><a href="https://zips.z.cash/zip-2005" rel="noopener" target="_blank">ZIP 2005: Ironwood Quantum Recoverability</a></li><li id="src-zip280"><a href="https://zips.z.cash/zip-0280" rel="noopener" target="_blank">ZIP 280: NU8 deployment</a></li><li id="src-nu63"><a href="https://z.cash/upgrade/nu6-3/" rel="noopener" target="_blank">z.cash — Network Upgrade 6.3 (Ironwood)</a></li><li id="src-zfsappoll"><a href="https://forum.zcashcommunity.com/t/60477" rel="noopener" target="_blank">Zcash Foundation (forum, 23 Dec 2026) — The Sapling pause poll: where we are, what is at stake, and what each choice stands for (ZCAP poll opened 23 Dec, runs to 23:59 UTC 5 Jan 2027; coinholder poll on the same dates; no abstain option; advisory)</a></li><li id="src-zffrost"><a href="https://forum.zcashcommunity.com/t/60479" rel="noopener" target="_blank">Zcash Foundation (forum, 23 Dec 2026) — FROST on Zcash: Stop New Deployments and Move Funds Out of FROST Multisigs (planned post-quantum recovery cannot work for FROST keys; move to Ironwood or a post-quantum transparent address now)</a></li><li id="src-pqlite"><a href="https://zakura.com/pq/bonsai-lite/" rel="noopener" target="_blank">Zakura — Bonsai Lite for shielded payments</a></li><li id="src-pqdevwallet"><a href="https://x.com/zkDragon/status/2138309579972706528" rel="noopener" target="_blank">Dev (@zkDragon) — Reply to Laura Shin on receiving wallets and post-quantum encryption, 30 Dec 2026</a></li><li id="src-zodlpqmove"><a href="https://support.zodl.com/article/72-moving-funds-to-a-post-quantum-pq-transparent" rel="noopener" target="_blank">Zodl Support — Moving funds to a post-quantum transparent address, wallet steps and fees</a></li><li id="src-pqannounce"><a href="https://zakura.com/announcements/hinoki/" rel="noopener" target="_blank">Zakura — Hinoki and the transition for Ironwood holders</a></li><li id="src-frostqsk"><a href="https://forum.zcashcommunity.com/t/60479/4" rel="noopener" target="_blank">Forum reply on FROST and post-quantum recovery (use_qsk), 23 Dec 2026</a> — The recovery circuit must ship as soon as possible and there is no time to make it work for use_qsk = true (the setting FROST requires); it could possibly be supported eventually</li><li id="src-zip274"><a href="https://zips.z.cash/zip-0274" rel="noopener" target="_blank">ZIP 274: Bonsai, a post-quantum transparent signature scheme</a></li><li id="src-pqbonsai"><a href="https://bonsai.zakura.com/" rel="noopener" target="_blank">Valar Group — Bonsai signatures for transparent ZEC</a></li><li id="src-zip219"><a href="https://zips.z.cash/zip-0219" rel="noopener" target="_blank">ZIP 219 — Closing Sapling to new value</a></li><li id="src-ironwoodmove"><a href="https://support.zodl.com/article/42-moving-your-funds-to-ironwood" rel="noopener" target="_blank">Zodl support — Moving your funds to Ironwood</a></li><li id="src-zodl3240"><a href="https://github.com/zodl-inc/zodl-android/releases/tag/3.24.0-4530" rel="noopener" target="_blank">ZODL — Zodl for Android 3.24.0 release notes (22 Dec 2026): one-step Sapling-to-Ironwood migration; a more private method to follow</a></li><li id="src-zodlios3240"><a href="https://apps.apple.com/us/app/zodl-zcash-wallet/id1672392439" rel="noopener" target="_blank">Apple App Store — Zodl: Zcash Wallet 3.24.0 (22 Dec 2026): &quot;a fast way to migrate your funds from Sapling to Ironwood in a single transfer&quot;</a></li><li id="src-saplingpause"><a href="https://forum.zcashcommunity.com/t/proposal-to-disable-sapling-withdrawals-on-jan-12th-until-quantum-recovery-goes-live/60414" rel="noopener" target="_blank">Zcash Community Forum — Proposal to Disable Sapling withdrawals on Jan 12th, until Quantum Recovery Goes Live (ValarDragon, co-written by Valar Group, ZF, Sovright, Tachyon, Zcash Labs, ZODL, Shielded Labs, Cypherpunk, Zec Block, Vizor; 22 Dec 2026)</a></li><li id="src-slgov"><a href="https://governance.shieldedlabs.net/" rel="noopener" target="_blank">Shielded Labs governance portal — Sapling pause polls: coinholders close 5 Jan, 18:00 UTC; ZCAP and panels 5 Jan, 23:59 UTC (checked 26 Dec 2026)</a></li><li id="src-zodlios"><a href="https://support.zodl.com/article/60-migrating-to-ironwood-ios" rel="noopener" target="_blank">Zodl support — Migrating to Ironwood: iOS walkthrough (updated 11 Aug 2026)</a></li><li id="src-zodlandroid"><a href="https://support.zodl.com/article/61-migrating-to-ironwood-android" rel="noopener" target="_blank">Zodl support — Migrating to Ironwood: Android walkthrough (updated 7 Aug 2026)</a></li><li id="src-zip259"><a href="https://zips.z.cash/zip-0259" rel="noopener" target="_blank">ZIP 259: NU7 deployment</a></li><li id="src-nu7block"><a href="https://www.theblock.co/news/defi/2026-11-06-zcashs-nu7-goes-live-435807" rel="noopener" target="_blank">The Block — Zcash&#x27;s NU7 goes live</a></li><li id="src-pqhybridin"><a href="https://github.com/zakura-core/common/pull/1432" rel="noopener" target="_blank">Zakura Common — Experimental support for receiving encrypted Ironwood notes, 30 Dec 2026</a></li><li id="src-pqhybridout"><a href="https://github.com/zakura-core/wallet-libraries/pull/719" rel="noopener" target="_blank">Zakura wallet libraries — Sending hybrid payments and change, 30 Dec 2026</a></li><li id="src-nu9priv"><a href="https://github.com/zcash/pqzcash/issues/28" rel="noopener" target="_blank">Zcash protocol developers — NU9 privacy goal for new Ironwood payments, issue #28</a></li></ol></div></section>
+</main>
+<footer class="site-foot" lang="en">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ZEC</span><span class="brand-name">ZEC Desk<small style="color:#8f8580">For prospective and current investors</small></span></a>
+        <p style="max-width:30em">One place for holders and prospective investors to get what they need about Zcash: the facts, the numbers, the roadmap and the risks, with every claim sourced.</p>
+        <p class="small" style="max-width:30em"><a href="https://z.cash/" rel="noopener">z.cash (official)</a> · <a href="https://forum.zcashcommunity.com/" rel="noopener">Community forum</a> · <a href="about.html">About &amp; methodology</a> · <a href="changelog.html">Changelog</a> · <a href="sources.html">All sources</a></p>
+        <p class="small" style="max-width:30em"><a href="es.html" hreflang="es" lang="es">Español</a> · <a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <a href="tr.html" hreflang="tr" lang="tr">Türkçe</a> · <a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a> · <a href="ja.html" hreflang="ja" lang="ja">日本語</a> · <a href="ko.html" hreflang="ko" lang="ko">한국어</a> · <a href="ru.html" hreflang="ru" lang="ru">Русский</a> · <a href="de.html" hreflang="de" lang="de">Deutsch</a> · <a href="fr.html" hreflang="fr" lang="fr">Français</a></p>
+      </div>
+      <div><h2 class="foot-h">Understand</h2><ul>
+        <li><a href="index.html">Overview</a></li><li><a href="tokenomics.html">Tokenomics</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="pqai.html">PQAI readiness</a></li><li><a href="shielded-pools.html">Shielded pools</a></li><li><a href="governance.html">Governance</a></li><li><a href="ecosystem.html">Ecosystem map</a></li><li><a href="debate.html">Bull vs bear</a></li><li><a href="risks.html">Risk factors</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="critiques.html">Critiques</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h2 class="foot-h">Data</h2><ul>
+        <li><a href="network.html">Network data</a></li><li><a href="leverage.html">Leverage</a></li><li><a href="history.html">Historical price</a></li><li><a href="data.html">Feeds and open data</a></li></ul></div>
+      <div><h2 class="foot-h">Invest</h2><ul>
+        <li><a href="invest.html">Ways to get exposure</a></li><li><a href="guide.html">Holding ZEC safely</a></li></ul></div>
+      <div><h2 class="foot-h">News &amp; reports</h2><ul>
+        <li><a href="updates.html">Holder updates</a></li><li><a href="signal.html">News and voices</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="research.html">Research coverage</a></li><li><a href="documents.html">Filings and documents</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <p><b>Independently run.</b> ZEC holders built this site for fellow holders and prospective investors. We are not affiliated with, endorsed by, or speaking for ZODL, the Electric Coin Company, Bootstrap, the Zcash Foundation, Zcash Community Grants, Shielded Labs, Grayscale or any other organization. “Zcash” is a trademark of the Zcash Foundation. We use it only to name the network.</p>
+      <p><b>Not investment advice.</b> ZecDesk.com and any related websites and social accounts provide information for educational purposes only. We offer no financial, legal or tax advice and make no offer or solicitation to buy or sell any asset. ZEC has been highly volatile. You could lose your entire investment. Risk only what you can afford to lose. Do your own research and weigh each decision against your financial circumstances and tolerance for risk.</p>
+      We cite and date our sources, but information can be wrong or out of date. Check the primary source before relying on it. Live figures from public services including CoinGecko, a public Zcash node explorer and Blockchair may lag or be unavailable.
+      <br>Last built <span class="num">1 January 2027</span>.<br>
+      <div id="analytics-settings" hidden>
+        <label for="analytics-cookies"></label>
+        <select id="analytics-cookies" autocomplete="off" aria-describedby="analytics-note"></select>
+        <span id="analytics-note"></span> <a href="about.html#privacy"></a>
+      </div>
+      <a href="https://github.com/zecdesk/zecdesk/issues/new?title=Error%20on%20pqai.html&amp;labels=accuracy&amp;body=What%20is%20wrong%2C%20and%20what%20source%20shows%20the%20correct%20figure%3F" rel="noopener">Spotted an error? Report it</a> — corrections are listed on the <a href="about.html#corrections">corrections log</a>; every change is in the <a href="changelog.html">changelog</a>.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

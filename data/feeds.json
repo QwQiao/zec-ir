@@ -1,0 +1,164 @@
+[
+ {
+  "id": "zf",
+  "name": "Zcash Foundation blog",
+  "url": "https://zfnd.org/feed/",
+  "cat": "official",
+  "max": 12
+ },
+ {
+  "id": "zf-yt",
+  "name": "Zcash Foundation (YouTube)",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCi01v05DNTUEC_eB0c9rpgQ",
+  "cat": "video",
+  "max": 8
+ },
+ {
+  "id": "arborist",
+  "name": "Arborist calls (YouTube)",
+  "url": "https://www.youtube.com/feeds/videos.xml?playlist_id=PL40dyJ0UYTLJqD_3PE9qiJTxse-iHnn1G",
+  "cat": "video",
+  "max": 8
+ },
+ {
+  "id": "sl",
+  "name": "Shielded Labs blog",
+  "url": "https://shieldedlabs.net/feed/",
+  "cat": "official",
+  "max": 10
+ },
+ {
+  "id": "sl-yt",
+  "name": "Shielded Labs (YouTube)",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1CZ8RAMnEM46WpQbOumDrg",
+  "cat": "video",
+  "max": 6
+ },
+ {
+  "id": "zechub",
+  "name": "ZecHub Substack",
+  "url": "https://zechub.substack.com/feed",
+  "cat": "community",
+  "max": 15
+ },
+ {
+  "id": "zechub-yt",
+  "name": "ZecHub (YouTube)",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3-KM00kjCUheRzO5cq3PAA",
+  "cat": "video",
+  "max": 6
+ },
+ {
+  "id": "zcg",
+  "name": "Zcash Community Grants",
+  "url": "https://zcashcommunitygrants.org/feed.xml",
+  "cat": "official",
+  "max": 5
+ },
+ {
+  "id": "forum-eco",
+  "name": "Forum: Ecosystem updates",
+  "url": "https://forum.zcashcommunity.com/c/ecosystem-updates/31.rss",
+  "cat": "forum",
+  "max": 15
+ },
+ {
+  "id": "forum-gov",
+  "name": "Forum: Governance",
+  "url": "https://forum.zcashcommunity.com/c/governance/25.rss",
+  "cat": "forum",
+  "max": 10
+ },
+ {
+  "id": "forum-grants",
+  "name": "Forum: Grants",
+  "url": "https://forum.zcashcommunity.com/c/grants/33.rss",
+  "cat": "forum",
+  "max": 8
+ },
+ {
+  "id": "forum-tech",
+  "name": "Forum: Technology",
+  "url": "https://forum.zcashcommunity.com/c/technology/24.rss",
+  "cat": "forum",
+  "max": 10
+ },
+ {
+  "id": "zebra",
+  "name": "Zebra releases",
+  "url": "https://github.com/ZcashFoundation/zebra/releases.atom",
+  "cat": "release",
+  "max": 6
+ },
+ {
+  "id": "zakura",
+  "name": "Zakura releases",
+  "url": "https://github.com/zakura-core/zakura/releases.atom",
+  "cat": "release",
+  "max": 3
+ },
+ {
+  "id": "zallet",
+  "name": "Zallet releases",
+  "url": "https://github.com/zcash/wallet/releases.atom",
+  "cat": "release",
+  "max": 4
+ },
+ {
+  "id": "zkool",
+  "name": "Zkool releases",
+  "url": "https://github.com/hhanh00/zkool2/releases.atom",
+  "cat": "release",
+  "max": 3
+ },
+ {
+  "id": "zodl-android",
+  "name": "Zodl wallet (Android) releases",
+  "url": "https://github.com/zodl-inc/zodl-android/releases.atom",
+  "cat": "release",
+  "max": 4
+ },
+ {
+  "id": "zodl-ios",
+  "name": "Zodl wallet (iOS) releases",
+  "url": "https://github.com/zodl-inc/zodl-ios/releases.atom",
+  "cat": "release",
+  "max": 4
+ },
+ {
+  "id": "crosslink",
+  "name": "Crosslink (zebra-crosslink) releases",
+  "url": "https://github.com/ShieldedLabs/zebra-crosslink/releases.atom",
+  "cat": "release",
+  "max": 4
+ },
+ {
+  "id": "zingo",
+  "name": "Zingo releases",
+  "url": "https://github.com/zingolabs/zingolib/releases.atom",
+  "cat": "release",
+  "max": 3
+ },
+ {
+  "id": "zips",
+  "name": "ZIPs repository (commits)",
+  "url": "https://github.com/zcash/zips/commits/main.atom",
+  "cat": "release",
+  "max": 8
+ },
+ {
+  "id": "zooko-bsky",
+  "name": "Zooko (Bluesky)",
+  "url": "https://bsky.app/profile/zooko2.bsky.social/rss",
+  "cat": "voices",
+  "max": 10,
+  "match": "\\b(zcash|zec|zodl|zebra|zakura|shield|ironwood|orchard|sapling|nu\\d|zip ?\\d|halving|coinholder|crosslink|tachyon|privacy|quantum|bonsai)"
+ },
+ {
+  "id": "zf-bsky",
+  "name": "Zcash Foundation (Bluesky)",
+  "url": "https://bsky.app/profile/zfnd.org/rss",
+  "cat": "voices",
+  "max": 6
+ }
+]
