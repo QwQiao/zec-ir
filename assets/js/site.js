@@ -131,7 +131,8 @@
   if (!/glossary\.html$/.test(location.pathname) && $("main") && /^en/.test(document.documentElement.lang)) {
     fetch("data/glossary.json").then((r) => r.ok ? r.json() : []).then((G) => {
       const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const entries = G.flatMap((g) => g.terms.map((t) => ({ t, d: g.d, id: g.id, rx: new RegExp("(^|[^\\w-])(" + esc(t) + ")(?![\\w-])", /^[A-Z0-9-]+$/.test(t) || /[A-Z].*[A-Z]/.test(t) ? "" : "i") })));
+      // Skip terms inside proper names: Shielded Labs, Zcash Shielded Assets.
+      const entries = G.flatMap((g) => g.terms.map((t) => ({ t, d: g.d, id: g.id, rx: new RegExp("(^|[^\\w-])(" + esc(t) + ")(?![\\w-]|\\s+(?:Labs|Assets)\\b)", /^[A-Z0-9-]+$/.test(t) || /[A-Z].*[A-Z]/.test(t) ? "" : "i") })));
       const used = new Set(); let count = 0;
       const walker = document.createTreeWalker($("main"), NodeFilter.SHOW_TEXT, { acceptNode: (n) => {
         const p = n.parentElement; if (!p || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
