@@ -390,6 +390,18 @@
   "t": "Forum — Coinholder-Controlled Fund Q4 2026 vote",
   "u": "https://forum.zcashcommunity.com/t/60272"
  },
+ "iwproposal": {
+  "t": "Shielded Labs — Ironwood: Verifying the Soundness of Zcash’s Circulating Supply (proposal by Zooko Wilcox, Jason McGee and Taylor Hornby, 6 Jun 2026)",
+  "u": "https://shieldedlabs.net/ironwood-verifying-the-soundness-of-zcashs-circulating-supply/"
+ },
+ "nsmsl": {
+  "t": "Shielded Labs — The Network Sustainability Mechanism (NSM) Activates with NU7 (5 Nov 2026)",
+  "u": "https://shieldedlabs.net/nsm-activates-with-nu7/"
+ },
+ "epochsl": {
+  "t": "Shielded Labs — Epoch: Future-Proof Cryptography for Zcash (1 Oct 2026)",
+  "u": "https://shieldedlabs.net/epoch-future-proof-cryptography-for-zcash/"
+ },
  "cddec": {
   "t": "CoinDesk Research — Zcash monthly, December 2026",
   "u": "https://www.coindesk.com/research/zcash-monthly-state-of-encrypted-money-december-2026-edition"
