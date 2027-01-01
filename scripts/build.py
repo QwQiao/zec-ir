@@ -667,6 +667,8 @@ def live_fallback(doc):
         "lockbox_c": lambda: compact(P["lockbox"]), "lockbox_i": lambda: grp(round(P["lockbox"])),
         "lockbox_usd": lambda: compact(P["lockbox"] * pr, "$"), "fdldf_c": lambda: grp(round(P["fdldf"])),
         "fdldf_usd": lambda: compact(P["fdldf"] * pr, "$"), "lockboxes_all": lambda: grp(round(P["lockbox"] + P["fdldf"])),
+        "sprout": lambda: compact(P["sprout"]), "orchard": lambda: compact(P["orchard"]),
+        "ironwood": lambda: compact(P["ironwood"]),
         "pct_ironwood_sh": lambda: f"{round(P['ironwood'] / sh * 100)}%" if P.get("ironwood") and sh else None,
         "zcg_runway": lambda: f"about {6 * pr / 1300:.1f} years" if lang == "en" else None,
     }

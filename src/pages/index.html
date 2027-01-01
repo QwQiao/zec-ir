@@ -29,19 +29,26 @@ nav: overview
           <div class="d">Rank <span id="rankNow">{{current_rank}}</span></div>
           <div class="d">Rank 3y ago <span id="rankPast">{{prior_rank}}</span></div>
         </div>
-        <div class="stat">
-          <div class="l">Issued ZEC</div>
-          <div class="v" data-live="supply">—</div>
-          <div class="d"><strong data-live="pct_mined">—</strong> of 21M</div>
-          <div class="d" title="Projected gross issuance over 365 days at the target block time, divided by today's issued supply"><strong data-live="inflation_1y">—</strong> inflation next 1y</div>
+        <div class="stat zec-supply">
+          <div>
+            <div class="l"><a href="tokenomics.html">Issued ZEC</a></div>
+            <div class="v" data-live="supply">—</div>
+            <div class="d"><strong data-live="pct_mined">—</strong> of 21M</div>
+            <div class="d" title="Projected gross issuance over 365 days at the target block time, divided by today's issued supply"><strong data-live="inflation_1y">—</strong> inflation next 1y</div>
+          </div>
+          <div>
+            <div class="l"><a href="shielded-pools.html">Shielded ZEC</a></div>
+            <div class="v" data-live="shielded">—</div>
+            <div class="d"><strong data-live="pct_shielded">—</strong> of ZEC</div>
+            <div class="d"><strong data-live="shielded_usd">—</strong> USD</div>
+            <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over three years. Open pool data."><svg class="spark" id="spSh" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true">{{shielded_spark}}</svg><div class="sp-l">3 years</div></a>
+          </div>
         </div>
-        <div class="stat">
-          <div class="l">Shielded ZEC</div>
-          <div class="v" data-live="shielded">—</div>
-          <div class="d"><strong data-live="pct_shielded">—</strong> of ZEC</div>
-          <div class="d"><strong data-live="shielded_usd">—</strong> USD</div>
-          <a class="zec-trend" href="network.html#pools" aria-label="Shielded ZEC over three years. Open pool data."><svg class="spark" id="spSh" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true">{{shielded_spark}}</svg><div class="sp-l">3 years</div></a>
-        </div>
+        <a class="stat zec-pq" href="pqai.html" aria-label="PQAI readiness. Transparent signatures live since 17 December 2026. Full PQAI soundness in Ironwood targeted for {{fv:pq_hinoki_target}}. Read the guide.">
+          <span class="l">PQAI readiness <span aria-hidden="true">→</span></span>
+          <span class="pq-step is-live"><span class="pq-marker" aria-hidden="true"></span><span><b>Transparent signatures</b><small>Live · 17 Dec<span class="pq-year"> 2026</span></small></span></span>
+          <span class="pq-step is-target"><span class="pq-marker" aria-hidden="true"></span><span><b>Ironwood upgrade</b><small>Target · Mid-Jan<span class="pq-year"> 2027</span></small></span></span>
+        </a>
       </div>
     </div>
   </div>
@@ -134,7 +141,7 @@ nav: overview
             </tr>
             <tr>
               <th scope="row">Quantum and AI risks</th>
-              <td>On 2 Dec 2026, the NSA cited AI advances in urging a faster transition to post-quantum security for U.S. national security systems.{{src:nsadec,nsapqc}} On 17 Dec, Zcash activated opt-in post-quantum signatures for transparent addresses.{{src:nu8live}} Developers <a href="roadmap.html#pq">target {{fv:pq_soundness_target}}</a> for post-quantum protection against counterfeiting in Ironwood.{{src:shieldedq1,gspq}}</td>
+              <td>On 2 Dec 2026, the NSA cited AI advances in urging a faster transition to post-quantum security for U.S. national security systems.{{src:nsadec,nsapqc}} On 17 Dec, Zcash activated opt-in post-quantum signatures for transparent addresses.{{src:nu8live}} The <a href="pqai.html#ironwood">Ironwood upgrade</a> targets {{fv:pq_hinoki_target}} for protection against theft and counterfeiting.{{fs:pq_hinoki_target}}</td>
             </tr>
             <tr>
               <th scope="row">AI changes the stakes</th>
@@ -243,10 +250,10 @@ nav: overview
     <div class="zec-generations">
       <p><b>2018 · Sapling</b> Sapling reduces the memory and time needed to make a shielded payment, opening the door to mobile wallets.{{src:upsap}}</p>
       <p><b>2022 · Orchard</b> Orchard uses Halo 2 so users no longer need to trust participants in a setup ceremony.{{src:upnu5}}</p>
-      <p><b>2026 · Ironwood</b> Project Tachyon and its collaborators <a href="critiques.html#formal-verification">formally verify Ironwood’s balance rules</a>. Under the proof’s assumptions, those rules exclude the type of hidden-inflation flaw found in Sprout and Orchard.{{src:nu63,iwbalance,iwscope}}</p>
+      <p><b>2026 · <a href="shielded-pools.html#ironwood">Ironwood</a></b> Project Tachyon and its collaborators <a href="critiques.html#formal-verification">formally verify Ironwood’s balance rules</a>. Under the proof’s assumptions, those rules exclude the type of hidden-inflation flaw found in Sprout and Orchard.{{src:nu63,iwbalance,iwscope}}</p>
       <p><b>2026 · Faster payments</b> NU7 cuts the target time between blocks from 75 to 25 seconds. In Zakura’s Pixel 7 benchmark, generating a shielded payment proof takes 0.55 seconds, down from 10.5 seconds.{{src:zip259,zakuramobile}}</p>
       <p><b>2026 · Bonsai</b> NU8 adds Valar Group’s post-quantum signatures for transparent payments. Holders can opt in by moving ZEC to a <a href="roadmap.html#bonsai">new Bonsai address</a>.{{src:nu8live,zecquantum}}</p>
-      <p><b>2027 · Planned Ironwood upgrade</b> Developers <a href="roadmap.html#pq">target {{fv:pq_recovery_target}} for NU9</a>. The plan would let holders recover funds after a quantum attack and protect new payments against future decryption. Ironwood holders would keep their funds in place.{{src:saplingpause,nu9priv,zecquantum}}</p>
+      <p><b>2027 · Planned Ironwood upgrade</b> The proposed <a href="pqai.html">NU9 upgrade</a> would protect shielded funds and the supply in place. Upgrading encryption for new payment details is a separate step.{{src:pqplan,pqhinoki,pqpayload}}</p>
     </div>
   </div>
 </section>

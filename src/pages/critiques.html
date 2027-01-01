@@ -777,23 +777,23 @@ search: critique, critiques, criticisms, objections, rebuttals, misconceptions, 
         <details class="cq-item" id="ironwood-migration" data-terms="post quantum in-place upgrade migration new pool PQAI NU10 note pqai post quantum in-place"><summary><span class="cq-claim">Everyone in Ironwood will have to move their coins yet again.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
           <div class="cq-reply">
             <p class="cq-kicker">Rebuttal</p>
-            <p>The plan is to upgrade Ironwood in place. In one proposed design, nodes build a second index of the same private coins. An updated wallet could spend an existing coin under the new rules and return change in the same transaction. That would spare holders a separate migration payment. The final design and activation date remain open. <a class="cq-related" href="#quantum-recovery">What protection do existing holders have?</a></p>
-            <div class="cq-links"><span class="cq-refs">Sources {{src:saplingpause,iwtree,iwtransfer,nu10choice}}</span><a class="cq-copy" href="#ironwood-migration">Direct link</a></div>
+            <p>Ironwood would upgrade in place. Under the proposal, compatible wallets will be able to handle a <a href="pqai.html#wallet">key switch transaction</a> within Ironwood before spending older notes. The proposal gives ordinary holders no deadline to move to another pool. <a class="cq-related" href="#quantum-recovery">What protection do existing holders have?</a></p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:pqplan,pqhinoki,zecquantum}}</span><a class="cq-copy" href="#ironwood-migration">Direct link</a></div>
           </div>
         </details>
         <details class="cq-item" id="quantum-recovery" data-terms="recoverable quantum ready soundness privacy PQAI NU9 NU10 spending fund safety"><summary><span class="cq-claim">Quantum recovery is just a promise to invent a fix later.</span> <span class="cq-label" data-rating="misleading">Misleading</span></summary>
           <div class="cq-reply">
             <p class="cq-kicker">Rebuttal</p>
             <p>Ironwood already creates private coins with recovery in mind. ZIP 2005 describes how eligible holders could establish ownership under new rules. A future upgrade is still needed to exercise that option.</p>
-            <p>Supply protection is a separate question. Formal verification rules out the Sprout and Orchard class of hidden-inflation errors in Ironwood’s modeled rules under current assumptions. A future post-quantum system will need its own verification.</p>
-            <div class="cq-links"><span class="cq-refs">Sources {{src:zip2005,nu9priv,nu10goals,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#quantum-recovery">Direct link</a></div>
+            <p>Supply protection is a separate question. Formal verification rules out the Sprout and Orchard class of hidden-inflation errors in Ironwood’s modeled rules under current assumptions. Separate <a href="pqai.html#verification">verification work is underway</a> for the proposed post-quantum system.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:zip2005,pqplan,pqlean134,iwbalance,iwscope,iwcheck}}</span><a class="cq-copy" href="#quantum-recovery">Direct link</a></div>
           </div>
         </details>
         <details class="cq-item" id="past-privacy" data-terms="harvest now decrypt later historical privacy quantum addresses shielding PQAI"><summary><span class="cq-claim">It’s too late to upgrade privacy once the blockchain is public.</span> <span class="cq-label" data-rating="partly-true">Partly true</span></summary>
           <div class="cq-reply">
             <p class="cq-kicker">Rebuttal</p>
-            <p>A new encryption standard cannot replace the payment data already recorded on a public ledger. It can change what gets recorded tomorrow. The NU9 privacy proposal targets new Ironwood payments, including their private amounts and memos. That would protect future activity while leaving the confidentiality of older records dependent on their original encryption.</p>
-            <div class="cq-links"><span class="cq-refs">Sources {{src:nu9priv,nu9choice,pqprivzip}}</span><a class="cq-copy" href="#past-privacy">Direct link</a></div>
+            <p>A new encryption standard cannot replace the payment data already recorded on a public ledger. It can change what gets recorded tomorrow. The <a href="pqai.html#encryption">encryption proposal</a> covers new Ironwood payments, including their private amounts and memos. That would protect future activity while leaving the confidentiality of older records dependent on their original encryption.</p>
+            <div class="cq-links"><span class="cq-refs">Sources {{src:pqhinoki,nu9choice,pqpayload}}</span><a class="cq-copy" href="#past-privacy">Direct link</a></div>
           </div>
         </details>
         <details class="cq-item" id="sapling-pause" data-terms="withdrawals deposits freeze vote January 12 old pool migration wallets"><summary><span class="cq-claim">Zcash already froze everyone’s Sapling balance.</span> <span class="cq-label" data-rating="false">False</span></summary>

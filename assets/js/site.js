@@ -909,7 +909,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* Section headings: a "#" link that copies the section's address, for sharing */
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("main section[id] .sec-head h2").forEach((h) => {
+  document.querySelectorAll("main section[id] .sec-head h2, .fg-text section[id] > .eyebrow").forEach((h) => {
     const id = h.closest("section").id; if (!id || (h.nextElementSibling && h.nextElementSibling.classList.contains("h-anchor"))) return;
     const a = document.createElement("a");
     a.className = "h-anchor"; a.href = "#" + id; a.textContent = "Copy link";

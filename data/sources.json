@@ -1906,5 +1906,117 @@
  "winks1a": {
   "t": "Winklevoss Zcash ETF — Form S-1/A, Amendment No. 1 (23 Dec 2026)",
   "u": "https://www.sec.gov/Archives/edgar/data/0002158471/000110465926140643/tm2626975-2_s1a.htm"
+ },
+ "pqplan": {
+  "t": "Zakura — Post-quantum Zcash, the NU9 plan and target",
+  "u": "https://zakura.com/pq/"
+ },
+ "pqhinoki": {
+  "t": "Zakura — Hinoki, key switches and note encryption",
+  "u": "https://zakura.com/pq/hinoki/"
+ },
+ "pqlite": {
+  "t": "Zakura — Bonsai Lite for shielded payments",
+  "u": "https://zakura.com/pq/bonsai-lite/"
+ },
+ "pqbonsai": {
+  "t": "Valar Group — Bonsai signatures for transparent ZEC",
+  "u": "https://bonsai.zakura.com/"
+ },
+ "pqverify": {
+  "t": "Post-Quantum Zcash — Formal verification, scope and progress",
+  "u": "https://zcash.github.io/pqzcash/formal-verification.html"
+ },
+ "pqplanlean": {
+  "t": "Post-Quantum Zcash — Hinoki verification plan and ledger properties",
+  "u": "https://zcash.github.io/pqzcash/formal-verification/verification-plan.html"
+ },
+ "pqpayload": {
+  "t": "Zcash ZIPs — Draft proposal for encrypted Ironwood payloads",
+  "u": "https://github.com/zcash/zips/pull/1605"
+ },
+ "zip219": {
+  "t": "ZIP 219 — Closing Sapling to new value",
+  "u": "https://zips.z.cash/zip-0219"
+ },
+ "zip2006": {
+  "t": "ZIP 2006 — Restricting transfers into Orchard",
+  "u": "https://zips.z.cash/zip-2006"
+ },
+ "iwzakura": {
+  "t": "Zakura — Ironwood, formal verification and pool accounting",
+  "u": "https://zakura.com/ironwood/"
+ },
+ "pqlean60": {
+  "t": "Post-Quantum Zcash — First Lean proofs for Ironwood balance integrity",
+  "u": "https://github.com/zcash/pqzcash/pull/60"
+ },
+ "pqlean134": {
+  "t": "Post-Quantum Zcash — Hinoki verifier and soundness work in progress",
+  "u": "https://github.com/zcash/pqzcash/pull/134"
+ },
+ "pqdevwallet": {
+  "t": "Dev (@zkDragon) — Reply to Laura Shin on receiving wallets and post-quantum encryption, 30 Dec 2026",
+  "u": "https://x.com/zkDragon/status/2138309579972706528"
+ },
+ "pqswihart": {
+  "t": "Josh Swihart (ZODL) — Timing for post-quantum soundness and privacy, 17 Dec 2026",
+  "u": "https://x.com/jswihart/status/2133443946571550783"
+ },
+ "pqestimate": {
+  "t": "Unchained — Josh Swihart’s early 2027 target for shielded payments, 17 Dec 2026",
+  "u": "https://unchainedcrypto.com/zcash-turns-on-quantum-resistant-addresses-in-nu8-upgrade-shielded-pool-next/"
+ },
+ "pqwalletdraft": {
+  "t": "Zcash Labs — Draft wallet specification for hybrid Ironwood encryption",
+  "u": "https://github.com/zcashlabs/zips/pull/5"
+ },
+ "pqhybridin": {
+  "t": "Zakura Common — Experimental support for receiving encrypted Ironwood notes, 30 Dec 2026",
+  "u": "https://github.com/zakura-core/common/pull/1432"
+ },
+ "pqhybridout": {
+  "t": "Zakura wallet libraries — Sending hybrid payments and change, 30 Dec 2026",
+  "u": "https://github.com/zakura-core/wallet-libraries/pull/719"
+ },
+ "pqalpha": {
+  "t": "Zakura wallet libraries — Alpha release preparation for key switches and hybrid payments, 31 Dec 2026",
+  "u": "https://github.com/zakura-core/wallet-libraries/pull/761"
+ },
+ "pqjan": {
+  "t": "Zcash — January 2027 target for post-quantum private payments, 30 Dec 2026",
+  "u": "https://www.globenewswire.com/news-release/2026/12/30/3428644/0/en/zcash-targets-january-2027-for-post-quantum-private-payments.html"
+ },
+ "pooldays": {
+  "t": "ZecHub — Daily balances for Sprout, Sapling, Orchard and Ironwood through 31 Dec 2026 (four supply files)",
+  "u": "https://github.com/ZecHub/zechub-wiki/tree/0caaf7eb359d05d6d0bbc5e3be1ca318f0e5d244/public/data/zcash"
+ },
+ "orchardactivity": {
+  "t": "ZecHub — Weekly Zcash metrics, Total_Orchard_TXs, last four reporting weeks of 2024 and 2025",
+  "u": "https://github.com/ZecHub/zechub-wiki/blob/0caaf7eb359d05d6d0bbc5e3be1ca318f0e5d244/public/data/zcash/ZecHubWeeklyZECmetrics.csv"
+ },
+ "sproutbench": {
+  "t": "Electric Coin Co. — Hardware requirements and a timed Sprout test payment, 19 Oct 2016",
+  "u": "https://zodl.com/software-usability-and-hardware-requirements/"
+ },
+ "sproutmobile": {
+  "t": "Eran Tromer — Desktop proving time and phone memory limits, 30 Sep 2017",
+  "u": "https://github.com/ZcashFoundation/GrantProposals-2017Q4/issues/16"
+ },
+ "orchardreview": {
+  "t": "Shielded Labs — Four questions about the Orchard vulnerability",
+  "u": "https://shieldedlabs.net/four-questions-about-the-orchard-vulnerability/"
+ },
+ "pqterm": {
+  "t": "Ethereum Magicians — Proposed terminology for post-quantum, post-AI security",
+  "u": "https://ethereum-magicians.org/t/eip-pq-metadata/30871"
+ },
+ "zodlpqmove": {
+  "t": "Zodl Support — Moving funds to a post-quantum transparent address, wallet steps and fees",
+  "u": "https://support.zodl.com/article/72-moving-funds-to-a-post-quantum-pq-transparent"
+ },
+ "pqannounce": {
+  "t": "Zakura — Hinoki and the transition for Ironwood holders",
+  "u": "https://zakura.com/announcements/hinoki/"
  }
 }
