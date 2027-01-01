@@ -1,6 +1,8 @@
 # ZEC Desk (independently run)
 
-An independently run investor-relations site for Zcash (ZEC), unaffiliated with any Zcash organization. Static HTML, no trackers, no third-party fonts.
+An independently run investor-relations site for Zcash (ZEC), unaffiliated with any Zcash organization. Static HTML with self-hosted fonts.
+
+The shared head loads Google Analytics through Google Tag Manager on zecdesk.com only. Advanced consent mode sends cookieless measurements by default. Visitors can enable or remove analytics cookies in the footer. Advertising consent stays off. Local builds and previews do not send analytics.
 
 - `src/pages/*.html`: page content; `src/partials/`: shared head, header and footer
 - `data/facts.json`: every recurring fact, with a source id and an as-of date. Update facts here, not in pages

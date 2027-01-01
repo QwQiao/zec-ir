@@ -1,4 +1,4 @@
-/* ZEC IR — site runtime: nav, live data, charts. No dependencies, no trackers. */
+/* ZEC IR — site runtime: nav, live data, charts. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
