@@ -1,5 +1,9 @@
 [
  {
+  "re": "NU9 will make every past payment private|Ironwood holders must migrate by January|Ironwood requires no additional transaction",
+  "why": "The proposed in-pool key switch can happen in a wallet without a January migration deadline. Future encryption cannot change historical receipts."
+ },
+ {
   "re": "while the team redesigns the upgrade for post-quantum security|In development\\s+No date(?: set)?\\s+Project Tachyon.{0,30}scaling[\\s\\S]{0,1100}on hold pending",
   "why": "The Zcash Foundation reported a pause pending a major redesign on 23 Dec 2026. A pending redesign does not establish that work has begun."
  },

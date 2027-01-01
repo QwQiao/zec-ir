@@ -83,6 +83,17 @@ for d in _j.loads((ROOT / "site" / "data" / "search.json").read_text()):
         fails.append(f"search.json: {d['u']} tagged {d.get('l')} (expected {want})")
         break
 
+# Check both growth multiples against the balances and counts the reader sees.
+growth = cache.get("shielded-pools.html", "").partition('class="pool-growth"')[2].partition("</table>")[0]
+rows = re.findall(r"<td>([\d,]+)</td><td>([\d,.]+)(M?)</td><td>([\d.]+)×</td>", growth)
+if len(rows) != 2:
+    fails.append("shielded-pools.html: missing Orchard balance or transaction comparison")
+for before, after, unit, multiple in rows:
+    start = float(before.replace(",", ""))
+    end = float(after.replace(",", "")) * (1_000_000 if unit == "M" else 1)
+    if not start or round(end / start, 1) != float(multiple):
+        fails.append(f"shielded-pools.html: {before} to {after}{unit} disagrees with {multiple}×")
+
 # Network: the chart averages historical dollar totals. The footer is a single day.
 activity_file = ROOT / "site/data/activity.json"
 activity = _j.loads(activity_file.read_text()).get("rows", []) if activity_file.exists() else []

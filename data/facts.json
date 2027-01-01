@@ -263,5 +263,15 @@
   "v": "26.92%",
   "src": "capdec27",
   "as_of": "2026-12-27"
+ },
+ "pq_hinoki_target": {
+  "v": "mid-January 2027",
+  "src": "pqplan",
+  "as_of": "2026-12-31"
+ },
+ "pq_privacy_window": {
+  "v": "early 2027",
+  "src": "pqswihart,pqestimate",
+  "as_of": "2026-12-31"
  }
 }
