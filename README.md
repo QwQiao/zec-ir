@@ -2,7 +2,9 @@
 
 An independently run investor-relations site for Zcash (ZEC), unaffiliated with any Zcash organization. Static HTML with self-hosted fonts.
 
-The shared head loads Google Analytics through Google Tag Manager on zecdesk.com only. Advanced consent mode sends cookieless measurements by default. Visitors can enable or remove analytics cookies in the footer. Advertising consent stays off. Local builds and previews do not send analytics.
+The shared head loads Google Analytics through Google Tag Manager on zecdesk.com only. Google's regional consent defaults enable analytics cookies in the locations listed in [About](https://zecdesk.com/about.html#privacy). All other locations use cookieless measurement by default. The footer lets visitors override the regional setting. Global Privacy Control keeps analytics cookies off. Advertising consent stays off. Local builds and previews do not send analytics.
+
+Keep Google products & services data sharing and ads integrations off in GA Admin. When changing regions, update `src/partials/analytics.html` and `src/pages/about.html` together.
 
 - `src/pages/*.html`: page content; `src/partials/`: shared head, header and footer
 - `data/facts.json`: every recurring fact, with a source id and an as-of date. Update facts here, not in pages

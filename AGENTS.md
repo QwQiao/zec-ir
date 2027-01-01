@@ -73,7 +73,7 @@ Add a line here whenever you make a deliberate call (date, who, what).
 - Keep Critiques between Understand and Data. In the ten quick answers, put the Monero comparison third, the case for holding wealth privately ninth and “Choosing privacy makes you stand out” last (robustus, 28 Dec 2026).
 - Organisation from the 23 Dec 2026 restructure: tabbed sections, phone tables shown as cards, long tables fold to 5 rows, swipe rows for card grids.
 - Light mode only, z.cash look, self-hosted fonts.
-- Google Analytics via GTM-MHCG8Q9Z on production only (robustus, 1 Jan 2027). Use advanced consent mode with analytics cookies off until the visitor opts in through the footer. Keep advertising consent off.
+- Google Analytics via GTM-MHCG8Q9Z on production only (robustus, 1 Jan 2027). Use regional defaults for analytics cookies, with a cookieless fallback. Respect saved footer choices and Global Privacy Control. Keep advertising consent off. No pop-up.
 
 ## Git workflow
 - Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.

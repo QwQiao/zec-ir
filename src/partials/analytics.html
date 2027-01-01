@@ -2,18 +2,32 @@
 <script>
 (() => {
   const key = 'zecdesk.analytics';
+  const gpc = navigator.globalPrivacyControl === true;
   function readChoice() {
+    if (gpc) return 'denied';
     try {
-      if (localStorage.getItem(key) === 'granted') return 'granted';
-    } catch (_) { /* Storage is optional. */ }
+      const saved = localStorage.getItem(key);
+      if (saved === null) return 'regional';
+      if (saved === 'granted') return 'granted';
+    } catch (_) { /* Unavailable storage defaults to no analytics cookies. */ }
     return 'denied';
   }
   let choice = readChoice();
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
+
+  // Let Google resolve the region. Never override a saved choice with a regional default.
+  if (choice === 'regional') {
+    // List states explicitly so an unknown US subdivision also stays cookieless.
+    const states = 'AK AL AR AZ CO CT DC DE GA HI IA ID IL IN KS KY LA MA ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR RI SC SD TN TX UT VA VT WA WI WV WY';
+    gtag('consent', 'default', {
+      region: ['AU', 'HK', 'NZ', ...states.split(' ').map(state => 'US-' + state)],
+      analytics_storage: 'granted'
+    });
+  }
   gtag('consent', 'default', {
-    analytics_storage: choice,
+    analytics_storage: choice === 'granted' ? 'granted' : 'denied',
     ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
   });
 
@@ -21,6 +35,19 @@
   const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
   const params = new URLSearchParams(location.search);
   const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  function clearCookies() {
+    if (!production) return;
+    try {
+      for (const item of document.cookie.split(';')) {
+        const name = item.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    } catch (_) { /* The browser may already block cookies. */ }
+  }
+  if (choice === 'denied') clearCookies();
   if (production && !search) {
     gtag('set', {
       allow_google_signals: false, allow_ad_personalization_signals: false,
@@ -36,47 +63,47 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const messages = {
-      en: ['Allow Google Analytics cookies', 'Google receives visit data even when cookies are off.', 'Privacy details'],
-      es: ['Permitir cookies de Google Analytics', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
-      pt: ['Permitir cookies do Google Analytics', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
-      tr: ['Google Analytics çerezlerine izin ver', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
-      zh: ['允许使用 Google Analytics Cookie', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
-      ja: ['Google アナリティクスの Cookie を許可する', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
-      ko: ['Google 애널리틱스 쿠키 허용', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
-      ru: ['Разрешить файлы cookie Google Аналитики', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
-      de: ['Cookies von Google Analytics zulassen', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
-      fr: ['Autoriser les cookies de Google Analytics', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+      en: ['Google Analytics cookies', 'Regional default', 'Allow', 'Block', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Cookies de Google Analytics', 'Según la región', 'Permitir', 'Bloquear', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Cookies do Google Analytics', 'Padrão regional', 'Permitir', 'Bloquear', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezleri', 'Bölgesel ayar', 'İzin ver', 'Engelle', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['Google Analytics Cookie', '按地区默认设置', '允许', '阻止', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie', '地域の既定値', '許可', 'ブロック', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키', '지역 기본값', '허용', '차단', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Файлы cookie Google Аналитики', 'По региону', 'Разрешить', 'Блокировать', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics', 'Regionale Vorgabe', 'Erlauben', 'Blockieren', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Cookies de Google Analytics', 'Selon la région', 'Autoriser', 'Bloquer', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
     };
     const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
     const settings = document.getElementById('analytics-settings');
-    const checkbox = document.getElementById('analytics-cookies');
+    const select = document.getElementById('analytics-cookies');
     settings.lang = document.documentElement.lang;
-    settings.querySelector('label span').textContent = copy[0];
-    document.getElementById('analytics-note').textContent = copy[1];
-    settings.querySelector('a').textContent = copy[2];
-    checkbox.checked = choice === 'granted';
+    settings.querySelector('label').textContent = copy[0];
+    select.add(new Option(copy[1], 'regional'));
+    select.add(new Option(copy[2], 'granted'));
+    select.add(new Option(copy[3] + (gpc ? ' (Global Privacy Control)' : ''), 'denied'));
+    select.disabled = gpc;
+    select.value = choice;
+    document.getElementById('analytics-note').textContent = copy[4];
+    settings.querySelector('a').textContent = copy[5];
     settings.hidden = false;
 
     function apply(value) {
       choice = value;
-      checkbox.checked = value === 'granted';
-      gtag('consent', 'update', { analytics_storage: value });
-      if (checkbox.checked || !production) return;
-      let cookies;
-      try { cookies = document.cookie; } catch (_) { return; }
-      // Consent updates alone can leave previously issued GA cookies in the browser.
-      for (const cookie of cookies.split(';')) {
-        const name = cookie.trim().split('=')[0];
-        if (!/^_ga(?:_|$)/.test(name)) continue;
-        for (const domain of ['', '; Domain=zecdesk.com']) {
-          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
-        }
-      }
+      select.value = value;
+      // An update cannot re-evaluate geography. Stay cookieless until the next page load.
+      gtag('consent', 'update', { analytics_storage: value === 'granted' ? 'granted' : 'denied' });
+      if (value !== 'granted') clearCookies();
     }
-    checkbox.addEventListener('change', () => {
-      const value = checkbox.checked ? 'granted' : 'denied';
-      try { localStorage.setItem(key, value); } catch (_) {}
+    select.addEventListener('change', () => {
+      if (gpc) return;
+      const value = select.value;
+      try {
+        if (value === 'regional') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (_) { /* A choice can still apply to this page alone. */ }
       apply(value);
+      if (value === 'regional') location.reload();
     });
     // Apply withdrawals in other tabs and on back/forward navigation.
     function sync() {
