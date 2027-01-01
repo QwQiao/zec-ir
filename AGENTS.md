@@ -1,7 +1,7 @@
 # Working on this repo (humans, Claude Code, Codex)
 
 Community-run, unaffiliated investor-relations site for Zcash (ZEC). Live: https://zecdesk.com/
-Static HTML built by stdlib Python. No frameworks, no npm, no trackers, no cookies, no third-party fonts or scripts.
+Static HTML built by stdlib Python. No frameworks, no npm, no third-party fonts. The Google Analytics integration below is the only exception to the ban on trackers, cookies and third-party scripts.
 
 ## Setup (macOS/Linux, Python 3.10+)
 ```
@@ -72,7 +72,8 @@ Add a line here whenever you make a deliberate call (date, who, what).
 - Exchange support is comprehensive (from Coinalyze) or not shown at all (owner).
 - Keep Critiques between Understand and Data. In the ten quick answers, put the Monero comparison third, the case for holding wealth privately ninth and “Choosing privacy makes you stand out” last (robustus, 28 Dec 2026).
 - Organisation from the 23 Dec 2026 restructure: tabbed sections, phone tables shown as cards, long tables fold to 5 rows, swipe rows for card grids.
-- Light mode only, z.cash look, no trackers, cookies, third-party fonts or scripts.
+- Light mode only, z.cash look, self-hosted fonts.
+- Google Analytics via GTM-MHCG8Q9Z on production only (robustus, 1 Jan 2027). Use advanced consent mode with analytics cookies off until the visitor opts in through the footer. Keep advertising consent off.
 
 ## Git workflow
 - Branch from `main`, one feature per branch, open a pull request. Don't push to `main` directly.
@@ -82,7 +83,7 @@ Add a line here whenever you make a deliberate call (date, who, what).
 - Only the owner runs `scripts/deploy.sh` (it force-pushes `gh-pages`). After a PR is merged the owner's next hourly refresh publishes it.
 
 - Agents without access to the Zcash forum or other GitHub repos (e.g. cloud sessions) can read what the hourly job fetched from the `gh-pages` branch: `gh api -H 'Accept: application/vnd.github.raw' 'repos/zecdesk/zecdesk/contents/data/<file>?ref=gh-pages'`. Useful files: `news.json` (forum topics, ZIP merges, node and wallet releases, org blogs), `watch.json` (the latest 5 posts of key forum threads, e.g. t/60414 Sapling-pause proposal and polls; edit `WATCH_TOPICS` in scripts/update.py to add threads), `wallets.json`, `live.json`, `status.json`.
-- Home-page PRs (owner, 24 Dec 2026): no special hold any more. Review them like any other PR (sources, figures, no trackers or third-party scripts) and merge if accurate and safe.
+- Home-page PRs (owner, 24 Dec 2026): no special hold any more. Review them like any other PR (sources, figures, no additional trackers or third-party scripts) and merge if accurate and safe.
 - Languages: the overview and holding guide exist in English plus es, pt, tr, zh, ja, ko, ru, de, fr (list in `LANGS` in scripts/build.py, which also generates the hreflang tags and the `<!--langlinks-->` / `<!--footerlangs-->` links). Interface strings for each language live in assets/js/site.js (LOC, QL, address checker, stale-data banner, POOL_T).
 - **Translations are part of every PR (owner, 29 Dec 2026).** Whenever a merged change (any PR, any author, and any agent's own commit or `stale/` PR) adds or changes English text that also appears in a translated page (the `<lang>.html` overviews or `guide-<lang>.html` guides, for all 9 languages in `LANGS`), the same change goes into all 9 translations, with the same `{{src:...}}` citations. PRs an agent opens include the translations in the PR itself. For a PR someone else wrote, the agent that merges it adds the translations in a follow-up commit straight after the merge (the daily task also checks PRs merged since its last run and adds any that are missing). Translations only mirror the English: never change the English line, and never translate into pages that have no translated version (risks, roadmap, history, etc. are English-only). Interface strings that a PR adds to site.js need entries in every language table too.
 - Pull requests from anyone other than QwQiao (owner) or robustus (collaborator): never merge, push or approve them. Review and leave one fact-check comment only; the owner or robustus decides (owner, 24 Dec 2026).

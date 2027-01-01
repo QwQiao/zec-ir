@@ -1,0 +1,90 @@
+<!-- Google Analytics via Tag Manager, with advanced consent mode. -->
+<script>
+(() => {
+  const key = 'zecdesk.analytics';
+  function readChoice() {
+    try {
+      if (localStorage.getItem(key) === 'granted') return 'granted';
+    } catch (_) { /* Storage is optional. */ }
+    return 'denied';
+  }
+  let choice = readChoice();
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    analytics_storage: choice,
+    ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+
+  // The container detects search terms independently of page_location. Skip those URLs.
+  const production = ['https://zecdesk.com', 'https://www.zecdesk.com'].includes(location.origin);
+  const params = new URLSearchParams(location.search);
+  const search = [...params.keys()].some(name => /^(q|s|search|query|keyword)$/i.test(name));
+  if (production && !search) {
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: location.origin + ('{{stem}}' === '404' ? '/404.html' : location.pathname),
+      page_referrer: document.referrer.split(/[?#]/)[0]
+    });
+    gtag('js', new Date());
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MHCG8Q9Z';
+    document.head.appendChild(tag);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const messages = {
+      en: ['Allow Google Analytics cookies', 'Google receives visit data even when cookies are off.', 'Privacy details'],
+      es: ['Permitir cookies de Google Analytics', 'Google recibe datos de las visitas incluso si las cookies están desactivadas.', 'Privacidad'],
+      pt: ['Permitir cookies do Google Analytics', 'O Google recebe dados das visitas mesmo com os cookies desativados.', 'Privacidade'],
+      tr: ['Google Analytics çerezlerine izin ver', 'Çerezler kapalıyken de Google ziyaret verilerini alır.', 'Gizlilik bilgileri'],
+      zh: ['允许使用 Google Analytics Cookie', '即使停用 Cookie，Google 仍会收到访问数据。', '隐私详情'],
+      ja: ['Google アナリティクスの Cookie を許可する', 'Cookie を無効にしても、アクセスデータは Google に送信されます。', 'プライバシーの詳細'],
+      ko: ['Google 애널리틱스 쿠키 허용', '쿠키를 꺼도 Google에 방문 데이터가 전송됩니다.', '개인정보 보호 안내'],
+      ru: ['Разрешить файлы cookie Google Аналитики', 'Google получает данные о посещениях, даже если файлы cookie отключены.', 'Конфиденциальность'],
+      de: ['Cookies von Google Analytics zulassen', 'Google erhält auch bei deaktivierten Cookies Daten zu Besuchen.', 'Datenschutz'],
+      fr: ['Autoriser les cookies de Google Analytics', 'Google reçoit des données de visite même si les cookies sont désactivés.', 'Confidentialité']
+    };
+    const copy = messages[document.documentElement.lang.slice(0, 2)] || messages.en;
+    const settings = document.getElementById('analytics-settings');
+    const checkbox = document.getElementById('analytics-cookies');
+    settings.lang = document.documentElement.lang;
+    settings.querySelector('label span').textContent = copy[0];
+    document.getElementById('analytics-note').textContent = copy[1];
+    settings.querySelector('a').textContent = copy[2];
+    checkbox.checked = choice === 'granted';
+    settings.hidden = false;
+
+    function apply(value) {
+      choice = value;
+      checkbox.checked = value === 'granted';
+      gtag('consent', 'update', { analytics_storage: value });
+      if (checkbox.checked || !production) return;
+      let cookies;
+      try { cookies = document.cookie; } catch (_) { return; }
+      // Consent updates alone can leave previously issued GA cookies in the browser.
+      for (const cookie of cookies.split(';')) {
+        const name = cookie.trim().split('=')[0];
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of ['', '; Domain=zecdesk.com']) {
+          document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+        }
+      }
+    }
+    checkbox.addEventListener('change', () => {
+      const value = checkbox.checked ? 'granted' : 'denied';
+      try { localStorage.setItem(key, value); } catch (_) {}
+      apply(value);
+    });
+    // Apply withdrawals in other tabs and on back/forward navigation.
+    function sync() {
+      const value = readChoice();
+      if (value !== choice) apply(value);
+    }
+    window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+    window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  });
+})();
+</script>

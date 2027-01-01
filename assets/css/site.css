@@ -327,6 +327,12 @@ details.qa .a { padding: 0 0 22px; max-width: 52em; }
 .site-foot .legal { border-top: 1px solid #2a2224; margin-top: 48px; padding-top: 24px; font-size: .75rem; line-height: 1.6; }
 .site-foot .brand { color: #fff; margin-bottom: 18px; }
 
+#analytics-settings { margin-block: 8px; }
+#analytics-settings label { display: flex; width: fit-content; align-items: center; gap: 7px; padding-block: 5px; color: #fff; font-weight: 500; cursor: pointer; }
+#analytics-settings input { flex: none; margin: 0; width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+#analytics-settings a { text-decoration: underline; text-underline-offset: 2px; }
+@media print { #analytics-settings { display: none; } }
+
 /* misc */
 .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .kpi-inline { font: 700 2.6rem/1 var(--sans); color: var(--ink); letter-spacing: -.02em; }
