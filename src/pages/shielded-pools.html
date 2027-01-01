@@ -7,9 +7,11 @@ search: shielded pools, shielded pool timeline, largest pool, dominant pool, poo
 <div class="wrap field-guide">
   <header class="fg-intro">
     <div>
-      <p class="eyebrow">Understand Zcash <span>/</span> 31 Dec 2026</p>
+      <p class="eyebrow">Understand Zcash <span>/</span> 1 Jan 2027</p>
       <h1>Shielded pools</h1>
-      <p class="lede">Zcash launched in 2016 with a way to verify a payment while keeping the sender, recipient and amount private. Over four generations, private payments became practical on phones, shed the trusted setup and gained a machine-checked proof against hidden inflation.{{src:zlaunch,upsap,upnu5,iwbalance}}</p>
+      <p class="lede">When Zcash launched in 2016, it combined a fork of Bitcoin’s code with a breakthrough in privacy technology that made “shielded pools” possible. Anyone could verify a fully shielded payment. The sender’s address, the recipient’s address and the amount sent all stayed off the public record.{{src:zlaunch,firstsnarks,zecprivacy}}</p>
+      <p><strong>This went well beyond the “mixing” techniques used on other blockchains.</strong> Mixers make a public trail of transactions harder to untangle. Zcash was the first blockchain to use a type of zero-knowledge proof called a zk-SNARK at scale. When you receive and spend ZEC within a shielded pool, the blockchain records no direct link between those two payments.{{src:mixprivacy,firstsnarks,valueclues}}</p>
+      <p>Over four generations, private payments became practical on phones, shed the trusted setup and gained a machine-checked proof against hidden inflation.{{src:upsap,upnu5,iwbalance}}</p>
       <p>A <b>pool</b> is the set of private funds governed by one version of the rules. ZEC is the same currency in all four pools. The network can track the total entering and leaving each pool without publishing individual balances.{{src:iwturn,zecprivacy}}</p>
     </div>
     <aside class="pool-tally">
@@ -22,16 +24,16 @@ search: shielded pools, shielded pool timeline, largest pool, dominant pool, poo
     </aside>
   </header>
   <nav aria-label="Four generations of shielded payments" class="pool-epochs">
-    <a href="#sprout"><time datetime="2016-10">2016</time><b>Sprout</b><span>Private payments</span><span class="pool-lead"><small>Largest pool</small>28 Oct 2016 – 18 Jun 2019<br>10–16 Jul 2019</span></a>
-    <a href="#sapling"><time datetime="2018-10">2018</time><b>Sapling</b><span>Mobile wallets</span><span class="pool-lead"><small>Largest pool</small>19 Jun – 9 Jul 2019<br>17 Jul 2019 – 13 Jan 2025</span></a>
-    <a href="#orchard"><time datetime="2022-05">2022</time><b>Orchard</b><span>No trusted setup</span><span class="pool-lead"><small>Largest pool</small>14 Jan 2025 – 7 Aug 2026</span></a>
-    <a href="#ironwood"><time datetime="2026-07">2026</time><b>Ironwood</b><span>Verified balance rules</span><span class="pool-lead"><small>Largest pool</small>Since 8 Aug 2026</span></a>
+    <a href="#sprout"><time datetime="2016-10">2016</time><b>Sprout</b><span>Private payments</span><span class="pool-lead"><small>Largest pool</small>Oct 2016 – Jun 2019</span></a>
+    <a href="#sapling"><time datetime="2018-10">2018</time><b>Sapling</b><span>Mobile wallets</span><span class="pool-lead"><small>Largest pool</small>Jun 2019 – Jan 2025</span></a>
+    <a href="#orchard"><time datetime="2022-05">2022</time><b>Orchard</b><span>No trusted setup</span><span class="pool-lead"><small>Largest pool</small>Jan 2025 – Aug 2026</span></a>
+    <a href="#ironwood"><time datetime="2026-07">2026</time><b>Ironwood</b><span>Verified balance rules</span><span class="pool-lead"><small>Largest pool</small>Aug 2026 – present</span></a>
   </nav>
   <div class="pool-method">
-    <p>We count the pool with the most ZEC at each daily snapshot as the largest, even if its share is below 50%.{{src:pooldays}}</p>
+    <p>The largest pool is the one that held the most shielded ZEC. Dates are rounded to the month.{{src:pooldays}}</p>
     <details>
       <summary>How we calculated the dates</summary>
-      <p>We compared the last balance ZecHub reported each day for every active pool, from launch through 31 Dec 2026. We skipped days with missing balances. The dates show the lead at those daily snapshots, so brief changes within a day may be missed. Sprout briefly retook the lead in July 2019 before Sapling pulled ahead again.{{src:pooldays}}</p>
+      <p>We compared each active pool’s last reported balance on days when ZecHub had data for all of them, through 31 Dec 2026. Each range starts or ends in the month the lead changed hands. We omit brief reversals.{{src:pooldays}}</p>
     </details>
   </div>
   <div class="fg-layout">
@@ -43,7 +45,6 @@ search: shielded pools, shielded pool timeline, largest pool, dominant pool, poo
       <a href="#ironwood">Ironwood</a>
       <b>Supply integrity</b>
       <a href="#accounting">How turnstiles work</a>
-      <a href="#verification">Formal verification</a>
     </nav>
     <div class="fg-text">
       <section id="sprout">
@@ -51,7 +52,7 @@ search: shielded pools, shielded pool timeline, largest pool, dominant pool, poo
         <h2>Sprout made private payments possible</h2>
         <p>Zcash launched with Sprout, its first shielded pool. A sender could use a zero-knowledge proof to show that a payment was valid without revealing who paid whom or how much changed hands.{{src:zlaunch,zecprivacy}}</p>
         <p><strong>One payment could take minutes to prepare.</strong> In a test just before launch, a laptop limited to 4 GB of memory took nearly two minutes to generate a single proof. Even a year later, researchers estimated about 40 seconds on a desktop and 3 GB of memory. Those memory demands made shielded payments impractical on phones.{{src:sproutbench,sproutmobile}}</p>
-        <p><strong>The first counterfeiting bug.</strong> In March 2018, researchers discovered a flaw in Sprout’s proof system that could have let someone create unauthorized ZEC. The October 2018 Sapling upgrade replaced the affected system and fixed the flaw in Sprout. Developers disclosed it in February 2019 and reported no evidence of exploitation.{{src:cq2018}}</p>
+        <p><strong>A counterfeiting bug is detected.</strong> In March 2018, researchers discovered a flaw in Sprout’s proof system that could have let someone create unauthorized ZEC. The October 2018 Sapling upgrade replaced the affected system and fixed the flaw in Sprout. Developers disclosed it in February 2019 and reported no evidence of exploitation.{{src:cq2018}}</p>
         <p><strong>A separate software bug</strong> affected Sprout in March 2026. Mining pools deployed the patch within three days. Sprout’s <a href="#accounting">turnstile</a> limited how much could leave the pool. In November 2026, NU7 disabled the last transaction format that could spend Sprout funds. The remaining balance is frozen.{{src:sproutbug,zip259,nu7block}}</p>
       </section>
       <section id="sapling">
@@ -87,9 +88,9 @@ search: shielded pools, shielded pool timeline, largest pool, dominant pool, poo
       <section id="ironwood">
         <p class="eyebrow">28 Jul 2026 <span>/</span> Open for deposits and payments</p>
         <h2>Ironwood added formal verification</h2>
-        <p>Ironwood relaunched Orchard’s corrected design in a new pool with a starting balance of zero. It kept Halo 2 and added <a href="#verification">formal verification</a>. Researchers wrote the payment rules in mathematical form and used a computer to check a proof that no sequence of valid payments can create extra ZEC inside the pool.{{src:nu63,iwbalance,iwscope,iwcheck}}</p>
+        <p>Ironwood relaunched Orchard’s corrected design in a new pool with a starting balance of zero. It kept Halo 2 and added <a href="critiques.html#formal-verification">formal verification</a>. Researchers wrote the payment rules in mathematical form and used a computer to check a proof that no sequence of valid payments can create extra ZEC inside the pool.{{src:nu63,iwbalance,iwscope,iwcheck}}</p>
         <p>As long as the proof’s assumptions hold, <strong>Ironwood’s verified rules can’t contain the kind of flaw that allowed undetectable counterfeiting in Sprout and Orchard.</strong> If a coding error lets an invalid proof through, the public blockchain keeps the evidence. A fundamental break in the underlying cryptography could undermine those guarantees. That’s why Zcash is working on <a href="pqai.html">PQAI protection</a>.{{src:iwbalance,iwcheck,pqplan}}</p>
-        <p><strong>Quantum recoverability was built in from day one.</strong> Ironwood now holds <strong data-live="pct_ironwood_sh">—</strong> of shielded ZEC. Even the first payment you received there carries the information you’ll need, along with your keys, to prove ownership under the proposed new rules. If the network switches in time, you can leave your wallet offline through the upgrade and spend later with a compatible wallet, without racing to move your savings by a deadline.{{src:node,zip2005,pqplan,pqhinoki}} <a href="pqai.html#wallet">What your wallet will do</a></p>
+        <p><strong>Quantum recoverability was built in from day one.</strong> Ironwood now holds <strong data-live="pct_ironwood_sh">—</strong> of shielded ZEC. Even the first payment you received there carries the information you’ll need, along with your keys, to prove ownership under the proposed new rules. Once the network switches, a compatible wallet can update your spending keys when you’re ready to spend. You won’t need to move your savings by a deadline.{{src:node,zip2005,pqplan,pqhinoki}} <a href="pqai.html#wallet">What your wallet will do</a></p>
       </section>
       <section id="accounting">
         <p class="eyebrow">Public accounting</p>
@@ -104,17 +105,6 @@ search: shielded pools, shielded pool timeline, largest pool, dominant pool, poo
           <figcaption>Suppose 100 ZEC entered a pool and nothing else came in. At most 100 ZEC could ever leave, even if a bug created additional private claims.</figcaption>
         </figure>
         <p><strong>Who would bear the loss?</strong> If a counterfeit claim took 10 ZEC first, honest owners would still have claims for 100 ZEC but could withdraw only 90 ZEC between them. The turnstile limits the damage to the pool. It can’t tell which claims inside are genuine or how much anyone lost in the past.{{src:iwturn,orchardreview}}</p>
-      </section>
-      <section id="verification">
-        <p class="eyebrow">Formal verification</p>
-        <h2>What changed the odds of another inflation bug?</h2>
-        <p>Suppose you deposit 100 ZEC. A test can show that spending 60 ZEC leaves you with 40. But <strong>could any sequence of payments turn those 100 ZEC into 101 without another deposit?</strong> Researchers proved that the answer is no for every sequence Ironwood’s modeled rules accept, under the proof’s assumptions. Lean, a program that checks mathematical reasoning, verified each step across more than 2,700 theorems.{{src:iwbalance,iwscope}}</p>
-        <p><strong>How does that proof connect to the code?</strong> The proof covers every payment the mathematical model accepts. To check the code, researchers ran the same examples through the model and the software that verifies payments. The results matched. This comparison can catch coding mistakes, but it can’t guarantee the software always follows the rules.{{src:iwscope}}</p>
-        <aside class="fg-note">
-          <h3>What would remain visible?</h3>
-          <p>If a node accepted a proof that the verified rules reject, the blockchain would keep a permanent copy of it. Anyone could run the corrected software over the same history and pinpoint the invalid transaction. The sender, recipient and amount could still stay private. Finding the error wouldn’t reverse a loss.{{src:iwcheck}}</p>
-        </aside>
-        <p>Ironwood’s proof covers the system in use today. The proposed upgrade changes how the network verifies payments, so researchers are already <a href="pqai.html#verification">checking the new rules for Hinoki</a>.{{src:pqverify,pqlean134}}</p>
       </section>
     </div>
   </div>

@@ -1,5 +1,5 @@
 <!--meta
-title: PQAI readiness · What changes for ZEC holders?
+title: Post-Quantum and AI (PQAI) readiness
 description: What to do with Ironwood, transparent and older shielded ZEC. How Zcash plans to protect spending, the supply and the privacy of new payments.
 nav: pqai
 search: pqai, pqai readiness, pqai soundness, pqai privacy, q1 2027, post quantum, post-quantum, post-ai, quantum computing, ecc break, quantum recoverability, ironwood migration, bonsai lite, hinoki, nu9, key switch, note encryption, sapling withdrawal, transparent zec
@@ -7,18 +7,18 @@ search: pqai, pqai readiness, pqai soundness, pqai privacy, q1 2027, post quantu
 <div class="wrap field-guide">
   <header class="fg-intro">
     <div>
-      <p class="eyebrow">Understand Zcash <span>/</span> 31 Dec 2026</p>
-      <h1>PQAI readiness</h1>
-      <p class="lede"><strong>Zcash’s <a href="glossary.html#pqai">PQAI</a> upgrade aims to protect Ironwood against theft and counterfeiting in {{fv:pq_hinoki_target}},</strong> even if elliptic-curve cryptography (ECC) fails.{{src:pqplan,pqjan,zip2005}}</p>
-      <p><strong>Ordinary Ironwood holders can stay put.</strong> Under the proposed upgrade, your wallet can <a href="#wallet">switch keys inside Ironwood</a> before you spend. You won’t have to move your ZEC by a deadline.{{src:zecquantum,pqhinoki,pqalpha}}</p>
-      <p><strong>What about privacy?</strong> Zcash also aims to keep new payments private even if a quantum computer breaks ECC. Wallets could start offering <a href="#encryption">stronger encryption</a> in {{fv:pq_privacy_window}}, after the network upgrades its defenses against theft and counterfeiting.{{src:pqestimate,pqwalletdraft,pqpayload}}</p>
-      <p>In the meantime, an ECC break alone wouldn’t expose the whole shielded pool. Someone who already knew your receiving address, perhaps from an exchange record, could <a href="#privacy">identify incoming payments</a> to that account. That alone wouldn’t reveal where you spent the money.{{src:zodlnu8,zip2005}}</p>
+      <p class="eyebrow">Understand Zcash <span>/</span> 1 Jan 2027</p>
+      <h1>Post-Quantum and AI (PQAI) readiness</h1>
+      <p class="lede">Zcash’s <a href="glossary.html#pqai">PQAI</a> upgrade is rolling out in phases. <strong>New transparent addresses can already use Bonsai’s post-quantum signatures.</strong> The next phase aims to protect Ironwood, Zcash’s main shielded pool, against theft and counterfeiting by <strong>{{fv:pq_hinoki_target}}</strong>.{{src:nu8live,zecquantum,pqplan,pqjan}} Zcash aims to <a href="#transition">complete the transition</a> in <strong>{{fv:pq_privacy_window}}</strong> by making post-quantum, post-AI protection available across the network.{{src:pqswihart,pqestimate,zecquantum}}</p>
+      <p><strong>Ordinary Ironwood holders can stay put.</strong> Under the proposed upgrade, your wallet can <a href="#ironwood">switch keys inside Ironwood</a> before you spend. You won’t need to rush to move your ZEC by a deadline.{{src:zecquantum,pqhinoki,pqalpha}}</p>
+      <p><strong>What about privacy?</strong> Zcash also aims to keep new payments private even if a quantum computer breaks elliptic-curve cryptography (ECC). Wallets could start offering <a href="#encryption">stronger encryption</a> in {{fv:pq_privacy_window}}, after the network upgrades its defenses against theft and counterfeiting.{{src:pqestimate,pqwalletdraft,pqpayload}}</p>
+      <p>In the meantime, an ECC break alone wouldn’t expose the whole shielded pool. Someone who already knew your receiving address, perhaps from an exchange’s off-chain records, could <a href="#privacy">identify incoming payments</a> to that account. That alone wouldn’t reveal where you spent the money.{{src:zodlnu8,zip2005}}</p>
     </div>
     <nav class="fg-rail" aria-label="PQAI milestones">
-      <a class="pq-step is-live" href="#bonsai"><span class="pq-marker" aria-hidden="true"></span><span><small>Live · 17 Dec 2026</small><b>Transparent signatures</b><em>Bonsai · NU8</em></span></a>
+      <a class="pq-step is-live" href="#bonsai"><span class="pq-marker" aria-hidden="true"></span><span><small>Live · 17 Dec 2026</small><b>New transparent address protection</b><em>Bonsai · NU8</em></span></a>
       <a class="pq-step is-target" href="#q1-2027"><span class="pq-marker" aria-hidden="true"></span><span><small>Target · {{fv:pq_hinoki_target}}</small><b>Full PQAI soundness in Ironwood</b><em>Theft and counterfeit protection · NU9</em></span></a>
       <a class="pq-step" href="#encryption"><span class="pq-marker" aria-hidden="true"></span><span><small>Estimate · {{fv:pq_privacy_window}}</small><b>Post-quantum payment privacy</b><em>Wallets roll out new receiving addresses</em></span></a>
-      <a class="pq-step" href="#transition"><span class="pq-marker" aria-hidden="true"></span><span><small>Goal · {{fv:pq_privacy_window}}</small><b>PQAI transition complete for new Ironwood payments</b><em>When both wallets use the new address format</em></span></a>
+      <a class="pq-step" href="#transition"><span class="pq-marker" aria-hidden="true"></span><span><small>Goal · {{fv:pq_privacy_window}}</small><b>PQAI transition complete</b><em>New t-addresses, and Ironwood protected</em></span></a>
     </nav>
   </header>
   <div class="fg-layout">
@@ -32,37 +32,35 @@ search: pqai, pqai readiness, pqai soundness, pqai privacy, q1 2027, post quantu
       <a class="fg-sub" href="#older-pools">Older shielded pools</a>
       <a href="#privacy">What could become visible?</a>
       <a href="#encryption">The privacy upgrade</a>
-      <a href="#verification">Formal verification</a>
     </nav>
     <div class="fg-text">
       <section id="today">
         <p class="eyebrow">Live on mainnet</p>
         <h2>Where does Zcash stand today?</h2>
-        <p><strong>Transparent ZEC already has a post-quantum option.</strong> Since 17 Dec, anyone with a supporting wallet can move funds to a new <a href="#bonsai">Bonsai address</a>. Older transparent addresses keep their existing protections.{{src:nu8live,zip280,zodlnu8}}</p>
-        <p><strong>Ironwood was built for recovery.</strong> Since July, every private receipt in Ironwood has carried what its owner will need to prove ownership under new rules. Today’s network still relies on ECC to check shielded payments. The network needs to retire those checks before they can be exploited.{{src:nu63,zip2005,pqplan,zodlnu8}}</p>
+        <p><strong>Transparent ZEC already has a post-quantum option.</strong> Since 17 Dec, anyone with a supporting wallet can move funds to a new <a href="#bonsai">Bonsai address</a>. Older transparent addresses keep their existing exposure.{{src:nu8live,zip280,zodlnu8}}</p>
+        <p><strong>Ironwood was built for recovery.</strong> Since July, every private receipt in Ironwood has carried the information its owner will need, along with their keys, to prove ownership under new rules. Even though Ironwood still uses ECC today, ordinary holders will be able to switch to PQAI-protected payments when they next spend, without a migration deadline.{{src:nu63,zip2005,pqhinoki,zecquantum}}</p>
+        <p><strong>Timing matters for the network.</strong> To keep existing funds safe, Zcash must retire Ironwood’s current spending rules before anyone can exploit a break in ECC. No one has publicly demonstrated such a break against Ironwood. To prevent counterfeiting, Zcash also needs to replace the proofs it uses to check payments. The team is targeting {{fv:pq_hinoki_target}} for both changes.{{src:zip2005,zfsappoll,zffrost,pqplan}}</p>
       </section>
       <section id="q1-2027">
         <p class="eyebrow">Mainnet outlook</p>
         <h2>Where will Zcash likely be in Q1 2027?</h2>
-        <p><strong>Full PQAI soundness in Ironwood is the January target.</strong> If NU9 activates as planned in mid-January, breaking ECC alone would no longer let someone steal Ironwood funds or create extra ZEC. That protection applies whether the breakthrough comes from quantum computing, AI-assisted research or another source.{{src:pqplan,pqjan,zip2005}}</p>
-        <p>Hinoki would let the network check that a payment creates no extra ZEC. Bonsai Lite would let it check that the owner authorized the payment. Both changes can go live without waiting for <a href="roadmap.html#tachyon">Tachyon’s scaling upgrade</a>.{{src:pqplan,pqlite,zftachyonhold}}</p>
+        <p><strong>If NU9 activates as planned in mid-January, an ECC break alone would no longer compromise Ironwood’s monetary integrity.</strong> NU9 would disable the old ECC-based spending rules in Ironwood and replace them with Hinoki proofs and Bonsai Lite signatures. Breaking ECC would no longer be enough to steal funds or create extra ZEC in the pool, whether the breakthrough came from a quantum computer or AI-assisted research.{{src:pqplan,pqhinoki,pqlite,zip2005}}</p>
         <p><strong>Payment privacy follows at the wallet level.</strong> The proposed network rules let wallets add stronger encryption for new payments without another network upgrade. The first compatible wallets could support it in Q1. Each wallet sets its own release date.{{src:pqwalletdraft,pqdevwallet,pqestimate,pqalpha}}</p>
       </section>
       <section id="wallet">
         <p class="eyebrow">Your wallet</p>
         <h2>Do I need to move my ZEC?</h2>
-        <p>Check where your wallet holds each part of your balance. You can have ZEC in more than one pool. In Zodl, tap your balance on the home screen to see the breakdown.{{src:zodlnu8,zodlpqmove}}</p>
+        <p>Check where your wallet holds each part of your balance. You can have ZEC in more than one pool.{{src:zodlnu8,zodlpqmove}}</p>
         <ol class="fg-steps wallet-cases">
           <li id="ironwood">
             <h3>Ironwood</h3>
-            <p><strong>No move needed for an ordinary account.</strong> The upgrade would happen in place. Your ZEC stays in the same pool, including funds you received before the upgrade. You can be offline when the rules change.{{src:zecquantum,pqplan,zip2005}}</p>
+            <p><strong>No move needed for an ordinary account.</strong> The upgrade would happen in place. Your ZEC stays in the same pool, including funds you received before the upgrade.{{src:zecquantum,pqplan,zip2005}}</p>
             <p>Before you spend ZEC you received under the old rules, your wallet will need to switch it to a new spending key. A compatible wallet can do this for several payments at once in a single shielded transaction. You may need an app update or a confirmation on a hardware wallet.{{src:pqhinoki,pqannounce,pqalpha}}</p>
             <p><strong>One exception is FROST multisig.</strong> The Zcash Foundation advises people using these shared accounts to move to a standard Ironwood account or a post-quantum transparent address. The planned recovery method won’t support FROST keys.{{src:zffrost,frostqsk}}</p>
           </li>
           <li id="bonsai">
             <h3>Transparent addresses</h3>
             <p><strong>To get post-quantum protection today, move your transparent ZEC to a new Bonsai address.</strong> Bonsai uses hash-based signatures to check that you approved a payment. Old addresses don’t upgrade automatically. If your balance is already in a post-quantum transparent address, you’ve done this step.{{src:nu8live,zip274,pqbonsai}}</p>
-            <p><strong>In Zodl’s software wallet,</strong> update the app and let it sync. From Home, open the <b>⋯</b> menu, choose <b>Post Quantum</b> and tap <b>Move Funds</b>. Keep <b>Transparent</b> selected and leave <b>Shielded</b> unchecked. Review the full eligible transparent balance, destination and fee before confirming.{{src:zodlpqmove}}</p>
             <p><strong>The tradeoffs.</strong> Balances and payments remain public. Spending from Bonsai can cost more, and some wallets and exchanges can’t send to these addresses yet. Moving shielded funds here would make the amount public.{{src:zodlpqmove,zodlnu8}} <a href="network.html#pq">Track Bonsai adoption</a></p>
           </li>
           <li id="older-pools">
@@ -93,17 +91,9 @@ search: pqai, pqai readiness, pqai soundness, pqai privacy, q1 2027, post quantu
         <p><strong>What’s already built?</strong> On 30 Dec, Zakura merged experimental support for sending and receiving these payments. On 31 Dec, the team prepared an early test version of its wallet software libraries. The next milestone for holders is a wallet release that lets them give out the new address and receive a protected payment.{{src:pqhybridin,pqhybridout,pqalpha}}</p>
         <aside id="transition" class="fg-note">
           <h3>When is the PQAI transition complete?</h3>
-          <p>For a new Ironwood payment, all three protections would be in place once NU9 is active and both wallets use the new address format. The network would protect ownership and the supply, and the wallets would protect the payment details. The goal is {{fv:pq_privacy_window}}. There’s no single date when every wallet or older address will be covered.{{src:pqplan,pqwalletdraft,pqestimate}}</p>
+          <p>New Bonsai t-addresses already use post-quantum signatures to authorize spending. The January target covers theft and counterfeiting in Ironwood. The final step is privacy for new Ironwood payments, expected in {{fv:pq_privacy_window}} when both wallets use the new address format. Each wallet sets its own release date.{{src:nu8live,pqplan,pqwalletdraft,pqestimate,pqdevwallet}}</p>
           <p><b>Older receipts keep their original encryption.</b> Switching spending keys protects ownership. It can’t change the payment records already on the blockchain.{{src:pqplan,pqhinoki,nu9priv}}</p>
         </aside>
-      </section>
-      <section id="verification">
-        <p class="eyebrow">Formal verification</p>
-        <h2>What has actually been proved?</h2>
-        <p><strong>Today’s Ironwood.</strong> Researchers used Lean, a proof checker, to verify that the modeled rules preserve balances. Under the stated assumptions, the rules exclude the kind of undetectable inflation error found in Sprout and Orchard. This dramatically reduces that risk. The proof relies on today’s cryptographic assumptions, so it can’t establish security after an ECC break.{{src:iwbalance,iwscope,iwzakura}}</p>
-        <p><strong>The proposed upgrade.</strong> The teams have started a new set of machine-checked proofs. The plan covers the Hinoki verifier, recovery from older pools, and whether only owners can spend, legitimate funds remain spendable and balances add up across pools. The verification work is still in progress.{{src:pqplanlean,pqlean60,pqlean134}}</p>
-        <p><strong>Why include AI in <a href="glossary.html#pqai">PQAI</a>?</strong> A sufficiently powerful quantum computer and an AI-assisted mathematical discovery could each undermine the cryptography Zcash uses today. The same upgrade could help in either case.{{src:zip2005,pqplan,nsapqc}}</p>
-        <p><a href="shielded-pools.html#verification">How formal verification changed shielded pools →</a></p>
       </section>
     </div>
   </div>

@@ -2008,6 +2008,7 @@ h1 em, .zec-pitch h1 em, .cq-intro h1 em { font-style: normal; }
 .field-guide p + p, .fg-text h3 + p { margin-top: .85em; }
 .field-guide p.eyebrow { color: var(--muted); gap: 10px; margin-bottom: 12px; font-weight: 500; font-size: .84rem; }
 .field-guide .eyebrow span { color: #a4978d; }
+.pg-pqai .fg-intro h1 { text-wrap: balance; }
 .fg-intro .lede { font-size: 1.15rem; font-weight: 400; }
 .fg-rail, .pool-tally { border-block: 2px solid var(--ink); }
 .fg-rail .pq-step { position: relative; padding-block: 14px; gap: 16px; align-items: start; }
