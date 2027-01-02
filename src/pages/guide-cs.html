@@ -1,0 +1,108 @@
+<!--meta
+title: Jak bezpečně držet ZEC
+description: Srozumitelný průvodce bezpečným držením Zcashe (ZEC): volba mezi ETF, burzou a vlastní úschovou, výběr stíněné peněženky, zálohy, výběry z burz, přesun starých prostředků, zobrazovací klíče a jak se vyhnout podvodům.
+nav: invest
+lang: cs
+search: podvod, podvody, phishing, falešná podpora, vydávání se za jiného, peněženka, hardwarová peněženka, vlastní úschova, seed, obnovovací fráze, záloha, migrace, nu8, co mám dělat, bezpečnost, verze peněženek, nejnovější verze, app store, iphone, android, zodl, zkool, zingo, edge, unstoppable, vizor, Sapling do Ironwood, přesun ze Saplingu
+-->
+<section class="page-hero">
+  <div class="burst" data-lines="110" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow">Průvodce</p>
+    <h1>Jak bezpečně držet ZEC.</h1>
+    <p class="lede">Sedm kroků od „chci do toho investovat“ po „moje ZEC jsou soukromé, zálohované a moje“. Co se vás netýká, přeskočte. Jde o obecné informace, ne o finanční ani bezpečnostní poradenství pro vaši situaci.</p>
+    <p class="lede">Každý způsob úschovy má vlastní rizika.{{src:igcustody}}</p>
+    <p class="small">Podrobné stránky, na které odtud vedou odkazy, jsou anglicky.</p>
+    <p class="small" style="margin-top:14px"><!--langlinks--></p>
+    <p class="asof">Naposledy aktualizováno: <b>{{page_updated}}</b></p>
+  </div>
+</section>
+
+<section class="tight" style="padding-top:0" id="nu8">
+  <div class="wrap">
+    <div class="card nu8">
+      <span class="k">Po NU8 (17. pros. 2026)</span>
+      <h3>Co mám dělat? Záleží na tom, kde máte ZEC.</h3>
+      <div class="nu8-tabs" role="tablist" aria-label="Kde máte ZEC"><button type="button" role="tab" aria-selected="true" aria-controls="nu8-exchange" id="nu8t-exchange">Na burze</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-fund" id="nu8t-fund">V ETF nebo ETP</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-sapling" id="nu8t-sapling">Starší stíněný pool (Sapling, adresa „zs“)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-orchard" id="nu8t-orchard">Orchard</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-transparent" id="nu8t-transparent">Transparentní, ve vlastní peněžence</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-ironwood" id="nu8t-ironwood">Ironwood (aktuální stíněný pool)</button><button type="button" role="tab" aria-selected="false" aria-controls="nu8-unsure" id="nu8t-unsure">Nevím</button></div>
+      <div role="tabpanel" id="nu8-exchange" aria-labelledby="nu8t-exchange"><p>Dokud zůstávají na burze, není třeba dělat nic. Při výběru je pošlete na adresu z aktuální peněženky. Vyhněte se starým stíněným adresám začínajícím na „zs“: od upgradu NU8 už nemohou přijímat ZEC.{{src:zechubnu8,zdocsaddr}} Nejste si adresou jistí? Vložte ji níže do <a href="#addrcheck">kontroly adresy</a>. <a href="invest.html#exchanges" hreflang="en">Poznámky k burzám →</a></p></div><div role="tabpanel" id="nu8-fund" aria-labelledby="nu8t-fund" hidden><p>Není třeba dělat nic. ZEC drží správce úschovy fondu a o upgrady se postará. Podílníci fondu se nemohou účastnit hlasování držitelů mincí, protože ta vyžadovala ZEC ve vlastní peněžence v poolu Ironwood.{{src:nu7vote}}</p></div><div role="tabpanel" id="nu8-transparent" aria-labelledby="nu8t-transparent" hidden><p>Transparentní zůstatky jsou veřejné. Máte dvě možnosti. Buď ZEC zastiňte do Ironwoodu, získáte tak soukromí a můžete se zapojit do hlasování držitelů,{{src:nu7vote}} nebo je nechte transparentní a přesuňte na novou postkvantovou (Bonsai) transparentní adresu. Zodl 3.23 to podporuje a ZODL to doporučuje pro starší transparentní prostředky. Ochranu získají jen mince, které přesunete.{{src:zodlnu8,pqblock}}</p></div><div role="tabpanel" id="nu8-sapling" aria-labelledby="nu8t-sapling" hidden><p>Vaše ZEC lze stále utratit, ale do Saplingu už nic nového nepřibude.{{src:zechubnu8,zodlnu8}} Kromě toho je na stole návrh pozastavit od 12. ledna 2027 všechny výběry ze Saplingu, dokud nebude nasazena postkvantová metoda obnovy. Rozhodnuto není: ankety komunity a držitelů mincí končí 5. ledna a souhlasit musí i těžaři.{{src:saplingpause,zfsappoll,zecblocksap}}</p><p><b>Co dělat:</b> aktualizujte peněženku a před 12. lednem přesuňte ZEC ze Saplingu do Ironwoodu. Zodl 3.24.0 pro Android a iPhone to udělá v jednom kroku a zvládne to i Zkool.{{src:zodl3240,zodlios3240,zkoolsapvid}} Pokud přesunete vše jedním převodem, bude tato částka vidět na blockchainu.{{src:zip209,zodl3240}} Když to nestihnete, prostředky ze standardních peněženek s obnovovací frází by po obnovení výběrů mělo jít získat zpět.{{src:saplingpause}}</p><p><b>Pozor na podvody:</b> nikdo nepotřebuje vaši obnovovací frázi ani klíče, aby vám pomohl, a nikdo vám pozastavené prostředky nemůže odblokovat.{{src:saplingpause}}</p><details class="nu8-more"><summary>Staré klíče, multisig a záchranné nástroje</summary><p>Přesuňte je hned, pokud vaše prostředky v Saplingu nejsou kryté obnovovací frází, kterou stále máte. Klíče exportované ze zcashd možná nepůjde obnovit. Vývojář str4d je 24. prosince označil za velký problém pro návrh obnovy.{{src:saplingpause,str4dkeys}} Zkontrolujte staré peněženky, instalace zcashd a zálohy, jestli v nich nezůstaly zapomenuté zůstatky.{{src:saplingpause}}</p><p>Jeden z tvůrců protokolu Zcash vyjmenovává nejohroženější případy: samostatné útratové klíče (spending keys) exportované z peněženek, klíče z generátorů vanity adres, které nedodržely specifikaci, a klíče FROST multisig.{{src:dairasap}} Zcash Foundation žádá každého, kdo drží ZEC ve FROST multisigu, aby je teď přesunul na běžný účet v Ironwoodu nebo na postkvantovou transparentní adresu (tím se prostředky stanou veřejnými), protože první metoda obnovy klíče FROST nepodpoří.{{src:frostqsk,zffrost}} Týká se to málokoho: FROST nabízelo jen několik peněženek, většinou testovací software. Konclave 0.27.3 umožňuje přesunout prostředky ze stávajících vaultů do běžné stíněné peněženky. Držitelé vaultů, které aplikace označuje jako Open, by měli kontaktovat vývojáře.{{src:zffrost,konclave0273}}</p><p>Záchranná peněženka Argos od Sovright obnoví staré seedy ze ZecWallet Lite, soubory wallet.dat ze zcashd i samostatné klíče Sapling a prostředky přesune na moderní adresu Zcash.{{src:argos}} Podle návrhu ZIP by síť mohla zmrazit stíněné pooly, pokud by hrozil bezprostřední kvantový útok.{{src:freezezippr,freezedraft}}</p></details></div><div role="tabpanel" id="nu8-orchard" aria-labelledby="nu8t-orchard" hidden><p>Přesuňte je do Ironwoodu pomocí průvodce přesunem v Zodl. Pokud můžete počkat, zvolte „Migrate with privacy“ (migrace se zachováním soukromí): rychlejší možnost pošle celý zůstatek jednou transakcí, což je méně soukromé. Zodl ve výchozím nastavení ponechá malý zbytek. V hlasováních držitelů se zatím počítaly jen ZEC v Ironwoodu.{{src:zodlios,zodlandroid,nu7vote}}</p></div><div role="tabpanel" id="nu8-ironwood" aria-labelledby="nu8t-ironwood" hidden><p>Navrhovaný upgrade umožní držitelům běžných účtů v Ironwoodu zůstat ve stejném poolu. Podle návrhu budou kompatibilní peněženky umět před utracením starších prostředků provést dodatečnou výměnu klíče. Ochranu před krádeží a paděláním chtějí vývojáři spustit v polovině ledna 2027.{{src:pqplan,pqhinoki,zecquantum}} <a href="pqai.html#wallet" hreflang="en">Jak funguje upgrade v peněžence (anglicky) →</a></p></div><div role="tabpanel" id="nu8-unsure" aria-labelledby="nu8t-unsure" hidden><p>Nejdřív aktualizujte aplikaci peněženky. Peněženky jako Zodl vás vyzvou k přesunu prostředků z Orchardu.{{src:zodlios,zodlandroid}} Níže můžete do <a href="#addrcheck">kontroly adresy</a> vložit i přijímací adresu. Nikdy neklikejte na odkaz na „migraci“, který vám někdo pošle: viz <a href="#scams">7. krok</a>.</p></div>
+    <div id="addrcheck" style="margin-top:18px;padding-top:18px;border-top:1px solid var(--line)">
+      <span class="k">Kontrola adresy</span>
+      <h3>Nevíte, jaký typ adresy máte?</h3>
+      <p class="small">Vložte přijímací adresu (nikdy ne obnovovací frázi ani soukromý klíč). Kontrola běží jen ve vašem prohlížeči a nikam se nic neposílá. Adresa ukazuje, kam by přišly nové prostředky, ne kde jsou ty současné: rozhodující je přehled zůstatku v peněžence.</p>
+      <label for="addrIn" class="small muted">Adresa Zcash</label>
+      <input id="addrIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="t1…, zs1…, u1…" style="width:100%;font:inherit;font-family:var(--mono,monospace);padding:12px 14px;border:1px solid var(--line);background:var(--bg,#fff);margin:6px 0 12px">
+      <div id="addrOut" class="small" aria-live="polite"></div>
+      <p class="small muted" style="margin:12px 0 0">Předpony podle specifikace protokolu, ZIP 316 a ZIP 320.{{src:protospec,zip316,zip320}}</p>
+    </div>
+</div>
+    </div>
+  
+</section>
+<script>document.addEventListener("DOMContentLoaded",()=>{const tl=document.querySelector(".nu8-tabs");if(!tl)return;const bs=[...tl.querySelectorAll("button")];bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>{const on=x===b;x.setAttribute("aria-selected",on);document.getElementById(x.getAttribute("aria-controls")).hidden=!on;});}));if(location.hash==="#addrcheck"){const u=document.getElementById("nu8t-unsure");if(u){u.click();setTimeout(()=>document.getElementById("addrcheck").scrollIntoView(),50);}}});</script>
+
+<section class="tight">
+  <div class="wrap guide">
+    <ol class="gsteps">
+      <li id="choose"><div class="gs-n">1</div><div>
+        <h2>Rozhodněte se, jak je chcete držet</h2>
+        <p>Pokud vám jde jen o cenu a chcete to mít na penzijním nebo investičním účtu, nejjednodušší je burzovně obchodovaný produkt. Skutečné ZEC ale mít nebudete a jejich soukromí nevyužijete. Pokud chcete Zcash používat nebo hlasovat v anketách držitelů, potřebujete peněženku, kterou ovládáte vy. Mnozí dělají obojí.</p>
+        <div class="tbl-wrap" style="margin:14px 0"><table class="data">
+      <thead><tr><th>Jak je držíte</th><th>Klíče ovládáte vy</th><th>Soukromí</th><th>Možnost hlasovat</th><th>Hlavní riziko</th></tr></thead>
+      <tbody>
+        <tr><td><b>ETF / ETP</b> na účtu u brokera (ZCSH, ZCASH, Valour)</td><td>Ne</td><td>Žádné</td><td>Ne</td><td>Poplatky (2,5 % ročně u ZCSH) a odchylka od ceny{{src:zcsh424}}</td></tr>
+        <tr><td><b>Účet na burze</b></td><td>Ne</td><td>Žádné, dokud jsou na burze</td><td>Ne</td><td>Krach burzy, zablokování účtu nebo vyřazení mince{{src:krakenindia}}</td></tr>
+        <tr><td><b>Stíněná peněženka</b>, kterou ovládáte vy</td><td>Ano</td><td>Úplné, jsou-li zastíněné</td><td>Ano (Ironwood)</td><td>Ztráta obnovovací fráze</td></tr>
+      </tbody>
+    </table></div>
+        <p class="small"><a href="invest.html" hreflang="en">Všechny způsoby, jak investovat →</a></p>
+      </div></li>
+      <li id="wallet"><div class="gs-n">2</div><div>
+        <h2>Vyberte si stíněnou peněženku</h2>
+        <p>Používejte aktuální peněženku, která ve výchozím nastavení stíní, například <b>Zodl</b> (od bývalého týmu ECC). Další peněženky pro Zcash jsou Zingo, Edge, Unstoppable a Vizor. Nejdřív si v poznámkách k vydání ověřte, zda peněženka podporuje Ironwood, protože je to dnes jediný stíněný pool, který přijímá vklady.{{src:nu63z,zip280}} U větších částek drží klíče offline hardwarové peněženky: <b>Ledger</b> (stíněné na počítači, mobil přibude později) a <b>Keystone</b> podporují stíněné ZEC v Ironwoodu, Trezor pouze transparentní ZEC.{{src:zodlrename,ledger,keystoneiw,keystonefw,trezorzec}}</p>
+        <div class="wv" id="walletVers" hidden>
+          <h3 class="lv4" style="margin:18px 0 6px">Nejnovější verze pro iPhone</h3>
+          <table class="data wv-t"><thead><tr><th>Peněženka</th><th>Verze</th><th>Vydána</th><th>Po NU8?</th></tr></thead><tbody id="walletRows"></tbody></table>
+          <p class="small" id="walletNote" style="margin:6px 0 0">NU8 se aktivoval 17. prosince 2026. Peněženka, která od té doby nevyšla v nové verzi, může stále fungovat, ale před přesunem prostředků si přečtěte poznámky k vydání. Denně se ověřuje podle App Store.{{src:appstorewallets,nu8bankless,zebra800}}</p>
+        </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          fetch("data/wallets.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((d) => {
+            if (!d || !d.rows || !d.rows.length) return;
+            const nu8 = "2026-12-17", fmt = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("cs-CZ", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: "numeric" }));
+            const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+            document.getElementById("walletRows").innerHTML = d.rows.map((w) => `<tr><td><a href="${esc(w.url)}" rel="noopener">${esc(w.name)}</a></td><td class="num">${esc(String(w.version).replace(/\s*\(.*\)$/, ""))}</td><td>${fmt(w.date)}</td><td>${w.date >= nu8 ? "Ano" : '<b>Ne</b>'}</td></tr>`).join("");
+            document.getElementById("walletVers").hidden = false;
+          }).catch(() => {});
+        });
+        </script>
+        <div class="gs-tip"><b>Ověřte si:</b> peněženky stahujte jen z webu jejich vývojáře nebo z oficiálního obchodu s aplikacemi. Falešné peněženky jsou častý podvod.</div>
+      </div></li>
+      <li id="backup"><div class="gs-n">3</div><div>
+        <h2>Zálohujte si obnovovací frázi offline</h2>
+        <p>Peněženka vám obnovovací frázi (obvykle 24 slov) ukáže jednou. Napište si ji na papír nebo kov, uložte na bezpečné místo a nikdy ji nezadávejte na web, do chatu ani ji nefoťte. Kdo má frázi, ovládá prostředky. Bez ní znamená ztracený telefon ztracené ZEC. Poznamenejte si také <b>birthday height</b> peněženky (blok, od kterého existuje), aby byla obnova rychlá.</p>
+        <div class="gs-tip"><b>Vyzkoušejte ji:</b> než pošlete velkou částku, obnovte z fráze peněženku s malým zůstatkem na druhém zařízení a pak ji z něj smažte, aby zůstala jen záloha.</div>
+      </div></li>
+      <li id="withdraw"><div class="gs-n">4</div><div>
+        <h2>Vyberte ZEC z burzy a potom je zastiňte</h2>
+        <p>Burzy se liší. Gemini podporuje stíněné výběry a od listopadu 2026 i stíněné vklady. Coinbase vyplácí jen na transparentní adresy, takže vyberte na transparentní adresu své peněženky a potom přes funkci <b>zastínit</b> (shield) přesuňte prostředky do stíněného poolu.{{src:gemini,cbzec}}</p>
+        <div class="gs-tip"><b>Tip:</b> nejdřív pošlete malou zkušební částku a počkejte, až dorazí. Teprve potom pošlete zbytek.</div>
+      </div></li>
+      <li id="migrate"><div class="gs-n">5</div><div>
+        <h2>Přesuňte staré prostředky</h2>
+        <p>Pokud máte ZEC ve staré peněžence, aktualizujte ji. Od NU8 (prosinec 2026) pool Sapling nepřijímá vklady. Prostředky, které v něm už jsou, lze utratit. Zodl je doporučuje přesunout: nástroj pro přesun z Orchardu do Ironwoodu funguje a Zodl 3.24.0 pro Android a iPhone (22. pros. 2026) přidal jednokrokovou migraci ze Saplingu do Ironwoodu.{{src:zodl3240,zodlios3240}} V dosavadních hlasováních držitelů se počítaly jen ZEC v Ironwoodu.{{src:zip280,sapling41,ironwoodmove,zodlnu8,nu7vote}}</p>
+        <p class="small">Držíte transparentní ZEC dlouhodobě? Od NU8 je můžete přesunout na postkvantovou (Bonsai) transparentní adresu. Zodl 3.23 to podporuje a ZODL to doporučuje pro starší transparentní prostředky. Stíněné ZEC by se takovým přesunem staly veřejnými.{{src:zodlnu8,pqblock}} <a href="network.html#pq" hreflang="en">Sledování migrace →</a></p>
+      </div></li>
+      <li id="disclose"><div class="gs-n">6</div><div>
+        <h2>Jak doložit historii</h2>
+        <p>I stíněné transakce dokážete doložit. <b>Zobrazovací klíč</b> (viewing key) umožní účetnímu, auditorovi nebo finančnímu úřadu vaše transakce číst, ale nedá jim možnost utrácet vaše prostředky.{{src:zdocsaddr}} Sdílení nelze vzít zpět: kdo klíč má, uvidí aktivitu peněženky i nadále. Na prostředky, které musíte dokládat, proto zvažte samostatnou peněženku. Nákupy a převody si evidujte pro daňové účely jako u každého jiného majetku.</p>
+      </div></li>
+      <li id="scams"><div class="gs-n">7</div><div>
+        <h2>Ignorujte každého, kdo se ozve první</h2>
+        <p>Žádná organizace kolem Zcashe vám nenapíše ohledně vašich prostředků, nebude po vás chtít obnovovací frázi ani vám nenabídne „airdrop“ či „migraci“, u které je třeba připojit peněženku. Upgrady probíhají v softwaru peněženky, který už používáte. Když si nejste jistí, podívejte se na <a href="https://forum.zcashcommunity.com" rel="noopener" target="_blank">komunitní fórum</a> nebo na <a href="signal.html" hreflang="en">nejnovější zprávy</a>.</p>
+      </div></li>
+    </ol>
+    <p class="note" style="margin-top:28px">Podpora v peněženkách a na burzách se často mění. Před přesunem prostředků si ověřte aktuální dokumentaci poskytovatele. Viz také: <a href="invest.html#where" hreflang="en">kde je přístup omezený</a> a <a href="risks.html" hreflang="en">rizikové faktory</a>.</p>
+  </div>
+</section>
+
+<section class="tight"><div class="wrap"><h3 class="eyebrow">Zdroje</h3>{{sources}}</div></section>

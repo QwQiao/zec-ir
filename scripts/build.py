@@ -50,13 +50,16 @@ MONTHS = {
     "ru": "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(),
     "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+    "sk": "januára februára marca apríla mája júna júla augusta septembra októbra novembra decembra".split(),
+    "cs": "ledna února března dubna května června července srpna září října listopadu prosince".split(),
 }
 # site languages: code, native name, overview page, guide page, hreflang
 LANGS = [("en", "English", "index.html", "guide.html", "en"), ("es", "Español", "es.html", "guide-es.html", "es"),
          ("pt", "Português", "pt.html", "guide-pt.html", "pt-BR"), ("tr", "Türkçe", "tr.html", "guide-tr.html", "tr"),
          ("zh", "简体中文", "zh.html", "guide-zh.html", "zh-Hans"), ("ja", "日本語", "ja.html", "guide-ja.html", "ja"),
          ("ko", "한국어", "ko.html", "guide-ko.html", "ko"), ("ru", "Русский", "ru.html", "guide-ru.html", "ru"),
-         ("de", "Deutsch", "de.html", "guide-de.html", "de"), ("fr", "Français", "fr.html", "guide-fr.html", "fr")]
+         ("de", "Deutsch", "de.html", "guide-de.html", "de"), ("fr", "Français", "fr.html", "guide-fr.html", "fr"),
+         ("sk", "Slovenčina", "sk.html", "guide-sk.html", "sk"), ("cs", "Čeština", "cs.html", "guide-cs.html", "cs")]
 
 
 def page_updated(page, lang="en"):
@@ -71,8 +74,8 @@ def page_updated(page, lang="en"):
         return f"{d.day} de {MONTHS[lang][d.month - 1]} de {d.year}"
     if lang in ("tr", "ru", "fr"):
         return f"{d.day} {MONTHS[lang][d.month - 1]} {d.year}"
-    if lang == "de":
-        return f"{d.day}. {MONTHS['de'][d.month - 1]} {d.year}"
+    if lang in ("de", "sk", "cs"):
+        return f"{d.day}. {MONTHS[lang][d.month - 1]} {d.year}"
     if lang in ("zh", "ja"):
         return f"{d.year}年{d.month}月{d.day}日"
     if lang == "ko":
@@ -178,7 +181,7 @@ def events_html():
 
 CX_NAMES = {"index": "Overview", "faq": "FAQ", "es": "Español", "pt": "Português", "tr": "Türkçe", "guide-es": "Guía (ES)",
             "guide-pt": "Guia (PT)", "guide-tr": "Rehber (TR)", "zh": "简体中文", "ja": "日本語", "ko": "한국어", "ru": "Русский", "de": "Deutsch", "fr": "Français",
-            "guide-zh": "指南 (ZH)", "guide-ja": "ガイド (JA)", "guide-ko": "가이드 (KO)", "guide-ru": "Руководство (RU)", "guide-de": "Leitfaden (DE)", "guide-fr": "Guide (FR)", "debate": "Bull vs bear", "invest": "Invest", "guide": "Holding ZEC safely",
+            "guide-zh": "指南 (ZH)", "guide-ja": "ガイド (JA)", "guide-ko": "가이드 (KO)", "guide-ru": "Руководство (RU)", "guide-de": "Leitfaden (DE)", "guide-fr": "Guide (FR)", "sk": "Slovenčina", "cs": "Čeština", "guide-sk": "Sprievodca (SK)", "guide-cs": "Průvodce (CS)", "debate": "Bull vs bear", "invest": "Invest", "guide": "Holding ZEC safely",
             "updates": "Holder updates", "network": "Network data"}
 
 
@@ -625,7 +628,7 @@ def live_fallback(doc):
         return doc
     m = re.search(r'<html[^>]*lang="(\w\w)', doc)
     lang = m.group(1) if m else "en"
-    sep = "," if lang in ("en", "zh", "ja", "ko") else "\u202f" if lang in ("ru", "fr") else "."
+    sep = "," if lang in ("en", "zh", "ja", "ko") else "\u202f" if lang in ("ru", "fr", "sk", "cs") else "."
     def grp(n):
         t = f"{n:,}"
         if lang == "es" and abs(n) < 10000:

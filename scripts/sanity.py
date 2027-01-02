@@ -78,7 +78,7 @@ import json as _j
 for d in _j.loads((ROOT / "site" / "data" / "search.json").read_text()):
     pg = d["u"].split("#")[0]
     code = pg[len("guide-"):-5] if pg.startswith("guide-") else pg[:-5]
-    want = {"pt": "pt-BR", "es": "es", "tr": "tr", "zh": "zh", "ja": "ja", "ko": "ko", "ru": "ru", "de": "de", "fr": "fr"}.get(code, "en")
+    want = {"pt": "pt-BR", "es": "es", "tr": "tr", "zh": "zh", "ja": "ja", "ko": "ko", "ru": "ru", "de": "de", "fr": "fr", "sk": "sk", "cs": "cs"}.get(code, "en")
     if d.get("l", "en") != want:
         fails.append(f"search.json: {d['u']} tagged {d.get('l')} (expected {want})")
         break
