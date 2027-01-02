@@ -334,5 +334,9 @@
  {
   "re": "Lowest fee of the spot \\(unleveraged\\) ZEC products",
   "why": "CoinShares ZCSH (EU, 1.5%) is cheaper than Valour (1.9%)"
+ },
+ {
+  "re": "abierta hasta el 29 dic|aberta até 29 dez|29 Ara 2026, 20:00 UTC'ye kadar açık|投票开放至 2026 年 12 月 29 日|12月29日 20:00（UTC）まで受付中|12월 29일 20:00 UTC까지 진행|открыто до 29 декабря|läuft bis zum 29\\. Dez|ouvert jusqu'au 29 déc",
+  "why": "The Q4 2026 coinholder grants vote closed on 29 Dec 2026 (ccfq4res)."
  }
 ]
