@@ -1,5 +1,13 @@
 [
  {
+  "d": "2027-01-02",
+  "page": "es.html",
+  "was": "The es, pt, tr, zh, ja, ko, ru, de and fr overviews said the Q4 coinholder grants vote was open until 29 Dec 2026, 20:00 UTC.",
+  "now": "All nine say the vote closed on 29 Dec and that 11 of 55 proposals were approved.",
+  "why": "The translations were not updated when the vote closed and the English pages were.",
+  "src": "ccfq4res"
+ },
+ {
   "d": "2026-12-31",
   "page": "roadmap.html#pq",
   "was": "The roadmap described a possible single-transaction upgrade and gave the earlier Q1 estimate for supply protection.",
